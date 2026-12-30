@@ -1,0 +1,49 @@
+type = "VRFW.Hissatsu"
+# Devil Hand X: God Hand X (whk00530) in violet, black and crimson.
+# Design: NACHET GOAT, for the Inazuma Eleven 2 Nuzlocke. Power, animation and sound are the ones of God Hand X.
+
+[[add]]
+id = "Devil_Hand_X"
+series = "InazumaFantasy.Series.IE2Nuzlocke"
+base = "VR.Technique.God_Hand_X"
+growth_type = "plus_z"
+manual = true
+element = "forest"
+tp = 100
+name = {
+  en = "Devil Hand X",
+  es = "Mano del Diablo X",
+  fr = "Main du Diable X",
+  de = "Teufelshand X",
+  it = "Mano del Diavolo X",
+  pt = "Mão do Diabo X",
+  ja = "デビルハンドX",
+  zh_hans = "恶魔之手X",
+  zh_hant = "惡魔之手X",
+}
+description = {
+  en = "Cross your arms, call the devil\nand crush the shot in its hand.",
+  es = "Cruza los brazos, llama al demonio\ny aplasta el tiro con su mano.",
+  fr = "Croise les bras, invoque le démon\net écrase le tir dans sa main.",
+  de = "Kreuze die Arme, rufe den Teufel und\nzerquetsche den Schuss in seiner Hand.",
+  it = "Incrocia le braccia, evoca il demone\ne schiaccia il tiro nella sua mano.",
+  pt = "Cruza os braços, invoca o demónio\ne esmaga o remate com a sua mão.",
+  ja = "両腕を交差させて悪魔を呼び、\nその手でシュートを握りつぶす！",
+  zh_hans = "交叉双臂召唤恶魔，\n用魔掌捏碎射门。",
+  zh_hant = "交叉雙臂召喚惡魔，\n用魔掌捏碎射門。",
+}
+
+[add.effect]
+telop = "devil_hand_x"
+
+[add.effect.colors]
+all = { hue = 278.0 }
+"*x_slash*" = { hue = 354.0 }
+hand_03 = { hue = 285.0 }
+BallAura_05 = { hue = 0.0, value = 0.0 }  # no loose specks
+ball_seen = { hide = true, pieces = ["*_ball_aura_*", "*_27_1_hit_light_*", "*_27_1_R_C_ball_*"] }  # the ball keeps the aura of its own shot and element
+palm = { hue = 352.0, colorize = 1.0, saturation = 1.0, value = 0.8, pieces = ["KeeperHit_00", "KeeperHit_01"] }
+cores = { hue = 352.0, saturation = 0.9, value = 0.75, pieces = ["*_ball_1_*"] }
+"*_spark*" = { hue = 274.0, value = 0.8 }
+whk0030_ef_57 = { hue = 272.0, colorize = 1.0, saturation = 0.55, value = 0.3 }
+painted = { turn = 0.0, pieces = ["Spark_01", "hand_01", "hand_06", "whk0030_ef_20", "whk0030_ef_51", "whk0030_ef_52", "whk0030_ef_53", "whk0030_ef_54", "whk0030_ef_56", "whk0030_ef_60", "whk0030_ef_61"] }  # the pictures of Effects/textures are in their colours

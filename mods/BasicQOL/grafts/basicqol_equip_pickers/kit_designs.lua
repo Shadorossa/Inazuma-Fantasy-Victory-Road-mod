@@ -48,7 +48,7 @@ end
 -- it keeps the design (the player confirms what he saved), Accept on another kit takes the design off.
 function Kit.on_design_kit(handle)
   return Kit.step == 0 and Kit.design_worn ~= nil and handle ~= nil and handle ~= 0 and handle ~= Kit.lead
-    and handle ~= Kit.designs and Kit.uniform_of(handle) == Kit.design_worn.kits[1]
+    and handle ~= Kit.designs and Kit.uniform_of(handle) == Kit.plain(Kit.design_worn.kits[1])
 end
 
 -- The slot's designs and the one the team set wears.

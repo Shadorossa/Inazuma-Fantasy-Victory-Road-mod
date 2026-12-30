@@ -14,407 +14,153 @@ type = "VRFW.Image"
 # focus frame»).
 atlas = "#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx"
 
-# One badge's tab: a rounded box the size of the badge quad down to the frame's top line, only its line kept (the game
-# frame's width and turquoise, sp_list_focus04), its bottom line cut off so its legs stand on the frame's top line.
-[[VRFW.ImageRecipe]]
-id = "tab"
-canvas = [38, 27]
-ops = [
+VRFW.ImageRecipe = [
+  # One badge's tab: a rounded box the size of the badge quad down to the frame's top line, only its line kept (the game
+  # frame's width and turquoise, sp_list_focus04), its bottom line cut off so its legs stand on the frame's top line.
+  { id = "tab", canvas = [38, 27], ops = [
     { op = "opaque" },
     { op = "fill", rgb = [0, 255, 220] },
     { op = "round_corners", radius = 6, square_bottom = 8 },
     { op = "outline", width = 4, rgb = [0, 255, 220], hollow = true },
     { op = "crop", box = [0, 0, 38, 23] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01"
-game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
-sprite = "sp_list_focus01"
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_badges0"
-canvas = [524, 86]
-ops = [{ op = "paste", image = "sp_list_focus01", at = [0, 22] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_right"
-from = "sp_list_focus01"
-ops = [{ op = "crop", box = [473, 0, 524, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_left1"
-from = "sp_list_focus01"
-ops = [{ op = "crop", box = [0, 0, 443, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_under1"
-from = "sp_list_focus01"
-ops = [{ op = "crop", box = [443, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_badges1"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus01", game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx", sprite = "sp_list_focus01" },
+  { id = "sp_list_focus01_badges0", canvas = [524, 86], ops = [{ op = "paste", image = "sp_list_focus01", at = [0, 22] }] },
+  { id = "sp_list_focus01_right", from = "sp_list_focus01", ops = [{ op = "crop", box = [473, 0, 524, 64] }] },
+  { id = "sp_list_focus01_left1", from = "sp_list_focus01", ops = [{ op = "crop", box = [0, 0, 443, 64] }] },
+  { id = "sp_list_focus01_under1", from = "sp_list_focus01", ops = [{ op = "crop", box = [443, 6, 473, 64] }] },
+  { id = "sp_list_focus01_badges1", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus01_left1", at = [0, 22] },
     { op = "paste", image = "sp_list_focus01_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus01_under1", at = [443, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_left2"
-from = "sp_list_focus01"
-ops = [{ op = "crop", box = [0, 0, 409, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_under2"
-from = "sp_list_focus01"
-ops = [{ op = "crop", box = [409, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_badges2"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus01_left2", from = "sp_list_focus01", ops = [{ op = "crop", box = [0, 0, 409, 64] }] },
+  { id = "sp_list_focus01_under2", from = "sp_list_focus01", ops = [{ op = "crop", box = [409, 6, 473, 64] }] },
+  { id = "sp_list_focus01_badges2", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus01_left2", at = [0, 22] },
     { op = "paste", image = "sp_list_focus01_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus01_under2", at = [409, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
     { op = "paste", image = "tab", at = [405, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_left3"
-from = "sp_list_focus01"
-ops = [{ op = "crop", box = [0, 0, 375, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_under3"
-from = "sp_list_focus01"
-ops = [{ op = "crop", box = [375, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus01_badges3"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus01_left3", from = "sp_list_focus01", ops = [{ op = "crop", box = [0, 0, 375, 64] }] },
+  { id = "sp_list_focus01_under3", from = "sp_list_focus01", ops = [{ op = "crop", box = [375, 6, 473, 64] }] },
+  { id = "sp_list_focus01_badges3", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus01_left3", at = [0, 22] },
     { op = "paste", image = "sp_list_focus01_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus01_under3", at = [375, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
     { op = "paste", image = "tab", at = [405, 5] },
     { op = "paste", image = "tab", at = [371, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02"
-game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
-sprite = "sp_list_focus02"
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_badges0"
-canvas = [524, 86]
-ops = [{ op = "paste", image = "sp_list_focus02", at = [0, 22] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_right"
-from = "sp_list_focus02"
-ops = [{ op = "crop", box = [473, 0, 524, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_left1"
-from = "sp_list_focus02"
-ops = [{ op = "crop", box = [0, 0, 443, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_under1"
-from = "sp_list_focus02"
-ops = [{ op = "crop", box = [443, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_badges1"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus02", game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx", sprite = "sp_list_focus02" },
+  { id = "sp_list_focus02_badges0", canvas = [524, 86], ops = [{ op = "paste", image = "sp_list_focus02", at = [0, 22] }] },
+  { id = "sp_list_focus02_right", from = "sp_list_focus02", ops = [{ op = "crop", box = [473, 0, 524, 64] }] },
+  { id = "sp_list_focus02_left1", from = "sp_list_focus02", ops = [{ op = "crop", box = [0, 0, 443, 64] }] },
+  { id = "sp_list_focus02_under1", from = "sp_list_focus02", ops = [{ op = "crop", box = [443, 6, 473, 64] }] },
+  { id = "sp_list_focus02_badges1", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus02_left1", at = [0, 22] },
     { op = "paste", image = "sp_list_focus02_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus02_under1", at = [443, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_left2"
-from = "sp_list_focus02"
-ops = [{ op = "crop", box = [0, 0, 409, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_under2"
-from = "sp_list_focus02"
-ops = [{ op = "crop", box = [409, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_badges2"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus02_left2", from = "sp_list_focus02", ops = [{ op = "crop", box = [0, 0, 409, 64] }] },
+  { id = "sp_list_focus02_under2", from = "sp_list_focus02", ops = [{ op = "crop", box = [409, 6, 473, 64] }] },
+  { id = "sp_list_focus02_badges2", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus02_left2", at = [0, 22] },
     { op = "paste", image = "sp_list_focus02_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus02_under2", at = [409, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
     { op = "paste", image = "tab", at = [405, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_left3"
-from = "sp_list_focus02"
-ops = [{ op = "crop", box = [0, 0, 375, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_under3"
-from = "sp_list_focus02"
-ops = [{ op = "crop", box = [375, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus02_badges3"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus02_left3", from = "sp_list_focus02", ops = [{ op = "crop", box = [0, 0, 375, 64] }] },
+  { id = "sp_list_focus02_under3", from = "sp_list_focus02", ops = [{ op = "crop", box = [375, 6, 473, 64] }] },
+  { id = "sp_list_focus02_badges3", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus02_left3", at = [0, 22] },
     { op = "paste", image = "sp_list_focus02_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus02_under3", at = [375, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
     { op = "paste", image = "tab", at = [405, 5] },
     { op = "paste", image = "tab", at = [371, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03"
-game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
-sprite = "sp_list_focus03"
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_badges0"
-canvas = [524, 86]
-ops = [{ op = "paste", image = "sp_list_focus03", at = [0, 22] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_right"
-from = "sp_list_focus03"
-ops = [{ op = "crop", box = [473, 0, 524, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_left1"
-from = "sp_list_focus03"
-ops = [{ op = "crop", box = [0, 0, 443, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_under1"
-from = "sp_list_focus03"
-ops = [{ op = "crop", box = [443, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_badges1"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus03", game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx", sprite = "sp_list_focus03" },
+  { id = "sp_list_focus03_badges0", canvas = [524, 86], ops = [{ op = "paste", image = "sp_list_focus03", at = [0, 22] }] },
+  { id = "sp_list_focus03_right", from = "sp_list_focus03", ops = [{ op = "crop", box = [473, 0, 524, 64] }] },
+  { id = "sp_list_focus03_left1", from = "sp_list_focus03", ops = [{ op = "crop", box = [0, 0, 443, 64] }] },
+  { id = "sp_list_focus03_under1", from = "sp_list_focus03", ops = [{ op = "crop", box = [443, 6, 473, 64] }] },
+  { id = "sp_list_focus03_badges1", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus03_left1", at = [0, 22] },
     { op = "paste", image = "sp_list_focus03_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus03_under1", at = [443, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_left2"
-from = "sp_list_focus03"
-ops = [{ op = "crop", box = [0, 0, 409, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_under2"
-from = "sp_list_focus03"
-ops = [{ op = "crop", box = [409, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_badges2"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus03_left2", from = "sp_list_focus03", ops = [{ op = "crop", box = [0, 0, 409, 64] }] },
+  { id = "sp_list_focus03_under2", from = "sp_list_focus03", ops = [{ op = "crop", box = [409, 6, 473, 64] }] },
+  { id = "sp_list_focus03_badges2", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus03_left2", at = [0, 22] },
     { op = "paste", image = "sp_list_focus03_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus03_under2", at = [409, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
     { op = "paste", image = "tab", at = [405, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_left3"
-from = "sp_list_focus03"
-ops = [{ op = "crop", box = [0, 0, 375, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_under3"
-from = "sp_list_focus03"
-ops = [{ op = "crop", box = [375, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus03_badges3"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus03_left3", from = "sp_list_focus03", ops = [{ op = "crop", box = [0, 0, 375, 64] }] },
+  { id = "sp_list_focus03_under3", from = "sp_list_focus03", ops = [{ op = "crop", box = [375, 6, 473, 64] }] },
+  { id = "sp_list_focus03_badges3", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus03_left3", at = [0, 22] },
     { op = "paste", image = "sp_list_focus03_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus03_under3", at = [375, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
     { op = "paste", image = "tab", at = [405, 5] },
     { op = "paste", image = "tab", at = [371, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04"
-game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx"
-sprite = "sp_list_focus04"
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_badges0"
-canvas = [524, 86]
-ops = [{ op = "paste", image = "sp_list_focus04", at = [0, 22] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_right"
-from = "sp_list_focus04"
-ops = [{ op = "crop", box = [473, 0, 524, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_left1"
-from = "sp_list_focus04"
-ops = [{ op = "crop", box = [0, 0, 443, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_under1"
-from = "sp_list_focus04"
-ops = [{ op = "crop", box = [443, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_badges1"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus04", game = "#/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4tx", sprite = "sp_list_focus04" },
+  { id = "sp_list_focus04_badges0", canvas = [524, 86], ops = [{ op = "paste", image = "sp_list_focus04", at = [0, 22] }] },
+  { id = "sp_list_focus04_right", from = "sp_list_focus04", ops = [{ op = "crop", box = [473, 0, 524, 64] }] },
+  { id = "sp_list_focus04_left1", from = "sp_list_focus04", ops = [{ op = "crop", box = [0, 0, 443, 64] }] },
+  { id = "sp_list_focus04_under1", from = "sp_list_focus04", ops = [{ op = "crop", box = [443, 6, 473, 64] }] },
+  { id = "sp_list_focus04_badges1", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus04_left1", at = [0, 22] },
     { op = "paste", image = "sp_list_focus04_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus04_under1", at = [443, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_left2"
-from = "sp_list_focus04"
-ops = [{ op = "crop", box = [0, 0, 409, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_under2"
-from = "sp_list_focus04"
-ops = [{ op = "crop", box = [409, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_badges2"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus04_left2", from = "sp_list_focus04", ops = [{ op = "crop", box = [0, 0, 409, 64] }] },
+  { id = "sp_list_focus04_under2", from = "sp_list_focus04", ops = [{ op = "crop", box = [409, 6, 473, 64] }] },
+  { id = "sp_list_focus04_badges2", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus04_left2", at = [0, 22] },
     { op = "paste", image = "sp_list_focus04_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus04_under2", at = [409, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
     { op = "paste", image = "tab", at = [405, 5] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_left3"
-from = "sp_list_focus04"
-ops = [{ op = "crop", box = [0, 0, 375, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_under3"
-from = "sp_list_focus04"
-ops = [{ op = "crop", box = [375, 6, 473, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "sp_list_focus04_badges3"
-canvas = [524, 86]
-ops = [
+  ] },
+  { id = "sp_list_focus04_left3", from = "sp_list_focus04", ops = [{ op = "crop", box = [0, 0, 375, 64] }] },
+  { id = "sp_list_focus04_under3", from = "sp_list_focus04", ops = [{ op = "crop", box = [375, 6, 473, 64] }] },
+  { id = "sp_list_focus04_badges3", canvas = [524, 86], ops = [
     { op = "paste", image = "sp_list_focus04_left3", at = [0, 22] },
     { op = "paste", image = "sp_list_focus04_right", at = [473, 22] },
     { op = "paste", image = "sp_list_focus04_under3", at = [375, 28] },
     { op = "paste", image = "tab", at = [439, 5] },
     { op = "paste", image = "tab", at = [405, 5] },
     { op = "paste", image = "tab", at = [371, 5] },
+  ] },
 ]
 
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus01_badges0"
-recipe = "sp_list_focus01_badges0"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus01_badges1"
-recipe = "sp_list_focus01_badges1"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus01_badges2"
-recipe = "sp_list_focus01_badges2"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus01_badges3"
-recipe = "sp_list_focus01_badges3"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus02_badges0"
-recipe = "sp_list_focus02_badges0"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus02_badges1"
-recipe = "sp_list_focus02_badges1"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus02_badges2"
-recipe = "sp_list_focus02_badges2"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus02_badges3"
-recipe = "sp_list_focus02_badges3"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus03_badges0"
-recipe = "sp_list_focus03_badges0"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus03_badges1"
-recipe = "sp_list_focus03_badges1"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus03_badges2"
-recipe = "sp_list_focus03_badges2"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus03_badges3"
-recipe = "sp_list_focus03_badges3"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus04_badges0"
-recipe = "sp_list_focus04_badges0"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus04_badges1"
-recipe = "sp_list_focus04_badges1"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus04_badges2"
-recipe = "sp_list_focus04_badges2"
-size = [524, 86]
-
-[[VRFW.ImageSprite]]
-id = "basicqol_sp_list_focus04_badges3"
-recipe = "sp_list_focus04_badges3"
-size = [524, 86]
+VRFW.ImageSprite = [
+  { id = "basicqol_sp_list_focus01_badges0", recipe = "sp_list_focus01_badges0", size = [524, 86] },
+  { id = "basicqol_sp_list_focus01_badges1", recipe = "sp_list_focus01_badges1", size = [524, 86] },
+  { id = "basicqol_sp_list_focus01_badges2", recipe = "sp_list_focus01_badges2", size = [524, 86] },
+  { id = "basicqol_sp_list_focus01_badges3", recipe = "sp_list_focus01_badges3", size = [524, 86] },
+  { id = "basicqol_sp_list_focus02_badges0", recipe = "sp_list_focus02_badges0", size = [524, 86] },
+  { id = "basicqol_sp_list_focus02_badges1", recipe = "sp_list_focus02_badges1", size = [524, 86] },
+  { id = "basicqol_sp_list_focus02_badges2", recipe = "sp_list_focus02_badges2", size = [524, 86] },
+  { id = "basicqol_sp_list_focus02_badges3", recipe = "sp_list_focus02_badges3", size = [524, 86] },
+  { id = "basicqol_sp_list_focus03_badges0", recipe = "sp_list_focus03_badges0", size = [524, 86] },
+  { id = "basicqol_sp_list_focus03_badges1", recipe = "sp_list_focus03_badges1", size = [524, 86] },
+  { id = "basicqol_sp_list_focus03_badges2", recipe = "sp_list_focus03_badges2", size = [524, 86] },
+  { id = "basicqol_sp_list_focus03_badges3", recipe = "sp_list_focus03_badges3", size = [524, 86] },
+  { id = "basicqol_sp_list_focus04_badges0", recipe = "sp_list_focus04_badges0", size = [524, 86] },
+  { id = "basicqol_sp_list_focus04_badges1", recipe = "sp_list_focus04_badges1", size = [524, 86] },
+  { id = "basicqol_sp_list_focus04_badges2", recipe = "sp_list_focus04_badges2", size = [524, 86] },
+  { id = "basicqol_sp_list_focus04_badges3", recipe = "sp_list_focus04_badges3", size = [524, 86] },
+]

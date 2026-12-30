@@ -56,6 +56,25 @@ list = [
 ]
 
 [[VRFW.Command.embed]]
+type = "VRFW.Menu.HissatsuFilterTab"
+
+# The move filter window gets a players tab: how many players a technique takes. Its icon and symbol are the ones of the
+# game's own role tab.
+
+[[VRFW.Command.embed.add]]
+id = "players"
+rows = "players"
+text = "BasicQOL.filter_tab_players"
+icon = "icon_list_tab_filter07"
+symbol = "filter_symbol07"
+list = [
+    { name = "one", players = 1, text = "BasicQOL.filter_row_players_one" },
+    { name = "two", players = 2, text = "BasicQOL.filter_row_players_two" },
+    { name = "three", players = 3, text = "BasicQOL.filter_row_players_three" },
+    { name = "four", players = 4, text = "BasicQOL.filter_row_players_four" },
+]
+
+[[VRFW.Command.embed]]
 type = "VRFW.Menu"
 # Match command list rows: the move card's badge moved inside the row.
 
@@ -68,17 +87,12 @@ translate = [155.0, 45.0]
 
 [[VRFW.Command.embed.VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm"
-joint = "_icon_sp_sub_dmy01"
-translate = [168.0, 49.0]
-
-# player page / skill board move rows: the focus frame quad grows 22 rows up (retail top-left (-271, 32), 524 x 64), so
-# its frames (move_frame/image.toml, all 524 x 86) can rise in a tab round the badges above the row's top edge.
-
-[[VRFW.Command.embed.VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm"
-joint = "_sp_list_focus01"
-translate = [-271.0, 54.0]
-scale = [524.0, 86.0, 1.0]
+joints = [
+  { joint = "_icon_sp_sub_dmy01", translate = [168.0, 49.0] },
+  # player page / skill board move rows: the focus frame quad grows 22 rows up (retail top-left (-271, 32), 524 x 64), so
+  # its frames (move_frame/image.toml, all 524 x 86) can rise in a tab round the badges above the row's top edge.
+  { joint = "_sp_list_focus01", translate = [-271.0, 54.0], scale = [524.0, 86.0, 1.0] },
+]
 
 # VRFW's badge slots 2 and 3 (MenuEngine/Menus/MoveBadges/move_badge_slots.toml) are copies of these layouts: a copy
 # starts from the game's layout (docs/internal/types/menu.md), so the badge's move above reaches them only here, as
@@ -109,10 +123,7 @@ type = "VRFW.Menu"
 
 [[VRFW.Command.embed.VRFW.MenuPatch]]
 menu = "ability_learning_board_menu"
-layer = "team13_28_chara_change_guide"
-align = ["center", "top"]
-
-[[VRFW.Command.embed.VRFW.MenuPatch]]
-menu = "ability_learning_board_menu"
-layer = "team13_27_new_possibility_stock_num"
-align = ["center", "top"]
+changes = [
+  { layer = "team13_28_chara_change_guide", align = ["center", "top"] },
+  { layer = "team13_27_new_possibility_stock_num", align = ["center", "top"] },
+]

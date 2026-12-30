@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.X_Blast"
+trajectory = { points = [[0.0, 3.0]] }
+
+# X Blast: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "x_blast"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6133xb00/ev6133xb00.objbin"
+hide_ball = true
+ground_effect = { effect = "x_blast_x", base = "VR.Effect.Normal_Shot", object = "Effects/ev6133xp00/ev6133xp00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

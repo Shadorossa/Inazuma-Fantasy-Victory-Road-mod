@@ -1,8 +1,9 @@
 -- lua_patch.scope: lazy
 
 -- BasicQOL full-screen event preview: plays an event over the open menus with players of a team, their models held by
--- the one-model menu. One player for every preview: the special moves' cut-ins (graft basicqol_tech_preview) and the
--- goal celebrations (410_celebration_preview.lua). Values: options.toml [config.tech_preview]; docs/mods/basicqol.md B9.
+-- the one-model menu. One player for every preview: the special moves' cut-ins (graft basicqol_tech_preview), the
+-- goal celebrations (410_celebration_preview.lua) and the special tactics (graft basicqol_equip_pickers).
+-- Values: options.toml [config.tech_preview]; docs/mods/basicqol.md B9.
 BasicQOL = BasicQOL or {}
 if BasicQOL.event_preview == nil then
   local C = VRFW.commands
@@ -30,6 +31,8 @@ if BasicQOL.event_preview == nil then
   -- Draw planes of the effects hung on a card's layers: BEHIND, under the event, while it plays; IN_MENU is the plane
   -- the game gives those effects back (retail team_dock_formation_menu).
   local BEHIND, IN_MENU = 1, 2
+  -- The character the game's scenes play the ball with: drawn as the ball of the team in use (docs/framework/ball.md).
+  local BALL = "b000001"
   -- The effect's number on its layer instance (a card hangs one of each).
   local FIRST_EFFECT = 0
 
@@ -91,6 +94,41 @@ if BasicQOL.event_preview == nil then
     wait(FADE_WAIT_S, "the fade", function() return VRFW.host.command(C.BRIGHT_IS_FADE) ~= true end)
   end
 
+  -- Where the screen's list stands: its tab and focused row; nil without a list, or when the game gives no row.
+  local function place_of(list)
+    if list == nil then return nil end
+    local row = VRFW.host.menu_command(C.FOCUSED_ROW, list.rows)
+    if type(row) ~= "number" or row < 0 then return nil end
+    return {tab = VRFW.host.menu_command(C.FOCUS_INDEX, list.tabs), row = row}
+  end
+
+  -- A resumed menu opens its layers again: the list goes to its first tab and its first row, a moment after the
+  -- resume. As the game's own item menu does, the tab is named before the resume and the row given back after it.
+  local function name_tab(run)
+    if run.place ~= nil and type(run.place.tab) == "number" then
+      VRFW.host.menu_command(C.FOCUS_MOVE, run.job.list.tabs, run.place.tab)
+    end
+  end
+
+  -- Waits for the fade that brings the menus back; until it ends the list is put back on its row each time it is built.
+  local function give_row_back(run)
+    local list, place = run.job.list, run.place
+    local tab
+    wait(FADE_WAIT_S, "the fade back", function()
+      if place ~= nil then
+        tab = VRFW.host.menu_command(C.FOCUS_INDEX, list.tabs)
+        if tab == place.tab and VRFW.host.menu_command(C.FOCUSED_ROW, list.rows) ~= place.row then
+          VRFW.host.menu_command(C.LIST_FOCUS_ROW, list.rows, place.row)
+        end
+      end
+      return VRFW.host.command(C.BRIGHT_IS_FADE) ~= true
+    end)
+    if place ~= nil then
+      P.log("list back on tab", tostring(tab), "of", tostring(place.tab), "row",
+        tostring(VRFW.host.menu_command(C.FOCUSED_ROW, list.rows)), "of", place.row)
+    end
+  end
+
   -- The chara model id of a squad member's handle (nil when it has none).
   local function model_of(hdl)
     local base = VRFW.host.command(C.CHARA_STATUS, hdl, VRFW.chara_status.CARD)
@@ -122,7 +160,7 @@ if BasicQOL.event_preview == nil then
 
   -- Holds the cast in the one-model menu (hidden), every model at once: the performer on the carrier layer, the rest
   -- (partners, opponents, the models the event loads by name) on the instances of the cast layer. `holds` rows are
-  -- {name, model, skip, kit}; each row set gets `ready` (1 built, 2 gave up or no instance left, nil no answer).
+  -- {name, model, skip, kit, row}; each row set gets `ready` (1 built, 2 gave up or no instance left, nil no answer).
   local function hold(c, holds)
     local run = P.run
     run.carrier_opened = false
@@ -148,7 +186,7 @@ if BasicQOL.event_preview == nil then
         local kit = h.kit and string.format("%s %d %d", VRFW.ids.decimal_text(h.kit.uniform), h.kit.number, h.kit.flags)
           or ""
         local set = VRFW.host.command(C.CROSS_CALL, c.carrier, "BasicQOL.tp_carrier.carrier", "set", h.layer, h.model,
-          h.inst, h.open, h.key, kit)
+          h.inst, h.open, h.key, kit, h.row or 0)
         if set ~= true then P.log("carrier: set of", h.name, "not run by the carrier menu:", tostring(set)) end
         run.cast[#run.cast + 1] = h
       end
@@ -174,31 +212,35 @@ if BasicQOL.event_preview == nil then
   end
 
   -- The cast of the preview: the seats and by-name models the event wants (CMND_VRFW_ANIM_PREVIEW_CAST), filled by the
-  -- caller (job.cast), held, and given as the CMND_VRFW_ANIM_PREVIEW arguments 3-5 (partners, opponents as
-  -- `model:body,…`; the held models `model,…`, the ones the event binds).
+  -- caller (job.cast), held, and given as the CMND_VRFW_ANIM_PREVIEW arguments 1-5 (the performer's model name and body;
+  -- partners, opponents as `model:body,…`; the held models `model,…`, the ones the event binds). The performer is the
+  -- job's own, else the one of the cast's answer; an event with no player seat has none.
   local function seat_cast(job)
     local players, opponents, named = VRFW.host.command(C.VRFW_ANIM_PREVIEW_CAST, job.event)
     local cast = type(players) == "number" and job.cast(players, opponents or 0) or nil
     if type(cast) ~= "table" then cast = {} end
     local holds, by_name = {}, {}
-    local model = model_of(job.hdl)
+    local lead = job.hdl ~= nil and job or cast.performer or {}
+    local model = lead.hdl ~= nil and model_of(lead.hdl) or nil
     -- every player wears the kit of the cast's team set for his role (owner 2026-12-07); the by-name models (ball,
     -- keshins) none. Row 1 is the performer's carrier layer, also when it has no model (`skip`: not set, not bound)
-    holds[1] = {name = job.name, model = model or 0, skip = model == nil,
-      kit = kit_of(cast.set, job.hdl, cast.keeper == true)}
-    if model == nil then P.log("carrier: no model id for", P.hex(job.hdl)) end
-    local function add(name, id, kit)
+    holds[1] = {name = lead.name, model = model or 0, skip = model == nil,
+      kit = model ~= nil and kit_of(cast.set, lead.hdl, cast.keeper == true) or nil}
+    if model == nil and lead.hdl ~= nil then P.log("carrier: no model id for", P.hex(lead.hdl)) end
+    local function add(name, id, kit, row)
       if type(name) == "string" and name ~= "" and type(id) == "number" and id ~= 0 and not by_name[name] then
         by_name[name] = true
-        holds[#holds + 1] = {name = name, model = id, kit = kit}
+        holds[#holds + 1] = {name = name, model = id, kit = kit, row = row}
       end
     end
-    by_name[job.name or ""] = true
+    by_name[lead.name or ""] = true
     for _, seats in ipairs({cast.partners or {}, cast.opponents or {}}) do
       for _, m in ipairs(seats) do add(m.name, model_of(m.hdl), kit_of(cast.set, m.hdl, m.keeper == true)) end
     end
-    for _, n in ipairs(VRFW.host.command(C.BASICQOL_PREVIEW_MODELS, named or "") or {}) do add(n, VRFW.crc32(n)) end
-    hold(job.config, holds)
+    for _, n in ipairs(VRFW.host.command(C.BASICQOL_PREVIEW_MODELS, named or "") or {}) do
+      add(n, VRFW.crc32(n), nil, n == BALL and VRFW.host.command(C.VRFW_BALL_MODEL) or 0)
+    end
+    if model ~= nil or #holds > 1 then hold(job.config, holds) end
     -- the performer is bound as soon as it was set (as before the cast); the rest only when built
     local held = {}
     for i, h in ipairs(holds) do
@@ -209,7 +251,7 @@ if BasicQOL.event_preview == nil then
       for _, m in ipairs(list or {}) do t[#t + 1] = tostring(m.name) .. ":" .. tostring(m.body or 1) end
       return table.concat(t, ",")
     end
-    return csv(cast.partners), csv(cast.opponents), table.concat(held, ",")
+    return lead.name or "", lead.body or 1, csv(cast.partners), csv(cast.opponents), table.concat(held, ",")
   end
 
   -- Puts the effects hung on the cards of `menu` on draw plane `plane`: neither the menu's plane nor its layers' own
@@ -240,6 +282,7 @@ if BasicQOL.event_preview == nil then
     if run.backdrop then VRFW.host.command(C.CLOSE_MENU_OBJECT, BACKDROP) end
     VRFW.menu_veil.show(run.veiled)
     for _, m in ipairs(run.veiled) do card_effects_plane(c, m, IN_MENU) end
+    name_tab(run)
     for i = #run.suspended, 1, -1 do
       VRFW.host.menu_command(C.MENU_RESUME, run.suspended[i])
     end
@@ -276,15 +319,16 @@ if BasicQOL.event_preview == nil then
   -- The coroutine of one preview (resumed by frame()).
   local function play(job)
     local c, run = job.config, P.run
-    P.log("play", job.note, job.event, "by", job.name, P.hex(job.hdl), "body", job.body)
+    P.log("play", job.note, job.event)
     if type(VRFW.top_bar.hide) == "function" then pcall(VRFW.top_bar.hide, true) end
     VRFW.host.command(C.BGM_STOP, c.bgm_fade_s or 0.5)
     run.bgm = true
     VRFW.host.command(C.FADE, 1, c.fade_s or 0.3)
     wait_fade()
     -- Holds the cast under the black.
-    local partners, opponents, held = seat_cast(job)
-    local slot, notes = VRFW.host.command(C.VRFW_ANIM_PREVIEW, job.event, job.name, job.body, partners, opponents, held)
+    local name, body, partners, opponents, held = seat_cast(job)
+    P.log("cast of", job.event, "performer", name, "body", body, "partners", partners, "opponents", opponents)
+    local slot, notes = VRFW.host.command(C.VRFW_ANIM_PREVIEW, job.event, name, body, partners, opponents, held)
     P.log("preview slot", tostring(slot), tostring(notes))
     if type(slot) ~= "string" or slot == "" then
       P.restore("no preview slot")
@@ -327,6 +371,7 @@ if BasicQOL.event_preview == nil then
     P.log("run", slot, "model held", tostring(held), "menus veiled", #run.veiled, "->", tostring(ran), phase)
     if phase == "refused" then
       P.restore("not played: the live player refused it (event_scene log)")
+      give_row_back(run)
       return
     end
     -- the list comes back only once the back key is up: its own back row must not take the press that ended the event
@@ -337,7 +382,7 @@ if BasicQOL.event_preview == nil then
       end)
     end
     P.restore("played (" .. phase .. ")")
-    wait_fade()
+    give_row_back(run)
   end
 
   local function resume(...)
@@ -352,10 +397,12 @@ if BasicQOL.event_preview == nil then
   end
 
   -- Starts a preview from a screen's Step (that Step then goes through frame()); false while one plays or where none
-  -- may. `job`: { config (P.config), event, hdl, name, body: the performer's handle, model name and body rig; note: the
-  -- caller's words in the log; cast(players, opponents) -> { set, keeper, partners, opponents }: the team set whose kit they
-  -- wear and who fills the event's other seats, as CMND_BASICQOL_TECH_PREVIEW_CAST answers; on_busy(on): runs at the
-  -- start and at the end }.
+  -- may. `job`: { config (P.config), event, hdl, name, body: the performer's handle, model name and body rig (nil = the
+  -- cast's answer names him); note: the caller's words in the log; cast(players, opponents) -> { set, keeper, performer,
+  -- partners, opponents }: the team set whose kit they wear and who fills the event's other seats, as
+  -- CMND_BASICQOL_TECH_PREVIEW_CAST and CMND_BASICQOL_TACTIC_PREVIEW_CAST answer; on_busy(on): runs at the
+  -- start and at the end; list = { tabs, rows }: the tab bar and list layers of the screen, whose tab and row come back
+  -- after the preview (nil = the screen keeps them itself) }.
   function P.start(job)
     local why = P.context(job.config)
     if P.busy or why ~= "" then
@@ -363,7 +410,7 @@ if BasicQOL.event_preview == nil then
       return false
     end
     P.busy = true
-    P.run = {job = job, suspended = {}, veiled = {}, cast = {}}
+    P.run = {job = job, place = place_of(job.list), suspended = {}, veiled = {}, cast = {}}
     if job.on_busy ~= nil then job.on_busy(true) end
     P.co = coroutine.create(play)
     resume(job)

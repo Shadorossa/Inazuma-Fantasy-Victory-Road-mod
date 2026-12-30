@@ -1,0 +1,30 @@
+type = "VRFW.Game.Code"
+
+# The «Nameplate» screen also lists the nameplates and medals the player lacks (docs/mods/basicqol.md «Missing
+# nameplates»; logic Scripts/name_plates.lua).
+
+# (item) -> whether the list shows that nameplate or medal without the player having it
+[[VRFW.Command]]
+name = "CMND_BASICQOL_NAME_PLATE_MISSING"
+handler = "BasicQOL.NamePlates.Missing"
+
+# The nameplate list's build (0x11D4270) once its rows are sorted: lea rax, [the sort]; mov rcx, rsi (the list);
+# mov [rsi + 78h], rax; call the layout. The rows a handler adds before that call are laid out, focused and drawn by the game.
+[[VRFW.Hook]]
+name = "BasicQOL.NamePlateListBuilt"
+kind = "call"
+pattern = "48 8D 05 ?? ?? ?? ?? 48 8B CE 48 89 46 78 E8 ?? ?? ?? ?? 48 8B 06 48 8B CE FF 90 18 02 00 00 48 8B 3D"
+offset = 14
+rva = 0x11D448F
+target_rva = 0x544270
+arguments = ["ptr"]
+
+# The same place of the medal list's build (0x11D4C10).
+[[VRFW.Hook]]
+name = "BasicQOL.UserTitleListBuilt"
+kind = "call"
+pattern = "48 8D 05 ?? ?? ?? ?? 48 8B CE 48 89 46 78 E8 ?? ?? ?? ?? 48 8B 06 48 8B CE FF 90 18 02 00 00 4C 8B 74 24 20"
+offset = 14
+rva = 0x11D4EB1
+target_rva = 0x544270
+arguments = ["ptr"]

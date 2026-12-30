@@ -40,41 +40,22 @@ add = [
 
 [[VRFW.MenuPatch]]
 menu = "equip_emblem_menu"
-layer = "team06_01_emblem_list"
-object = "basicqol_emblem_grid"
-resources = ["#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"]
-# LB / RB step the tab row over every tab: the graft's OnFunction takes them (VRFW.equip_grid tab_keys). L2 / R2 turn the
-# bar's pages when it has more tabs than it holds: VRFW's automatic tab pages (`tab_pages`: the bar is a pager's).
-tab_pages = true
-add_commands = [
-    { layer = "team06_01_emblem_list", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "BasicQOL.emblem_tab_previous" },
-    { layer = "team06_01_emblem_list", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "BasicQOL.emblem_tab_next" },
+changes = [
+  # LB / RB step the tab row over every tab: the graft's OnFunction takes them (VRFW.equip_grid tab_keys). L2 / R2 turn the
+  # bar's pages when it has more tabs than it holds: VRFW's automatic tab pages (`tab_pages`: the bar is a pager's).
+  { layer = "team06_01_emblem_list", object = "basicqol_emblem_grid", resources = ["#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"], tab_pages = true, add_commands = [
+      { layer = "team06_01_emblem_list", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "BasicQOL.emblem_tab_previous" },
+      { layer = "team06_01_emblem_list", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "BasicQOL.emblem_tab_next" },
+  ] },
+  { layer = "team06_02_emblem_list_item", object = "basicqol_picker_tile", count = 162 },
+  { layer = "cmn06_01_list_tab_attach", object = "basicqol_emblem_tabs" },
+  # The series tabs: 10 instances, the most the retail bar holds («Todos» + the 9 retail series; with the mods' tabs the
+  # bar shows the part of the tabs that holds the open one).
+  { layer = "cmn06_20_list_tab_item", count = 10 },
+  # The info line: the retail info card as three entries (the focused emblem, the worn one, the unlocked count). It takes
+  # the grid's anchor (retail: the right panel's), so it stays under the grid on a wide screen.
+  { layer = "team06_03_emblem_info", object = "basicqol_emblem_info", count = 3, align = ["left", "middle"], scale = 0.2 },
 ]
-
-[[VRFW.MenuPatch]]
-menu = "equip_emblem_menu"
-layer = "team06_02_emblem_list_item"
-object = "basicqol_picker_tile"
-count = 162
-
-[[VRFW.MenuPatch]]
-menu = "equip_emblem_menu"
-layer = "cmn06_01_list_tab_attach"
-object = "basicqol_emblem_tabs"
-
-# The series tabs: 10 instances, the most the retail bar holds («Todos» + the 9 retail series; with the mods' tabs the
-# bar shows the part of the tabs that holds the open one).
-[[VRFW.MenuPatch]]
-menu = "equip_emblem_menu"
-layer = "cmn06_20_list_tab_item"
-count = 10
-
-# The info line: the retail info card as three entries (the focused emblem, the worn one, the unlocked count).
-[[VRFW.MenuPatch]]
-menu = "equip_emblem_menu"
-layer = "team06_03_emblem_info"
-object = "basicqol_emblem_info"
-count = 3
 
 # The tab row under the grid: the retail tab bar of cmn06_01 centred on y 840, LB / RB in its end caps, the L2 / R2
 # page prompts just outside them (505 px from the bar's centre), the sort icon right of those (its sort window opens
@@ -82,41 +63,15 @@ count = 3
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
 from = "common/menu/20_cmn/cmn06/cmn06_01/cmn06_01.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
-joint = "_pos_base01"
-translate = [960.0, -840.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
-joint = "_text_btn_l01"
-translate = [-461.0, 19.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
-joint = "_text_btn_r01"
-translate = [423.0, 19.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
-joint = "_icon_sort01"
-translate = [594.0, 16.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
-joint = "_touch_sort01"
-translate = [594.0, 24.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
-joint = "_text_btn01"
-translate = [646.0, 19.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_tabs/basicqol_emblem_tabs.g4pkm"
-joint = "_atc_sort01"
-translate = [704.0, 330.0]
+joints = [
+  { joint = "_pos_base01", translate = [960.0, -840.0] },
+  { joint = "_text_btn_l01", translate = [-461.0, 19.0] },
+  { joint = "_text_btn_r01", translate = [423.0, 19.0] },
+  { joint = "_icon_sort01", translate = [594.0, 16.0] },
+  { joint = "_touch_sort01", translate = [594.0, 24.0] },
+  { joint = "_text_btn01", translate = [646.0, 19.0] },
+  { joint = "_atc_sort01", translate = [704.0, 330.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "basicqol_emblem_tabs"
@@ -129,59 +84,24 @@ add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/20_cmn/c
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
 from = "common/menu/102_team/team06/team06_03/team06_03.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
-joint = "_pos_base01"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
-joint = "_win_emblem01"
-scale = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
-joint = "_base_emblem01"
-scale = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
-joint = "_icon_category01"
-scale = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
-joint = "_icon_emblem_dmy01"
-translate = [0.0, 48.0]
-scale = [96.0, 96.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
-joint = "_text_emblem01"
-translate = [112.0, 44.0]
-scale = [560.0, 52.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
-joint = "_pos_flavor01"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
-joint = "_flavor_balloon01"
-scale = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm"
-joint = "_text_detail01"
-translate = [112.0, -6.0]
-scale = [560.0, 44.0]
+joints = [
+  { joint = "_pos_base01", translate = [0.0, 0.0] },
+  { joint = "_win_emblem01", scale = [0.0, 0.0] },
+  { joint = "_base_emblem01", scale = [0.0, 0.0] },
+  { joint = "_icon_category01", scale = [0.0, 0.0] },
+  { joint = "_icon_emblem_dmy01", translate = [6.0, 45.0], scale = [96.0, 96.0] },
+  { joint = "_text_emblem01", translate = [112.0, 44.0], scale = [560.0, 52.0] },
+  { joint = "_pos_flavor01", translate = [0.0, 0.0] },
+  { joint = "_flavor_balloon01", scale = [0.0, 0.0] },
+  { joint = "_text_detail01", translate = [112.0, -6.0], scale = [560.0, 44.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "basicqol_emblem_info"
 from = "team06_03_emblem_info"
 set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team06/team06_03/team06_03.g4pkm" }, values = { 1 = "common/menu/102_team/team06/basicqol_emblem_info/basicqol_emblem_info.g4pkm" } }]
+# The card's own atlas: an object moved onto a copied layout loses it, and with it the emblem's picture slot.
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team06/team06_03/team06_03.g4tx"] }]
 
 [[VRFW.Game.File]]
 folder = "basicqol_emblem_grid"

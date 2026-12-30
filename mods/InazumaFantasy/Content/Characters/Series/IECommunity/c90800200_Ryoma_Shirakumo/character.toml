@@ -1,42 +1,18 @@
 type = "VRFW.Character"
 
-# Ryoma Shirakumo: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter
-# in the game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build
-# time (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is
-# read or written. Stats, moves, spirit and the description as the supporter asked; his nickname «Lin» is his short
-# name.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800200_Ryoma_Shirakumo/Model, Models/h90800200N, Content/Characters/Series/IECommunity/c90800200_Ryoma_Shirakumo/c90800200_Ryoma_Shirakumo.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 2)
+# Ryoma Shirakumo: goalkeeper (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter
+# asked; his nickname «Lin» is his short name.
+# voice: row 2 of the editor's voices
 [[add]]
 id = "Ryoma_Shirakumo"
 template = "VR.Character.Joseph_King@IE1"
 
 [add.base]
 name = {
-  en = "Ryoma Shirakumo",
-  es = "Ryoma Shirakumo",
-  fr = "Ryoma Shirakumo",
-  de = "Ryoma Shirakumo",
-  it = "Ryoma Shirakumo",
-  pt = "Ryoma Shirakumo",
-  ja = "Ryoma Shirakumo",
-  zh_hans = "Ryoma Shirakumo",
-  zh_hant = "Ryoma Shirakumo",
+  all = "Ryoma Shirakumo",
 }
 short = {
-  en = "Lin",
-  es = "Lin",
-  fr = "Lin",
-  de = "Lin",
-  it = "Lin",
-  pt = "Lin",
-  ja = "Lin",
-  zh_hans = "Lin",
-  zh_hant = "Lin",
+  all = "Lin",
 }
 upper = "RYOMA SHIRAKUMO"
 description = {
@@ -84,7 +60,6 @@ head_texture_path = "_face/20_EDIT/c90800200/c90800200.g4tx"
 skin = "#EFA477"
 exmesh_1 = "h908002001"
 exmesh_2 = "h908002002"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -114,4 +89,3 @@ name = {
   zh_hant = "掙脫鎖鏈的野龍",
 }
 effects = { technique_power = "+30%", if = { on_pitch = { who = "royal_academy", min = 5 }, technique = { family = "VictoryRoadDeluxe.Family.Beast" } } }
-icon = ""

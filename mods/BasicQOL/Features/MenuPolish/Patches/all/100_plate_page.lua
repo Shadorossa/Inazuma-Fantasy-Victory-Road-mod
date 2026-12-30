@@ -1,7 +1,7 @@
 -- lua_patch.scope: lazy
 
 -- BasicQOL plate page helper (BasicQOL.page): text on a page drawn over a retail menu, the album's footer, and the
--- «Caseta del club» side of a page visit; used by the album, the club stats page and the top bar's labels.
+-- unseen frame its pages open in; used by the album, the club stats page and the top bar's labels.
 BasicQOL = BasicQOL or {}
 if BasicQOL.page == nil then
   local crc32 = VRFW.crc32
@@ -40,12 +40,6 @@ if BasicQOL.page == nil then
       box_width = VRFW.host.config("BasicQOL", "plate_page.box_width", "number")
     end
     return box_width
-  end
-
-  --- BasicQOL.page.seconds(key): the real seconds options.toml [config.plate_page] `key` gives a wait (an error names a
-  --- missing one): menus run at any frame rate, so no wait is counted in frames.
-  function Page.seconds(key)
-    return VRFW.host.config("BasicQOL", "plate_page." .. key, "number")
   end
 
   --- BasicQOL.page.logger(prefix): a log function whose lines start with `prefix`.
@@ -215,41 +209,45 @@ if BasicQOL.page == nil then
   end
 
   local WHEEL_UP, WHEEL_DOWN = crc32("CMD_VRFW_WHEEL_UP"), crc32("CMD_VRFW_WHEEL_DOWN")
-  local MENU_CTRL = { crc32("MENU_CTRL") }
 
   --- BasicQOL.page.wheel(): -1 while the mouse wheel turns up, 1 down, else 0.
   function Page.wheel()
-    if VRFW.input_news.down(WHEEL_UP, MENU_CTRL) then return -1 end
-    if VRFW.input_news.down(WHEEL_DOWN, MENU_CTRL) then return 1 end
+    if VRFW.input_news.down(WHEEL_UP) then return -1 end
+    if VRFW.input_news.down(WHEEL_DOWN) then return 1 end
     return 0
   end
 
-  -- The «Caseta del club» (play_guide_top_menu) side of a page visit, the way it opens its «Scene archive»: a VRFW page
-  -- visit hub (docs/framework/page-visit.md). Its waits are [config.plate_page] step_wait_seconds, step_here_seconds and
-  -- page_up_seconds (real seconds).
-  local Caseta = VRFW.page_visit.hub({
-    name = "BasicQOL.page.caseta",
+  --- BasicQOL.page.INFORMATION_ROW: the row kinds the pages of the frame have in «Information» (above the game's own four), top to bottom.
+  Page.INFORMATION_ROW = { victory_gallery = 4, scene_archive = 5, help = 6, achievements = 7 }
+
+  -- The frame: play_guide_top_menu, the game's «Player Guide», which no menu shows. Its header, footer and background are the
+  -- pages', and the game's own pages (achievements, gallery, help, scene archives) look for it as the menu they opened from.
+  -- A VRFW page visit hub (docs/framework/page-visit.md).
+  local Frame = VRFW.page_visit.hub({
+    name = "BasicQOL.page.frame",
     menu = "play_guide_top_menu",
-    list = crc32("mainmenu90_12_list_item_small"),
     picture = crc32("playguide01_00_p1_background"),
     open_anime = crc32("Open"),
     guide_layer = crc32("mainmenu01_06_base_button_guide"),
-    own_guide = { { text = VRFW.menu_keys.TEXT_ACCEPT, icon = VRFW.menu_keys.GLYPH_ENTER, command = crc32("CMD_ENTER") } },
-    -- «Caseta del club» (Features/Clubhouse/main_menu_texts.toml renames it)
-    header = { kind = 14, title = 882201751, icon = crc32("mode_base05") },
-    seconds = Page.seconds,
+    header_icon = crc32("mode_base05"),
+    -- the most a page takes to say it is up before it is closed as failed
+    page_up_seconds = function() return VRFW.host.config("BasicQOL", "plate_page.page_up_seconds", "number") end,
+    -- the way the game opens its scene archive at once after a replayed scene
+    direct = { flag = VRFW.page_visit.SCENE_REPLAY, run = "UpdateSceneArchiveCoroutine", fade = 0.5 },
+    -- the game itself opens this menu after a replayed scene (the name is in the exe): the archive, then «Information»
+    home = { title = crc32("information"), replay = "scene_archive" },
   })
-  Page.caseta = Caseta
+  Page.frame = Frame
 
-  --- BasicQOL.page.reports_leave(stem): the page script `stem`'s FinalizeMenu tells the Caseta it is leaving
+  --- BasicQOL.page.reports_leave(stem): the page script `stem`'s FinalizeMenu tells the frame it is leaving
   --- (VRFW.page_visit.reports_leave). Call from the page's OnInit.
   function Page.reports_leave(stem)
-    VRFW.page_visit.reports_leave(Caseta.MENU, stem)
+    VRFW.page_visit.reports_leave(Frame.MENU, stem)
   end
 
-  --- BasicQOL.page.reports_up(stem): the page script `stem` tells the Caseta it is up (VRFW.page_visit.reports_up). Call
+  --- BasicQOL.page.reports_up(stem): the page script `stem` tells the frame it is up (VRFW.page_visit.reports_up). Call
   --- as the last line of the page's OnInit.
   function Page.reports_up(stem)
-    VRFW.page_visit.reports_up(Caseta.MENU, stem)
+    VRFW.page_visit.reports_up(Frame.MENU, stem)
   end
 end

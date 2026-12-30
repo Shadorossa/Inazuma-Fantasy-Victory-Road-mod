@@ -1,0 +1,56 @@
+type = "VRFW.Menu"
+
+# «Compete against my team» (soccer_vs_mydock_menu; docs/mods/basicqol.md B4, graft basicqol_team_templates): the rival's
+# carousel of crests, the panel's body and head, the two team plates and their words. Every layer sits on the screen's
+# centre, so the screen keeps its inner places on every screen shape. The pools open and close with the screen's group
+# (a layer opened by hand held the closing screen for ever) and stay off the screen until drawn; their sizes are the
+# graft's PLATE_COUNT, RIVAL_CREST + 1 and TEXT_COUNT.
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_mydock_menu"
+changes = [
+  { add_layer = { name = "basicqol_vs_teams_plate", object = "vrfw_pc_plate", count = 44, align = ["center", "middle"], scale = 1, after = "mainmenu90_31_doc_item", groups = [{ group = "soccer_vs_mydock_menu", after = "mainmenu90_31_doc_item" }] } },
+  { add_layer = { name = "basicqol_vs_teams_crest", object = "vrfw_pc_plate", count = 13, align = ["center", "middle"], scale = 1, after = "basicqol_vs_teams_plate", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_vs_teams_plate" }] } },
+  { add_layer = { name = "basicqol_vs_teams_text", object = "save01_02_list_item", count = 11, align = ["center", "middle"], scale = 1, after = "basicqol_vs_teams_crest", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_vs_teams_crest" }] } },
+  # the screen's own button guide, for where the Competition menu and its guide are not under it (the «Game modes» stadium)
+  { add_layer = { name = "mainmenu01_10_return_arrow_button_guide", object = "mainmenu01_10_return_arrow_button_guide", count = 1, align = ["left", "bottom"], scale = 1, after = "basicqol_vs_teams_text", groups = [{ group = "soccer_vs_mydock_menu", flags = [0, 1, 0, 0, 1, 0], after = "basicqol_vs_teams_text" }] } },
+  { add_layer = { name = "mainmenu01_06_base_button_guide", object = "mainmenu01_06_base_button_guide", count = 1, align = ["center", "bottom"], scale = 1, after = "mainmenu01_10_return_arrow_button_guide", groups = [{ group = "soccer_vs_mydock_menu", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu01_10_return_arrow_button_guide" }] } },
+  { add_layer = { name = "mainmenu01_07_button_guide", object = "mainmenu01_07_button_guide", count = 8, align = ["center", "bottom"], scale = 1, after = "mainmenu01_06_base_button_guide", groups = [{ group = "soccer_vs_mydock_menu", flags = [0, 1, 0, 0, 1, 0], after = "mainmenu01_06_base_button_guide" }] } },
+  # the game's formation panel and what hangs on it leave the screen's right edge for its centre
+  { layer = "mainmenu90_34_cpu_team_formation", align = ["center", "middle"], scale = 1 },
+  { layer = "soccer11_02_formation_frame", align = ["center", "middle"], scale = 1 },
+  { layer = "team00_01_chara_card_for_soccer", align = ["center", "middle"], scale = 1 },
+  { layer = "team00_01_p1_chara_card_blank", align = ["center", "middle"], scale = 1 },
+  { layer = "team00_01_chara_card_for_leader", align = ["center", "middle"], scale = 1 },
+  { layer = "team00_01_p1_chara_card_blank_for_leader", align = ["center", "middle"], scale = 1 },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_mydock_menu"
+resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"]
+# The list stays on its first row (the carousel picks): no up / down. X changes the own team and Y opens the template
+# bank, taken in the screen's OnFunction; the options move from Y to the screen's own key.
+remove_commands = [
+  { layer = "mainmenu90_26_list_item_locator", input = "CMD_UP" },
+  { layer = "mainmenu90_26_list_item_locator", input = "CMD_DOWN" },
+  { layer = "mainmenu90_26_list_item_locator", input = "CMD_FUNC3" },
+  { layer = "mainmenu90_26_list_item_locator", input = "CMD_FUNC4" },
+]
+add_commands = [
+  { layer = "mainmenu90_26_list_item_locator", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "BasicQOL.VsMyTeams.Templates" },
+  { layer = "mainmenu90_26_list_item_locator", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = "BasicQOL.VsMyTeams.OwnTeam" },
+  { layer = "mainmenu90_26_list_item_locator", input = "CMD_BASICQOL_VS_MY_TEAMS_SETTINGS", command = "CMD_FUNCTION", arg = "setting" },
+]
+
+[[VRFW.MenuPatch.embed]]
+type = "VRFW.Menu.Input"
+
+# The match options (difficulty, stadium, level sync…): the pad's START, keyboard O.
+[[VRFW.MenuPatch.embed.VRFW.Menu.InputAction]]
+id = "BasicQOL.VsMyTeams.Settings"
+command = "CMD_BASICQOL_VS_MY_TEAMS_SETTINGS"
+ctrl = ["MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS"]
+category = "basic"
+label = "basicqol_vs_my_teams_settings_action"
+pad = "START"
+keyboard = "O"
+screens = ["soccer_vs_mydock_menu"]

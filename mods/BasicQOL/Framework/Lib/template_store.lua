@@ -6,11 +6,12 @@ local B = VRFW.bytes
 
 local S = {}
 
-local band, bor, lshift = bit32.band, bit32.bor, bit32.lshift
+local band, bor, bnot, lshift = bit32.band, bit32.bor, bit32.bnot, bit32.lshift
 local SQUAD_LAYOUT = VRFW.squads.layout()
 local TEAM = VRFW.game.fields({
   name = "TeamInfo.Name", members = "TeamInfo.Members", aura_slots = "TeamInfo.AuraSlots", counters = "TeamInfo.Counters",
-  position = "TeamSetMember.Position",
+  position = "TeamSetMember.Position", coach = "TeamInfo.Coach", captain_character = "TeamInfo.CaptainCharacter",
+  captain_handle = "TeamInfo.CaptainHandle",
 })
 if SQUAD_LAYOUT == nil or TEAM == nil then
   error("team templates: the game profile lacks the squad or TeamInfo fields (Profiles structs.toml)")
@@ -40,8 +41,6 @@ S.WPD = S.SET_SIZE / 4
 S.TEAM_WORDS = S.TEAMS * S.TEAM_SIZE / 4
 -- Member places of one set (the card list of a stored template holds one card id per place).
 S.PLACES = S.TEAMS * S.MEMBERS
--- The build key of a document written without one.
-S.ZERO_SHA1 = string.rep("\0", 20)
 -- The stored document (JSON): its format version, and the content names of a template in it.
 S.DOC_VERSION = 2
 local CONTENT = { empty = true, docked = true, stored = true }
@@ -84,7 +83,7 @@ end
 
 --- A copy whose templates can change without touching `st` (the byte strings are shared).
 function S.copy(st)
-  local c = { slot = st.slot, docks = {}, templates = {}, fingerprint = st.fingerprint, sha1 = st.sha1 }
+  local c = { slot = st.slot, docks = {}, templates = {}, fingerprint = st.fingerprint }
   for d = 0, S.DOCKS - 1 do c.docks[d] = st.docks[d] end
   for i, t in ipairs(st.templates) do
     c.templates[i] = { content = t.content, set = t.set, cards = t.cards, hex = t.hex }
@@ -163,17 +162,62 @@ function S.clear_member(w, d, t, k)
   return h
 end
 
+-- The word of a member record that holds its position byte, and the byte inside that word.
+local POSITION_BYTE = TEAM.position % 4
+local POSITION_WORD = (TEAM.position - POSITION_BYTE) / 4
+
+-- The lowest position no place holds (`held`: { [position] = true }), one of the place group of `position` first.
+local function free_position(held, position)
+  local group, lowest = VRFW.squads.place_group(position), nil
+  for p = 0, S.MEMBERS - 1 do
+    if not held[p] then
+      if VRFW.squads.place_group(p) == group then return p end
+      lowest = lowest or p
+    end
+  end
+  return lowest
+end
+
+--- Gives every member place of every team of set `d` its own position, as the game's load does: a team's places hold
+--- the positions 0 .. members - 1 once each (0 the keeper, 0x13 the coach), empty places too. The game looks a position
+--- up among all of them: with a repeated one an empty place hides the keeper, and with no 0x13 the first player shows
+--- as the coach. Players keep theirs before empty places. Answers how many places changed.
+function S.settle_positions(w, d)
+  local changed = 0
+  for t = 0, S.TEAMS - 1 do
+    local held, homeless = {}, {}
+    for _, filled in ipairs({ true, false }) do
+      for k = 0, S.MEMBERS - 1 do
+        local i = wi(d, S.member_off(t, k))
+        if (w[i] ~= 0) == filled then
+          local position = B.byte_of_word(w[i + POSITION_WORD], POSITION_BYTE)
+          if position < S.MEMBERS and not held[position] then
+            held[position] = true
+          else
+            homeless[#homeless + 1] = { at = i + POSITION_WORD, position = position }
+          end
+        end
+      end
+    end
+    for _, place in ipairs(homeless) do
+      local position = free_position(held, place.position)
+      held[position] = true
+      w[place.at] = bor(band(w[place.at], bnot(lshift(0xFF, POSITION_BYTE * 8))), lshift(position, POSITION_BYTE * 8))
+      changed = changed + 1
+    end
+  end
+  return changed
+end
+
 --- Writes the member counters of every team of set `d`, as the game's recount does.
 function S.recount(w, d)
-  local position_word = (TEAM.position - (TEAM.position % 4)) / 4
-  local position_byte = TEAM.position % 4
   for t = 0, S.TEAMS - 1 do
     local c = { 0, 0, 0, 0, 0 }
     for k = 0, S.MEMBERS - 1 do
       local i = wi(d, S.member_off(t, k))
       if w[i] ~= 0 then
         c[1] = c[1] + 1
-        local g = VRFW.squads.place_group(B.byte_of_word(w[i + position_word], position_byte)) + 1
+        local g = VRFW.squads.place_group(B.byte_of_word(w[i + POSITION_WORD], POSITION_BYTE)) + 1
         c[g] = c[g] + 1
       end
     end
@@ -230,7 +274,7 @@ function S.find_unused_set(w, n)
   return nil
 end
 
---- The words of a new template: `w` with the TeamInfo of an unused set (`from`, set `from_d`), or without names and members.
+--- The words of a new template: `w` with the TeamInfo of an unused set (`from`, set `from_d`), or without names, members, captain and coach.
 function S.new_template(w, from, from_d)
   local v = S.copy_words(w)
   if from then
@@ -242,11 +286,15 @@ function S.new_template(w, from, from_d)
       for k = 0, S.MEMBERS - 1 do
         S.clear_member(v, 0, t, k)
       end
+      for _, off in ipairs({ TEAM.coach, TEAM.captain_character, TEAM.captain_handle }) do
+        v[wi(0, t * S.TEAM_SIZE + off)] = 0
+      end
       for i = 0, S.NAME_LEN / 4 - 1 do
         v[wi(0, t * S.TEAM_SIZE + S.NAME_OFFSET) + i] = 0
       end
     end
   end
+  S.settle_positions(v, 0)
   S.recount(v, 0)
   return v
 end
@@ -360,6 +408,7 @@ function S.follow(w, cards, card_of, handle_of, n)
         if v ~= nil then w[wi(d, off)] = v end
       end
     end
+    S.settle_positions(w, d)
     S.recount(w, d)
   end
   return dropped, moved
@@ -397,9 +446,9 @@ local function card_list(list)
   return out
 end
 
---- The document text of `st` (`sha1`: the 20-byte build key, `fp`: the fingerprint of the docks). A stored template
+--- The document text of `st` (`fp`: the fingerprint of the docks). A stored template
 --- keeps its team set as hex (cached on the template) and the card id of each member place (`members`, "" for none).
-function S.encode(st, sha1, fp)
+function S.encode(st, fp)
   local docks, templates = {}, {}
   for d = 0, S.DOCKS - 1 do docks[d + 1] = st.docks[d] end
   for i, t in ipairs(st.templates) do
@@ -410,24 +459,12 @@ function S.encode(st, sha1, fp)
       templates[i] = { content = t.content == "docked" and "docked" or "empty" }
     end
   end
-  local key = sha1 or ""
   local text, why = VRFW.json.encode({
-    version = S.DOC_VERSION, build = (#key == 20 and key ~= S.ZERO_SHA1) and hex_of(key) or "", slot = st.slot,
+    version = S.DOC_VERSION, slot = st.slot,
     fingerprint = fp or 0, docks = docks, templates = templates,
   })
   if not text then error("team templates: document not encoded (" .. tostring(why) .. ")") end
   return text
-end
-
--- Why a store of build key `fsha` and slot `fslot` does not belong to `slot` / `sha1`; nil when it does.
-local function owner_problem(fsha, fslot, slot, sha1)
-  if sha1 and fsha ~= sha1 and fsha ~= S.ZERO_SHA1 then
-    return "written for another nie.exe (SHA-1 differs)"
-  end
-  if slot and fslot ~= slot then
-    return string.format("belongs to slot %d, not %d", fslot, slot)
-  end
-  return nil
 end
 
 -- The template of document entry `e` (number `i`); nil and why when it is not one.
@@ -440,20 +477,19 @@ local function template_of(e, i)
   return { content = "stored", set = B.from_hex_text(e.set), cards = cards, hex = e.set:upper() }
 end
 
---- The state of document text `text`; nil and why when it is damaged or belongs to another slot / build.
-function S.decode(text, slot, sha1)
+--- The state of document text `text`; nil and why when it is damaged or belongs to another slot. A document of
+--- another game build is read: the size of each team set tells whether this game can use it.
+function S.decode(text, slot)
   if type(text) ~= "string" then return nil, "no document" end
   local d, bad = VRFW.json.decode(text)
   if type(d) ~= "table" then return nil, "not a JSON document (" .. tostring(bad) .. ")" end
   if d.version ~= S.DOC_VERSION then return nil, "unknown version " .. tostring(d.version) end
   if type(d.slot) ~= "number" then return nil, "no slot" end
-  local build = (type(d.build) == "string" and #d.build == 40) and B.from_hex_text(d.build) or S.ZERO_SHA1
-  local problem = owner_problem(build, d.slot, slot, sha1)
-  if problem then return nil, problem end
+  if slot and d.slot ~= slot then return nil, string.format("belongs to slot %d, not %d", d.slot, slot) end
   if type(d.docks) ~= "table" or #d.docks ~= S.DOCKS or type(d.templates) ~= "table" then return nil, "no docks or templates" end
   local count = #d.templates
   if count < S.MIN_COUNT or count > S.MAX_COUNT then return nil, "template count " .. count .. " not supported" end
-  local st = { slot = d.slot, docks = {}, templates = {}, fingerprint = tonumber(d.fingerprint) or 0, sha1 = build }
+  local st = { slot = d.slot, docks = {}, templates = {}, fingerprint = tonumber(d.fingerprint) or 0 }
   for k = 1, S.DOCKS do
     if type(d.docks[k]) ~= "number" then return nil, "bad dock " .. (k - 1) end
     st.docks[k - 1] = d.docks[k]

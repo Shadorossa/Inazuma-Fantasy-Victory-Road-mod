@@ -1,4 +1,5 @@
 type = "VRFW.Image"
+atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
 # The plates of the match HUD's passive strip (match_passive_strip.toml, graft basicqol_match_hud
 # passive_strip_layout.toml [plates]): the game's grey team buff tile base recoloured, added to the tile's own atlas so
 # the tile draws it on its base slot. A move of the passive category (a Talent) sits on the purple plate (owner
@@ -9,38 +10,20 @@ type = "VRFW.Image"
 # whole 144 x 144 TEXTURE, not a sprite (base02 / base03 are sprites of texture soccer00_51_base): the recipes name it
 # with `texture`.
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
-id = "basicqol_hud_tile_talent"
-recipe = "talent_plate"
-size = [144, 144]
+VRFW.ImageSprite = [
+  { id = "basicqol_hud_tile_talent", recipe = "talent_plate", size = [144, 144] },
+  { id = "basicqol_hud_tile_granted", recipe = "granted_plate", size = [144, 144] },
+  { id = "basicqol_hud_tile_malus", recipe = "malus_plate", size = [144, 144] },
+]
 
-[[VRFW.ImageRecipe]]
-id = "talent_plate"
-game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
-texture = "teambuff_base01"
-ops = [{ op = "fill", rgb = [112, 52, 172] }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
-id = "basicqol_hud_tile_granted"
-recipe = "granted_plate"
-size = [144, 144]
-
-[[VRFW.ImageRecipe]]
-id = "granted_plate"
-game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
-texture = "teambuff_base01"
-ops = [{ op = "fill", rgb = [10, 180, 215] }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
-id = "basicqol_hud_tile_malus"
-recipe = "malus_plate"
-size = [144, 144]
-
-[[VRFW.ImageRecipe]]
-id = "malus_plate"
-game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
-texture = "teambuff_base01"
-ops = [{ op = "fill", rgb = [200, 24, 32] }]
+VRFW.ImageRecipe = [
+  { id = "talent_plate", game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx", texture = "teambuff_base01", ops = [
+    { op = "fill", rgb = [112, 52, 172] },
+  ] },
+  { id = "granted_plate", game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx", texture = "teambuff_base01", ops = [
+    { op = "fill", rgb = [10, 180, 215] },
+  ] },
+  { id = "malus_plate", game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx", texture = "teambuff_base01", ops = [
+    { op = "fill", rgb = [200, 24, 32] },
+  ] },
+]

@@ -1,0 +1,49 @@
+type = "VRFW.Character"
+
+# Jade Greene in a Christmas look: reindeer antlers, ears and headband, reindeer nose and freckles. A new player beside the
+# game's (owner 2026-12-24), with the original's name, voice, stats, moves, own passive and tags (VR.Character.Jade_Greene).
+# * head: Model/, rigged from the owner's JadeChristmas.glb by `head_glb_roundtrip --rig
+#   tools/InazumaFantasy/head_rig/christmas_2026.toml` (docs/guides/head-rig.md) on the retail head c04000380;
+# * clothes: the Christmas 2026 kit of VictoryRoadDeluxe, as the Christmas Shawn and Aiden Froste; in a team the team's;
+# * team: a member of the Fantasy series; the advent calendar gives the card on its day
+#   (options.toml [config.christmas_players]).
+[[add]]
+id = "Jade_Greene_Christmas"
+template = "VR.Character.Jade_Greene"
+
+[add.base]
+team = "evt_belong_team_fantasy"
+
+[add.model]
+from = "c04000380"
+head = "own"
+clothes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+shoes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+
+[add.param]
+stats = { kick = 336, control = 248, technique = 215, pressure = 165, physical = 208, intelligence = 188, agility = 159, stamina = 201 }
+moment_kit = "VictoryRoadDeluxe.Kit.Christmas_2026"
+
+[add.skills]
+techniques = {
+  "VR.Technique.Tiger_Drive" = 7,
+  "VR.Technique.Butterfly_Trance" = 10,
+  "VR.Technique.Zephyr_Shot" = 19,
+  "VR.Technique.Triple_Threat" = 65,
+}
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#D66350"
+face = "#E3B596"
+iris = "#3F5A51"
+skin = "#E3B596"
+
+# the original's own passive and archetype tags (the same person)
+[[edit]]
+id = "InazumaFantasy.Character.Jade_Greene_Christmas"
+passive = "VR.Character.Jade_Greene"
+tags = ["striker", "rookie"]

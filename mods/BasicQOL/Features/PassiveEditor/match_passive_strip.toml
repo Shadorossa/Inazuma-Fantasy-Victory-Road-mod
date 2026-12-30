@@ -34,34 +34,26 @@ drop_index_attach = true
 
 [[VRFW.MenuPatch]]
 menu = "soccer_team_buff_icon_list_menu"
-add_layer = { name = "basicqol_hud_controlled_face", object = "basicqol_hud_controlled_face", count = 1, after = "soccer00_53_aura_buff_chara_icon", groups = [
-    { group = "soccer_team_buff_icon_list_menu" },
-] }
-
-# The top layer of the face of a player in an armour that is not his own (docs/framework/armour-face.md): one more copy of
-# the round face, drawn after the face, its plate hidden and its face slot showing the armour kit bust's top layer (the
-# armour's crown, horns or helmet rim over his hair). The graft places it on the face and shows it only when there is one.
-[[VRFW.MenuPatch]]
-menu = "soccer_team_buff_icon_list_menu"
-add_layer = { name = "basicqol_hud_controlled_face_top", object = "basicqol_hud_controlled_face", count = 1, after = "basicqol_hud_controlled_face", groups = [
-    { group = "soccer_team_buff_icon_list_menu" },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_team_buff_icon_list_menu"
-add_layer = { name = "basicqol_hud_side_separator", object = "basicqol_hud_passive_tile", count = 1, after = "basicqol_hud_own_passive", groups = [
-    { group = "soccer_team_buff_icon_list_menu" },
-] }
-
-# The added layers hang on the row anchor's joint, as retail hangs every game buff tile and aura icon there (one
-# CMenuAttachLocator row per instance, every instance of each layer). The graft places them in that joint's pixels with
-# the game tiles' formula.
-[[VRFW.MenuPatch]]
-menu = "soccer_team_buff_icon_list_menu"
-layer = "soccer00_50_team_buff_icon_attach_locator"
-attach = [
-    { layer = "basicqol_hud_own_passive", joint = "_atc_teambuff01" },
-    { layer = "basicqol_hud_controlled_face", joint = "_atc_teambuff01" },
-    { layer = "basicqol_hud_controlled_face_top", joint = "_atc_teambuff01" },
-    { layer = "basicqol_hud_side_separator", joint = "_atc_teambuff01" },
+changes = [
+  { add_layer = { name = "basicqol_hud_controlled_face", object = "basicqol_hud_controlled_face", count = 1, after = "soccer00_53_aura_buff_chara_icon", groups = [
+      { group = "soccer_team_buff_icon_list_menu" },
+  ] } },
+  # The top layer of the face of a player in an armour that is not his own (docs/framework/armour-face.md): one more copy of
+  # the round face, drawn after the face, its plate hidden and its face slot showing the armour kit bust's top layer (the
+  # armour's crown, horns or helmet rim over his hair). The graft places it on the face and shows it only when there is one.
+  { add_layer = { name = "basicqol_hud_controlled_face_top", object = "basicqol_hud_controlled_face", count = 1, after = "basicqol_hud_controlled_face", groups = [
+      { group = "soccer_team_buff_icon_list_menu" },
+  ] } },
+  { add_layer = { name = "basicqol_hud_side_separator", object = "basicqol_hud_passive_tile", count = 1, after = "basicqol_hud_own_passive", groups = [
+      { group = "soccer_team_buff_icon_list_menu" },
+  ] } },
+  # The added layers hang on the row anchor's joint, as retail hangs every game buff tile and aura icon there (one
+  # CMenuAttachLocator row per instance, every instance of each layer). The graft places them in that joint's pixels with
+  # the game tiles' formula.
+  { layer = "soccer00_50_team_buff_icon_attach_locator", attach = [
+      { layer = "basicqol_hud_own_passive", joint = "_atc_teambuff01" },
+      { layer = "basicqol_hud_controlled_face", joint = "_atc_teambuff01" },
+      { layer = "basicqol_hud_controlled_face_top", joint = "_atc_teambuff01" },
+      { layer = "basicqol_hud_side_separator", joint = "_atc_teambuff01" },
+  ] },
 ]

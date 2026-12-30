@@ -3,49 +3,38 @@ type = "VRFW.Game.Code"
 # (Features/TeamTemplates/Scripts/lib/team_file.lua, VRFW.share files of kind "team"). A command that names a team takes
 # the dock's team set, or a template as its last argument (the template bank: docked or not).
 
-# Arguments: team set, an optional save ticket, the members' team records (VRFW.team_loadout.pack)[, template]; results:
-# true, file and area (nil for a picked file), or false and why.
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TEAM_FILE_EXPORT"
-handler = "BasicQOL.TeamFile.Export"
+[commands]
+prefix = "CMND_BASICQOL_TEAM_FILE_"
+handlers = "BasicQOL.TeamFile"
+list = [
+  # Arguments: team set, an optional save ticket, the members' team records (VRFW.team_loadout.pack)[, template]; results:
+  # true, file and area (nil for a picked file), or false and why.
+  "EXPORT",
 
-# Arguments: team set[, template]; results: the name of the shown team, the area its files go to, the folder the player
-# sees and the extension of team files.
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TEAM_FILE_NAME"
-handler = "BasicQOL.TeamFile.Name"
+  # Arguments: team set[, template]; results: the name of the shown team, the area its files go to, the folder the player
+  # sees and the extension of team files.
+  "NAME",
 
-# Arguments: team set[, template]; results: true when the shown team has no member and no name.
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TEAM_FILE_EMPTY"
-handler = "BasicQOL.TeamFile.Empty"
+  # Arguments: team set[, template]; results: true when the shown team has no member and no name.
+  "EMPTY",
 
-# Results: the count of the area's team files (newest first) and the folder the player sees.
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TEAM_FILE_LIST"
-handler = "BasicQOL.TeamFile.List"
+  # Results: the count of the area's team files (newest first) and the folder the player sees.
+  "LIST",
 
-# Arguments: index; results: file and label.
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TEAM_FILE_ENTRY"
-handler = "BasicQOL.TeamFile.Entry"
+  # Arguments: index; results: file and label.
+  "ENTRY",
 
-# Arguments: index[, open ticket]; results: true, checksum ok, missing mods text, team name, migrated; or false and why.
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TEAM_FILE_CHECK"
-handler = "BasicQOL.TeamFile.Check"
+  # Arguments: index[, open ticket]; results: true, checksum ok, missing mods text, team name, migrated; or false and why.
+  "CHECK",
 
-# Arguments: index[, open ticket]; results: true when the migrated file was sealed (told once), false when it had no
-# mark; or false and why.
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TEAM_FILE_SEAL"
-handler = "BasicQOL.TeamFile.Seal"
+  # Arguments: index[, open ticket]; results: true when the migrated file was sealed (told once), false when it had no
+  # mark; or false and why.
+  "SEAL",
 
-# Arguments: index, team set[, open ticket[, template]]. Results: true, the count of members placed, the count skipped, the skipped
-# names, the count of fields kept and the notices of member information not applied ({ { text = text key, names } });
-# or false and why. Of a member's data only what a [[VRFW.Share.MemberInfo]] `apply` takes is written (the card look,
-# when the importer's card has unlocked it). Seventh: the text key of the notice when the file's kit design could not be
-# worn (a kit not in this game, or 50 designs already), nil otherwise.
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TEAM_FILE_APPLY"
-handler = "BasicQOL.TeamFile.Apply"
+  # Arguments: index, team set[, open ticket[, template]]. Results: true, the count of members placed, the count skipped, the skipped
+  # names, the count of fields kept and the notices of member information not applied ({ { text = text key, names } });
+  # or false and why. Of a member's data only what a [[VRFW.Share.MemberInfo]] `apply` takes is written (the card look,
+  # when the importer's card has unlocked it). Seventh: the text key of the notice when the file's kit design could not be
+  # worn (a kit not in this game, or 50 designs already), nil otherwise.
+  "APPLY",
+]

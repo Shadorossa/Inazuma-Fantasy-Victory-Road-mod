@@ -1,31 +1,16 @@
 type = "VRFW.Character"
 
-# Mitoki: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; no position or element given: goalkeeper
-# (her moves and passive), wind = the element of most of her moves (owner 2026-12-04).
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800290_Mitoki/Model, Models/h90800290N, Content/Characters/Series/IECommunity/c90800290_Mitoki/c90800290_Mitoki.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 81)
+# Mitoki: goalkeeper (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked; no
+# position or element given: goalkeeper (her moves and passive), wind = the element of most of her moves (owner
+# 2026-12-04).
+# voice: row 81 of the editor's voices
 [[add]]
 id = "Mitoki"
 template = "VR.Character.Joseph_King@IE1"
 
 [add.base]
 name = {
-  en = "Mitoki",
-  es = "Mitoki",
-  fr = "Mitoki",
-  de = "Mitoki",
-  it = "Mitoki",
-  pt = "Mitoki",
-  ja = "Mitoki",
-  zh_hans = "Mitoki",
-  zh_hant = "Mitoki",
+  all = "Mitoki",
 }
 upper = "MITOKI"
 description = {
@@ -73,7 +58,6 @@ head_texture_path = "_face/20_EDIT/c90800290/c90800290.g4tx"
 skin = "#FBE4DF"
 exmesh_1 = "h908002901"
 exmesh_2 = "h908002902"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -106,4 +90,3 @@ name = {
   zh_hant = "絕對專注",
 }
 effects = { faced_shot_power = "-16.7%", if = { opponent = { zone = "own_box" } } }
-icon = ""

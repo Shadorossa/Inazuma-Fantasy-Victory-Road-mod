@@ -420,7 +420,7 @@ local function on_cast(cast_at, len, rec_at, acting, exec)
   end
   local team = ea.Team
   -- The game puts the player using the move in slot 0, or in the slot whose role in the move's cast is his own
-  -- character (BuildEventCast 0x14E4330): that slot stays his.
+  -- character (BuildEventCast 0x14E1C70): that slot stays his.
   local self_slot
   for k = 0, len - 1 do
     if cast[k] == exec and self_slot == nil then

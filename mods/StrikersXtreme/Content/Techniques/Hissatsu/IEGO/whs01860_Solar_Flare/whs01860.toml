@@ -1,0 +1,14 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Solar_Flare"
+trajectory = { points = [[0.0, 2.5]] }
+
+# Solar Flare: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "solar_flare"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6186sf00/ev6186sf00.objbin"
+hide_ball = true
+spawn_fade = false
+ground_effect = { effect = "solar_flare_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6186sk00/ev6186sk00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

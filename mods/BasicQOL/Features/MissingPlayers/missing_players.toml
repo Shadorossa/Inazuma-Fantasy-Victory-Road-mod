@@ -1,0 +1,41 @@
+type = "VRFW.Game.Code"
+# The players the save does not have in the player bank, faded after the owned ones (docs/mods/basicqol.md, B5b): the
+# plain bank (options.toml `bank_missing`) and the bank that plans a slot (Features/TeamPlanner). When they show and what
+# their cards do: Patches/chara_bank_menu/470_missing_players.lua; the list: Scripts/missing_players.lua.
+
+[commands]
+prefix = "CMND_BASICQOL_"
+handlers = "BasicQOL.MissingPlayers"
+list = [
+  # (on, searched name, read the owned players again) -> how many players the save does not have; false = cannot list them
+  { name = "BANK_MISSING", handler = "Bank" },
+
+  # (row) -> the card param of that row of the bank's list when he is missing, else 0
+  { name = "BANK_MISSING_ROW", handler = "Row" },
+
+  # () -> the owned cards and the missing players the bank lists now
+  { name = "BANK_MISSING_COUNTS", handler = "Counts" },
+]
+
+# 1 while the open bank lists them
+[[VRFW.State]]
+key = "BasicQOL.bank_missing"
+
+[[VRFW.Function]]
+name = "BasicQOL.BankMissingFilter"
+game = "Card.BankFilter"
+
+[[VRFW.Hook]]
+name = "BasicQOL.BankMissingSort"
+game = "Card.BankListSort"
+kind = "function"
+arguments = ["ptr", "u32", "u8"]
+pre_when = [{ state = "BasicQOL.bank_missing", equals = 1 }]
+post_when = [{ state = "BasicQOL.bank_missing", equals = 1 }]
+
+[[VRFW.Command.embed]]
+type = "VRFW.Game.LuaPatch"
+
+[[VRFW.Command.embed.add]]
+script = "chara_bank_menu"
+folder = "Patches/chara_bank_menu"

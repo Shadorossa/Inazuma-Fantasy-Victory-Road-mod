@@ -1,0 +1,41 @@
+type = "VRFW.Hissatsu"
+# Blue Dance: Flame Dance (whd00410) in blue fire.
+# Design: NACHET GOAT, for the Inazuma Eleven 2 Nuzlocke. Power, animation and sound are the ones of Flame Dance.
+
+[[add]]
+id = "Blue_Dance"
+series = "InazumaFantasy.Series.IE2Nuzlocke"
+base = "VR.Technique.Flame_Dance"
+growth_type = "plus_y"
+manual = true
+element = "wind"
+tp = 60
+name = {
+  en = "Blue Dance",
+  es = "Danza azul",
+  fr = "Danse bleue",
+  de = "Blauer Tanz",
+  it = "Danza blu",
+  pt = "Baile azul",
+  ja = "ブルーダンス",
+  zh_hans = "苍蓝之舞",
+  zh_hant = "蒼藍之舞",
+}
+description = {
+  en = "Spin on your hands and wrap\nthe rival in blue fire.",
+  es = "Gira sobre las manos y envuelve\nal rival en fuego azul.",
+  fr = "Tourne sur les mains et enveloppe\nl'adversaire de flammes bleues.",
+  de = "Wirble auf den Händen und hülle\nden Gegner in blaues Feuer.",
+  it = "Gira sulle mani e avvolgi\nl'avversario nel fuoco blu.",
+  pt = "Gira sobre as mãos e envolve\no rival em fogo azul.",
+  ja = "逆立ちで回転し、\n青い炎で相手を包みこむ！",
+  zh_hans = "倒立旋转，\n用蓝色火焰包围对手。",
+  zh_hant = "倒立旋轉，\n用藍色火焰包圍對手。",
+}
+
+[add.effect]
+telop = "blue_dance"
+
+[add.effect.colors]
+all = { hue = 218.0 }
+edges = { hue = 226.0, value = 0.8, pieces = ["frame_dance_54", "frame_dance_57", "frame_dance_58", "frame_dance_15", "frame_dance_05", "frame_dance_50"] }

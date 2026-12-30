@@ -10,21 +10,16 @@ type = "VRFW.Menu"
 
 [[VRFW.MenuPatch]]
 menu = "soccer_parameter_menu"
-add_layer = { name = "basicqol_player_passives_page", object = "vrfw_team_bonus_page", count = 1, groups = [{ group = "soccer_parameter_menu", flags = [0, 1, 2, 0, 1, 0] }], focus = {} }
-add_commands = [
-    { layer = "basicqol_player_passives_page", input = "CMD_BACK", command = "CMD_BACK" },
-    { layer = "basicqol_player_passives_page", input = "CMD_UP", command = "CMD_FCS_BACK" },
-    { layer = "basicqol_player_passives_page", input = "CMD_DOWN", command = "CMD_FCS_NEXT" },
-    { layer = "basicqol_player_passives_page", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "0x8E22C98B", arg2 = "left" },
-    { layer = "basicqol_player_passives_page", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "0x8E22C98B", arg2 = "right" },
-    { layer = "basicqol_player_passives_page", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK" },
-    { layer = "basicqol_player_passives_page", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "0xA96F9398" },
+changes = [
+  { add_layer = { name = "basicqol_player_passives_page", object = "vrfw_team_bonus_page", count = 1, groups = [{ group = "soccer_parameter_menu", flags = [0, 1, 2, 0, 1, 0] }], focus = {} }, add_commands = [
+      { layer = "basicqol_player_passives_page", input = "CMD_BACK", command = "CMD_BACK" },
+      { layer = "basicqol_player_passives_page", input = "CMD_UP", command = "CMD_FCS_BACK" },
+      { layer = "basicqol_player_passives_page", input = "CMD_DOWN", command = "CMD_FCS_NEXT" },
+      { layer = "basicqol_player_passives_page", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "0x8E22C98B", arg2 = "left" },
+      { layer = "basicqol_player_passives_page", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "0x8E22C98B", arg2 = "right" },
+      { layer = "basicqol_player_passives_page", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK" },
+      { layer = "basicqol_player_passives_page", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "0xA96F9398" },
+  ] },
+  { add_layer = { name = "basicqol_player_passives_row", object = "soccer11_20_formation_team_passive", count = 20, groups = [{ group = "soccer_parameter_menu" }] } },
+  { add_layer = { name = "basicqol_player_passives_head", object = "team16_03_synergy_chara_condition_list", count = 8, groups = [{ group = "soccer_parameter_menu" }] } },
 ]
-
-[[VRFW.MenuPatch]]
-menu = "soccer_parameter_menu"
-add_layer = { name = "basicqol_player_passives_row", object = "soccer11_20_formation_team_passive", count = 20, groups = [{ group = "soccer_parameter_menu" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_parameter_menu"
-add_layer = { name = "basicqol_player_passives_head", object = "team16_03_synergy_chara_condition_list", count = 8, groups = [{ group = "soccer_parameter_menu" }] }

@@ -6,7 +6,7 @@ if BasicQOL.template_cards == nil then
     CARD = VRFW.crc32("CMND_BASICQOL_TEMPLATE_CARD"),
     TEAM_SET_INFO = VRFW.commands.GET_TEAM_SET_INFO,   -- (set, team, field, ...) -> ok, value
     CHARA_INFO = VRFW.commands.CHARA_STATUS,           -- (handle, field) -> a value of the player's status
-    CHARA_LEVEL = 0,                                   -- CHARA_INFO field: the level, capped while the level cap flag is set
+    CHARA_LEVEL = 0,                                   -- CHARA_INFO field: the level
     FIELD = { LEVEL = 1, FORMATION = 4, EMBLEM = 5, NAME = 6, UNIFORM = 7, IS_CAPTAIN = 8 },   -- TEAM_SET_INFO fields
     TEAM = 0,                                          -- the 11-a-side team of a team set
   }
@@ -47,6 +47,9 @@ if BasicQOL.template_cards == nil then
         if member.position < slots.FIRST_MANAGER_SLOT or member.position > slots.COACH_SLOT then
           local member_level = VRFW.host.real_command(C.CHARA_INFO, member.handle, C.CHARA_LEVEL)
           if type(member_level) == "number" then
+            if type(level_cap) == "number" and level_cap > 0 then
+              member_level = math.min(member_level, level_cap)
+            end
             sum, counted = sum + member_level, counted + 1
           end
         end

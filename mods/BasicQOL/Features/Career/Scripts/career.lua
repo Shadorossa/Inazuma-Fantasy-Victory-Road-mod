@@ -242,6 +242,14 @@ end
 
 local function score(mi, team) return read_memory("u8", mi + P.info_score + team) or 0 end
 
+-- the running mode of [config.career_stats] excluded_modes, nil for none
+local function excluded_mode()
+  for _, key in ipairs(VRFW.config("career_stats.excluded_modes")) do
+    if VRFW.mode_is(key) then return key end
+  end
+  return nil
+end
+
 local function begin(why)
   local mi = match_info()
   if not mi or not profile() then
@@ -257,7 +265,8 @@ local function begin(why)
   local half = read_memory("u16", mi + P.info_half_length) or 0
   local slot = current_slot()
   t.slot = slot
-  t.excluded = S.exclusion(typ, half, t.user, is_reserved(slot))
+  t.excluded = S.exclusion(typ, half, t.user, is_reserved(slot), excluded_mode(),
+    VRFW.match.watched.on())
   -- the rival team: the team of the match's game row at its difficulty (0 when the game has none)
   local game, diff = read_memory("u32", mi + P.info_game), read_memory("u8", mi + P.info_difficulty)
   VRFW.time.mark_step("career begin: match info")
@@ -689,23 +698,6 @@ function BasicQOL.Career.Ex(hdl, group)
   return true, signed, v.before, S.source_kind(rec.add_source or 0), S.role(position_of(param), x.matches, x.gk_matches),
     x.matches, x.wins, x.draws, x.losses, x.goals, x.assists, x.mvp, x.shots, x.steals, x.saves, x.conceded,
     x.clean_sheets, x.gk_matches, x.skill_uses, x.hiper_uses, x.first_goal, x.last.day, x.last.result, x.last.gf, x.last.ga
-end
-
-function BasicQOL.Career.Params(slot)
-  slot = math.floor(tonumber(slot) or current_slot())
-  local f = store
-  if not f or f.slot ~= slot then
-    local text, err = VRFW.save.doc.read_text(S.BLOB, slot)
-    if err or not text then return "" end
-    f = S.decode(text, slot)
-    if not f then return "" end
-  end
-  local out = {}
-  for _, s in pairs(f.players) do
-    local p = type(s) == "table" and tonumber(s.param)
-    if p and p ~= 0 then out[#out + 1] = string.format("%.0f", p) end
-  end
-  return table.concat(out, ",")
 end
 
 local club_rows = {}

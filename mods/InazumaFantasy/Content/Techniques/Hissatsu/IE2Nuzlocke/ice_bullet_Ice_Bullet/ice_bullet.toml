@@ -1,0 +1,133 @@
+type = "VRFW.Hissatsu"
+# Ice Bullet: Ozone Flayer (whd00790) in ice blue, with a star of ice round the ball and snowflakes at the burst.
+# Design: NACHET GOAT, for the Inazuma Eleven 2 Nuzlocke. Power, animation and sound are the ones of Ozone Flayer.
+
+[[add]]
+id = "Ice_Bullet"
+series = "InazumaFantasy.Series.IE2Nuzlocke"
+base = "VR.Technique.Ozone_Flayer"
+growth_type = "infinity_s"
+manual = true
+element = "wind"
+tp = 90
+name = {
+  en = "Ice Bullet",
+  es = "Bala de hielo",
+  fr = "Balle de glace",
+  de = "Eisgeschoss",
+  it = "Proiettile di ghiaccio",
+  pt = "Bala de gelo",
+  ja = "アイスバレット",
+  zh_hans = "寒冰弹",
+  zh_hant = "寒冰彈",
+}
+description = {
+  en = "Freeze the air into a jagged bullet\nof crystal ice.",
+  es = "Congela el aire en una bala\nde cristales de hielo.",
+  fr = "Gèle l'air en une balle\nde cristaux de glace.",
+  de = "Lass die Luft zu einem Geschoss\naus Eiskristallen gefrieren.",
+  it = "Congela l'aria in un proiettile\ndi cristalli di ghiaccio.",
+  pt = "Congela o ar numa bala\nde cristais de gelo.",
+  ja = "空気を凍らせ、\n鋭い氷の弾丸に変える！",
+  zh_hans = "冻结空气，\n化作锋利的冰晶子弹。",
+  zh_hant = "凍結空氣，\n化作鋒利的冰晶子彈。",
+}
+
+[add.effect]
+telop = "ice_bullet"
+
+[[add.new_effect]]
+id = "ice_ball"
+base = "ega9040a"
+object = "ev62007900"
+colors = { all = { hue = 208.0 } }
+
+[[add.new_effect.layers]]
+name = "Star"
+node = "null3"
+frames = [30, 285]
+scale = 0.13
+model = { glb = "Effects/ice_star.glb", spin = 150.0, fade = [6, 2], color = [[0.0, 0.62, 0.72, 0.85]], size_over_life = [[0.0, 0.05], [0.12, 0.3], [0.35, 0.42], [0.45, 0.85], [1.0, 1.0]] }
+
+[[add.new_effect.layers]]
+name = "Star of the miss"
+node = "null3"
+frames = [367, 480]
+scale = 0.13
+model = { glb = "Effects/ice_star.glb", spin = 150.0, fade = [0, 2], color = [[0.0, 0.62, 0.72, 0.85]] }
+
+[[add.new_effect.layers]]
+name = "Burst"
+node = "scale_02"
+frames = [284, 308]
+scale = 0.25
+model = { glb = "Effects/ice_star.glb", spin = 60.0, color = [[0.0, 0.62, 0.72, 0.85]], size_over_life = [[0.0, 0.35], [0.3, 1.0], [1.0, 1.15]], opacity = [[0.0, 1.0], [0.45, 0.9], [1.0, 0.0]] }
+
+[[add.new_effect.layers]]
+name = "Snowflake 1"
+node = "scale_02"
+frames = [286, 364]
+position = [-0.13, 0.22, 0.05]
+shape = { form = "glow", radius = 0.13, blend = "cover", image = "Effects/snowflake.png", fade = [4, 40], size_over_life = [[0.0, 0.4], [0.12, 1.0], [1.0, 1.12]] }
+
+[[add.new_effect.layers]]
+name = "Snowflake 2"
+node = "scale_02"
+frames = [288, 366]
+position = [0.16, 0.2, -0.04]
+shape = { form = "glow", radius = 0.1, blend = "cover", image = "Effects/snowflake.png", fade = [4, 40], size_over_life = [[0.0, 0.4], [0.12, 1.0], [1.0, 1.12]] }
+
+[[add.new_effect.layers]]
+name = "Snowflake 3"
+node = "scale_02"
+frames = [290, 368]
+position = [0.0, 0.36, 0]
+shape = { form = "glow", radius = 0.085, blend = "cover", image = "Effects/snowflake.png", fade = [4, 40], size_over_life = [[0.0, 0.4], [0.12, 1.0], [1.0, 1.12]] }
+
+[[add.new_effect.layers]]
+name = "Snowflake 4"
+node = "scale_02"
+frames = [292, 362]
+position = [-0.27, 0.08, 0.02]
+shape = { form = "glow", radius = 0.045, blend = "cover", image = "Effects/snowflake.png", fade = [4, 40], size_over_life = [[0.0, 0.4], [0.12, 1.0], [1.0, 1.12]] }
+
+[[add.new_effect.layers]]
+name = "Snowflake 5"
+node = "scale_02"
+frames = [291, 366]
+position = [0.28, 0.07, 0.05]
+shape = { form = "glow", radius = 0.05, blend = "cover", image = "Effects/snowflake.png", fade = [4, 40], size_over_life = [[0.0, 0.4], [0.12, 1.0], [1.0, 1.12]] }
+
+[[add.new_effect.layers]]
+name = "Snowflake 6"
+node = "scale_02"
+frames = [295, 366]
+position = [-0.2, 0.36, 0.03]
+shape = { form = "glow", radius = 0.04, blend = "cover", image = "Effects/snowflake.png", fade = [4, 40], size_over_life = [[0.0, 0.4], [0.12, 1.0], [1.0, 1.12]] }
+
+[[add.new_effect.layers]]
+name = "Snowflake 7"
+node = "scale_02"
+frames = [293, 362]
+position = [0.22, 0.36, 0]
+shape = { form = "glow", radius = 0.035, blend = "cover", image = "Effects/snowflake.png", fade = [4, 40], size_over_life = [[0.0, 0.4], [0.12, 1.0], [1.0, 1.12]] }
+
+[[add.new_effect.layers]]
+name = "Snowflake 8"
+node = "scale_02"
+frames = [296, 368]
+position = [0.05, 0.05, 0.1]
+shape = { form = "glow", radius = 0.04, blend = "cover", image = "Effects/snowflake.png", fade = [4, 40], size_over_life = [[0.0, 0.4], [0.12, 1.0], [1.0, 1.12]] }
+
+# The cut-ins load the ball above in place of the game's (the stem is the name the build gives it).
+[[add.event_command]]
+event = "InazumaFantasy.ice_bullet"
+command = "CMD_799A1EBA"
+args = ["ev62007900"]
+set = ["ev62007900", "common/effect/event/ev62/ev620079wz/ev620079wz.objbin"]
+
+[[add.event_command]]
+event = "InazumaFantasy.ice_bullet_fail"
+command = "CMD_799A1EBA"
+args = ["ev62007900"]
+set = ["ev62007900", "common/effect/event/ev62/ev620079wz/ev620079wz.objbin"]

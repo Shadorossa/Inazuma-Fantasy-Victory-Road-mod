@@ -2,68 +2,71 @@ type = "VRFW.Game.Code"
 # Team planner: ghost cards in the dock's squads, the plan bank and the automatic assignment. The menu side is the
 # Features/TeamPlanner/Patches module and graft basicqol_team_planner; the logic is Features/TeamPlanner/Scripts/team_planner.lua.
 
-# () -> usable (the planner works in this save slot), ghost alpha, display rarity
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TP_INFO"
-handler = "BasicQOL.TeamPlanner.Info"
+[commands]
+prefix = "CMND_BASICQOL_TP_"
+handlers = "BasicQOL.TeamPlanner"
+list = [
+  # () -> usable (the planner works in this save slot), ghost alpha, display rarity
+  "INFO",
 
-# (set, type) -> "slot:param,..." of the squad in that team set ("" = none), display rarity
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TP_LIST"
-handler = "BasicQOL.TeamPlanner.List"
+  # (set, type) -> "slot:param,..." of the squad in that team set ("" = none), display rarity
+  "LIST",
 
-# (set, type, slot, param) -> ok; param 0 removes the slot's plan
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TP_SET"
-handler = "BasicQOL.TeamPlanner.Set"
+  # (template) -> "slot:param,..." of the 11-a-side squad of that team template ("" = none, and online)
+  "TEMPLATE_LIST",
 
-# (from set, from type, from slot, to set, to type, to slot) -> ok; a plan already on the target slot swaps places
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TP_MOVE"
-handler = "BasicQOL.TeamPlanner.Move"
+  # (set, type) -> true when that squad has empty starter places and each one is planned (false online)
+  "FILLS",
 
-# (param) -> "h,h,..." the owned copies of that card the rarity rule accepts, best first
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TP_CANDIDATES"
-handler = "BasicQOL.TeamPlanner.Candidates"
+  # (on): while on, the game's team check takes an empty starter place for filled
+  "COUNT_PLANNED",
 
-# (set, type, slot, handle) -> ok: the menu placed a real copy in the ghost's slot (the plan is removed)
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TP_ASSIGNED"
-handler = "BasicQOL.TeamPlanner.Assigned"
+  # (set, type, slot, param) -> ok; param 0 removes the slot's plan
+  "SET",
 
-# () -> "set:type,..." the squads now in a team set that hold plans
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TP_PENDING"
-handler = "BasicQOL.TeamPlanner.Pending"
+  # (from set, from type, from slot, to set, to type, to slot) -> ok; a plan already on the target slot swaps places
+  "MOVE",
 
-# (on) -> on: the bank opened to plan a slot also lists every character not owned (their number); off: 0
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TP_BANK_PLAN"
-handler = "BasicQOL.TeamPlanner.BankPlan"
+  # (param) -> "h,h,..." the owned copies of that card the rarity rule accepts, best first
+  "CANDIDATES",
 
-# (row) -> the card param of that row of the plan bank's list when it is a character not owned, else 0
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TP_BANK_ENTRY"
-handler = "BasicQOL.TeamPlanner.BankEntry"
+  # (set, type, slot, handle) -> ok: the menu placed a real copy in the ghost's slot (the plan is removed)
+  "ASSIGNED",
 
-# ---------------------------------------------------------------- the plan bank's list
+  # () -> "set:type,..." the squads now in a team set that hold plans
+  "PENDING",
+]
 
-# 1 while the bank opened to plan a slot is open
+# ---------------------------------------------------------------- the matches of a squad with planned players
+
+# 1 while a menu asks the game's team check for a squad whose empty starter places are planned
 [[VRFW.State]]
-key = "BasicQOL.tp_bank_plan"
+key = "BasicQOL.tp_count_planned"
+fallback = 0
 
-[[VRFW.Function]]
-name = "BasicQOL.TpBankFilter"
-game = "Card.BankFilter"
-
+# TeamBuild(side, setup): the planned players join the side the game built from their squad (the script's handler).
 [[VRFW.Hook]]
-name = "BasicQOL.TpBankSort"
-game = "Card.BankListSort"
+name = "BasicQOL.TpTeamBuild"
+game = "Match.BuildTeam"
 kind = "function"
-arguments = ["ptr", "u32", "u8"]
-pre_when = [{ state = "BasicQOL.tp_bank_plan", equals = 1 }]
-post_when = [{ state = "BasicQOL.tp_bank_plan", equals = 1 }]
+arguments = ["u8", "ptr"]
+
+# u8 MemberCheck(set, kind, checks*): the starters are not asked for while the state is on; every other check stays.
+[[VRFW.Hook]]
+name = "BasicQOL.TpMemberCheck"
+game = "Team.MemberCheck"
+kind = "function"
+arguments = ["u8", "u8", "ptr"]
+returns = "u8"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { state = "BasicQOL.tp_count_planned", equals = 1 },
+  { value = "mask([args[3]]:u32, Team.MemberCheckStarters)", not = 0 },
+]
+value = "[args[3]]:u32 - Team.MemberCheckStarters"
+write = "[args[3]]:u32"
 
 [[VRFW.Hook.embed]]
 type = "VRFW.Game.Text"
@@ -126,31 +129,17 @@ text = {
 }
 
 [[VRFW.Hook.embed.add]]
-id = "basicqol_tp_refuse_active"
+id = "basicqol_tp_active_planned"
 text = {
-  en = "Missing players: this squad has planned players you don't have yet.",
-  es = "Faltan jugadores: esta plantilla tiene jugadores planificados que aún no tienes.",
-  fr = "Joueurs manquants : cette équipe contient des joueurs prévus que vous n'avez pas encore.",
-  de = "Fehlende Spieler: Dieses Team enthält geplante Spieler, die du noch nicht hast.",
-  it = "Mancano giocatori: questa squadra ha giocatori pianificati che non hai ancora.",
-  pt = "Faltam jogadores: este time tem jogadores planejados que você ainda não tem.",
-  ja = "選手が足りません：このチームには、まだ持っていない計画中の選手がいます。",
-  zh_hans = "缺少球员：这支队伍有你尚未拥有的规划球员。",
-  zh_hant = "缺少球員：這支隊伍有你尚未擁有的規劃球員。",
-}
-
-[[VRFW.Hook.embed.add]]
-id = "basicqol_tp_refuse_leave"
-text = {
-  en = "The active squad has planned players you don't have yet. Remove them or choose another active squad.",
-  es = "El equipo activo tiene jugadores planificados que aún no tienes. Quítalos o elige otro equipo activo.",
-  fr = "L'équipe active contient des joueurs prévus que vous n'avez pas encore. Retirez-les ou choisissez une autre équipe active.",
-  de = "Das aktive Team enthält geplante Spieler, die du noch nicht hast. Entferne sie oder wähle ein anderes aktives Team.",
-  it = "La squadra attiva ha giocatori pianificati che non hai ancora. Rimuovili o scegli un'altra squadra attiva.",
-  pt = "O time ativo tem jogadores planejados que você ainda não tem. Retire-os ou escolha outro time ativo.",
-  ja = "アクティブなチームに、まだ持っていない計画中の選手がいます。外すか、別のチームをアクティブにしてください。",
-  zh_hans = "当前出战队伍有你尚未拥有的规划球员。请移除他们或选择其他出战队伍。",
-  zh_hant = "目前出戰隊伍有你尚未擁有的規劃球員。請移除他們或選擇其他出戰隊伍。",
+  en = "This squad has planned players. They can play, but a win with them gives rank B at most.",
+  es = "Este equipo tiene jugadores planificados. Pueden jugar, pero una victoria con ellos da como máximo rango B.",
+  fr = "Cette équipe contient des joueurs prévus. Ils peuvent jouer, mais une victoire avec eux donne au mieux le rang B.",
+  de = "Dieses Team enthält geplante Spieler. Sie können spielen, aber ein Sieg mit ihnen gibt höchstens Rang B.",
+  it = "Questa squadra ha giocatori pianificati. Possono giocare, ma una vittoria con loro dà al massimo il grado B.",
+  pt = "Este time tem jogadores planejados. Eles podem jogar, mas uma vitória com eles dá no máximo o rank B.",
+  ja = "このチームには計画中の選手がいます。試合には出られますが、勝ってもランクは最高でBです。",
+  zh_hans = "这支队伍有规划球员。他们可以上场，但有他们参加的胜利最高只能获得B级。",
+  zh_hant = "這支隊伍有規劃球員。他們可以上場，但有他們參加的勝利最高只能獲得B級。",
 }
 
 # Team planner: the shared module (every menu that shows squads), the lineup screen, the team dock and the plan bank

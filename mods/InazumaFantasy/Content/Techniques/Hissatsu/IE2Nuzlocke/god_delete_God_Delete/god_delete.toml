@@ -1,0 +1,48 @@
+type = "VRFW.Hissatsu"
+# God Delete: Format Disk (who01040) in golden ochre.
+# Design: the «White Ash & God Delete» recolour pack, for the Inazuma Eleven 2 Nuzlocke. Power, animation and sound are
+# the ones of Format Disk.
+
+[[add]]
+id = "God_Delete"
+series = "InazumaFantasy.Series.IE2Nuzlocke"
+base = "VR.Technique.Format_Disk"
+growth_type = "go"
+manual = true
+element = "mountain"
+name = {
+  en = "God Delete",
+  es = "Borrado divino",
+  fr = "Suppression divine",
+  de = "Göttliche Löschung",
+  it = "Oblio Divino",
+  pt = "Exclusão Divina",
+  ja = "ゴッドデリート",
+  zh_hans = "神之删除",
+  zh_hant = "神之刪除",
+}
+description = {
+  en = "Draw a golden ring on the ground and erase\nevery rival inside it.",
+  es = "Traza un anillo dorado en el suelo\ny borra a los rivales que haya dentro.",
+  fr = "Trace un anneau doré au sol et efface\nles adversaires qui s'y trouvent.",
+  de = "Zeichne einen goldenen Ring auf den Boden\nund lösche alle Gegner darin aus.",
+  it = "Traccia un anello dorato sul campo\ne cancella gli avversari al suo interno.",
+  pt = "Traça um anel dourado no chão\ne apaga os rivais que lá estiverem.",
+  ja = "大地に黄金の輪を描き、\n中の相手をすべて消し去る！",
+  zh_hans = "在地面画出金色圆环，\n抹去环中的所有对手。",
+  zh_hant = "在地面畫出金色圓環，\n抹去環中的所有對手。",
+}
+
+# Its own effect: it erases the rivals round the player.
+[[add.rule]]
+id = "te_god_delete"
+if_option = "VictoryRoadDeluxe.technique_passives"
+technique = "InazumaFantasy.Technique.God_Delete"
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" } } }
+
+[add.effect]
+telop = "god_delete"
+
+[add.effect.colors]
+all = { gradient = [[0.0, 0.08, 0.05, 0.01], [0.38, 0.82, 0.56, 0.14], [0.88, 0.97, 0.87, 0.59], [1.0, 1.0, 1.0, 1.0]] }
+painted = { turn = 0.0, pieces = ["who0042_ef_10", "who0042_ef_11", "who0042_ef_12", "who0042_ef_17", "who0042_ef_18", "who0042_ef_22", "who0042_ef_33", "who0042_ef_36"] }  # the pictures of Effects/textures are in their colours

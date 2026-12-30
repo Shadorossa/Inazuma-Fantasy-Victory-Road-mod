@@ -1,0 +1,106 @@
+type = "VRFW.Image"
+# The icons of the rows «Information» takes over from the game's «Player Guide»: the game's own small list icons (mainmenu90_12)
+# at the size of the middle list's (mainmenu90_11, the atlas the screen draws its row icons from).
+atlas = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "basicqol_information_icons"
+size = [724, 716]
+sprites = [
+  { id = "basicqol_victory_gallery_on", x = 0, y = 0, size = [360, 176], recipe = "victory_gallery_on" },
+  { id = "basicqol_victory_gallery_off", x = 364, y = 0, size = [360, 176], recipe = "victory_gallery_off" },
+  { id = "basicqol_scene_archive_on", x = 0, y = 180, size = [360, 176], recipe = "scene_archive_on" },
+  { id = "basicqol_scene_archive_off", x = 364, y = 180, size = [360, 176], recipe = "scene_archive_off" },
+  { id = "basicqol_help_on", x = 0, y = 360, size = [360, 176], recipe = "help_on" },
+  { id = "basicqol_help_off", x = 364, y = 360, size = [360, 176], recipe = "help_off" },
+  { id = "basicqol_achievements_on", x = 0, y = 540, size = [360, 176], recipe = "achievements_on" },
+  { id = "basicqol_achievements_off", x = 364, y = 540, size = [360, 176], recipe = "achievements_off" },
+]
+
+[[VRFW.ImageRecipe]]
+id = "victory_gallery_on_glyph"
+game = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"
+sprite = "icon_list_s05_on"
+ops = [{ op = "resize", size = [240, 163] }]
+
+[[VRFW.ImageRecipe]]
+id = "victory_gallery_on"
+canvas = [360, 176]
+ops = [{ op = "paste", image = "victory_gallery_on_glyph", at = [64, 13] }]
+
+[[VRFW.ImageRecipe]]
+id = "victory_gallery_off_glyph"
+game = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"
+sprite = "icon_list_s05_off"
+ops = [{ op = "resize", size = [240, 163] }]
+
+[[VRFW.ImageRecipe]]
+id = "victory_gallery_off"
+canvas = [360, 176]
+ops = [{ op = "paste", image = "victory_gallery_off_glyph", at = [64, 13] }]
+
+[[VRFW.ImageRecipe]]
+id = "scene_archive_on_glyph"
+game = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"
+sprite = "icon_list_s08_on"
+ops = [{ op = "resize", size = [208, 141] }]
+
+[[VRFW.ImageRecipe]]
+id = "scene_archive_on"
+canvas = [360, 176]
+ops = [{ op = "paste", image = "scene_archive_on_glyph", at = [80, 20] }]
+
+[[VRFW.ImageRecipe]]
+id = "scene_archive_off_glyph"
+game = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"
+sprite = "icon_list_s08_off"
+ops = [{ op = "resize", size = [208, 141] }]
+
+[[VRFW.ImageRecipe]]
+id = "scene_archive_off"
+canvas = [360, 176]
+ops = [{ op = "paste", image = "scene_archive_off_glyph", at = [80, 20] }]
+
+[[VRFW.ImageRecipe]]
+id = "help_on_glyph"
+game = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"
+sprite = "icon_list_s03_on"
+ops = [{ op = "resize", size = [256, 174] }]
+
+[[VRFW.ImageRecipe]]
+id = "help_on"
+canvas = [360, 176]
+ops = [{ op = "paste", image = "help_on_glyph", at = [56, 1] }]
+
+[[VRFW.ImageRecipe]]
+id = "help_off_glyph"
+game = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"
+sprite = "icon_list_s03_off"
+ops = [{ op = "resize", size = [256, 174] }]
+
+[[VRFW.ImageRecipe]]
+id = "help_off"
+canvas = [360, 176]
+ops = [{ op = "paste", image = "help_off_glyph", at = [56, 1] }]
+
+[[VRFW.ImageRecipe]]
+id = "achievements_on_glyph"
+game = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"
+sprite = "icon_list_s16_on"
+ops = [{ op = "resize", size = [224, 152] }]
+
+[[VRFW.ImageRecipe]]
+id = "achievements_on"
+canvas = [360, 176]
+ops = [{ op = "paste", image = "achievements_on_glyph", at = [62, 8] }]
+
+[[VRFW.ImageRecipe]]
+id = "achievements_off_glyph"
+game = "#/menu/100_mainmenu/mainmenu90/mainmenu90_12/mainmenu90_12.g4tx"
+sprite = "icon_list_s16_off"
+ops = [{ op = "resize", size = [224, 152] }]
+
+[[VRFW.ImageRecipe]]
+id = "achievements_off"
+canvas = [360, 176]
+ops = [{ op = "paste", image = "achievements_off_glyph", at = [62, 8] }]

@@ -5,8 +5,6 @@
 BasicQOL = type(BasicQOL) == "table" and BasicQOL or {}
 if VRFW.host ~= nil and VRFW.footer_prompts ~= nil and BasicQOL.avatar_file_prompt == nil then
   local STEM = "chara_edit_menu"
-  -- menu_text of the attribute screen guide's «Código de avatar» entry (only that guide holds it)
-  local CODE_ENTRY_TEXT = 844041385
   BasicQOL.avatar_file_prompt = true
   VRFW.footer_prompts.add({
     name = "BasicQOL.AvatarFile",
@@ -15,7 +13,7 @@ if VRFW.host ~= nil and VRFW.footer_prompts ~= nil and BasicQOL.avatar_file_prom
     icon = VRFW.menu_keys.GLYPH_FUNC2,
     command = VRFW.name_ids.CMD_FUNC2,
     order = 100,
-    only_with = CODE_ENTRY_TEXT,
+    only_with = VRFW.name_ids.AVATAR_CODE_PROMPT,
   })
   VRFW.footer_prompts.attach_guide(STEM)
 end

@@ -160,6 +160,12 @@ local function HPS_DefaultSprite()
   return { HPS_ICON_ATLAS, sprite }
 end
 
+--- BasicQOL.match_passives.sprite(id): the atlas and sprite { atlas, sprite } of a game passive's buff icon, the game's
+--- first buff icon when it has none (hud_stacks.lua).
+function M.sprite(id)
+  return id ~= 0 and HPS_GamePassiveSprite(id) or HPS_DefaultSprite()
+end
+
 -- The atlas and sprite of a passive-category move's tile: its own team buff icon `own`, else its category's
 -- icon_common sprite `category` (sprite 0 = none; "" = not given).
 local function HPS_MoveIcon(own, category)
@@ -207,9 +213,12 @@ local function HPS_Read(hdl)
   return tiles
 end
 
--- The key of what a tile shows (a tile is redrawn only when it changes).
-local function HPS_Key(t)
-  return table.concat({ t.kind, t.atlas, t.sprite, t.level, t.seconds, t.amount or 0, tostring(t.percent == true) }, ":")
+-- Gives every tile read the key of what it shows (a tile is redrawn only when it changes).
+local function HPS_KeyTiles(tiles)
+  for _, t in ipairs(tiles) do
+    t.key = table.concat({ t.kind, t.atlas, t.sprite, t.level, t.seconds, t.amount or 0, tostring(t.percent == true) }, ":")
+  end
+  return tiles
 end
 
 -- The tint of a kind of tile's plate (1, 1, 1 = the plate's own colour).
@@ -330,6 +339,7 @@ end
 
 -- Lays the row out: his side (face, then his tiles, then the game's tiles of his side), the bar when both sides have
 -- tiles, then the team side. Each item gets `units`, the x of its centre from the row's first centre (tile units).
+-- Answers true when a game tile got another x than in the last layout.
 local function HPS_Layout()
   local sides = { [HPS_PLAYER] = {}, [HPS_TEAM] = {} }
   if M.hdl ~= 0 and M.ready[HPS_FACE] then
@@ -354,18 +364,20 @@ local function HPS_Layout()
       items[#items + 1] = item
     end
   end
-  local x = 0
+  local x, moved = 0, false
   for i, item in ipairs(items) do
     if i > 1 then
       x = x + HPS_HalfWidth(items[i - 1]) + HPS_HalfWidth(item)
     end
     item.units = x
     if item.kind == "game" then
+      moved = moved or M.game_units(item.layer, item.inst) ~= x
       game[item.layer] = game[item.layer] or {}
       game[item.layer][item.inst] = x
     end
   end
   M.layout = { items = items, last = x, game = game }
+  return moved
 end
 
 --- BasicQOL.match_passives.game_units(layer, inst): the x (tile units from the row's first centre) of a game buff
@@ -432,18 +444,24 @@ local function HPS_Step()
   -- Read once like every hud_layout value (hud_config.lua keeps them for the menu's life).
   M.refresh_every = M.refresh_every or math.max(1, HPS_Value("passives_refresh_frames"))
   if changed or M.frame % M.refresh_every == 0 then
-    M.tiles = hdl ~= 0 and HPS_Read(hdl) or {}
+    M.tiles = hdl ~= 0 and HPS_KeyTiles(HPS_Read(hdl)) or {}
     M.dirty = true
   end
+  local buff = BasicQOL.match_buff
+  local version = buff ~= nil and buff.version() or 0
+  if not M.dirty and version == M.buff_version then
+    return
+  end
+  M.dirty = false
+  M.buff_version = version
   local slots = tile_ready and (M.slots or HPS_Menu(HPS_CREATE_LAYER_NUM, HPS_TILE) or 0) or 0
   M.slots = tile_ready and slots or M.slots
   while #M.tiles > slots do
     table.remove(M.tiles)
-    M.dirty = true
   end
   for inst = 0, slots - 1 do
     local t = M.tiles[inst + 1]
-    local key = t and HPS_Key(t) or false
+    local key = t and t.key or false
     if M.shown[inst] ~= key then
       M.shown[inst] = key
       if t then
@@ -453,14 +471,9 @@ local function HPS_Step()
       end
     end
   end
-  local buff = BasicQOL.match_buff
-  local version = buff ~= nil and buff.version() or 0
-  if not M.dirty and version == M.buff_version then
-    return
+  if HPS_Layout() and buff ~= nil then
+    buff.redraw_game_tiles()
   end
-  M.dirty = false
-  M.buff_version = version
-  HPS_Layout()
   local bar = false
   for _, item in ipairs(M.layout.items) do
     bar = bar or item.kind == HPS_BAR

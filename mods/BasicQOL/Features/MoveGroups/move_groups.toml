@@ -1,0 +1,48 @@
+type = "VRFW.Menu"
+# The header rows of the «Habilidades» groups (Patches/ability_list_menu/960_move_groups.lua, docs/mods/basicqol.md): one
+# piece per row instance of the move list, a copy of the row with its slanted plate, an arrow where the row has its book
+# and the group's name. It hangs on the row's _pos_select01, so it slides with the row's focus. Drawn over the row (300);
+# hidden unless the row is a header (VRFW.paint.hidden). It joins only the layer group of the «Habilidades» screen, not
+# the one of the skill boards' list (ability_list_menu_on_bluebg), which has no groups.
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team08/team08_02/team08_02_basicqol_move_group.g4pkm"
+from = "common/menu/102_team/team08/team08_02/team08_02.g4pkm"
+joints = [
+  { joint = "_list_base_xs01_off", translate = [-98.0, 27.0, 0.0], scale = [956.0, 54.0, 1.0] },
+  { joint = "_list_base_xs01_on", scale = [0.0, 0.0, 1.0] },
+  { joint = "_list_base_xs01_ol", scale = [0.0, 0.0, 1.0] },
+  { joint = "_list_base_xs01_ok", scale = [0.0, 0.0, 1.0] },
+  { joint = "_icon_cmd_type_dmy01", translate = [56.0, 20.0, 0.0], scale = [40.0, 40.0, 1.0] },
+  { joint = "_icon_cmd_type_base01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_icon_sp_area_dmy01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_icon_sixth_dmy01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_icon_check01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_text_list01_on", translate = [112.0, 27.0, 0.0], scale = [560.0, 54.0, 1.0] },
+  { joint = "_pos_equip01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_pos_have01", scale = [0.0, 0.0, 1.0] },
+]
+
+[[VRFW.MenuObject]]
+name = "basicqol_move_group_header"
+from = "team08_02_ability_list_item"
+priority = 302
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team08/team08_02/team08_02.g4pkm" }, values = { 1 = "common/menu/102_team/team08/team08_02/team08_02_basicqol_move_group.g4pkm" } },
+]
+
+# Row instance i carries header instance i.
+[[VRFW.MenuObjectSet]]
+object = "team08_02_ability_list_item"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = ["_pos_select01", "_pos_select01", "basicqol_move_group_header"] },
+]
+
+# 20: the rows of the list with Victory Road Deluxe (its Menus/ability_list_rows.toml); the game has 11
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+changes = [
+  { add_layer = { name = "basicqol_move_group_header", object = "basicqol_move_group_header", count = 20, align = [1, 8], scale = 0.20000000298023224, after = "team08_02_ability_list_item", groups = [{ group = "ability_list_menu", after = "team08_02_ability_list_item" }] } },
+  { resources = ["#/menu/220_img/basicqol_move_groups/basicqol_move_groups.g4tx"] },
+]

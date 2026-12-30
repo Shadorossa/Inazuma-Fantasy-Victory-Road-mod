@@ -3,30 +3,25 @@ type = "VRFW.Game.Code"
 # Kit picker and inventory order (docs/mods/basicqol.md, B3): the commands the picker grafts ask (handlers in
 # Features/KitPicker/Scripts/kit_picker.lua) and the inventory sort hook (Features/KitPicker/Scripts/inventory_order.lua).
 
-# (kind: "kit", "emblem") -> the item count of the picker's album, handed once to VRFW's missing tiles (0 = none)
-[[VRFW.Command]]
-name = "CMND_BASICQOL_PICKER_ALBUM"
-handler = "BasicQOL.PickerAlbum"
+[commands]
+prefix = "CMND_BASICQOL_"
+handlers = "BasicQOL"
+list = [
+  # (kind: "kit", "emblem") -> the item count of the picker's album, handed once to VRFW's missing tiles (0 = none)
+  "PICKER_ALBUM",
 
-# (uniform) -> its away twin, or the kit of a twin; 0 = none
-[[VRFW.Command]]
-name = "CMND_BASICQOL_KIT_AWAY_TWIN"
-handler = "BasicQOL.KitAwayTwin"
+  # (uniform) -> its away twin, or the kit of a twin; 0 = none
+  "KIT_AWAY_TWIN",
 
-# (uniform) -> the emblem key of the crest of the team that wears the kit or its twin; "" = no team wears it
-[[VRFW.Command]]
-name = "CMND_BASICQOL_KIT_CREST"
-handler = "BasicQOL.KitCrest"
+  # (uniform) -> the emblem key of the crest of the team that wears the kit or its twin; "" = no team wears it
+  "KIT_CREST",
 
-# -> array of { id = charaSeriesId, ty = series type } of the series with at least one kit
-[[VRFW.Command]]
-name = "CMND_BASICQOL_KIT_TABS"
-handler = "BasicQOL.KitTabs"
+  # -> array of { id = charaSeriesId, ty = series type } of the series with at least one kit
+  "KIT_TABS",
 
-# -> array of { id = charaSeriesId, ty = series type } of the series with at least one emblem
-[[VRFW.Command]]
-name = "CMND_BASICQOL_EMBLEM_TABS"
-handler = "BasicQOL.EmblemTabs"
+  # -> array of { id = charaSeriesId, ty = series type } of the series with at least one emblem
+  "EMBLEM_TABS",
+]
 
 # The inventory list's sort: the hooked `call` is `offset` bytes into the pattern (the same ItemListSort target as
 # VRFW.EquipPickerListBuilt): mov edx, [rbx + 19F1Ch] (the sort); xor r9d, r9d; mov r8b, 1; mov rcx, rdi (the list); call
@@ -35,6 +30,6 @@ name = "BasicQOL.InventoryOrder"
 kind = "call"
 pattern = "8B 93 1C 9F 01 00 45 33 C9 41 B0 01 48 8B CF E8 ?? ?? ?? ?? 48 8B 5C 24 70"
 offset = 15
-rva = 0x10A3128
-target_rva = 0xD9AE30
+rva = 0x109FE18
+target_rva = 0xD97790
 arguments = ["ptr", "u32", "u8", "ptr"]

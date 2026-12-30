@@ -1,28 +1,14 @@
 type = "VRFW.Character"
 
-# Nineb: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves, spirit and
-# the description as the supporter asked; his passive ShapeShifter: Content/Characters/Passives.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800150_Nineb/Model, Models/h90800150N, Content/Characters/Series/IECommunity/c90800150_Nineb/c90800150_Nineb.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
+# Nineb: midfielder. Stats, moves, spirit and the description as the supporter asked; his passive ShapeShifter:
+# Content/Characters/Passives.
 [[add]]
 id = "Nineb"
 template = "VR.Character.Derek_Swing@IE1"
 
 [add.base]
 name = {
-  en = "Nineb",
-  es = "Nineb",
-  fr = "Nineb",
-  de = "Nineb",
-  it = "Nineb",
-  pt = "Nineb",
-  ja = "Nineb",
-  zh_hans = "Nineb",
-  zh_hant = "Nineb",
+  all = "Nineb",
 }
 upper = "NINEB"
 description = {
@@ -59,7 +45,6 @@ qualquer um como um verdadeiro metamorfo!""",
 }
 gender = "male"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 
 [add.model]
@@ -69,7 +54,6 @@ head_texture_path = "_face/20_EDIT/c90800150/c90800150.g4tx"
 skin = "#C77454"
 exmesh_1 = "h908001501"
 exmesh_2 = "h908001502"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -102,5 +86,4 @@ name = {
   zh_hant = "變形者",
 }
 effects = { move_speed = "+10%", if = { active = "miximax" }, to = "team" }
-icon = ""
 caps = ["VictoryRoadDeluxe.own_total"]

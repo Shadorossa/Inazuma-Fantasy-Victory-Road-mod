@@ -106,8 +106,8 @@ if stem ~= nil and BasicQOL.player_level_badge[stem] == nil then
         return VRFW.host.config(B.MOD, B.CONFIG .. key, "number")
       end
       B.shares = { width = number("width_share"), past_right = number("past_right_share"),
-        over_top = number("over_top_share"), lower = number("lower_share"), colour_key = read("colour_key"),
-        colour_row = read("colour_row"), above = number("priority_above_card"),
+        over_top = number("over_top_share"), lower = number("lower_share"),
+        above = number("priority_above_card"),
         plate_width = number("name_plate_width_share"), plate_below = number("name_plate_below_share"),
         name_width = number("name_width_share"), name_height = number("name_height_share"),
         name_above = number("name_above_plate"), show_row = read("show_row"),
@@ -194,27 +194,8 @@ if stem ~= nil and BasicQOL.player_level_badge[stem] == nil then
     return 0, -card.h / 2 - (s.plate_below - 0.5) * h, s.plate_width * card.w, h
   end
 
-  -- r, g, b (0..1) of the menus' contrast colour: the served theme's palette key, else the row's stored colour
-  local function Colour()
-    local s = Shares()
-    local r, g, b = Game(Cmd.VRFW_THEME_COLOR, s.colour_key)
-    if type(r) == "number" and type(g) == "number" and type(b) == "number" then
-      return r / 255, g / 255, b / 255
-    end
-    -- the row's colour also while its parent row is off (a view argument: the stored value comes second)
-    local v, stored = Game(Cmd.VRFW_OPTION_GET, s.colour_row, 0)
-    v = type(v) == "number" and v or stored
-    if type(v) ~= "number" then
-      return nil
-    end
-    local function channel(shift)
-      return math.floor(v / shift) % 256 / 255
-    end
-    return channel(65536), channel(256), channel(1)            -- "#RRGGBB" stored as its 24-bit number
-  end
-
   local function Tint(ride, idx)
-    local r, g, b = Colour()
+    local r, g, b = VRFW.ui_palette.contrast()
     if r ~= nil then
       return Real(Cmd.MATERIAL_COLOR, ride.layer, idx, B.TINT, r, g, b), r, g, b
     end

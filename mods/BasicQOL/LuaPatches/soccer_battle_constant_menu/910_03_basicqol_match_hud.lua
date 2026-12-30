@@ -44,8 +44,9 @@ end
 -- proves the unit wrong: it is dropped and measured again from a still map.
 -- Layer, mesh and event names: minimap_layout.toml [minimap] and [anchor]; this menu: [constant_menu].
 local Minimap = {
-  NAMES = {layer = 2557421440, centre = 1413498166, corner = 3464751373, orientation_option = "BasicQOL.minimap_orientation", horizontal = 0},
+  NAMES = {layer = 2557421440, centre = 1413498166, corner = 3464751373, short_side = 192, orientation_option = "BasicQOL.minimap_orientation", horizontal = 0},
   EVENT = "BasicQOL.MinimapAnchor",
+  BOX_EVENT = "BasicQOL.MinimapBox",
   MENU = 3273721627,
   OWNER = "basicqol_minimap",
   subscribed = false,
@@ -61,6 +62,8 @@ local Minimap = {
   still = nil,     -- { x, y }: the last map centre read while waiting for the map to stand still before the probe
   last_error = nil, -- the distance to the target before the last correction
   moves = 0,
+  box = nil,       -- { left, right, bottom, unit }: the settled map on screen, sent as BOX_EVENT (hud_stacks.lua)
+  shown = false,   -- the game draws the map now (it hides it in a duel, a cut-in...), sent with the box
   failed = false,
   logger = nil,
 }
@@ -160,6 +163,24 @@ local function probe(gx, gy)
   return true
 end
 
+-- Sends where the settled map stands (menu space, y up), the menu units of one layout unit (its short side is 192) and
+-- whether the game draws the map now.
+local function send_box()
+  local b = Minimap.box
+  if b ~= nil then
+    VRFW.menu_event.emit(Minimap.BOX_EVENT, b.left, b.right, b.bottom, b.unit, Minimap.shown)
+  end
+end
+
+-- After the game opened, closed, showed or hid its map: what stands on the map's place follows it.
+local function follow_map(open)
+  local shown = open and menu(VRFW.commands.IS_LAYER_VISIBLE, Minimap.NAMES.layer, 0) == true
+  if shown ~= Minimap.shown then
+    Minimap.shown = shown
+    send_box()
+  end
+end
+
 -- The map centre's global target (y up): its right edge minimap_bar_right_dx from the TENSION bar's right end, its top
 -- minimap_gap under the lowest bottom of the bar and the plate, so it never covers either.
 local function target(half_w, half_h)
@@ -173,6 +194,7 @@ local function step()
     Minimap.subscribed = VRFW.menu_event.on(Minimap.EVENT, Minimap.MENU, Minimap.OWNER, on_anchor)
     if Minimap.subscribed then
       VRFW.menu_event.emit(Minimap.EVENT .. ":ask")   -- the match HUD menu answers with its anchor
+      VRFW.menu_event.on(Minimap.BOX_EVENT .. ":ask", Minimap.MENU, Minimap.OWNER .. "_box", send_box)
     end
   end
   if Minimap.failed or Minimap.anchor == nil or not Minimap.due then
@@ -208,6 +230,8 @@ local function step()
   local snap = BasicQOL.hud_layout.MINIMAP_SNAP
   if (math.abs(ex) <= snap and math.abs(ey) <= snap) or Minimap.moves >= BasicQOL.hud_layout.MINIMAP_MOVES_MAX then
     Minimap.due = false
+    Minimap.box = { left = gx - half_w, right = gx + half_w, bottom = gy - half_h, unit = math.min(half_w, half_h) * 2 / Minimap.NAMES.short_side }
+    send_box()
     -- One line per settled anchor, so a log shows where the map really ended and which anchor it was placed under.
     if Minimap.moves > 0 and not Minimap.settled_logged then
       Minimap.settled_logged = true
@@ -246,6 +270,24 @@ for _, point in ipairs({ "OnSetupLayer", "OnOpenLayer" }) do
     end
     return table.unpack(result, 1, result.n)
   end)
+end
+
+-- The game asks each frame whether its map is open and shows or hides it (UpdateMinimap); the first answer reaches
+-- UpdateOpenCloseMinimap, so the map's state costs one more question a frame, and none while the map is closed.
+do
+  local is_open = false
+  local opens, why_opens = VRFW.host.wrap_once("UpdateOpenCloseMinimap", "BasicQOL.minimap", function(previous, open, ...)
+    is_open = open == true
+    return previous(open, ...)
+  end)
+  -- frame-calls: CMND_IS_LAYER_VISIBLE of the open map: the game hides it with no event
+  local shows, why_shows = VRFW.host.wrap_once("UpdateMinimap", "BasicQOL.minimap", function(previous, ...)
+    previous(...)
+    follow_map(is_open)
+  end)
+  if not (opens and shows) then
+    log("the map's state is not followed: no stacked effects under it", tostring(why_opens or why_shows))
+  end
 end
 
 -- frame-calls: measures the map only while Minimap.due (a new anchor or the layer set up / opened, until it settled

@@ -1,0 +1,127 @@
+type = "VRFW.Image"
+# The pictures of the stacked effects' row under the pitch minimap (match_stacks.toml, graft basicqol_match_hud
+# hud_stacks.lua, stacks_layout.toml), added to the team buff tile's own atlas: the blue plate of an effect of the user's
+# team (a rival's takes the red basicqol_hud_tile_malus of Features/PassiveEditor/match_passive_strip.image.toml), the
+# two colours of the time line, and the stack marks basicqol_hud_marks_<stacks>_<most>: one dash per stack the effect
+# can take, the gained ones lit. All made of the flat colour of the game's tile base.
+atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
+
+VRFW.ImageSprite = [
+  { id = "basicqol_hud_tile_stack", recipe = "stack_plate", size = [144, 144] },
+  { id = "basicqol_hud_stack_on", recipe = "on", size = [16, 16] },
+  { id = "basicqol_hud_stack_off", recipe = "off", size = [16, 16] },
+  { id = "basicqol_hud_marks_1_2", recipe = "marks_1_2", size = [144, 12] },
+  { id = "basicqol_hud_marks_2_2", recipe = "marks_2_2", size = [144, 12] },
+  { id = "basicqol_hud_marks_1_3", recipe = "marks_1_3", size = [144, 12] },
+  { id = "basicqol_hud_marks_2_3", recipe = "marks_2_3", size = [144, 12] },
+  { id = "basicqol_hud_marks_3_3", recipe = "marks_3_3", size = [144, 12] },
+  { id = "basicqol_hud_marks_1_4", recipe = "marks_1_4", size = [144, 12] },
+  { id = "basicqol_hud_marks_2_4", recipe = "marks_2_4", size = [144, 12] },
+  { id = "basicqol_hud_marks_3_4", recipe = "marks_3_4", size = [144, 12] },
+  { id = "basicqol_hud_marks_4_4", recipe = "marks_4_4", size = [144, 12] },
+  { id = "basicqol_hud_marks_1_5", recipe = "marks_1_5", size = [144, 12] },
+  { id = "basicqol_hud_marks_2_5", recipe = "marks_2_5", size = [144, 12] },
+  { id = "basicqol_hud_marks_3_5", recipe = "marks_3_5", size = [144, 12] },
+  { id = "basicqol_hud_marks_4_5", recipe = "marks_4_5", size = [144, 12] },
+  { id = "basicqol_hud_marks_5_5", recipe = "marks_5_5", size = [144, 12] },
+]
+
+VRFW.ImageRecipe = [
+  { id = "stack_plate", game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx", texture = "teambuff_base01", ops = [
+    { op = "fill", rgb = [32, 104, 214] },
+  ] },
+  { id = "on", game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx", texture = "teambuff_base01", ops = [
+    { op = "crop", box = [64, 64, 80, 80] },
+    { op = "opaque" },
+    { op = "fill", rgb = [255, 214, 64] },
+  ] },
+  { id = "off", game = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx", texture = "teambuff_base01", ops = [
+    { op = "crop", box = [64, 64, 80, 80] },
+    { op = "opaque" },
+    { op = "fill", rgb = [38, 46, 66] },
+  ] },
+  { id = "on_2", from = "on", ops = [{ op = "resize", size = [66, 12] }] },
+  { id = "off_2", from = "off", ops = [{ op = "resize", size = [66, 12] }] },
+  { id = "marks_1_2", canvas = [144, 12], ops = [{ op = "paste", image = "on_2", at = [0, 0] }, { op = "paste", image = "off_2", at = [78, 0] }] },
+  { id = "marks_2_2", canvas = [144, 12], ops = [{ op = "paste", image = "on_2", at = [0, 0] }, { op = "paste", image = "on_2", at = [78, 0] }] },
+  { id = "on_3", from = "on", ops = [{ op = "resize", size = [40, 12] }] },
+  { id = "off_3", from = "off", ops = [{ op = "resize", size = [40, 12] }] },
+  { id = "marks_1_3", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_3", at = [0, 0] },
+    { op = "paste", image = "off_3", at = [52, 0] },
+    { op = "paste", image = "off_3", at = [104, 0] },
+  ] },
+  { id = "marks_2_3", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_3", at = [0, 0] },
+    { op = "paste", image = "on_3", at = [52, 0] },
+    { op = "paste", image = "off_3", at = [104, 0] },
+  ] },
+  { id = "marks_3_3", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_3", at = [0, 0] },
+    { op = "paste", image = "on_3", at = [52, 0] },
+    { op = "paste", image = "on_3", at = [104, 0] },
+  ] },
+  { id = "on_4", from = "on", ops = [{ op = "resize", size = [27, 12] }] },
+  { id = "off_4", from = "off", ops = [{ op = "resize", size = [27, 12] }] },
+  { id = "marks_1_4", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_4", at = [0, 0] },
+    { op = "paste", image = "off_4", at = [39, 0] },
+    { op = "paste", image = "off_4", at = [78, 0] },
+    { op = "paste", image = "off_4", at = [117, 0] },
+  ] },
+  { id = "marks_2_4", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_4", at = [0, 0] },
+    { op = "paste", image = "on_4", at = [39, 0] },
+    { op = "paste", image = "off_4", at = [78, 0] },
+    { op = "paste", image = "off_4", at = [117, 0] },
+  ] },
+  { id = "marks_3_4", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_4", at = [0, 0] },
+    { op = "paste", image = "on_4", at = [39, 0] },
+    { op = "paste", image = "on_4", at = [78, 0] },
+    { op = "paste", image = "off_4", at = [117, 0] },
+  ] },
+  { id = "marks_4_4", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_4", at = [0, 0] },
+    { op = "paste", image = "on_4", at = [39, 0] },
+    { op = "paste", image = "on_4", at = [78, 0] },
+    { op = "paste", image = "on_4", at = [117, 0] },
+  ] },
+  { id = "on_5", from = "on", ops = [{ op = "resize", size = [19, 12] }] },
+  { id = "off_5", from = "off", ops = [{ op = "resize", size = [19, 12] }] },
+  { id = "marks_1_5", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_5", at = [0, 0] },
+    { op = "paste", image = "off_5", at = [31, 0] },
+    { op = "paste", image = "off_5", at = [62, 0] },
+    { op = "paste", image = "off_5", at = [93, 0] },
+    { op = "paste", image = "off_5", at = [124, 0] },
+  ] },
+  { id = "marks_2_5", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_5", at = [0, 0] },
+    { op = "paste", image = "on_5", at = [31, 0] },
+    { op = "paste", image = "off_5", at = [62, 0] },
+    { op = "paste", image = "off_5", at = [93, 0] },
+    { op = "paste", image = "off_5", at = [124, 0] },
+  ] },
+  { id = "marks_3_5", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_5", at = [0, 0] },
+    { op = "paste", image = "on_5", at = [31, 0] },
+    { op = "paste", image = "on_5", at = [62, 0] },
+    { op = "paste", image = "off_5", at = [93, 0] },
+    { op = "paste", image = "off_5", at = [124, 0] },
+  ] },
+  { id = "marks_4_5", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_5", at = [0, 0] },
+    { op = "paste", image = "on_5", at = [31, 0] },
+    { op = "paste", image = "on_5", at = [62, 0] },
+    { op = "paste", image = "on_5", at = [93, 0] },
+    { op = "paste", image = "off_5", at = [124, 0] },
+  ] },
+  { id = "marks_5_5", canvas = [144, 12], ops = [
+    { op = "paste", image = "on_5", at = [0, 0] },
+    { op = "paste", image = "on_5", at = [31, 0] },
+    { op = "paste", image = "on_5", at = [62, 0] },
+    { op = "paste", image = "on_5", at = [93, 0] },
+    { op = "paste", image = "on_5", at = [124, 0] },
+  ] },
+]

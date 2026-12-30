@@ -27,13 +27,6 @@ layout.FORMATION_BOX = {
   {@crc:_pos_atc_cur01@, -333.69, -60.0},
   {@crc:_pos_atc_free01@, -162.67, -74.0},
 }
--- A twin of the FORMACIÓN box that spans the panel row (dock button spec.span: from the FORMACIÓN box's left edge to
--- the CONF. DE EQUIPO box's right edge, both measured on screen): the copied object keeps its retail box place, since a
--- layer's pointer zone is its retail rectangle and node writes do not move it (team00_12.g4pkm _base_formation01 at
--- (-403, -24), 410 x 76: the retail box is the panel's width, research/tools/BetterUI/betterui_dock_panel.py in the
--- scratch repo). Every other node keeps its FORMATION_BOX offset from the box's left edge, the title is centred on the
--- box as FORMACIÓN's is.
-layout.FORMATION_SPAN = {box_x = -403.0, box_y = -24.0, box_w = 410.0, title = @crc:_gtxt_formation01@}
 -- The «TÁCTICAS» rows: slot 1 to 4 top to bottom at one pitch (owner 2026-12-06). The retail rows stack the other way
 -- (pad up = the next slot) and the fourth plate sits off the line (docs/plans/vrd-fourth-tactic.md: joint _atc_tactics04
 -- x -22, y -194 against rows 0 / -63 / -127). The rows are measured on screen when the dock places them: the top row
@@ -168,6 +161,11 @@ layout.DOCK_BUTTON = {
 }
 -- The team icons (VRFW.team_editor spec.icons): a row under the synergy buttons.
 layout.TEAM_ICONS = {dy = -292.6, panel_dx = -139.0, step = 132.8, scale = 0.9}
+-- The same icons as a column at the panel's left (spec.icons_column), one beside each of the first three «TÁCTICAS» rows.
+-- The row they leave empty goes away: the FORMACIÓN and CONF. DE EQUIPO boxes (and a twin dock button over them) move up
+-- by `rise`, and the attack / defense block sits under the FORMACIÓN box, `attack_defense_dy` below its bottom edge.
+layout.TEAM_ICON_COLUMN = {dy = -165.0, panel_dx = -409.0, step = 63.5, scale = 0.8, rise = 40.0,
+  attack_defense_dy = -34.0}
 layout.TEAM_ICON_JOINTS = {
   {@crc:_atc_vrfw_icon01@, -271.8, -292.6},
   {@crc:_atc_vrfw_icon02@, -139.0, -292.6},

@@ -19,7 +19,7 @@ if BasicQOL.locked_skills == nil and VRFW.host ~= nil then
     SHOW_ROW = "show_locked",                                          -- its «Mostrar bloqueadas» option row
     ITEM = VRFW.crc32("team08_02_ability_list_item"),
     ENTER = VRFW.crc32("CMD_ENTER"),
-    GUIDE_LOCKED = VRFW.crc32("basicqol_locked_skill"),                -- footer «Bloqueada: no se puede equipar»
+    GUIDE_LOCKED = VRFW.crc32("basicqol_locked_skill"),                -- footer «Locked»
     SOURCE = VRFW.commands.BASICQOL_LOCKED_SKILL_SOURCE,               -- (item, move, chara) -> level, shop, chronicle, taisen
     TEXT_STRING = VRFW.crc32("CMND_SET_MENU_TEXT_STRING"),             -- (layer, node, text, instance)
     DESCRIPTION = VRFW.crc32("_text_flavor01"),                        -- the move and aura cards' description node

@@ -1,39 +1,15 @@
 type = "VRFW.Character"
 
-# Vinny Dicta: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
-# supporter asked.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800060_Vinny_Dicta/Model, Models/h90800060N, Content/Characters/Series/IECommunity/c90800060_Vinny_Dicta/c90800060_Vinny_Dicta.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
 [[add]]
 id = "Vinny_Dicta"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Vinny Dicta",
-  es = "Vinny Dicta",
-  fr = "Vinny Dicta",
-  de = "Vinny Dicta",
-  it = "Vinny Dicta",
-  pt = "Vinny Dicta",
-  ja = "Vinny Dicta",
-  zh_hans = "Vinny Dicta",
-  zh_hant = "Vinny Dicta",
+  all = "Vinny Dicta",
 }
 short = {
-  en = "Vinny",
-  es = "Vinny",
-  fr = "Vinny",
-  de = "Vinny",
-  it = "Vinny",
-  pt = "Vinny",
-  ja = "Vinny",
-  zh_hans = "Vinny",
-  zh_hant = "Vinny",
+  all = "Vinny",
 }
 upper = "VINNY DICTA"
 description = {
@@ -77,7 +53,6 @@ head_texture_path = "_face/20_EDIT/c90800060/c90800060.g4tx"
 skin = "#BFA186"
 exmesh_1 = "h908000601"
 exmesh_2 = "h908000602"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -107,4 +82,3 @@ name = {
   zh_hant = "帝國節奏",
 }
 effects = { recast_time = "-20%", if = { on_pitch = "royal_academy" } }
-icon = ""

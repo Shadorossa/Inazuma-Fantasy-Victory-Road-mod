@@ -1,6 +1,6 @@
 type = "VRFW.Game.Code"
-# Full-screen previews of special moves and goal celebrations (logic Scripts/tech_preview.lua): the active squad is read
-# for a move's performers.
+# Full-screen previews of special moves, goal celebrations and special tactics (logic Scripts/tech_preview.lua): the
+# active squad is read for the performers.
 
 # The party block [[g_gameRoot]+ROOT_PARTY]: the squads and the active one.
 [[VRFW.Global]]
@@ -8,23 +8,23 @@ name = "basicqol_party"
 base = "game_root"
 chain = ["ROOT_PARTY"]
 
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TECH_PREVIEW"
-handler = "BasicQOL.TechPreview.Plan"
+[commands]
+prefix = "CMND_BASICQOL_"
+handlers = "BasicQOL.TechPreview"
 needs = ["Party.LogicalToPhysical", "basicqol_party"]
+list = [
+  { name = "TECH_PREVIEW", handler = "Plan" },
 
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TECH_PREVIEW_CFG"
-handler = "BasicQOL.TechPreview.Config"
+  { name = "TECH_PREVIEW_CFG", handler = "Config", needs = [] },
 
-[[VRFW.Command]]
-name = "CMND_BASICQOL_TECH_PREVIEW_CAST"
-handler = "BasicQOL.TechPreview.Cast"
-needs = ["Party.LogicalToPhysical", "basicqol_party"]
+  { name = "TECH_PREVIEW_CAST", handler = "Cast" },
 
-[[VRFW.Command]]
-name = "CMND_BASICQOL_CELEBRATION_PREVIEW"
-handler = "BasicQOL.TechPreview.Celebration"
+  { name = "CELEBRATION_PREVIEW", handler = "Celebration", needs = [] },
+
+  { name = "TACTIC_PREVIEW", handler = "Tactic", needs = [] },
+
+  { name = "TACTIC_PREVIEW_CAST", handler = "TacticCast" },
+]
 
 [[VRFW.Command]]
 name = "CMND_BASICQOL_PREVIEW_MODELS"
@@ -41,7 +41,7 @@ category = "basic"
 label = "basicqol_tech_preview_action"
 pad = "RS"
 keyboard = "P"
-screens = ["ability_list_menu", "ability_list_menu_on_bluebg", "shop_menu_buy", "sub_window_group"]
+screens = ["ability_list_menu", "ability_list_menu_on_bluebg", "shop_menu_buy", "sub_window_group", "equip_tactics_menu_list"]
 # the list row: where a mod shows a model for the focused row (VictoryRoadDeluxe's aura tabs), the shared button opens
 # that model's viewer instead (VRFW.focus.acts; owner 2026-12-07: «Ver técnica en las técnicas, mover modelo donde hay modelo»)
 focus = "row"
@@ -77,12 +77,19 @@ add_commands = [
     { layer = "win05_02_sub_list_item15", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
 ]
 
+# The same key on the honeycomb of «Change Special Tactics» (graft basicqol_equip_pickers, tactic_preview.lua).
+[[VRFW.Command.embed.VRFW.MenuPatch]]
+menu = "equip_tactics_menu"
+add_commands = [
+    { layer = "team06_01_tactics_list", input = "CMD_BASICQOL_TECH_PREVIEW", command = "CMD_FUNCTION", arg = "BasicQOL.TechPreview.Play" },
+]
+
 # The rest of the cast (partners, opponents, the ball, keshins) is held by instances of a copy of the carrier's model
 # layer: over the menus an event draws only a model a menu holds. No opening group (flags[1] = 0): the graft opens each
-# instance it fills and closes it after.
+# instance it fills and closes it after. Ten: a tactic with ten players (Hell and Heaven) and the ball.
 [[VRFW.Command.embed.VRFW.MenuPatch]]
 menu = "chara_model_only_view_menu"
-add_layer = { name = "basicqol_tp_cast", object = "rpg99_99_chara_model_only_view", count = 8, groups = [{ group = "chara_model_only_view_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+add_layer = { name = "basicqol_tp_cast", object = "rpg99_99_chara_model_only_view", count = 10, groups = [{ group = "chara_model_only_view_menu", flags = [0, 0, 0, 0, 1, 0] }] }
 
 [[VRFW.Command.embed]]
 type = "VRFW.Game.Text"
@@ -91,15 +98,15 @@ table = "menu_text"
 [[VRFW.Command.embed.add]]
 id = "basicqol_tech_preview_action"
 text = {
-  en = "Preview moves and celebrations",
-  es = "Previsualizar técnicas y celebraciones",
-  fr = "Aperçu des techniques et célébrations",
-  de = "Vorschau: Techniken und Torjubel",
-  it = "Anteprima tecniche ed esultanze",
-  pt = "Pré-visualizar técnicas e comemorações",
-  ja = "必殺技・ゴールパフォーマンスをプレビュー",
-  zh_hans = "预览必杀技和庆祝动作",
-  zh_hant = "預覽必殺技與慶祝動作",
+  en = "Preview moves, celebrations and Special Tactics",
+  es = "Previsualizar técnicas, celebraciones y tácticas especiales",
+  fr = "Aperçu des techniques, célébrations et tactiques spéciales",
+  de = "Vorschau: Techniken, Torjubel und Spezialtaktiken",
+  it = "Anteprima tecniche, esultanze e tattiche speciali",
+  pt = "Pré-visualizar técnicas, comemorações e Táticas Especiais",
+  ja = "必殺技・ゴールパフォーマンス・必殺タクティクスをプレビュー",
+  zh_hans = "预览必杀技、庆祝动作和必杀战术",
+  zh_hant = "預覽必殺技、慶祝動作與必殺戰術",
 }
 
 # the guide entry's glyph (its text id is the footer prompt's icon): the key tag of CMD_BASICQOL_TECH_PREVIEW.

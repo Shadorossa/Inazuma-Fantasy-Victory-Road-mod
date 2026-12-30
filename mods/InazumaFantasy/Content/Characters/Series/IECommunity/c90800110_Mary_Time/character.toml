@@ -1,28 +1,17 @@
 type = "VRFW.Character"
 
-# Mary Time: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves and the
-# description as the supporter asked; his passive Fish Out of Water: Content/Characters/Passives (VRFW Stat `area`).
+# Mary Time: goalkeeper. Stats, moves and the description as the supporter asked; his passive Fish Out of Water:
+# Content/Characters/Passives (VRFW Stat `area`).
 # His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the retail twin of the
 # code's body type, a head model with the face texture baked from the code and the hair as an extra mesh
 # (Content/Characters/Series/IECommunity/c90800110_Mary_Time/Model, Content/Characters/Series/IECommunity/c90800110_Mary_Time/Models/h908001101, Content/Characters/Series/IECommunity/c90800110_Mary_Time/c90800110_Mary_Time.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
 [[add]]
 id = "Mary_Time"
 template = "VR.Character.Joseph_King@IE1"
 
 [add.base]
 name = {
-  en = "Mary Time",
-  es = "Mary Time",
-  fr = "Mary Time",
-  de = "Mary Time",
-  it = "Mary Time",
-  pt = "Mary Time",
-  ja = "Mary Time",
-  zh_hans = "Mary Time",
-  zh_hant = "Mary Time",
+  all = "Mary Time",
 }
 upper = "MARY TIME"
 description = {
@@ -65,8 +54,6 @@ body = "small"
 head_texture_path = "_face/20_EDIT/c90800110/c90800110.g4tx"
 skin = "#86B3A2"
 exmesh_1 = "h908001101"
-exmesh_2 = 0
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -96,4 +83,3 @@ name = {
   zh_hant = "離水之魚",
 }
 effects = [{ agility = { value = "+10%", area = "own_box" } }, { kick = { value = "+10%", outside = "own_box" } }]
-icon = ""

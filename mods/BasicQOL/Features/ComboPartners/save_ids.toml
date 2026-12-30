@@ -1,0 +1,13 @@
+type = "VRFW.Game.Code"
+
+[[VRFW.SaveIds]]
+name = "BasicQOL.ComboPartnerIds"
+file = "skill_partners.json"
+ids = [
+  { at = "players.<key>", space = "chara", form = "card_id" },
+  { at = "players.*.param_id", space = "chara", form = "number" },
+  { at = "players.*.moves.<key>", space = "skill", form = "hex" },
+  { at = "players.*.moves.*.*", space = "chara", form = "card_id" },
+  { at = "orphans.*.param_id", space = "chara", form = "number" },
+  { at = "orphans.*.moves.<key>", space = "skill", form = "hex" },
+]

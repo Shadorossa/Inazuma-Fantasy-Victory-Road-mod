@@ -1,0 +1,29 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Magicians_Box"
+trajectory = { points = [[0.0, 2.0]] }
+
+# Magicians Box: in-flight shot aura; its objects are frozen built files beside this file.
+[[edit.shot_aura]]
+id = "magicians_box"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Forest"
+object = "Effects/ev6181mb00/ev6181mb00.objbin"
+ground_effect = { effect = "magicians_box_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6181sk00/ev6181sk00.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+
+[[edit.shot_aura]]
+id = "magicians_box_k000530"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Forest"
+object = "Effects/ev6181mb00/ev6181mb00.objbin"
+ground_effect = { effect = "magicians_box_k000530_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6181sk20/ev6181sk20.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+when = { aura_model = ["k000530"] }
+
+[[edit.shot_aura]]
+id = "magicians_box_k000440"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Forest"
+object = "Effects/ev6181mb00/ev6181mb00.objbin"
+ground_effect = { effect = "magicians_box_k000440_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6181sk10/ev6181sk10.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+when = { aura_model = ["k000440"] }

@@ -8,6 +8,12 @@ if BasicQOL.template_bank == nil then
     MOD = "BasicQOL", CONFIG = "template_bank.",
     INFO = VRFW.crc32("CMND_BASICQOL_TEMPLATE_INFO"),         -- -> usable, template count, slot
     BASE_GUIDE = VRFW.crc32("mainmenu01_06_base_button_guide"), -- the owner menu's button guide, handed to the bank
+    USE = VRFW.crc32("CMND_BASICQOL_TEMPLATE_USE"),           -- (template, owner, 1 = online squad) -> team set
+    LET_GO = VRFW.crc32("CMND_BASICQOL_TEMPLATE_LET_GO"),     -- (owner): its template may leave its dock again
+    OF_DOCK = VRFW.crc32("CMND_BASICQOL_TEMPLATE_OF_DOCK"),   -- (team set) -> the template that dock holds
+    ACTIVE_SET = VRFW.crc32("CMND_GET_VS_USE_TEAM_SET"),      -- -> the team set of the team that plays
+    CURSOR = VRFW.crc32("cmn05_01_cursor"),
+    SOUND_OPEN = VRFW.crc32("sy0000"),
     SOUND_REFUSED = VRFW.crc32("sy0003"),
     REFUSED_TEXT = { [4] = "basicqol_template_refused_busy" },   -- refusal code of CMND_BASICQOL_TEMPLATE_USE -> text row
     REFUSED_TEXT_OTHER = "basicqol_template_refused_error",
@@ -92,6 +98,42 @@ if BasicQOL.template_bank == nil then
     end
   end
 
-  --- Team template bank opener: count, open and refuse.
+  --- BasicQOL.template_bank.pick_own_team({menu, owner, guide_owner}): the bank in place of the game's list of docks of
+  --- menu `menu` (its OpenSubWinTeamDock), to pick the team that plays; call it only while count() answers. A pick puts
+  --- the template into a dock (kept for `owner` meanwhile) and goes through the menu's own CallbackCloseTeamDockSubWin,
+  --- which gives back its input, cursor and keys and makes that dock the team that plays; Back and an empty template keep the team. Answers
+  --- the template that plays now, nil when it did not change. Call only from a coroutine of a callback.
+  function B.pick_own_team(o)
+    local active = VRFW.host.command(B.OF_DOCK, VRFW.host.command(B.ACTIVE_SET))
+    active = type(active) == "number" and active or 0
+    -- as the game's list opens: the menu takes no key and its cursor goes
+    VRFW.menu_input.set(o.menu, false)
+    VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, B.CURSOR, 0, false)
+    VRFW.host.command(VRFW.commands.SND_PLAY_SE, B.SOUND_OPEN)
+    local picked = B.open({shown = math.max(active, 1), active = active, guide_owner = o.guide_owner, pick_only = true})
+    local card = picked ~= nil and BasicQOL.template_cards.read(picked) or nil
+    if picked ~= nil and (card == nil or #card.members == 0) then
+      VRFW.host.command(VRFW.commands.SND_PLAY_SE, B.SOUND_REFUSED)    -- an empty template plays no match
+      picked = nil
+    end
+    local set, code
+    if picked ~= nil then
+      set, code = VRFW.host.command(B.USE, picked, o.owner, 0)
+    end
+    if type(set) ~= "number" then
+      CallbackCloseTeamDockSubWin(-1)
+      if picked ~= nil then
+        B.refuse(picked, code, o.menu)
+      end
+      return nil
+    end
+    CallbackCloseTeamDockSubWin(set - VRFW.host.real_command(VRFW.commands.FIRST_DOCK_SET))
+    -- the team that plays now points at that dock, which keeps the template there
+    VRFW.host.command(B.LET_GO, o.owner)
+    Log("template", picked, "plays (team set", set .. ")")
+    return picked
+  end
+
+  --- Team template bank opener: count, open, pick_own_team and refuse.
   BasicQOL.template_bank = B
 end

@@ -89,6 +89,7 @@ function BasicQOL.tech_preview.play(skill)
     cast = function(players, opponents)
       return VRFW.host.command(T.CAST, skill, p.hdl, players, opponents)
     end,
+    list = {tabs = T.TAB, rows = BasicQOL.shop_list ~= nil and BasicQOL.shop_list.LIST or T.LIST},
   })
 end
 

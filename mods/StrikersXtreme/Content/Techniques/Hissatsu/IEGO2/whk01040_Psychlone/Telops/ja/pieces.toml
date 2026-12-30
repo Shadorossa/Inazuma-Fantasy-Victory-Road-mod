@@ -1,25 +1,38 @@
 type = "VRFW.TelopPieces"
-# GK/whk0027_distiny_cloud (scn.bin@0xC2E0000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+# Measured on the anime: each part where it stands and when it appears (24 frames a second there).
 fps = 60
-length = 100
-canvas = [640.0, 480.0]
-picture = "whk01040.png"
+canvas = [1920.0, 1080.0]
 
 [[node]]
-name = "RootPane"
-position = [0.0, 0.0]
-size = [640.0, 480.0]
+name = "letter_01"
+box = [0, 0, 171, 58]
+position = [490.5, -361.0]
+size = [171.0, 58.0]
 
 [[node]]
-name = "Master"
-parent = "RootPane"
-position = [0.0, 0.0]
-size = [852.0, 436.0]
+name = "letter_02"
+box = [172, 0, 222, 179]
+position = [-27.0, -321.5]
+size = [222.0, 179.0]
+keys.alpha = [[0.0, 0.0], [10.0, 1.0]]
 
 [[node]]
-name = "all"
-parent = "Master"
-box = [0, 0, 568, 194]
-position = [0.0, 29.0]
-size = [568.0, 194.0]
-keys.alpha = [[0.0, 0.0, 0.1429], [7.0, 1.0, 0.1429]]
+name = "letter_03"
+box = [396, 0, 760, 226]
+position = [-38.0, -302.0]
+size = [760.0, 226.0]
+keys.alpha = [[0.0, 0.0], [18.0, 1.0]]
+
+[[node]]
+name = "letter_04"
+box = [0, 228, 1228, 297]
+position = [-7.0, -262.5]
+size = [1228.0, 297.0]
+keys.alpha = [[0.0, 0.0], [22.0, 1.0]]
+
+[[node]]
+name = "letter_05"
+box = [0, 528, 1304, 315]
+position = [-6.0, -287.5]
+size = [1304.0, 315.0]
+keys.alpha = [[0.0, 0.0], [32.0, 1.0]]

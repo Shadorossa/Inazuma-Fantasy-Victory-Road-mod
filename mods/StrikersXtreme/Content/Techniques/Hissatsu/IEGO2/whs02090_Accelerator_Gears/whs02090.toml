@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Accelerator_Gears"
+trajectory = { points = [[0.0, 1.8]], side_points = [[0.0, 0.0], [1.55, 1.417], [1.75, 1.6], [1.95, 1.417], [5.05, -1.417], [5.25, -1.6], [5.45, -1.417], [8.55, 1.417], [8.75, 1.6], [8.95, 1.417], [12.05, -1.417], [12.25, -1.6], [12.45, -1.417], [15.55, 1.417], [15.75, 1.6], [15.95, 1.417], [19.05, -1.417], [19.25, -1.6], [19.45, -1.417], [22.55, 1.417], [22.75, 1.6], [22.95, 1.417], [26.05, -1.417], [26.25, -1.6], [26.45, -1.417], [29.55, 1.417], [29.75, 1.6], [29.95, 1.417], [33.05, -1.417], [33.25, -1.6], [33.45, -1.417], [35.0, 0.0]] }
+
+# Accelerator Gears: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "accelerator_gears"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6020ag00/ev6020ag00.objbin"
+hide_ball = true
+ground_effect = { effect = "accelerator_gears_track", base = "VR.Effect.Normal_Shot", object = "Effects/ev6020at00/ev6020at00.objbin", clips = { in = "in", loop = "loop", out = "out" }, anchor = "kick", drift = 0.75 }

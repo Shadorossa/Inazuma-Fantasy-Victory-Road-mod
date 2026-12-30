@@ -23,12 +23,6 @@ dy = "header_shift.dy"
 layers = ["option03_01_list_locator", "option03_01_list_locator_key_config", "save01_05_user_info"]
 
 [[add]]
-id = "play_guide"
-stem = "play_guide_top_menu"
-dy = "header_shift.dy"
-layers = ["playguide01_01_list_item_locator"]
-
-[[add]]
 id = "chronicle"
 stem = "chronicle_mode_top_menu"
 dy = "header_shift.dy"
@@ -39,16 +33,6 @@ id = "victory_road"
 stem = "victory_road_top_menu"
 dy = "header_shift.dy"
 layers = ["vroad01_05c1_top_attach_center_upper", "vroad01_05l1_top_attach_left_upper", "vroad01_05r1_top_attach_right_upper"]
-
-# Free match («Partido libre»): the series tab bar, the team list and the formation card (the pitch frame is attached to
-# its heading); the help line at the bottom stays. The team list is a list view: it moves by its root node, so its rows
-# stay inside its scissor.
-[[add]]
-id = "free_match"
-stem = "soccer_vs_cpu_list_menu"
-dy = "header_shift.dy"
-layers = ["cmn06_01_list_tab_attach", "mainmenu90_34_cpu_team_formation"]
-lists = [{ layer = "team05_03_soccer_cpu_opponent_list", node = "team05_03_output" }]
 
 # Name plates («Placas», user_name_plate_menu, from the team dock): the Z / C tab bar and both lists move up by their
 # own height, header_shift.name_plates_dy: the list layout starts at y 153 (the retail header plus the screen's own

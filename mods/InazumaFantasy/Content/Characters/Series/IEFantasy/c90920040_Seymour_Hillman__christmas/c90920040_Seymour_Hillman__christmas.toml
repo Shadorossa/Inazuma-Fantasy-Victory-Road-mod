@@ -1,0 +1,49 @@
+type = "VRFW.Character"
+
+# Seymour Hillman in a Christmas look: Santa hat and white beard. A new player beside the
+# game's (owner 2026-12-24), with the original's name, voice, stats, moves, own passive and tags (VR.Character.Seymour_Hillman@GO1).
+# * head: Model/, rigged from the owner's HillmanSanta.glb by `head_glb_roundtrip --rig
+#   tools/InazumaFantasy/head_rig/christmas_2026.toml` (docs/guides/head-rig.md) on the retail head c06039020, its beard then painted white (owner 2026-12-30);
+# * clothes: the Christmas 2026 kit of VictoryRoadDeluxe, as the Christmas Shawn and Aiden Froste; in a team the team's;
+# * team: a member of the Fantasy series; the advent calendar gives the card on its day
+#   (options.toml [config.christmas_players]).
+[[add]]
+id = "Seymour_Hillman_Christmas"
+template = "VR.Character.Seymour_Hillman@GO1"
+
+[add.base]
+team = "evt_belong_team_fantasy"
+
+[add.model]
+from = "c06039020"
+head = "own"
+clothes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+shoes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+
+[add.param]
+stats = { kick = 149, control = 216, technique = 225, pressure = 235, physical = 228, intelligence = 251, agility = 274, stamina = 221 }
+moment_kit = "VictoryRoadDeluxe.Kit.Christmas_2026"
+
+[add.skills]
+techniques = {
+  "VR.Technique.God_Hand" = 1,
+  "VR.Technique.Blazing_Knuckle" = 1,
+  "VR.Technique.Majin_The_Hand" = 1,
+  "VR.Technique.Fist_Of_Justice" = 40,
+}
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#F6F6F4"
+face = "#BA835A"
+iris = "#000000"
+skin = "#BA835A"
+
+# the original's own passive and archetype tags (the same person)
+[[edit]]
+id = "InazumaFantasy.Character.Seymour_Hillman_Christmas"
+passive = "VR.Character.Seymour_Hillman@GO1"
+tags = ["wall", "veteran"]

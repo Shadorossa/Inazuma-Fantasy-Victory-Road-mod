@@ -1,0 +1,55 @@
+type = "VRFW.Character"
+
+# Bailong in a Christmas look: Santa hat. A new player beside the
+# game's (owner 2026-12-24), with the original's name, voice, stats, moves, own passive and tags (VR.Character.Bailong@GO1).
+# * head: Model/, rigged from the owner's BailongNavidad2.glb by `head_glb_roundtrip --rig
+#   tools/InazumaFantasy/head_rig/christmas_2026.toml` (docs/guides/head-rig.md) on the retail head c04003500;
+# * clothes: Kits/Christmas_2026_Cream, the Christmas 2026 kit in the cream of his hat; in a team the team's;
+# * team: a member of the Fantasy series; the advent calendar gives the card on its day
+#   (options.toml [config.christmas_players]).
+[[add]]
+id = "Bailong_Christmas"
+template = "VR.Character.Bailong@GO1"
+
+[add.base]
+team = "evt_belong_team_fantasy"
+
+[add.model]
+from = "c04003500"
+head = "own"
+clothes = "InazumaFantasy.Kit.Christmas_2026_Cream"
+shoes = "InazumaFantasy.Kit.Christmas_2026_Cream"
+
+[add.param]
+stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, stamina = 211 }
+moment_kit = "InazumaFantasy.Kit.Christmas_2026_Cream"
+
+[add.skills]
+techniques = {
+  "VR.Technique.White_Hurricane" = 12,
+  "VR.Technique.Warp_Step" = 26,
+  "VR.Technique.Dragon_Drive" = 45,
+  "VR.Technique.Zero_Magnum" = 67,
+}
+spirit = { "VR.Keshin.White_Wyvern" = 20 }
+miximax = { "VR.Miximax.Mix_N_Match_Zhuge_Liang_Bailong" = 43 }
+
+[add.motion]
+celebrations = ["VictoryRoadDeluxe.Celebration.Shining_Thunder"]
+celebration_auto = "VictoryRoadDeluxe.Celebration.Shining_Thunder"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#F1EFE3"
+face = "#F8C79C"
+iris = "#954743"
+skin = "#F8C79C"
+
+# the original's own passive and archetype tags (the same person)
+[[edit]]
+id = "InazumaFantasy.Character.Bailong_Christmas"
+passive = "VR.Character.Bailong@GO1"
+tags = ["striker", "speedster"]

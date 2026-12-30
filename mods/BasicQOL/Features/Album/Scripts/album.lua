@@ -1109,12 +1109,12 @@ end
 
 -- the album's filter ----------------------------------------------------------------------------------------------
 -- The game's filter window chooses it (VRFW.chara_filter_window, docs/framework/chara-filter-tab.md): its params as
--- "type,value,option" tokens, the declared tab's rows as "fact,<kind>,<row>"; the album tests every row itself.
+-- "type,value,option" tokens, the declared tabs' rows as "fact,<kind>,<row>" (row 0: nothing ticked); the album tests every row itself.
 
 local ALL_TYPE = 9            -- an «all of a category» param: value = the category's list item type
 -- The window shows no team tab here (VRFW.chara_filter_window hide_tabs, owner 2026-12-09): team params (type 2, and
 -- their «all» 9,2,slot) are not tested, so a team chosen before is no filter either.
-local FACTS_TYPE = 12         -- the declared tab's «all» is (9, 12, 0)
+local FACTS_TYPE = 12         -- (9, 12, 0): every declared tab is on its «all»
 -- the list item types the album tests: the row's value of each
 local ROLE_OF_STAFF = { [""] = 1, coach = 2, manager = 3 }
 local FIELD_TYPES = { [3] = "position", [4] = "element", [6] = "gender", [7] = "build", [11] = "role" }

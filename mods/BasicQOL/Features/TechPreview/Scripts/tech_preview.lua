@@ -1,6 +1,7 @@
 -- vrfw: memory_kb = 65536
--- BasicQOL's scripts of the full-screen previews: special moves and goal celebrations (docs/mods/basicqol.md).
--- Reads skill, chara_base and chara_model / chara_body at load; a query reads the active squad.
+-- BasicQOL's scripts of the full-screen previews: special moves, goal celebrations and special tactics
+-- (docs/mods/basicqol.md). Reads skill, special_tactics, chara_base and chara_model / chara_body at load; a query
+-- reads the active squad.
 
 BasicQOL = BasicQOL or {}
 BasicQOL.TechPreview = BasicQOL.TechPreview or {}
@@ -289,7 +290,7 @@ local function event_names()
   local key = VRFW.table_files.file_name("data/common/gamedata/event/event_env_config_soccer_demo")
   local ok, rows = pcall(VRFW.table.raw, key, "EVENT_ENV_CONFIG", { 1, 2 })
   if not ok then
-    warn("event_env_config_soccer_demo not readable: " .. tostring(rows) .. " (no celebration preview)")
+    warn("event_env_config_soccer_demo not readable: " .. tostring(rows) .. " (no celebration or tactic preview)")
     return EVENT_NAMES
   end
   for _, row in ipairs(rows) do
@@ -319,6 +320,53 @@ function TP.Celebration(event, hdl, slot)
   return 1, name, model, body, keeper and 1 or 0, ""
 end
 
+local TACTICS = nil       -- tactic id -> the name of the event the match plays when it is used
+local function tactics()
+  if TACTICS then return TACTICS end
+  TACTICS = {}
+  local rows, err = table_rows("skill/special_tactics", { "id", "event_start" })
+  if not rows then
+    warn("skill/special_tactics not readable: " .. tostring(err) .. " (no tactic preview)")
+    return TACTICS
+  end
+  for _, r in ipairs(rows) do
+    TACTICS[u32(r.id)] = event_names()[u32(r.event_start)]
+  end
+  return TACTICS
+end
+
+-- CMND_BASICQOL_TACTIC_PREVIEW(tactic) -> the event the match plays when the tactic is used, "" when it has none
+function TP.Tactic(tactic)
+  return cfg ~= nil and tactics()[u32(tactic)] or ""
+end
+
+-- CMND_BASICQOL_TACTIC_PREVIEW_CAST(player seats, opponent seats) -> { set, keeper, performer = member,
+-- partners = { member… }, opponents = { member… } }: field players of the active squad, the seats in squad order (a
+-- tactic has no position of its own), its goalkeepers last; a seat past the squad stays empty.
+function TP.TacticCast(players, opponents)
+  local out = { set = -1, keeper = false, partners = {}, opponents = {} }
+  local all = ActiveSquad.members()
+  if cfg == nil or not all then return out end
+  out.set = ActiveSquad.set() or -1
+  local order, keepers = {}, {}
+  for _, m in ipairs(field_members(all)) do
+    local list = m.position == KEEPER and keepers or order
+    list[#list + 1] = member(m, m.position)
+  end
+  for _, m in ipairs(keepers) do order[#order + 1] = m end
+  players, opponents = tonumber(players) or 0, tonumber(opponents) or 0
+  for i = 1, math.min(#order, players + opponents) do
+    if i > players then
+      out.opponents[#out.opponents + 1] = order[i]
+    elseif i > 1 then
+      out.partners[#out.partners + 1] = order[i]
+    else
+      out.performer, out.keeper = order[i], order[i].keeper
+    end
+  end
+  return out
+end
+
 -- The crcs of the names of a list, and of a second one after them.
 local function crcs(list, more)
   local out = {}
@@ -329,15 +377,16 @@ local function crcs(list, more)
 end
 
 -- CMND_BASICQOL_TECH_PREVIEW_CFG(section) -> the menu side's tunables: [config.tech_preview], the menu lists
--- joined by the ones of [config.<section>] ("" = none)
+-- joined by the ones of [config.<section>] ("" = none), or only those when the section says own_menus
 function TP.Config(section)
   if cfg == nil then
     return nil
   end
   local more = section ~= "" and VRFW.config(section) or {}
+  local common = more.own_menus and { hide_menus = {}, veil_menus = {} } or cfg
   return {
     need_any = crcs(cfg.need_any_menu), off_with = crcs(cfg.off_with_menus),
-    hide = crcs(cfg.hide_menus, more.hide_menus), veil_menus = crcs(cfg.veil_menus, more.veil_menus),
+    hide = crcs(common.hide_menus, more.hide_menus), veil_menus = crcs(common.veil_menus, more.veil_menus),
     card_effect_layers = crcs(cfg.card_effect_layers), card_effects = crcs(cfg.card_effects),
     carrier = VRFW.crc32(cfg.carrier_menu), carrier_layer = VRFW.crc32(cfg.carrier_layer),
     cast_layer = VRFW.crc32(cfg.cast_layer),
@@ -351,15 +400,16 @@ end
 do
   local ok, e = pcall(function()
     local t = VRFW.derived("tech_preview_tables", nil, function()
-      moves(); model_bodies(); base_model(0); event_names()
+      moves(); model_bodies(); base_model(0); event_names(); tactics()
       return { moves = MOVES, model_body = MODEL_BODY, model_ids = MODEL_IDS, base_model = BASE_MODEL,
-        event_names = EVENT_NAMES }
+        event_names = EVENT_NAMES, tactics = TACTICS }
     end)
-    MOVES, MODEL_BODY, MODEL_IDS, BASE_MODEL, EVENT_NAMES = t.moves, t.model_body, t.model_ids, t.base_model, t.event_names
+    MOVES, MODEL_BODY, MODEL_IDS, BASE_MODEL = t.moves, t.model_body, t.model_ids, t.base_model
+    EVENT_NAMES, TACTICS = t.event_names, t.tactics
   end)
   if not ok then
     warn("tables not read at load (" .. tostring(e) .. "): read when a card asks")
-    MOVES, MODEL_BODY, MODEL_IDS, BASE_MODEL, EVENT_NAMES = nil, nil, nil, nil, nil
+    MOVES, MODEL_BODY, MODEL_IDS, BASE_MODEL, EVENT_NAMES, TACTICS = nil, nil, nil, nil, nil, nil
   end
 end
 info("ready")

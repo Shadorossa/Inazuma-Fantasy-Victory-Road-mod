@@ -2,7 +2,7 @@ type = "VRFW.Option"
 # BasicQOL's settings: the rows the player sees on BasicQOL's page of the «Mods» screen and, under [config.*], the values only the author
 # tunes (docs/mods/basicqol.md lists each one).
 
-# Side camera: Original or Side, the preset BasicQOL.side of Features/Cameras/side.toml (graft basicqol_camera_side).
+# Match camera: the value picks the preset [config.match_camera] presets names (Features/Cameras; graft basicqol_camera_side).
 [[add]]
 id = "camera"
 visual = true
@@ -18,39 +18,30 @@ label = {
   zh_hant = "比賽鏡頭",
 }
 help = {
-  en = "Original or Side: from the touchline, following the ball, like FIFA.",
-  es = "Original o Lateral: desde la banda siguiendo el balón, como en FIFA.",
-  fr = "Originale ou Latérale : depuis la touche, en suivant le ballon, comme FIFA.",
-  de = "Original oder Seitlich: von der Seitenlinie, dem Ball folgend, wie FIFA.",
-  it = "Originale o Laterale: dalla linea laterale seguendo la palla, come FIFA.",
-  pt = "Original ou Lateral: da linha lateral, seguindo a bola, como no FIFA.",
-  ja = "オリジナルかサイド：FIFAのようにタッチラインからボールを追います。",
-  zh_hans = "原版或侧面：像FIFA一样从边线跟随足球。",
-  zh_hant = "原版或側面：像FIFA一樣從邊線跟隨足球。",
+  en = "Original, Side, or a TV camera: each one follows the ball from its own place. Applies from the next match.",
+  es = "Original, Lateral o una cámara de televisión: cada una sigue el balón desde su sitio. Se aplica desde el próximo partido.",
+  fr = "Originale, Latérale ou une caméra de télévision : chacune suit le ballon depuis sa place. S'applique au prochain match.",
+  de = "Original, Seitlich oder eine Fernsehkamera: Jede folgt dem Ball von ihrem Platz aus. Gilt ab dem nächsten Spiel.",
+  it = "Originale, Laterale o una telecamera televisiva: ognuna segue la palla dal suo posto. Vale dalla prossima partita.",
+  pt = "Original, Lateral ou uma câmera de televisão: cada uma segue a bola do seu lugar. Aplica-se a partir da próxima partida.",
+  ja = "オリジナル、サイド、またはテレビ中継のカメラ：それぞれの位置からボールを追います。次の試合から反映されます。",
+  zh_hans = "原版、侧面或电视转播镜头：各自从自己的位置跟随足球。从下一场比赛起生效。",
+  zh_hant = "原版、側面或電視轉播鏡頭：各自從自己的位置跟隨足球。從下一場比賽起生效。",
 }
-off = {
-  en = "Original",
-  es = "Original",
-  fr = "Originale",
-  de = "Original",
-  it = "Originale",
-  pt = "Original",
-  ja = "オリジナル",
-  zh_hans = "原版",
-  zh_hant = "原版",
-}
-on = {
-  en = "Side",
-  es = "Lateral",
-  fr = "Latérale",
-  de = "Seitlich",
-  it = "Laterale",
-  pt = "Lateral",
-  ja = "サイド",
-  zh_hans = "侧面",
-  zh_hant = "側面",
-}
+values = [
+    { value = 0, text = "cam_original" },
+    { value = 1, text = "cam_side" },
+    { value = 2, text = "cam_tv" },
+    { value = 3, text = "cam_telephoto" },
+    { value = 4, text = "cam_halfway_line" },
+    { value = 5, text = "cam_classic" },
+    { value = 6, text = "cam_dynamic" },
+    { value = 7, text = "cam_far" },
+    { value = 8, text = "cam_panoramic" },
+    { value = 9, text = "cam_end_to_end" },
+]
 default = 0
+original = 0
 order = 105
 category_key = "mod_options.category_camera"
 section_key = "mod_options.section_camera"
@@ -280,27 +271,37 @@ order = 120
 category_key = "mod_options.category_camera"
 section_key = "mod_options.section_scenes"
 
-# 3DS special tactics (Content/Techniques/supertactics_3ds): 17 retail special tactics open with their 3DS scene.
-# A HIDDEN row, off (owner 2026-12-05: «oculta las animaciones de supertácticas de 3DS, que no se vean in game por
-# ahora»): no screen offers it and the file gate `if_option = "supertactics_3ds"` leaves the whole folder unread, so every
-# tactic keeps its retail event_start. New row: no stored value exists, so no migration. To switch it on: `default = 1`
-# (or drop `hidden` to offer the row again); then restart (the files are read at the start).
+# 3DS special tactics (Content/Techniques/supertactics_3ds): the twelve special tactics Victory Road has a scene for open
+# with their 3DS scene (owner 2026-12-25). Off: the game's own. The five it has no scene for always play the 3DS one.
 [[add]]
 id = "supertactics_3ds"
-hidden = true
-default = 0
 label = {
-  en = "3DS Special Tactics",
-  es = "Tácticas especiales de 3DS",
-  fr = "Tactiques spéciales de la 3DS",
-  de = "3DS-Spezialtaktiken",
-  it = "Tattiche speciali del 3DS",
-  pt = "Táticas Especiais do 3DS",
-  ja = "3DSの必殺タクティクス",
-  zh_hans = "3DS必杀战术",
-  zh_hant = "3DS必殺戰術",
+  en = "3DS Special Tactic Scenes",
+  es = "Animaciones 3DS de tácticas especiales",
+  fr = "Scènes 3DS des tactiques spéciales",
+  de = "3DS-Szenen der Spezialtaktiken",
+  it = "Scene 3DS delle tattiche speciali",
+  pt = "Cenas 3DS das táticas especiais",
+  ja = "必殺タクティクスの3DS演出",
+  zh_hans = "必杀战术的3DS演出",
+  zh_hant = "必殺戰術的3DS演出",
 }
-category_key = "mod_options.category_match"
+help = {
+  en = "Special tactics that already have a scene in Victory Road play their 3DS one instead. Off: the game's own scene.",
+  es = "Las tácticas especiales que ya tienen animación en Victory Road usan la de 3DS. Desactivado: la del propio juego.",
+  fr = "Les tactiques spéciales déjà animées dans Victory Road jouent leur scène 3DS. Désactivé : la scène du jeu.",
+  de = "Spezialtaktiken, die in Victory Road schon eine Szene haben, zeigen die vom 3DS. Aus: die Szene des Spiels.",
+  it = "Le tattiche speciali che hanno già una scena in Victory Road usano quella del 3DS. Disattivato: la scena del gioco.",
+  pt = "As táticas especiais que já têm cena em Victory Road usam a do 3DS. Desativado: a cena do próprio jogo.",
+  ja = "本作に演出がある必殺タクティクスを、3DS版の演出に変えます。オフ：本作の演出。",
+  zh_hans = "本作中已有演出的必杀战术改用3DS版演出。关闭：使用本作的演出。",
+  zh_hant = "本作中已有演出的必殺戰術改用3DS版演出。關閉：使用本作的演出。",
+}
+default = 0
+restart = true  # the tactic table is read at the start
+order = 121
+category_key = "mod_options.category_camera"
+section_key = "mod_options.section_scenes"
 
 # Stoppage time: the live switch of the files of Features/StoppageTime (`switch = "stoppage_time"`: added time per half
 # and play-on while attacking; its values in the part's options.toml), read again at every match setup.
@@ -334,6 +335,22 @@ order = 107
 live_switch = true
 category_key = "mod_options.category_match"
 section_key = "mod_options.section_match_time"
+
+[config.match_camera]
+# The preset of each value of the row `camera`, from value 1 on (0 = the game's camera).
+presets = [
+    "side",
+    "tv",
+    "telephoto",
+    "halfway_line",
+    "classic",
+    "dynamic",
+    "far",
+    "panoramic",
+    "end_to_end",
+]
+# The value a local multiplayer match plays with while the row is on 0.
+local_multiplayer = 1
 
 # Extra time: the gate (if_option = "extra_time") of the Features/ExtraTime/Rules files (free matches and friendlies level at full time play extra time; minutes in [config.extra_time]).
 [[add]]
@@ -486,6 +503,72 @@ order = 117
 category_key = "mod_options.category_interface"
 section_key = "mod_options.section_menus"
 
+# Missing nameplates: the «Nameplate» screen also lists the nameplates and medals the player lacks, dimmed
+# (Features/NamePlates, docs/mods/basicqol.md «Missing nameplates»). Read when the screen opens.
+[[add]]
+id = "locked_name_plates"
+label = "locked_name_plates"
+help = {
+  en = "The Nameplate screen also shows the nameplates and medals you do not have, dimmed. Choose one to see how to get it.",
+  es = "El menú de placas también muestra apagadas las placas y medallas que no tienes. Elige una para ver cómo conseguirla.",
+  fr = "L'écran des plaques montre aussi, assombries, les plaques et médailles que tu n'as pas. Choisis-en une pour voir comment l'obtenir.",
+  de = "Der Bildschirm der Namensschilder zeigt auch die Schilder und Medaillen, die dir fehlen, abgedunkelt. Wähle eines, um zu sehen, wie du es bekommst.",
+  it = "La schermata delle targhette mostra anche, scurite, le targhette e le medaglie che non hai. Scegline una per vedere come ottenerla.",
+  pt = "A tela de placas também mostra, escurecidas, as placas e medalhas que você não tem. Escolha uma para ver como conseguir.",
+  ja = "プレート画面に、持っていないプレートとメダルも暗く表示します。選ぶと入手方法が分かります。",
+  zh_hans = "名牌界面也会以暗色显示你没有的名牌和奖章。选择后可查看获取方法。",
+  zh_hant = "名牌畫面也會以暗色顯示你沒有的名牌和獎章。選擇後可查看獲取方法。",
+}
+default = 1
+order = 118
+category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
+
+# The «Technique banner» panel of the Abilities screen (Victory Road Deluxe's move panel, its graft
+# victoryroaddeluxe_keshin_skill_model [panel.telop]): read each time the screen opens.
+[[add]]
+id = "technique_banner_panel"
+visual = true
+label = "technique_banner_panel"
+# only with the move panel of Victory Road Deluxe, which draws it
+if_mod = "VictoryRoadDeluxe"
+help = {
+  en = "The Abilities screen shows, under a technique's levels, the banner you will see in the match.",
+  es = "El menú Habilidades muestra, bajo los niveles de la técnica, el rótulo que verás en el partido.",
+  fr = "Le menu des techniques montre, sous les niveaux, la bannière que tu verras en match.",
+  de = "Das Technikenmenü zeigt unter den Stufen das Banner, das du im Spiel siehst.",
+  it = "Il menu delle tecniche mostra, sotto i livelli, il titolo che vedrai in partita.",
+  pt = "O menu de técnicas mostra, abaixo dos níveis, o letreiro que você verá na partida.",
+  ja = "技の一覧で、レベルの下に試合で表示されるテロップを表示します。",
+  zh_hans = "招式菜单在等级下方显示比赛中会出现的字幕。",
+  zh_hant = "招式選單在等級下方顯示比賽中會出現的字幕。",
+}
+default = 1
+order = 119
+category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
+
+# Groups in the Abilities screen: Special Moves, Keshin and Totem moves under a header each (Features/MoveGroups,
+# [config.move_groups], docs/mods/basicqol.md B10). Read when the screen opens.
+[[add]]
+id = "move_groups"
+label = "move_groups"
+help = {
+  en = "The Abilities screen lists Special Moves, Keshin moves and Totem moves in groups you can open and close.",
+  es = "El menú Habilidades separa supertécnicas, técnicas de keshin y técnicas de tótem en grupos que puedes abrir y cerrar.",
+  fr = "L'écran Compétences range les techniques spéciales, celles des keshin et celles des totems dans des groupes à ouvrir et fermer.",
+  de = "Das Menü „Fähigkeiten“ ordnet Spezialtechniken, Keshin-Techniken und Totem-Techniken in Gruppen, die du auf- und zuklappen kannst.",
+  it = "Il menu Tecniche divide tecniche speciali, tecniche keshin e tecniche totem in gruppi che puoi aprire e chiudere.",
+  pt = "O menu Habilidades separa técnicas especiais, técnicas de keshin e técnicas de totem em grupos que você pode abrir e fechar.",
+  ja = "「アビリティ」画面で、必殺技・化身の技・ソウルの技をグループに分けて表示します。グループは開閉できます。",
+  zh_hans = "“技能”界面将必杀技、化身的招式和魂兽的招式分成可以展开和收起的分组。",
+  zh_hant = "「技能」畫面將必殺技、化身的招式和魂獸的招式分成可以展開和收起的分組。",
+}
+default = 1
+order = 120
+category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
+
 # «Ultra»: a fourth level of the game's «Calidad de sombras» and a third of «Calidad de texturas» (graphics tab). The
 # engine has three levels per row: while «Ultra» is set, the game applies Alta / Máxima (`fallback`) with these option
 # preset numbers at that level (`preset`, run time `graphics_levels`). The game's save holds Alta / Máxima and VRFW
@@ -519,6 +602,17 @@ draw_rulesets = ["chronicle_tie_break"]
 # Owner 2026-11-24: the tie-break (row «tie_break») decides matches, so a native online room whose other player has another
 # BasicQOL version, or none, is refused (VRFW's content handshake, notice vrfw_native_online_refused).
 versions_must_match = true
+# The [config] groups of this mod that only say how this PC shows or logs things: a native online room does not compare
+# them (docs/framework/online.md §2). Every other group that differs is told to both players.
+local_groups = [
+  "discord_presence", "hud_layout", "header_shift", "header_title", "title_info_card", "sub_window",
+  "bank_player_popup", "dock_panel", "shop_shortcuts", "top_bar", "plate_page", "kickoff_button",
+  "emblem_picker", "kit_picker", "kit_designs", "item_type_order", "shop_filter", "tech_preview",
+  "celebration_preview", "tactic_preview", "shop_preview", "view_forms", "original_names", "route_map_speed",
+  "club_stats", "career_stats", "move_badges", "move_frame", "formation_card_spread", "player_level_badge",
+  "stoppage_telop", "equip_title", "red_cards", "duel_counter", "match_clock", "retire_guide",
+  "cutin_skip", "prematch_flythrough", "shootout_scoreboard",
+]
 
 [config.shootout_scoreboard]
 # The penalty shoot-out scoreboard (the PenaltyShootout folders (`<kind>/PenaltyShootout/`)), in px of a 1920 x 1080 screen, y down; the layout of
@@ -915,6 +1009,13 @@ minimap_probe_step = 10
 # The most corrections per anchor, and the error under which none is made.
 minimap_moves_max = 30
 minimap_snap = 0.5
+# The effects stacked in the match, a row of tiles under the minimap (graft file hud_stacks.lua), in layout units: the
+# gap from the map to the first row, a tile's scale (1 = the game's 64.8), and the step between two tiles and between two
+# rows. The rows are as wide as the map: four tiles when it is vertical, six when it is horizontal.
+stacks_gap = 8
+stacks_scale = 0.62
+stacks_step = 48
+stacks_row_step = 64
 
 [config.red_cards]
 # Red card icons beside each team's plate on the match scoreboard (graft basicqol_red_cards, Features/Gameplay/Scripts/red_cards.lua):
@@ -994,6 +1095,32 @@ retire_dy = 0
 # The end-of-match prompt's plate centre, in layout units above the screen bottom (the restart button's height).
 game_end_centre_y = 150
 
+[config.move_groups]
+# The groups of the «Habilidades» screen's shoot, dribble, block and catch tabs, in list order (Features/MoveGroups). Each
+# has a table below: `text` the menu_text id of its name (the game's own words), `open` how it starts each session, `kinds`
+# the aura words whose techniques it holds (none = every technique the other groups do not hold).
+groups = ["techniques", "keshin", "totem"]
+# The header's plate, red green blue from 0 to 1: of an open group and of a closed one.
+color_open = [0.0, 0.2, 1.0]
+color_closed = [0.118, 0.165, 0.29]
+
+[config.move_groups.techniques]
+# «Special Moves»
+text = 767498985
+open = true
+
+[config.move_groups.keshin]
+# «Keshin», the name of its tab
+text = 930414592
+open = false
+kinds = ["keshin"]
+
+[config.move_groups.totem]
+# «Totem», the name of its tab
+text = 4036376661
+open = false
+kinds = ["totem"]
+
 [config.header_shift]
 # Layout units the content of the hub menus moves up under the compact header (Features/TopBar/header_shift.toml).
 dy = 54.9
@@ -1010,22 +1137,12 @@ plain_x = 192.0
 
 [config.title_info_card]
 # The title info card's key square in the pill layer title02_06_information_banner (layout px, y up): centre and half
-# side of its body, which a mouse click must hit (Features/TitleFooter/Patches/title_menu_2/150_info_card.lua). The
-# square is at (522.6, -105) in the card's layout and the group (roadmap card, info card, square) is shifted 885.4
-# across to the screen's centre (Features/TitleFooter/title_info_card.toml): change both together.
-key_x = 1408.0
+# side of its body, which a mouse click must hit (Features/TitleFooter/Patches/title_menu_2/150_info_card.lua).
+key_x = 522.6
 key_y = -105.0
 key_half = 33.6
-# The «Roadmap» card left of the info card: its body's centre (card (-660, 0) = (272 - 462, -105) + the shift 885.4) and
-# half sides (310 x 96 card units at the card's scale 0.7), the side list it opens and the title shown over it
-# (Features/Roadmap/roadmap.toml, roadmap_texts.toml).
-roadmap_x = 695.4
-roadmap_y = -105.0
-roadmap_half_w = 217.0
-roadmap_half_h = 67.2
-# The roadmap's Select square on the roadmap card's left edge: its centre across (-440.6 in the card's layout + the shift
-# 885.4); its height and half side are the X square's key_y and key_half.
-roadmap_key_x = 444.8
+# The side list the «Roadmap» card opens and the title shown over it (Features/Roadmap/roadmap.toml,
+# roadmap_texts.toml).
 roadmap_list = "BasicQOL.Roadmap"
 roadmap_title = "BasicQOL.Roadmap"
 # Whether Select or a click on the roadmap card or its Select square opens the roadmap (owner 2026-12-19: closed for
@@ -1087,12 +1204,8 @@ hub_wait_seconds = 10
 [config.plate_page]
 # Width of the text box the plate pages and the top bar labels write in (the back button's label box).
 box_width = 384
-# Real seconds the Caseta waits (never frames: menus run at any frame rate). step_wait_seconds: the most a top bar step
-# waits for the Caseta's list to take input once its layers ended opening; step_here_seconds: the same for a step
-# pressed inside the Caseta (the bar gives the input back at once); page_up_seconds: the most a page opened over the
-# Caseta (album, club stats) takes to say it is up before the Caseta closes it as failed. Each give-up is logged.
-step_wait_seconds = 10
-step_here_seconds = 1.5
+# The most real seconds (never frames: menus run at any frame rate) a page (album, club stats) takes to say it is up
+# before it is closed as failed (logged).
 page_up_seconds = 3
 
 [config.avatar_file]
@@ -1114,7 +1227,7 @@ worn = [760, 948]
 unlocked = [1300, 948]
 # The item tables that give items to the player, each with its item column (read with the mods' changes): a game emblem
 # none of them lists cannot be obtained, so the picker shows it only to a player who has it and leaves it out of the
-# «Desbloqueado: X / Y» totals (Scripts/emblem_picker.lua, BasicQOL.unobtainable_emblems). Shop goods, match prizes,
+# «Desbloqueado: X / Y» totals (Scripts/lib/picker_items.lua). Shop goods, match prizes,
 # online tournament rewards and the common prize table: every game table that names an emblem as an item it gives.
 givers = [
     { table = "shop/shop_item", column = "item" },
@@ -1129,6 +1242,9 @@ givers = [
 # centre, screen px of a 1920 x 1080 screen, y down, and its side in px.
 crest_centre = [1465, 885]
 crest_size = 190
+# Kits the picker never shows, owned or not, besides the game's away kits (Y on the home kit wears those); they stay in the
+# save. Team Ogre Redux looks like Team Ogre.
+hidden = ["VR.Kit.Team_Ogre_Redux"]
 
 [config.kit_designs]
 # The kit designs screen (docs/mods/basicqol.md B3; Features/KitPicker/Menus/kit_designs), over the kit picker: its panels
@@ -1226,6 +1342,26 @@ groups = [
     { name = "spirits", category = 0 },
 ]
 
+# The players the save does not have, faded in the player bank (Features/MissingPlayers). Read at each build of the list.
+[[add]]
+id = "bank_missing"
+label = { en = "Players you do not have in the bank", es = "Jugadores que no tienes en el banco", fr = "Joueurs manquants dans la banque", de = "Fehlende Spieler in der Bank", it = "Giocatori che non hai nella banca", pt = "Jogadores que você não tem no banco", ja = "バンクに持っていない選手を表示", zh_hans = "仓库显示未拥有的球员", zh_hant = "倉庫顯示未擁有的球員" }
+help = {
+  en = "The player bank also shows, faded, the players of each series you do not have yet. Accept on one tells you how to get him.",
+  es = "El banco de jugadores también muestra, apagados, los de cada serie que aún no tienes. Pulsa Aceptar en uno para ver cómo conseguirlo.",
+  fr = "La banque montre aussi, estompés, les joueurs de chaque série que tu n'as pas encore. Valide sur l'un d'eux pour voir comment l'obtenir.",
+  de = "Die Bank zeigt auch blass die Spieler jeder Serie, die dir noch fehlen. Bestätige bei einem, um zu sehen, wie du ihn bekommst.",
+  it = "La banca mostra anche, sbiaditi, i giocatori di ogni serie che non hai ancora. Conferma su uno per vedere come ottenerlo.",
+  pt = "O banco também mostra, apagados, os jogadores de cada série que você ainda não tem. Confirme em um para ver como consegui-lo.",
+  ja = "選手バンクに、まだ持っていない各シリーズの選手も薄く表示します。決定ボタンで入手方法を確認できます。",
+  zh_hans = "球员仓库还会以淡色显示各系列中你尚未拥有的球员。对其按确认键可查看获得方法。",
+  zh_hant = "球員倉庫還會以淡色顯示各系列中你尚未擁有的球員。對其按確認鍵可查看取得方法。",
+}
+default = 1
+order = 118
+category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
+
 # Team level cheat: «Set team level» in the team COMMANDS window (Features/TeamTemplates/Patches/team_dock_formation_menu).
 [[add]]
 id = "team_level_cheat"
@@ -1298,10 +1434,179 @@ count = 999
 # Game modes that keep the game's 11 docks only (story mode uses the teams for its own squads).
 blocked_modes = ["story"]
 
+[config.vs_my_teams]
+# «Compete against my team» (docs/mods/basicqol.md B4, graft basicqol_team_templates, Features/TeamTemplates/Menus/rival_carousel.toml).
+# Design screen px (1920 x 1080, y down); every layer sits on the screen's centre. Colours: red, green, blue, 0-255.
+# settle_seconds = how long the carousel rests on a team before the panel shows it (passing quickly reads no team between);
+# slide_frames = the length of a crest's slide.
+settle_seconds = 0.25
+slide_frames = 8
+# The carousel: the middle of the centre crest, the step between two, the box every crest is drawn in. crest_dim = the brightness of
+# the crests beside the centre one (1 = as it is). Past the first and the last team nothing shows. arrow_* / key_*: the arrows and the key
+# glyphs under them, arrow_x from the centre crest.
+crest_x = 960
+crest_y = 66
+crest_step = 142
+crest_size = 100
+crest_dim = 0.4
+arrow_x = 661
+arrow_y = 82
+arrow_w = 22
+arrow_h = 40
+key_y = 127
+key_scale = 0.5
+# The game's formation panel: its size, where the pitch's centre goes (pitch_*) and where that centre is in the panel's own
+# layout (field_*: the locator _pos_atc_formation_field01 of mainmenu90_34).
+panel_scale = 0.78
+pitch_x = 915
+pitch_y = 542
+field_x = 1366
+field_y = 524
+# The body behind it and its head (crest, name, level); the head's name is centred on head_name_x and cut at head_name_room px.
+body_x = 556
+body_y = 204
+body_w = 809
+body_h = 721
+body_corner = 5
+body_alpha = 0.72
+body_colour = [28, 24, 30]
+head_h = 69
+head_colour = [150, 14, 18]
+head_crest_x = 614
+head_crest_size = 80
+head_name_x = 960
+head_name_room = 480
+head_name_scale = 0.95
+head_level_x = 1343
+head_level_scale = 0.95
+# «2 / 5» under the panel: the place among the teams
+counter_y = 950
+counter_w = 141
+counter_h = 31
+counter_corner = 5
+counter_scale = 0.5
+# The plates of the own team and of the rival: the left edges, the gold bar's width, the words' margin from the plate's
+# sides, the middle of the label and of the name under the plate's top, the least room between name and level. The crest
+# stands on the plate's outer side: its middle (plate_crest_x) and where the words begin (plate_words_x) from that side.
+own_x = 36
+rival_x = 1435
+plate_y = 874
+plate_w = 450
+plate_h = 85
+plate_alpha = 0.86
+plate_colour = [20, 24, 32]
+plate_bar = 7
+plate_margin = 24
+plate_crest_x = 52
+plate_crest_size = 72
+plate_words_x = 98
+label_dy = 22
+label_scale = 0.5
+name_dy = 58
+name_scale = 0.8
+level_scale = 0.68
+name_gap = 110
+# gold_colour: the bars, arrows, labels and counter while no menu contrast colour is chosen
+gold_colour = [226, 184, 104]
+text_colour = [255, 255, 255]
+# how far right of its origin a text line draws its text at scale 1; the draw priorities (the game's panel: 520, the veil
+# of its options: 654)
+text_node_x = 226
+priority_body = 505
+priority_head = 506
+priority_crest = 510
+priority_text = 512
+
+[config.free_match_screen]
+# «Free match» (docs/framework/free-match-tabs.md «The rival screen», Features/FreeMatch). Design screen px (1920 x 1080, y
+# down); every layer sits on the screen's centre. Colours: red, green, blue, 0-255. settle_seconds = how long the carousel
+# rests on a rival before his line-up, prizes and players show; slide_frames = the length of a crest's slide.
+settle_seconds = 0.25
+slide_frames = 8
+# The carousel: the middle of the centre crest, the step between two, the box of the centre one; the size and the opacity
+# of the ones 1, 2 and 3 steps away; the arrows (arrow_x from the centre crest). line_*: the white line behind it, its ends
+# fading over line_fade px.
+crest_x = 1440
+crest_y = 155
+crest_step = 110
+crest_size = 106
+crest_scale_1 = 0.745
+crest_scale_2 = 0.62
+crest_scale_3 = 0.5
+crest_alpha_1 = 0.78
+crest_alpha_2 = 0.48
+crest_alpha_3 = 0.2
+arrow_x = 440
+arrow_y = 155
+arrow_w = 22
+arrow_h = 38
+# arrow_*: the two ends of the carousel, where the left / right keys stand (arrow_key_scale) and the mouse clicks.
+arrow_key_scale = 0.8
+line_w = 930
+line_h = 9
+line_fade = 260
+line_alpha = 0.8
+# The season bar: its middle, the size of the game's bar and tabs, where the bar's middle is in the
+# game's layout (season_bar_*: the root node of cmn06_01, moved to the middle of twelve tabs), the L1 / R1 glyphs
+# (season_key_x from the middle) and the L2 / R2 ones of the pages (their far edge, their width, how far under).
+season_x = 1440
+season_y = 61
+season_scale = 0.9
+season_bar_x = 479
+season_bar_y = 194
+season_key_x = 432
+season_key_scale = 0.5
+season_page_x = 439
+season_page_w = 24
+season_page_dy = 37
+# The rival's name, cut at name_room px; the marks of the classes won and his rank at its left.
+name_x = 1440
+name_y = 244
+name_scale = 0.95
+name_room = 480
+mark_size = 38
+mark_step = 38
+mark_gap = 14
+# The game's formation panel: its size, where the pitch's centre goes (pitch_*) and where that centre is in the panel's own
+# layout (field_*: the locator _pos_atc_formation_field01 of mainmenu90_34).
+panel_scale = 0.895
+pitch_x = 1386
+pitch_y = 567
+field_x = 1366
+field_y = 524
+# The kit and the crest the match can give: the left top corner of the first square, their size and step, the gold edge;
+# the icons in them; the tick of one the player has, prize_tick_inset px in from the square's corner.
+prize_x = 330
+prize_y = 850
+prize_size = 140
+prize_step = 156
+prize_corner = 5
+prize_edge = 3
+prize_colour = [20, 24, 32]
+prize_kit_size = 116
+prize_crest_size = 94
+prize_tick_size = 40
+prize_tick_inset = 20
+# How far the game's help line moves from the list's foot to the top left corner (it shows only what a mod writes there).
+note_dx = 12
+note_dy = -853
+# gold_colour: the arrows, the level and the prizes' edges while no menu contrast colour is chosen
+gold_colour = [226, 184, 104]
+text_colour = [255, 255, 255]
+# how far right of its origin a text line draws its text at scale 1; the draw priorities (the game's panel: 520)
+text_node_x = 226
+priority_plate = 505
+priority_edge = 506
+priority_crest = 510
+priority_tick = 511
+priority_text = 512
+# the L1 / R1 glyphs, over the game's bar (570) and its tabs (571): the left one stands on the bar's black end
+priority_season_keys = 572
+
 [config.template_bank]
 # The team template bank (R3 / N on the team dock; docs/mods/basicqol.md B4, Features/TeamTemplates/Menus/template_bank). Design
-# screen px (1920 x 1080, y down); every layer of the window shares one anchor (menu.toml), so these places hold at 16:9
-# and 21:9. menu = the screen; art = its screen art (the game's look: Features/TeamTemplates/Menus/template_bank/screen_art.toml).
+# screen px (1920 x 1080, y down); every layer of the window is anchored to the screen's centre (menu.toml), so these places
+# hold on every screen shape. menu = the screen; art = its screen art (the game's look: Features/TeamTemplates/Menus/template_bank/screen_art.toml).
 # shown_param / active_param / result_param = the menu parameters the team dock leaves the shown and the active template
 # in and the screen leaves the pick in (0 = Back); changed_param = the one it leaves 1 in when a paste or an import wrote
 # a template (the dock then draws its shown team again); pick_only_param = the one the opener leaves 1 in to pick a
@@ -1424,6 +1729,13 @@ sound_page = "sy0009"
 sound_refused = "sy0003"
 open_wait = 60
 
+[config.avatar_name]
+# Characters the avatar editor's keyboard takes for the name (the game: 12) and the nickname (the game: 5), up to 47. The
+# save keeps 47 bytes of UTF-8 of each: a longer text is cut there (a Latin letter is 1 byte, an accented one 2, a
+# Japanese or Chinese one 3).
+name_length = 20
+nickname_length = 12
+
 [config.team_name]
 # Characters the name keyboard takes, 1 to 31 (the game: 12); the save keeps 128 bytes of UTF-8 per name.
 max_length = 24
@@ -1467,11 +1779,13 @@ owned_rarities = [4]
 card_values = [0, 1, 2, 3, 4]
 # The order that picks the owned copy a planned slot takes: used_rarity, saved_rarity, level, oldest (docs/framework/rarity-rule.md).
 best_copy = ["level", "used_rarity", "oldest"]
-# The alpha of a planned card (ghost) in the squads and the plan bank (0.05 to 1).
+# The alpha of a planned card (ghost) in the squads and of a player the save does not have in the bank (0.05 to 1).
 ghost_alpha = 0.45
+# The starts of the names of the menus that begin online matches: they ask for real players in every starter place.
+real_only_menus = ["network_", "victory_road_", "kizuna_"]
 # How long the list of owned copies is kept before it is read again (ms).
 owned_ttl_ms = 2000
-# How many rows of characters not owned the plan bank writes at once.
+# How many rows of players the save does not have the player bank writes at once.
 bank_chunk = 2048
 
 [config.shop_filter]
@@ -1611,6 +1925,7 @@ help = {
   zh_hant = "由同一位日語聲優配音的不同角色，共享其中一方缺少的必殺技喊聲。",
 }
 default = 1
+visual = true
 restart = true  # the voice banks are built at the start
 order = 119
 category_key = "mod_options.category_audio"
@@ -1661,6 +1976,20 @@ back_skips = true
 # menus join its lists (the celebration list's screen and the team dock under it).
 hide_menus = ["soccer_performance_change_menu", "team_dock_menu"]
 veil_menus = ["soccer_formation_menu", "team_dock_menu"]
+
+[config.tactic_preview]
+# Special tactic preview (the same key on the honeycomb of «Change Special Tactics»): plays with the values of
+# [config.tech_preview]. own_menus = only these menu lists, not the common ones: the tactics screen keeps running under
+# the veil, so it stays on its tile, and the team dock under it is stopped by the game already.
+own_menus = true
+hide_menus = []
+veil_menus = ["equip_tactics_menu", "soccer_team_dock_menu", "team_dock_menu", "team_dock_common_top_menu", "team_dock_formation_menu", "soccer_formation_menu", "personal_plate_menu", "soccer_top_menu", "rpg_info_window"]
+
+# Buying several rows of a shop at once (Features/ShopFilters/Patches/shop_menu_buy/910_multi_buy.lua). A chosen row shows
+# a square of the menus' contrast colour (VRFW.ui_palette.contrast) over its plate at `mark_alpha` opacity (the plate:
+# VRFW.shop_row).
+[config.shop_multi_buy]
+mark_alpha = 0.35
 
 [config.shop_preview]
 # The shop's move card with the move's banner on top (Features/TechPreview/shop_preview.toml, its patch
@@ -1769,7 +2098,7 @@ tie_break = "id"
 # The «where to get him» window of a locked player: at most this many places, then «and N more» (owner 2026-11-30).
 source_lines = 5
 # The player plate's real-time waits (never frames: menus run at any frame rate; each give-up is logged).
-# plate_close_seconds: the most the Caseta (after the page closed) or the page (before a presentation) waits for the
+# plate_close_seconds: the most the visit (after the page closed) or the page (before a presentation) waits for the
 # plate to close; plate_open_seconds: the most an asked plate takes to appear before the next row opens it again;
 # plate_rest_seconds: how long the focus rests on a row before the plate shows it, after a scroll or a pointer move.
 plate_close_seconds = 10
@@ -1794,17 +2123,13 @@ sources = ["chronicle", "story", "match", "club"]
 # Teams the album page asks about the save's Chronicle and story wins in one frame, after it opened (1 or more).
 teams_per_frame = 40
 
-[config.clubroom_rows]
-# The rows of «Caseta del club» from the top (Features/MenuPolish/Patches/play_guide_top_menu/140_clubroom_rows.lua): the retail rows by their
-# VRFW.list_rows.PLAY_GUIDE_ROW name in lower case (help, victory_gallery, scene_archive, achievements) and BasicQOL's
-# own (club_stats, album). A row not named here follows the named ones in the order it had.
-order = ["victory_gallery", "scene_archive", "achievements", "club_stats", "album", "help"]
-
 [config.club_stats]
 # Newest matches kept in the club stats history page (each one ~300 bytes of the slot's career.json with its goal list).
 history_max = 200
 
 [config.career_stats]
+# Matches of these modes stay out of the club stats: the mode keeps its own.
+excluded_modes = ["VictoryRoadDeluxe.career_mode"]
 # Real milliseconds between two samples of each player's pitch position (150 to 2000).
 pitch_every_ms = 500
 # Milliseconds between two scans of the slot's career store for new players (10000 to 300000).
@@ -1874,12 +2199,8 @@ width_share = 0.36
 past_right_share = 0.5
 over_top_share = 0.45
 lower_share = 0.1
-# The badge's colour: the contrast colour of the menus, read on every card fill (no per-frame call): the served
-# theme's palette key `colour_key` (CMND_VRFW_THEME_COLOR), else the value of the row `colour_row` (VRFW «Contrast
-# colour», the colour the dark theme is built with). The sprites are white, so the tint (the plate's material colour)
-# is the colour itself.
-colour_key = "accent"
-colour_row = "theme_engine.ui_accent"
+# The badge's colour is the menus' contrast colour (VRFW.ui_palette.contrast), read on every card fill (no per-frame
+# call). The sprites are white, so the tint (the plate's material colour) is the colour itself.
 # The badge draws this many steps above its card's draw priority, read at each fill and kept when the game changes
 # the card's (the game's own step for a piece over its parent: the user title over its name plate).
 priority_above_card = 1

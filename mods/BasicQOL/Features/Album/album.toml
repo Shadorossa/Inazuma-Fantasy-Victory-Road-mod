@@ -1,22 +1,21 @@
 type = "VRFW.Game.Code"
 # Player album commands (screen basicqol_album_menu; logic scripts\album.lua).
 
-# (max) -> { teams, building, reread }: at most max teams not asked about yet whose roster still holds a locked row
-# (lib/album_unlocks); building while the team index is made; reread once when the opening came before it; or false
-[[VRFW.Command]]
-name = "CMND_BASICQOL_ALBUM_TEAMS"
-handler = "BasicQOL.Album.Teams"
+[[commands]]
+prefix = "CMND_BASICQOL_ALBUM_"
+handlers = "BasicQOL.Album"
+list = [
+  # (max) -> { teams, building, reread }: at most max teams not asked about yet whose roster still holds a locked row
+  # (lib/album_unlocks); building while the team index is made; reread once when the opening came before it; or false
+  "TEAMS",
 
-# (wins "team:chronicle:story,..." of teams ALBUM_TEAMS gave) -> the teams and players added to the save's unlocks
-[[VRFW.Command]]
-name = "CMND_BASICQOL_ALBUM_WINS"
-handler = "BasicQOL.Album.Wins"
+  # (wins "team:chronicle:story,..." of teams ALBUM_TEAMS gave) -> the teams and players added to the save's unlocks
+  "WINS",
 
-# (lang, name groups text, other-names label, specials label, other-teams label) -> { total, owned, groups,
-# lock_text, teams_per_frame } or false; the club's players are added to the save's unlocks first
-[[VRFW.Command]]
-name = "CMND_BASICQOL_ALBUM_OPEN"
-handler = "BasicQOL.Album.Open"
+  # (lang, name groups text, other-names label, specials label, other-teams label) -> { total, owned, groups,
+  # lock_text, teams_per_frame } or false; the club's players are added to the save's unlocks first
+  "OPEN",
+]
 
 # (kind 1 name / 2 game / 3 team / 4 search, group, page, rows per page) -> { page, pages, total, owned, rows, ahead }
 [[VRFW.Command]]
@@ -40,22 +39,21 @@ text = {
   zh_hant = "第 {1}/{2} 頁",
 }
 
-# (kind, group, page, rows per page, row) -> { name, crest, base, teams = { { team, name, series } } } of a locked row,
-# or false: what the page's «where to get him» window lists (the teams' matches, the gacha pools of his character)
-[[VRFW.Command]]
-name = "CMND_BASICQOL_ALBUM_SOURCES"
-handler = "BasicQOL.Album.Sources"
+[[commands]]
+prefix = "CMND_BASICQOL_ALBUM_"
+handlers = "BasicQOL.Album"
+list = [
+  # (kind, group, page, rows per page, row) -> { name, crest, base, teams = { { team, name, series } } } of a locked row,
+  # or false: what the page's «where to get him» window lists (the teams' matches, the gacha pools of his character)
+  "SOURCES",
 
-# (text) -> count of players whose name holds it; then read with ALBUM_PAGE kind 4
-[[VRFW.Command]]
-name = "CMND_BASICQOL_ALBUM_SEARCH"
-handler = "BasicQOL.Album.Search"
+  # (text) -> count of players whose name holds it; then read with ALBUM_PAGE kind 4
+  "SEARCH",
 
-# (filter spec: VRFW.chara_filter_window.spec; empty = every player) -> the album's players that pass it (the game's
-# filter window shows it as its result number)
-[[VRFW.Command]]
-name = "CMND_BASICQOL_ALBUM_FILTER_COUNT"
-handler = "BasicQOL.Album.FilterCount"
+  # (filter spec: VRFW.chara_filter_window.spec; empty = every player) -> the album's players that pass it (the game's
+  # filter window shows it as its result number)
+  "FILTER_COUNT",
+]
 
 # (filter spec; empty lifts the filter) -> { groups } of the lists under it
 [[VRFW.Command]]
@@ -98,15 +96,13 @@ text = {
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.TypeSeries"
 text = {
+  all = "作品",
   en = "Game",
   es = "Juego",
   fr = "Jeu",
   de = "Spiel",
   it = "Gioco",
   pt = "Jogo",
-  ja = "作品",
-  zh_hans = "作品",
-  zh_hant = "作品",
 }
 
 [[VRFW.Command.embed.add]]
@@ -125,17 +121,7 @@ text = {
 
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.TypeTeam"
-text = {
-  en = "Team",
-  es = "Equipo",
-  fr = "Équipe",
-  de = "Team",
-  it = "Squadra",
-  pt = "Time",
-  ja = "チーム",
-  zh_hans = "队伍",
-  zh_hant = "隊伍",
-}
+text = "VRFW.Common.Team"
 
 # the «Equipo» group tab: the team's name and its place among the teams
 [[VRFW.Command.embed.add]]
@@ -146,30 +132,18 @@ text = "{1}  ({2})"
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.NameGroups"
 text = {
-  en = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ",
+  all = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ",
   es = "ABCD,EFGH,IJKL,MNÑOP,QRST,UVWXYZ",
-  fr = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ",
-  de = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ",
-  it = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ",
-  pt = "ABCD,EFGH,IJKL,MNOP,QRST,UVWXYZ",
   ja = "あいうえおぁぃぅぇアイウエオァィゥェォヴぉ,かきくけこがぎぐげカキクケコガギグゲゴヵヶご,さしすせそざじずぜサシスセソザジズゼゾぞ,たちつてとだぢづでどタチツテトダヂヅデドッっ,なにぬねナニヌネノの,はひふへほばびぶべぼぱぴぷぺハヒフヘホバビブベボパピプペポぽ,まみむめマミムメモも,やゆよゃゅヤユヨャュョょ,らりるれろわをラリルレロワヲンん",
-  zh_hans = "",
-  zh_hant = "",
+  zh = "",
 }
 
 # the label of the names in no group
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.OtherGroup"
 text = {
-  en = "#",
-  es = "#",
-  fr = "#",
-  de = "#",
-  it = "#",
-  pt = "#",
-  ja = "#",
-  zh_hans = "全部",
-  zh_hant = "全部",
+  all = "#",
+  zh = "全部",
 }
 
 # «Equipo»: the page of a game's teams with few players (config.toml [album] team_page_min_players)
@@ -206,12 +180,10 @@ text = {
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.GuideType"
 text = {
+  all = "Tipo",
   en = "Type",
-  es = "Tipo",
   fr = "Type",
   de = "Art",
-  it = "Tipo",
-  pt = "Tipo",
   ja = "分類",
   zh_hans = "分类",
   zh_hant = "分類",
@@ -365,17 +337,7 @@ text = {
 # the name, team and team page title of a locked row
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.HiddenName"
-text = {
-  en = "???",
-  es = "???",
-  fr = "???",
-  de = "???",
-  it = "???",
-  pt = "???",
-  ja = "？？？",
-  zh_hans = "？？？",
-  zh_hant = "？？？",
-}
+text = "VRFW.Common.Hidden"
 
 # the button guide: the player plate's pages
 [[VRFW.Command.embed.add]]
@@ -674,31 +636,11 @@ text = {
 # the kinds of place a line of the window names
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.SourceChronicle"
-text = {
-  en = "Chronicle",
-  es = "Crónica",
-  fr = "Chronique",
-  de = "Chronik",
-  it = "Cronache",
-  pt = "Crônica",
-  ja = "クロニクル",
-  zh_hans = "编年史",
-  zh_hant = "編年史",
-}
+text = "VRFW.Common.ChronicleMode"
 
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.SourceChain"
-text = {
-  en = "Taisen Route",
-  es = "Cadena de partidos",
-  fr = "Chaîne de matchs",
-  de = "Spielkette",
-  it = "Catena di partite",
-  pt = "Cadeia de partidas",
-  ja = "対戦ルート",
-  zh_hans = "对战路线",
-  zh_hant = "對戰路線",
-}
+text = "VRFW.Common.TaisenRoute"
 
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.SourceStory"
@@ -717,30 +659,18 @@ text = {
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.SourceGacha"
 text = {
-  en = "Gacha",
-  es = "Gacha",
-  fr = "Gacha",
-  de = "Gacha",
-  it = "Gacha",
-  pt = "Gacha",
+  all = "Gacha",
   ja = "ガチャ",
-  zh_hans = "扭蛋",
-  zh_hant = "扭蛋",
+  zh = "扭蛋",
 }
 
 # a place in two parts: {1} = the series, {2} = the team
 [[VRFW.Command.embed.add]]
 id = "BasicQOL.Album.SourcePlace"
 text = {
-  en = "{1} · {2}",
-  es = "{1} · {2}",
-  fr = "{1} · {2}",
-  de = "{1} · {2}",
-  it = "{1} · {2}",
-  pt = "{1} · {2}",
+  all = "{1} · {2}",
   ja = "{1}・{2}",
-  zh_hans = "{1}·{2}",
-  zh_hant = "{1}·{2}",
+  zh = "{1}·{2}",
 }
 
 # the window's only line when no place is known

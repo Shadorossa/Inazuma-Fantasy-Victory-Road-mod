@@ -7,10 +7,7 @@ type = "VRFW.Image"
 atlas = "#/menu/00_soccer/basicqol_power_counter/basicqol_power_counter.g4tx"
 id = "basicqol_pc_total_df"
 size = [368, 192]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_gtxt_total_df01"
-png = "basicqol_gtxt_total_df01.png"
+sprites = [{ png = "basicqol_gtxt_total_df01.png" }]
 
 # «¡Crítico!»: the ic_critical sprite of the GO / Galaxy (3DS) battle screen, 3 x its size; languages without their own copy show the English one.
 [[VRFW.ImageTexture]]
@@ -18,31 +15,13 @@ atlas = "#/menu/00_soccer/basicqol_power_counter/<LG>/basicqol_power_counter_cri
 id = "basicqol_pc_critical"
 size = [180, 96]
 lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_gtxt_critical01"
-png = "en/basicqol_gtxt_critical01.png"
-lang = ["", "en", "pt", "zh_hans", "zh_hant"]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_gtxt_critical01"
-png = "es/basicqol_gtxt_critical01.png"
-lang = "es"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_gtxt_critical01"
-png = "fr/basicqol_gtxt_critical01.png"
-lang = "fr"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_gtxt_critical01"
-png = "de/basicqol_gtxt_critical01.png"
-lang = "de"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_gtxt_critical01"
-png = "it/basicqol_gtxt_critical01.png"
-lang = "it"
+sprites = [
+  { png = "en/basicqol_gtxt_critical01.png", lang = ["", "en", "pt", "zh_hans", "zh_hant"] },
+  { png = "es/basicqol_gtxt_critical01.png", lang = "es" },
+  { png = "fr/basicqol_gtxt_critical01.png", lang = "fr" },
+  { png = "de/basicqol_gtxt_critical01.png", lang = "de" },
+  { png = "it/basicqol_gtxt_critical01.png", lang = "it" },
+]
 
 # «¡Fallo!»: the ic_faild sprite of the same battle screen of GO: Chrono Stone, beside ic_critical; 3 x its size. The game's
 # cartridge has it in Spanish and English; the other languages show the English one.
@@ -51,13 +30,7 @@ atlas = "#/menu/00_soccer/basicqol_power_counter/<LG>/basicqol_power_counter_cri
 id = "basicqol_pc_fumble"
 size = [180, 96]
 lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_gtxt_fumble01"
-png = "en/basicqol_gtxt_fumble01.png"
-lang = ["", "en", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_gtxt_fumble01"
-png = "es/basicqol_gtxt_fumble01.png"
-lang = "es"
+sprites = [
+  { png = "en/basicqol_gtxt_fumble01.png", lang = ["", "en", "fr", "de", "it", "pt", "zh_hans", "zh_hant"] },
+  { png = "es/basicqol_gtxt_fumble01.png", lang = "es" },
+]

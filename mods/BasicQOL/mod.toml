@@ -2,8 +2,8 @@
 # The data of the mods it merges (listed in conflicts) moves here through Framework/Migrations.
 id = "BasicQOL"
 name = "BasicQOL"
-version = "0.5.0"
-vrfw = "0.4.6"
+version = "0.6.0"
+vrfw = "0.6.0"
 format = 1
 description = {
   en = "Everyday conveniences and a cleaner interface for any save: visual styles and outlines, a side match camera, a slower or faster match clock, and more as each part is ported. Rules, data and saves stay the game's own.",
@@ -40,9 +40,10 @@ optional = true
 # The functions BasicQOL's scripts call across script VMs (the team planner reads which template a dock holds);
 # ComboPartners: the [[VRFW.Share.MemberInfo]] provider of a team file member's combo partners
 # (Features/ComboPartners/combo_partners.toml), called by VRFW.share at each team export; TemplateCards: the [[VRFW.CardHolder]]
-# provider of the players the team templates hold (Features/TeamTemplates/card_holders.toml).
+# provider of the players the team templates hold (Features/TeamTemplates/card_holders.toml); TemplateTeamKey: the
+# [[VRFW.TeamKey]] source, which template a dock holds as its stable key (Features/TeamTemplates/team_keys.toml).
 [exports]
-functions = ["TemplateOfDock", "ComboPartners", "TemplateCards"]
+functions = ["TemplateOfDock", "ComboPartners", "TemplateCards", "TemplateTeamKey"]
 # The automatic Commander mode's gate answer (Features/CpuVsCpu/cpu_vs_cpu.toml), read by the match HUD's Commander guide
 # (graft basicqol_match_hud, hud_coach_guide.lua) through CMND_VRFW_NATIVE_TABLE_GET.
 tables = ["BasicQOL.AutoCommander"]

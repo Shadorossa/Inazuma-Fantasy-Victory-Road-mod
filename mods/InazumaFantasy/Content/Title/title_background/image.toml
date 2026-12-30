@@ -4,6 +4,11 @@ type = "VRFW.Image"
 # The key art covers the layout's background; the two characters, the green light and the sun flare are hidden.
 atlas = "#/menu/50_title/title00/title00_01_st/title00_01_st.g4tx"
 
+VRFW.ImageTexture = [
+  { id = "bg_cloud01_st", png = "pictures/star_ring.png" },
+  { id = "bg_cloud02_st", png = "pictures/star_frame.png" },
+]
+
 [[VRFW.TitleBackground]]
 Name = "key_art"
 Text = "title_background_key_art"
@@ -13,11 +18,3 @@ Picture = "pictures/key_art.png"
 Hide = ["bg_chr02_st", "bg_chr01_st", "bg_green_eff01_st", "bg_lens_flare01_st"]
 
 # ---- the two cloud textures of the layout: the star ring and the star frame ------------------------------------------
-
-[[VRFW.ImageTexture]]
-id = "bg_cloud01_st"
-png = "pictures/star_ring.png"
-
-[[VRFW.ImageTexture]]
-id = "bg_cloud02_st"
-png = "pictures/star_frame.png"

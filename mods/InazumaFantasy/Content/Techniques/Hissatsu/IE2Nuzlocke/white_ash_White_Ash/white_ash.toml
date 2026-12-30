@@ -1,0 +1,53 @@
+type = "VRFW.Hissatsu"
+# White Ash: Black Ash (whs01730) with white ash, smoke and light instead of black.
+# Design: the «White Ash & God Delete» recolour pack, for the Inazuma Eleven 2 Nuzlocke. Power, animation and sound are
+# the ones of Black Ash.
+
+[[add]]
+id = "White_Ash"
+series = "InazumaFantasy.Series.IE2Nuzlocke"
+base = "VR.Technique.Black_Ash"
+growth_type = "go"
+manual = true
+element = "forest"
+name = {
+  en = "White Ash",
+  es = "Ceniza blanca",
+  fr = "Cendre blanche",
+  de = "Weiße Asche",
+  it = "Cenere Bianca",
+  pt = "Cinzas Brancas",
+  ja = "ホワイトアッシュ",
+  zh_hans = "白色灰烬",
+  zh_hant = "白色灰燼",
+}
+description = {
+  en = "Gather glowing white ash round the ball\nand let it burst at the goal.",
+  es = "Reúne ceniza blanca y brillante en el balón\ny haz que estalle contra la portería.",
+  fr = "Rassemble une cendre blanche autour du ballon\net fais-la éclater vers le but.",
+  de = "Sammle weiß glühende Asche um den Ball\nund lass sie auf das Tor zurasen.",
+  it = "Raccogli cenere bianca intorno al pallone\ne falla esplodere verso la porta.",
+  pt = "Reúne cinzas brancas em volta da bola\ne fá-las explodir contra a baliza.",
+  ja = "白く輝く灰をボールに集め、\nゴールへ一気に解き放つ！",
+  zh_hans = "让闪耀的白色灰烬聚于球上，\n朝球门一举爆发。",
+  zh_hant = "讓閃耀的白色灰燼聚於球上，\n朝球門一舉爆發。",
+}
+
+# Its own effect, the other side of Black Ash, which is stronger while losing.
+[[add.rule]]
+id = "te_white_ash"
+if_option = "VictoryRoadDeluxe.technique_passives"
+technique = "InazumaFantasy.Technique.White_Ash"
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { score = "winning" } }
+
+[add.effect]
+telop = "white_ash"
+
+[add.effect.colors]
+# dark becomes light with a touch of ice, as in the pack: the darkest pieces are the whitest
+meshes = { gradient = [[0.0, 0.97, 0.98, 1.0], [0.35, 0.86, 0.9, 0.98], [0.8, 0.82, 0.84, 0.89], [1.0, 0.68, 0.71, 0.78]] }
+particles = { gradient = [[0.0, 0.93, 0.95, 1.0], [0.5, 0.88, 0.91, 0.97], [1.0, 1.0, 1.0, 1.0]] }
+materials = { gradient = [[0.0, 0.86, 0.89, 0.96], [0.5, 0.92, 0.94, 0.98], [1.0, 1.0, 1.0, 1.0]] }
+whs0031_ef_20 = { gradient = [[0.0, 0.52, 0.57, 0.68], [0.5, 0.8, 0.83, 0.9], [1.0, 1.0, 1.0, 1.0]] }  # the grains of ash
+whs0031_ef_35 = { gradient = [[0.0, 0.8, 0.84, 0.92], [1.0, 1.0, 1.0, 1.0]] }
+painted = { turn = 0.0, pieces = ["whs0031_ef_22", "whs0031_ef_27", "whs0031_ef_33", "whs0031_ef_39", "whs0031_ef_40", "whs0031_ef_41", "whs0031_ef_42", "whs0031_ef_43", "whs0031_ef_90_parColor", "whs0031_ef_91_parColor", "whs0031_ef_92_parColor", "whs0031_ef_93_parColor"] }  # the pictures of Effects/textures are in their colours

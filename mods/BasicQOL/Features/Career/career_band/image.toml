@@ -2,72 +2,23 @@ type = "VRFW.Image"
 # Sprites of the plate's career page (graft basicqol_career_page) in the mod's own atlas basicqol_career_page.
 atlas = "#/menu/102_team/basicqol_career_page/basicqol_career_page.g4tx"
 
+VRFW.ImageRecipe = [
+  { id = "career_icon_signed", game = "#/menu/200_icon/15_icon_common/icon_common.g4tx", sprite = "icon_body_type06" },
+  { id = "career_icon_goal", game = "#/menu/200_icon/15_icon_common/icon_common.g4tx", sprite = "icon_btl02_parameter02" },
+  { id = "career_icon_mvp", game = "#/menu/200_icon/15_icon_common/icon_common.g4tx", sprite = "icon_abilear_title02" },
+]
+
 [[VRFW.ImageTexture]]
 id = "basicqol_career_page"
 size = [1680, 388]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_cs_band"
-y = 104
-png = "02_btl/btl06/btl06_13/basicqol_cs_band.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_cs_row_head"
-png = "02_btl/btl06/btl06_13/basicqol_cs_row_head.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_cs_row_total"
-y = 48
-png = "02_btl/btl06/btl06_13/basicqol_cs_row_total.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_cs_line"
-y = 252
-png = "02_btl/btl06/btl06_13/basicqol_cs_line.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_cs_chip"
-y = 264
-png = "02_btl/btl06/btl06_13/basicqol_cs_chip.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_cs_dot"
-x = 228
-y = 264
-png = "02_btl/btl06/btl06_13/basicqol_cs_dot.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_cs_icon_signed"
-x = 260
-y = 264
-recipe = "career_icon_signed"
-size = [84, 84]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_cs_icon_goal"
-x = 348
-y = 264
-recipe = "career_icon_goal"
-size = [88, 88]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_cs_icon_mvp"
-x = 440
-y = 264
-recipe = "career_icon_mvp"
-size = [72, 72]
-
-[[VRFW.ImageRecipe]]
-id = "career_icon_signed"
-game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
-sprite = "icon_body_type06"
-
-[[VRFW.ImageRecipe]]
-id = "career_icon_goal"
-game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
-sprite = "icon_btl02_parameter02"
-
-[[VRFW.ImageRecipe]]
-id = "career_icon_mvp"
-game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
-sprite = "icon_abilear_title02"
+sprites = [
+  { y = 104, png = "02_btl/btl06/btl06_13/basicqol_cs_band.png" },
+  { png = "02_btl/btl06/btl06_13/basicqol_cs_row_head.png" },
+  { y = 48, png = "02_btl/btl06/btl06_13/basicqol_cs_row_total.png" },
+  { y = 252, png = "02_btl/btl06/btl06_13/basicqol_cs_line.png" },
+  { y = 264, png = "02_btl/btl06/btl06_13/basicqol_cs_chip.png" },
+  { x = 228, y = 264, png = "02_btl/btl06/btl06_13/basicqol_cs_dot.png" },
+  { id = "basicqol_cs_icon_signed", x = 260, y = 264, recipe = "career_icon_signed", size = [84, 84] },
+  { id = "basicqol_cs_icon_goal", x = 348, y = 264, recipe = "career_icon_goal", size = [88, 88] },
+  { id = "basicqol_cs_icon_mvp", x = 440, y = 264, recipe = "career_icon_mvp", size = [72, 72] },
+]

@@ -51,21 +51,11 @@ set = [
 # synergy row.
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/soccer11_02/soccer11_02_bui_fc.g4pkm"
-joint = "_atc_vrfw_icon01"
-parent = "_atc_synergy02"
-translate = [-271.8, -292.6]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/soccer11_02/soccer11_02_bui_fc.g4pkm"
-joint = "_atc_vrfw_icon02"
-parent = "_atc_synergy02"
-translate = [-139.0, -292.6]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/soccer11_02/soccer11_02_bui_fc.g4pkm"
-joint = "_atc_vrfw_icon03"
-parent = "_atc_synergy02"
-translate = [-6.2, -292.6]
+joints = [
+  { joint = "_atc_vrfw_icon01", parent = "_atc_synergy02", translate = [-271.8, -292.6] },
+  { joint = "_atc_vrfw_icon02", parent = "_atc_synergy02", translate = [-139.0, -292.6] },
+  { joint = "_atc_vrfw_icon03", parent = "_atc_synergy02", translate = [-6.2, -292.6] },
+]
 
 [[VRFW.MenuObjectSet]]
 object = "soccer11_02_formation_frame_bui_fc"

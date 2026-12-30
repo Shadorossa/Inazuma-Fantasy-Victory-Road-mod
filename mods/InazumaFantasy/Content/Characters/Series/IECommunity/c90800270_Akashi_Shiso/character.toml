@@ -1,31 +1,16 @@
 type = "VRFW.Character"
 
-# Akashi Shiso: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; Black Field left out (no such move in the
-# game; owner 2026-12-04); the supporter gave no description: a short one from her passive.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800270_Akashi_Shiso/Model, Models/h90800270N, Content/Characters/Series/IECommunity/c90800270_Akashi_Shiso/c90800270_Akashi_Shiso.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 52)
+# Akashi Shiso: forward (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked;
+# Black Field left out (no such move in the game; owner 2026-12-04); the supporter gave no description: a short one
+# from her passive.
+# voice: row 52 of the editor's voices
 [[add]]
 id = "Akashi_Shiso"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Akashi Shiso",
-  es = "Akashi Shiso",
-  fr = "Akashi Shiso",
-  de = "Akashi Shiso",
-  it = "Akashi Shiso",
-  pt = "Akashi Shiso",
-  ja = "Akashi Shiso",
-  zh_hans = "Akashi Shiso",
-  zh_hant = "Akashi Shiso",
+  all = "Akashi Shiso",
 }
 upper = "AKASHI SHISO"
 description = {
@@ -71,7 +56,6 @@ head_texture_path = "_face/20_EDIT/c90800270/c90800270.g4tx"
 skin = "#FBFBFB"
 exmesh_1 = "h908002701"
 exmesh_2 = "h908002702"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -103,5 +87,4 @@ name = {
   zh_hant = "龍之女帝的覺醒",
 }
 effects = { move_speed = "+10%", if = { half = 2 }, to = "team" }
-icon = ""
 caps = ["VictoryRoadDeluxe.own_total"]

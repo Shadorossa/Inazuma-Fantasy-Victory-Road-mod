@@ -1,28 +1,17 @@
 type = "VRFW.Character"
 
-# Dranty: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Moves as the supporter
-# asked; stats picked at random by the owner's choice, in the range of the other community forwards.
+# Dranty: forward. Moves as the supporter asked; stats picked at random by the owner's choice, in the range of the
+# other community forwards.
 # His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
 # code, a head model with the face texture baked from the code and the hair and the accessory as extra meshes
 # (Content/Characters/Series/IECommunity/c90800080_Dranty/Model, Content/Characters/Series/IECommunity/c90800080_Dranty/Models/h908000801, Content/Characters/Series/IECommunity/c90800080_Dranty/Models/h908000802, Content/Characters/Series/IECommunity/c90800080_Dranty/Models/h908000803, Content/Characters/Series/IECommunity/c90800080_Dranty/c90800080_Dranty.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
 [[add]]
 id = "Dranty"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Dranty",
-  es = "Dranty",
-  fr = "Dranty",
-  de = "Dranty",
-  it = "Dranty",
-  pt = "Dranty",
-  ja = "Dranty",
-  zh_hans = "Dranty",
-  zh_hant = "Dranty",
+  all = "Dranty",
 }
 upper = "DRANTY"
 description = {
@@ -95,4 +84,3 @@ name = {
   zh_hant = "龍之怒",
 }
 effects = { technique_power = "+20%", if = { technique = ["VR.Technique.Bahamut_Crash", "VR.Technique.Dragon_Slayer"] } }
-icon = ""

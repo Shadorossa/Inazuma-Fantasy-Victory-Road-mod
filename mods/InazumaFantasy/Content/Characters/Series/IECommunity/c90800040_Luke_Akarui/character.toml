@@ -1,39 +1,15 @@
 type = "VRFW.Character"
 
-# Luke Akarui: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
-# supporter asked.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800040_Luke_Akarui/Model, Models/h90800040N, Content/Characters/Series/IECommunity/c90800040_Luke_Akarui/c90800040_Luke_Akarui.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
 [[add]]
 id = "Luke_Akarui"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Luke Akarui",
-  es = "Luke Akarui",
-  fr = "Luke Akarui",
-  de = "Luke Akarui",
-  it = "Luke Akarui",
-  pt = "Luke Akarui",
-  ja = "Luke Akarui",
-  zh_hans = "Luke Akarui",
-  zh_hant = "Luke Akarui",
+  all = "Luke Akarui",
 }
 short = {
-  en = "Luke",
-  es = "Luke",
-  fr = "Luke",
-  de = "Luke",
-  it = "Luke",
-  pt = "Luke",
-  ja = "Luke",
-  zh_hans = "Luke",
-  zh_hant = "Luke",
+  all = "Luke",
 }
 upper = "LUKE AKARUI"
 description = {
@@ -77,7 +53,6 @@ head_texture_path = "_face/20_EDIT/c90800040/c90800040.g4tx"
 skin = "#FBDED3"
 exmesh_1 = "h908000401"
 exmesh_2 = "h908000402"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -107,4 +82,3 @@ name = {
   zh_hant = "二次呼吸",
 }
 effects = { shot_power = "+10%", if = { half = 2 } }
-icon = ""

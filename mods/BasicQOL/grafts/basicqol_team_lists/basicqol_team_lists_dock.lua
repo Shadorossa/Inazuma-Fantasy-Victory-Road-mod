@@ -40,6 +40,26 @@ do
   -- Retail starts WaitExecPerfromanceChangeMenu (sic) through the global as a coroutine: the host hook wraps that global.
   VRFW.host.on(Lists.DOCK_STEM, "WaitExecPerfromanceChangeMenu", {id = "BasicQOL.team_lists_mode", phase = "before", fn = hand_over})
 
+  -- TEMP (2026-12-24, install 221): the game greyed «Goal Celebration Settings» on a full team, while its two conditions
+  -- hold by the save and the tables. Each time the team commands window opens, the answers it reads are logged: the
+  -- celebrations whose condition holds, the members of the team, the ones the row counts (staff badges left out), and
+  -- that count with either staff badge let in. Remove with the fix.
+  local USABLE_CELEBRATIONS = 589837020
+  local function trace_celebration_row()
+    local set = BasicQOL.team_level ~= nil and BasicQOL.team_level.set or nil
+    if type(set) ~= "number" then return end
+    local function members(...)
+      local ok, count = VRFW.host.command(VRFW.commands.GET_TEAM_SET_INFO, set, 0, 0, ...)
+      return tostring(ok) .. "/" .. tostring(count)
+    end
+    dock.log = dock.log or VRFW.logger.new("BasicQOL celebration row")
+    dock.log("set", set, "celebrations", tostring((VRFW.host.command(USABLE_CELEBRATIONS, 1))), "members", members(),
+      "counted", members(false, false, false, true), "with coaches", members(false, true, false, true),
+      "with managers", members(false, false, true, true))
+  end
+  VRFW.host.on(Lists.DOCK_STEM, "OpenSelectTeamMemberControlSubWindowCore",
+    {id = "BasicQOL.team_lists_celebration_trace", phase = "before", fn = trace_celebration_row})
+
   Rows.hide(Rows.PLAYER_COMMANDS, {id = "BasicQOL.player_shirt_number", row = Rows.PLAYER_COMMAND.SHIRT_NUMBER})
   Rows.add(Rows.TEAM_COMMANDS, {id = "BasicQOL.shirt_numbers", row = SHIRT_NUMBERS_ROW,
     text = @crc:basicqol_shirt_numbers_row@, run = open_as(Lists.SHIRT_NUMBERS)})

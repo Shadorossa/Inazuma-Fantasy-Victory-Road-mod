@@ -64,14 +64,19 @@ local function Log(...)
   logger(...)
 end
 
+-- The width plate `i`'s total takes, in layout px: the number fit draws a longer one in the width of its rule's digits.
+local function TotalWidth(i)
+  return VRFW.number_fit.shown_digits(VRFW.ids.crc32(PRIM_TOTAL), counters[i].value) * layout.digit_width
+end
+
 -- The layout x where plate `i`'s total ends on the right: its first digit starts `digits_gap` px after the label.
 local function DigitsEnd(i)
-  return layout[PLATES[i].label_end_key] + layout.digits_gap + #tostring(counters[i].value) * layout.digit_width
+  return layout[PLATES[i].label_end_key] + layout.digits_gap + TotalWidth(i)
 end
 
 -- The node x, in the plate's own units, that centres the total's digits between their start and DigitsEnd.
 local function NumberNodeX(i)
-  local centre = DigitsEnd(i) - #tostring(counters[i].value) * layout.digit_width / 2
+  local centre = DigitsEnd(i) - TotalWidth(i) / 2
   return (centre - layout[PLATES[i].edge_key]) / layout.plate_scale
 end
 

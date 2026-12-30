@@ -1,7 +1,6 @@
 type = "VRFW.Animation"
-# Switched off (owner 2026-12-05): read only while the hidden row supertactics_3ds (options.toml) is on, default 0.
-# The embedded declarations below (effects, effect files, opening sound, event_start table edit) take this gate too.
-if_option = "supertactics_3ds"
+# The 3DS openings of 17 special tactics. The five Victory Road has no scene for always play theirs; the twelve it has one
+# for play the 3DS one while the row supertactics_3ds (options.toml) is on.
 owner = "match"
 
 # every built 3DS supertactic's event (the clips in tactics_3ds/ are frozen built data,
@@ -13,8 +12,10 @@ id = "tactic_wht30020"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80020"
 telop = "wht30020"
+blank = true
 seats = 5
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80020_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30020_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
@@ -25,9 +26,11 @@ id = "tactic_wht30030"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80030"
 telop = "wht30030"
+blank = true
 seats = 4
 opponents = 1
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80030_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30030_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
@@ -38,8 +41,10 @@ id = "tactic_wht30130"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80130"
 telop = "wht30130"
+blank = true
 opponents = 5
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80130_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30130_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02", s07 = "s02", s08 = "s02" } },
 ]
@@ -50,13 +55,15 @@ id = "tactic_wht30140"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80140"
 telop = "wht30140"
+blank = true
 seats = 5
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80140_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30140_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30140_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30140_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "ega0001"], copies = { s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30140_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["s00", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30140_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30140_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["s00", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
 
 # wht30150: galaxy wht0002 (ev65_80150)
@@ -65,9 +72,11 @@ id = "tactic_wht30150"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80150"
 telop = "wht30150"
+blank = true
 seats = 5
 opponents = 3
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80150_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30150_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02", s07 = "s02", s08 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
@@ -78,8 +87,10 @@ id = "tactic_wht30160"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80160"
 telop = "wht30160"
+blank = true
 seats = 6
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80160_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30160_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30160_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
@@ -91,8 +102,10 @@ id = "tactic_wht30170"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80170"
 telop = "wht30170"
+blank = true
 seats = 4
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80170_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30170_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
@@ -103,8 +116,10 @@ id = "tactic_wht30180"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80180"
 telop = "wht30180"
+blank = true
 seats = 6
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80180_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30180_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" } },
 ]
@@ -115,8 +130,10 @@ id = "tactic_wht30190"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80190"
 telop = "wht30190"
+blank = true
 seats = 6
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80190_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30190_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30190_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
@@ -128,13 +145,15 @@ id = "tactic_wht30200"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80200"
 telop = "wht30200"
+blank = true
 seats = 5
 opponents = 2
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80200_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30200_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30200_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s06 = "s02", s07 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30200_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30200_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s01", "ega0001"], copies = { s04 = "s02", s06 = "s02", s07 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30200_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
 
 # wht30210: galaxy wht0017 (ev65_80210)
@@ -143,16 +162,18 @@ id = "tactic_wht30210"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80210"
 telop = "wht30210"
+blank = true
 seats = 6
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80210_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30210_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30210_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30210_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30210_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30210_c0050.glb", action = "c0050", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30210_c0060.glb", action = "c0060", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30210_c0070.glb", action = "c0070", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["s00", "s01", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0050.glb", action = "c0050", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0060.glb", action = "c0060", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s05 = "s02", s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30210_c0070.glb", action = "c0070", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
 
 # wht30220: galaxy wht0018 (ev65_80220)
@@ -161,8 +182,10 @@ id = "tactic_wht30220"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80220"
 telop = "wht30220"
+blank = true
 seats = 5
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80220_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30220_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30220_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
@@ -176,12 +199,14 @@ id = "tactic_wht30230"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80230"
 telop = "wht30230"
+blank = true
 seats = 10
 opponents = 1
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80230_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
-    { glb = "tactics_3ds/wht30230_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s06 = "s02", s07 = "s02", s08 = "s02", s09 = "s02", s10 = "s02", s11 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30230_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30230_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s00", "ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02", s07 = "s02", s08 = "s02", s09 = "s02", s10 = "s02", s11 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30230_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
 
 # wht30240: galaxy wht0022 (ev65_80240)
@@ -190,18 +215,20 @@ id = "tactic_wht30240"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80240"
 telop = "wht30240"
+blank = true
 seats = 4
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80240_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
-    { glb = "tactics_3ds/wht30240_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30240_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30240_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30240_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30240_c0050.glb", action = "c0050", slot = "c0010", effects = false, hide = ["s00", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0050.glb", action = "c0050", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30240_c0060.glb", action = "c0060", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30240_c0070.glb", action = "c0070", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0070.glb", action = "c0070", slot = "c0010", effects = false, hide = ["s00", "s01", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30240_c0080.glb", action = "c0080", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
-    { glb = "tactics_3ds/wht30240_c0090.glb", action = "c0090", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+    { glb = "tactics_3ds/wht30240_c0090.glb", action = "c0090", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
 
 # wht30250: galaxy wht0023 (ev65_80250)
@@ -210,9 +237,11 @@ id = "tactic_wht30250"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80250"
 telop = "wht30250"
+blank = true
 seats = 4
 opponents = 1
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80250_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30250_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
 ]
@@ -223,9 +252,11 @@ id = "tactic_wht30260"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80260"
 telop = "wht30260"
+blank = true
 seats = 5
 opponents = 3
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80260_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30260_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
     { glb = "tactics_3ds/wht30260_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s06 = "s02", s07 = "s02", s08 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
@@ -237,9 +268,11 @@ id = "tactic_wht30270"
 base = "BasicQOL.tactic_charge"
 game_id = "ev65_80270"
 telop = "wht30270"
+blank = true
 seats = 6
 opponents = 4
-sound_cue = "BasicQOL_tactic_opening_me"
+sound_cue = "ev65_80270_me"
+voices = [{ cue = "1_03_TACTICS" }]
 cuts = [
     { glb = "tactics_3ds/wht30270_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" } },
     { glb = "tactics_3ds/wht30270_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s07 = "s02", s08 = "s02", s09 = "s02", s10 = "s02" } },
@@ -250,7 +283,9 @@ event = "tactic_wht30030"
 cut = "c0010"
 actor = "s05"
 contacts = [
-    { bone = "l_foot_1_0", pin = "ball", frames = [70, 78], offset = [-0.0895, 0.1106, -0.1524], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [14, 22], offset = [-0.0729, 0.0854, 0.1718], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [56, 68], offset = [-0.0654, 0.0798, 0.2212], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [96, 132], offset = [-0.0385, 0.022, 0.1003], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
@@ -258,9 +293,8 @@ event = "tactic_wht30140"
 cut = "c0010"
 actor = "s00"
 contacts = [
-    { bone = "l_foot_1_0", pin = "ball", frames = [43, 51], offset = [0.0695, 0.2361, 0.0868], blend = 4 },
-    { bone = "l_foot_1_0", pin = "ball", frames = [66, 74], offset = [0.0907, -0.0988, 0.0086], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [35, 44], offset = [-0.0603, -0.0365, 0.032], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [52, 63], offset = [0.0459, -0.0448, -0.1191], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [0, 4], offset = [-0.1023, 0.124, -0.2165], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
@@ -268,16 +302,8 @@ event = "tactic_wht30160"
 cut = "c0010"
 actor = "s00"
 contacts = [
-    { bone = "r_foot_1_0", pin = "ball", frames = [124, 132], offset = [-0.0515, -0.0233, -0.2917], blend = 4 },
-]
-
-[[VRFW.AnimationPose]]
-event = "tactic_wht30160"
-cut = "c0010"
-actor = "s01"
-contacts = [
-    { bone = "l_foot_1_0", pin = "ball", frames = [129, 137], offset = [-0.2353, -0.0772, 0.2145], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [88, 96], offset = [0.1628, -0.2611, -0.1084], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [209, 217], offset = [-0.0288, -0.0071, -0.2621], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [90, 98], offset = [-0.1389, 0.1109, 0.0721], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
@@ -285,7 +311,13 @@ event = "tactic_wht30160"
 cut = "c0010"
 actor = "s04"
 contacts = [
-    { bone = "r_foot_1_0", pin = "ball", frames = [97, 106], offset = [-0.0991, -0.1095, 0.058], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [0, 6], offset = [-0.1122, 0.1005, -0.1352], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [35, 45], offset = [-0.1033, 0.1005, -0.0506], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [76, 85], offset = [-0.0975, 0.1005, -0.0132], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [116, 125], offset = [-0.0975, 0.1005, 0.023], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [156, 165], offset = [-0.0975, 0.1005, 0.0687], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [196, 206], offset = [-0.0975, 0.1005, 0.1514], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [235, 240], offset = [-0.1361, 0.0984, -0.0392], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
@@ -293,11 +325,10 @@ event = "tactic_wht30170"
 cut = "c0010"
 actor = "s00"
 contacts = [
-    { bone = "l_foot_1_0", pin = "ball", frames = [0, 5], offset = [0.0518, 0.2525, -0.1445], blend = 4 },
-    { bone = "l_foot_1_0", pin = "ball", frames = [8, 16], offset = [-0.0084, 0.0442, 0.0172], blend = 4 },
-    { bone = "l_foot_1_0", pin = "ball", frames = [85, 93], offset = [0.0167, -0.0252, -0.0136], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [8, 16], offset = [0.1164, -0.1502, -0.0408], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [341, 350], offset = [0.1312, -0.1814, 0.0776], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [56, 64], offset = [-0.0148, 0.1192, 0.175], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [138, 147], offset = [-0.0103, 0.1763, -0.05], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [116, 125], offset = [0.1071, 0.1192, 0.2315], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [147, 155], offset = [0.1036, 0.1897, -0.0634], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
@@ -305,9 +336,8 @@ event = "tactic_wht30170"
 cut = "c0010"
 actor = "s02"
 contacts = [
-    { bone = "l_foot_1_0", pin = "ball", frames = [275, 284], offset = [0.0481, -0.1224, -0.0862], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [270, 278], offset = [0.2473, -0.093, 0.0877], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [296, 304], offset = [0.1166, -0.0012, 0.1301], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [283, 292], offset = [0.0166, -0.1187, -0.3671], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [322, 331], offset = [0.016, -0.2132, -0.2051], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
@@ -315,7 +345,7 @@ event = "tactic_wht30170"
 cut = "c0010"
 actor = "s04"
 contacts = [
-    { bone = "r_foot_1_0", pin = "ball", frames = [175, 203], offset = [0.0998, 0.0851, -0.0326], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [180, 188], offset = [-0.0018, -0.0156, 0.3198], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
@@ -323,10 +353,8 @@ event = "tactic_wht30190"
 cut = "c0010"
 actor = "s02"
 contacts = [
-    { bone = "l_foot_1_0", pin = "ball", frames = [3, 41], offset = [0.1131, 0.0219, 0.006], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [26, 35], offset = [-0.1094, -0.0224, 0.0168], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [40, 48], offset = [-0.1075, -0.2617, 0.0056], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [76, 84], offset = [-0.1103, -0.1228, -0.1713], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [0, 4], offset = [-0.1177, -0.0275, -0.2501], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [36, 44], offset = [-0.1234, -0.0276, -0.3082], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
@@ -334,8 +362,10 @@ event = "tactic_wht30200"
 cut = "c0010"
 actor = "s05"
 contacts = [
-    { bone = "r_foot_1_0", pin = "ball", frames = [33, 41], offset = [-0.0456, 0.015, 0.0083], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [53, 61], offset = [-0.1532, -0.0798, 0.0803], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [50, 58], offset = [0.0487, 0.083, 0.0174], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [0, 4], offset = [-0.1239, 0.1232, -0.2035], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [49, 58], offset = [-0.1502, 0.0102, -0.1893], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [115, 125], offset = [0.0152, 0.0376, -0.1247], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
@@ -343,32 +373,290 @@ event = "tactic_wht30230"
 cut = "c0010"
 actor = "s11"
 contacts = [
-    { bone = "r_foot_1_0", pin = "ball", frames = [3, 57], offset = [0.0301, 0.1656, -0.0872], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [176, 192], offset = [0.1288, 0.2236, -0.1381], blend = 4 },
-    { bone = "r_foot_1_0", pin = "ball", frames = [238, 247], offset = [0.134, 0.067, -0.1997], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [0, 21], offset = [0.0245, 0.1144, -0.0332], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [241, 250], offset = [0.0513, 0.1255, -0.1342], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30160"
+cut = "c0010"
+actor = "s02"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [16, 24], offset = [0.1115, -0.0237, -0.094], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [56, 64], offset = [0.1179, -0.0237, -0.0325], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [95, 104], offset = [0.1207, -0.0237, 0.03], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [135, 144], offset = [0.1207, -0.0237, 0.0793], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [175, 184], offset = [0.1475, -0.0025, 0.0779], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [215, 224], offset = [0.1475, -0.0025, 0.0433], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30140"
+cut = "c0030"
+actor = "s04"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [37, 46], offset = [0.0039, -0.0135, -0.0156], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30140"
+cut = "c0030"
+actor = "s05"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [72, 80], offset = [0.0041, -0.019, -0.1717], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30140"
+cut = "c0040"
+actor = "s01"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [31, 40], offset = [-0.0028, -0.0137, -0.0069], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30140"
+cut = "c0040"
+actor = "s02"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [66, 74], offset = [-0.1733, -0.0787, -0.2399], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30150"
+cut = "c0010"
+actor = "s00"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [151, 160], offset = [-0.0689, 0.0093, 0.1306], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30150"
+cut = "c0010"
+actor = "s02"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [76, 85], offset = [-0.2745, -0.0128, -0.0867], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30150"
+cut = "c0010"
+actor = "s04"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [24, 32], offset = [-0.1769, 0.1229, -0.0867], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30150"
+cut = "c0010"
+actor = "s05"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [112, 122], offset = [0.2063, -0.0534, -0.1076], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30200"
+cut = "c0020"
+actor = "s00"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [94, 104], offset = [0.0477, 0.1252, -0.185], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30200"
+cut = "c0020"
+actor = "s02"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [37, 45], offset = [0.0518, -0.1439, 0.0152], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30200"
+cut = "c0020"
+actor = "s04"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [72, 82], offset = [-0.0473, -0.087, 0.0372], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30190"
+cut = "c0020"
+actor = "s00"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [76, 85], offset = [-0.1308, -0.0276, -0.3027], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [116, 124], offset = [-0.1312, -0.0276, -0.2779], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30190"
+cut = "c0020"
+actor = "s01"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [156, 164], offset = [-0.0661, -0.0276, -0.2747], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [196, 204], offset = [-0.0661, -0.0276, -0.2747], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30020"
+cut = "c0010"
+actor = "s00"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [276, 285], offset = [0.0482, -0.0353, 0.1262], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30020"
+cut = "c0010"
+actor = "s01"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [156, 164], offset = [0.0777, 0.0146, 0.0627], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30020"
+cut = "c0010"
+actor = "s02"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [17, 26], offset = [-0.1273, -0.2127, -0.0871], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [30, 40], offset = [-0.2556, -0.2045, 0.117], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [0, 4], offset = [-0.0785, -0.0853, 0.0769], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [30, 41], offset = [0.0078, 0.0311, -0.0429], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30020"
+cut = "c0010"
+actor = "s04"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [96, 104], offset = [-0.0667, -0.0143, -0.0326], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30210"
+cut = "c0020"
+actor = "s01"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [48, 56], offset = [0.0401, 0.0663, 0.0762], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30210"
+cut = "c0040"
+actor = "s02"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [8, 16], offset = [-0.0157, 0.0016, 0.2896], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30210"
+cut = "c0070"
+actor = "s04"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [3, 11], offset = [-0.1147, -0.0229, 0.0138], blend = 4 },
+    { bone = "r_foot_1_0", pin = "ball", frames = [46, 59], offset = [-0.0626, 0.1933, -0.2068], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30220"
+cut = "c0030"
+actor = "s04"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [37, 46], offset = [0.0039, -0.0135, -0.0156], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30220"
+cut = "c0030"
+actor = "s05"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [72, 80], offset = [0.0041, -0.019, -0.1717], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30220"
+cut = "c0040"
+actor = "s01"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [31, 40], offset = [-0.0028, -0.0137, -0.0069], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30220"
+cut = "c0040"
+actor = "s02"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [66, 74], offset = [-0.1733, -0.0787, -0.2399], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30230"
+cut = "c0020"
+actor = "s00"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [38, 47], offset = [0.0379, 0.0298, -0.2381], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30240"
+cut = "c0010"
+actor = "s00"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [106, 115], offset = [-0.1908, -0.0532, -0.1276], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30240"
+cut = "c0030"
+actor = "s01"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [8, 16], offset = [-0.0059, 0.1798, 0.1875], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30240"
+cut = "c0050"
+actor = "s04"
+contacts = [
+    { bone = "l_foot_1_0", pin = "ball", frames = [8, 16], offset = [-0.0287, -0.018, 0.0746], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30240"
+cut = "c0070"
+actor = "s02"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [12, 20], offset = [0.0186, -0.0458, -0.1128], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
 event = "tactic_wht30250"
 cut = "c0010"
-actor = "s02"
+actor = "s05"
 contacts = [
-    { bone = "r_foot_1_0", pin = "ball", frames = [38, 46], offset = [0.0795, 0.1057, 0.0243], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [0, 15], offset = [0.2516, -0.0409, -0.168], blend = 4 },
 ]
 
 [[VRFW.AnimationPose]]
 event = "tactic_wht30260"
 cut = "c0010"
-actor = "s02"
+actor = "s00"
 contacts = [
-    { bone = "l_foot_1_0", pin = "ball", frames = [93, 104], offset = [-0.1536, -0.0082, -0.0317], blend = 4 },
+    { bone = "l_foot_1_0", pin = "ball", frames = [0, 37], offset = [-0.0746, 0.0486, -0.0159], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tactic_wht30030"
+cut = "c0010"
+actor = "s00"
+contacts = [
+    { bone = "r_foot_1_0", pin = "ball", frames = [166, 177], offset = [-0.1574, 0.0339, -0.2009], blend = 4 },
 ]
 
 [[VRFW.AnimationPose.embed]]
 type = "VRFW.Effect"
 
 # every built 3DS supertactic's effect meshes as a G4 object: the objects in ev65/ are frozen built data
-# (`_frozen_assets.tsv` beside the files (family `supertactics_3ds`)), served to the game's effect/event/ev65 folder below
+# (`_frozen_assets.tsv` beside the files (family `supertactics_3ds`)), served to the game's effect/event/ev65 folder by their folders' names
 
 # wht30020: galaxy wht0013 (ev65_80020)
 
@@ -696,28 +984,38 @@ cut = "c0020"
 clips = { c0020 = "c0020" }
 attach = { point = "point_eff", locator = "evp_eff01" }
 
-# The 17 effect objects above, one folder each, in the game's event effect folder.
-[[VRFW.AnimationPose.embed.VRFW.Game.File]]
-folder = "ev65"
-game_path = "effect/event/ev65"
-
-[[VRFW.AnimationPose.embed]]
-type = "VRFW.Sound"
-# The 3DS tactics replace the first shot of ev65_20060: its sounds up to frame 66; the sound starting at frame 67 opens the next shot.
-
-[[VRFW.AnimationPose.embed.add]]
-kind = "sfx"
-id = "BasicQOL_tactic_opening_me"
-from = "ev65_20060_me"
-bank = "waza_stream"
-segments = [[0, 66]]
-
 [[VRFW.AnimationPose.embed]]
 type = "VRFW.Game.TableEdit"
+# the tactics the game has no scene for
 game_path = "common/gamedata/skill/special_tactics_config"
 list = "SPECIAL_TACTICS_INFO"
 
-# each 3DS supertactic starts with its own event (Animations/tactics_3ds.toml of this part)
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30160"
+cells = { event_start = "ev65_80160" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30170"
+cells = { event_start = "ev65_80170" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30190"
+cells = { event_start = "ev65_80190" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30240"
+cells = { event_start = "ev65_80240" }
+
+[[VRFW.AnimationPose.embed.edit]]
+id = "wht30260"
+cells = { event_start = "ev65_80260" }
+
+[[VRFW.AnimationPose.embed]]
+type = "VRFW.Game.TableEdit"
+# the tactics with a scene of the game: the player chooses
+if_option = "supertactics_3ds"
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
 
 [[VRFW.AnimationPose.embed.edit]]
 id = "wht30020"
@@ -740,20 +1038,8 @@ id = "wht30150"
 cells = { event_start = "ev65_80150" }
 
 [[VRFW.AnimationPose.embed.edit]]
-id = "wht30160"
-cells = { event_start = "ev65_80160" }
-
-[[VRFW.AnimationPose.embed.edit]]
-id = "wht30170"
-cells = { event_start = "ev65_80170" }
-
-[[VRFW.AnimationPose.embed.edit]]
 id = "wht30180"
 cells = { event_start = "ev65_80180" }
-
-[[VRFW.AnimationPose.embed.edit]]
-id = "wht30190"
-cells = { event_start = "ev65_80190" }
 
 [[VRFW.AnimationPose.embed.edit]]
 id = "wht30200"
@@ -772,16 +1058,8 @@ id = "wht30230"
 cells = { event_start = "ev65_80230" }
 
 [[VRFW.AnimationPose.embed.edit]]
-id = "wht30240"
-cells = { event_start = "ev65_80240" }
-
-[[VRFW.AnimationPose.embed.edit]]
 id = "wht30250"
 cells = { event_start = "ev65_80250" }
-
-[[VRFW.AnimationPose.embed.edit]]
-id = "wht30260"
-cells = { event_start = "ev65_80260" }
 
 [[VRFW.AnimationPose.embed.edit]]
 id = "wht30270"

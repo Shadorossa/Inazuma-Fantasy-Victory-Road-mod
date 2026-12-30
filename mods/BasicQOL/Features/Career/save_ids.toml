@@ -1,0 +1,15 @@
+type = "VRFW.Game.Code"
+
+[[VRFW.SaveIds]]
+name = "BasicQOL.CareerIds"
+file = "career.json"
+ids = [
+  { at = "players.<key>", space = "chara", form = "card_id" },
+  { at = "players.*.param", space = "chara", form = "number" },
+  { at = "orphans.*.param", space = "chara", form = "number" },
+  { at = "history.*.rival", space = "team", form = "number" },
+  { at = "history.*.mvp", space = "chara", form = "number" },
+  { at = "history.*.scorers.*.0", space = "chara", form = "number" },
+  { at = "history.*.goals.*.scorer", space = "chara", form = "number" },
+  { at = "history.*.goals.*.assist", space = "chara", form = "number" },
+]

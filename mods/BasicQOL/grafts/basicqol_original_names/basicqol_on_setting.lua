@@ -30,7 +30,6 @@ BasicQOL.original_names = {
     TEXT_VISIBLE = VRFW.commands.TEXT_VISIBLE,
     SET_TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,     -- (layer, text node, string, instance)
     COLOR = VRFW.commands.MATERIAL_COLOR,
-    POINTER = VRFW.commands.POINTER_POSITION,
     POINTER_MOVED = VRFW.commands.POINTER_MOVED,
     GET_PRIO = @crc:CMND_GET_DRAW_PRIORITY@,     -- CMND_GET_DRAW_PRIORITY (layer, instance)
     SET_PRIO = @crc:CMND_SET_DRAW_PRIORITY@,     -- CMND_SET_DRAW_PRIORITY (layer, instance, priority)
@@ -782,7 +781,7 @@ function BasicQOL.original_names.grid_keys_reset()
   for name, input in pairs(N.KEYS) do
     BasicQOL.original_names.key_beat(name):hold(VRFW.key_repeat.held(input) or nil)
   end
-  G.ptr_x, G.ptr_y = VRFW.host.menu_command(N.C.POINTER)
+  G.ptr_x, G.ptr_y = VRFW.screen_space.pointer()
   G.ptr_news = nil
 end
 
@@ -882,7 +881,7 @@ function BasicQOL.original_names.grid_step()
   local news = VRFW.input_news.version()
   if news ~= G.ptr_news then
     G.ptr_news = news
-    x, y = VRFW.host.menu_command(N.C.POINTER)
+    x, y = VRFW.screen_space.pointer()
     local moved = VRFW.host.menu_command(N.C.POINTER_MOVED) == true
     if type(x) == "number" and (moved or x ~= G.ptr_x or y ~= G.ptr_y) then
       G.ptr_x, G.ptr_y = x, y

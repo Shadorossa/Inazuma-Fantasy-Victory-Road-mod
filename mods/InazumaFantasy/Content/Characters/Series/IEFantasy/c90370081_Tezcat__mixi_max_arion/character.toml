@@ -7,17 +7,9 @@ template = "VR.Character.Tezcat@GO1"
 [add.base]
 row = "c90370080"
 series = "VR.Series.IEGO2"
-in_ie1 = 0
-in_ie2 = 0
-in_ie3 = 0
 in_go1 = 0
 in_go2 = 1
-in_go3 = 0
-in_ares = 0
-in_orion = 0
-in_victory_road = 0
 flag_31 = 1
-flag_32 = 0
 
 [add.model]
 id = "c90370080_model"
@@ -48,11 +40,11 @@ iris = "#6C7991"
 skin = "#E4A363"
 zones = { face = "c90370080_face.png", hair = "c90370080_hair.png" }
 
-# album_hidden: owner 2026-12-18: the miximax form row (the hyper technique's look, not a card to sign) leaves the
+# hidden = "album": owner 2026-12-18: the miximax form row (the hyper technique's look, not a card to sign) leaves the
 # player album, where its GO2 series put it in the GO2 tab; the Fantasy card below is the only Tezcat of Fantasy there
 [[edit]]
 id = "InazumaFantasy.Character.Tezcat_Arion_Miximax"
-album_hidden = true
+hidden = "album"
 
 # base_row.team_3: the bank's Fantasy tab
 [[add]]
@@ -61,26 +53,14 @@ template = "VR.Character.Tezcat@GO1"
 
 [add.base]
 name = {
-  en = "Tezcat",
-  es = "Tezcat",
-  fr = "Tezcat",
-  de = "Tezcat",
-  it = "Tezcat",
-  pt = "Tezcat",
+  all = "Tezcat",
   ja = "シュウ",
-  zh_hans = "周",
-  zh_hant = "周",
+  zh = "周",
 }
 upper = {
-  en = "TEZCAT",
-  es = "TEZCAT",
-  fr = "TEZCAT",
-  de = "TEZCAT",
-  it = "TEZCAT",
-  pt = "TEZCAT",
+  all = "TEZCAT",
   ja = "SHUU",
-  zh_hans = "SHUU",
-  zh_hant = "SHUU",
+  zh = "SHUU",
 }
 description = {
   en = """
@@ -121,15 +101,8 @@ short_name_text = 0x78D1C4C6
 upper_name_text = 0x99A68BF8
 description_text = 0x90B695C0
 series = "VR.Series.IEGO2"
-in_ie1 = 0
-in_ie2 = 0
-in_ie3 = 0
 in_go1 = 0
 in_go2 = 1
-in_go3 = 0
-in_ares = 0
-in_orion = 0
-in_victory_road = 0
 
 # The Model folder beside this file gives the card a model row of his own (c90370081_model) whose head is, by default,
 # his row's head in the Fantasy head folder (_face/90_FANTASY/c90370081), which does not exist: the album showed no
@@ -166,12 +139,23 @@ name = {
   zh_hant = "兩個靈魂，一陣風",
 }
 effects = { shot_power = "+6%", dribble_power = "+6%", if = { ball = "self", zone = "rival_half" } }
-icon = ""
 
 [[add.embed]]
 type = "VRFW.Passive"
-if_mod = "VictoryRoadDeluxe"   # the tags are VictoryRoadDeluxe's
+if_mod = "VictoryRoadDeluxe"
 
 [[add.embed.VRFW.CharacterTags]]
 character = "c90370081"
 tags = ["mystic", "captain"]
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90370081"
+hair = "#E2E6F3"
+face = "#E4A363"
+iris = "#6C7991"
+skin = "#E4A363"
+zones = { face = "c90370080_face.png", hair = "c90370080_hair.png" }

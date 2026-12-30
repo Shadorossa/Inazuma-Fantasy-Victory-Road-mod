@@ -3,21 +3,14 @@ type = "VRFW.Menu"
 
 [[VRFW.MenuLayout]]
 file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
-joint = "mainmenu90_02_output"
-scale = [0.55, 0.55, 1.0]
-
-# The bar's two background strips keep the retail width under the 0.55 root, as the hub header's strip does
-# (mainmenu90_01 _header_base01): local x 2640 / 0.55 = 4800, so the strip still runs from left of the screen to past
-# its right edge (at 2640 it stopped at about two thirds of the width, right after the title).
-[[VRFW.MenuLayout]]
-file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
-joint = "_header_base02"
-scale = [4800.0, 196.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
-joint = "_header_base03"
-scale = [4800.0, 196.0, 1.0]
+joints = [
+  { joint = "mainmenu90_02_output", scale = [0.55, 0.55, 1.0] },
+  # The bar's two background strips keep the retail width under the 0.55 root, as the hub header's strip does
+  # (mainmenu90_01 _header_base01): local x 2640 / 0.55 = 4800, so the strip still runs from left of the screen to past
+  # its right edge (at 2640 it stopped at about two thirds of the width, right after the title).
+  { joint = "_header_base02", scale = [4800.0, 196.0, 1.0] },
+  { joint = "_header_base03", scale = [4800.0, 196.0, 1.0] },
+]
 
 # The tab row's icons (mainmenu90_02_2_header_tab_icon) hang at the bar's _atc_icon01..09 locators. An instance placed
 # at a locator follows the locator's place but not its scale, so at 0.55 the full-size icons (plate 176, icon 128 wide)
@@ -38,10 +31,7 @@ scale = [0.55, 0.55, 1.0]
 #   x 1750 = local 3181.8, so it starts at 3181.8 - 820 = 2361.8 (screen 1299..1750).
 [[VRFW.MenuLayout]]
 file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
-joint = "_atc_icon_now01"
-translate = [3210.9, -57.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/100_mainmenu/mainmenu90/mainmenu90_02/mainmenu90_02.g4pkm"
-joint = "_gtxt_mainmenu01"
-translate = [2361.8, 1.0]
+joints = [
+  { joint = "_atc_icon_now01", translate = [3210.9, -57.0] },
+  { joint = "_gtxt_mainmenu01", translate = [2361.8, 1.0] },
+]

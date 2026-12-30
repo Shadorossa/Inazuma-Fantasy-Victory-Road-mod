@@ -4,7 +4,7 @@ type = "VRFW.ShaderTwin"
 # scaled in every character pixel program (docs/mods/basicqol.md «Graphics»). Each read of a register of the
 # CBUSE_UB_CHARA_LIGHT_IDX buffer becomes value * mul + add (dxbc::scale_cb_reads); a program that reads none stays retail.
 # The buffer sits at cb7 in 306 retail pixel programs and at cb9 in 116 (the edit / hair ones): one twin per slot and value.
-# Registers (v7.2.1 RDEF, light_data CLightData retail values): 1 u_charaHighLightColor (xyz 0.1 added on the highlight,
+# Registers (v7.3.1 RDEF, light_data CLightData retail values): 1 u_charaHighLightColor (xyz 0.1 added on the highlight,
 # w = its threshold 1.5), 2 / 3 u_charaShadowColor[0/1] (xyz = the shadow side colours 0.67 0.6 0.55 / 0.52 0.44 0.4,
 # w = the ramp thresholds), 9 u_charaUnderRimColor (xyz 0.07 added on the rim, w = its threshold 1.45). w stays retail.
 

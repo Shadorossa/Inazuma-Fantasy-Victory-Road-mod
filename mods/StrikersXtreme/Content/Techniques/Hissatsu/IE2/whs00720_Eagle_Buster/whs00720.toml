@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Eagle_Buster"
+trajectory = { points = [[0.0, 1.5]] }
+
+# Eagle Buster: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "eagle_buster"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6072eb00/ev6072eb00.objbin"
+ground_effect = { effect = "eagle_buster_eagle", base = "VR.Effect.Normal_Shot", object = "Effects/ev6072ek00/ev6072ek00.objbin", clips = { in = "in", loop = "loop", out = "out" }, follow = true }

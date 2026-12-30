@@ -1,14 +1,18 @@
 -- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save"]
 -- BasicQOL's scripts of the team planner (docs/mods/basicqol.md).
--- Team planner: orders every character for the plan bank once and walks the saved characters; keeps team_planner.json.
+-- Team planner: keeps team_planner.json.
 -- Team planner: cards planned in the empty slots of a squad («ghosts»), drawn faded in the team dock and the lineup
--- screen and placed by themselves when an owned copy the rarity rule accepts exists (docs/mods/basicqol.md, B5). The
+-- screen, placed by themselves when an owned copy the rarity rule accepts exists, and lent to the matches of their squad
+-- until then (docs/mods/basicqol.md, B5). The
 -- menus reach it through the CMND_BASICQOL_TP_* commands (Features/TeamPlanner/team_planner.toml); the plans of a save slot are its
--- file team_planner.json (lib/team_plans.lua).
+-- file team_planner.json (lib/team_plans.lua). The bank that plans a slot is the bank that lists the players the save does
+-- not have (Features/MissingPlayers).
 local Plans = require "lib/team_plans"
 local Store = require "lib/template_store"
 -- the Lua save migration of version 1 plan files
 local PlansV1 = require "lib/plans_v1"
+-- the rarity rule and the saved copies, shared with Features/MissingPlayers
+local Cards = require "lib/missing_cards"
 
 BasicQOL = BasicQOL or {}
 BasicQOL.TeamPlanner = BasicQOL.TeamPlanner or {}
@@ -16,97 +20,16 @@ local TP = BasicQOL.TeamPlanner
 
 local info, warn = VRFW.logger("team_planner")
 local int, u32 = Plans.int, VRFW.ids.unsigned
-local Memory = VRFW.memory
-local read = Memory.read
 
--- options.toml [config.team_planner]: the rarity rule, the ghosts' alpha, how long the owned copies are kept, and how
--- many rows the plan bank writes at once, read strictly (VRFW.settings: a missing or out-of-range value is an error
--- naming it, never a default written again here).
-local CONFIG = VRFW.settings.of_type("team_planner", "table")
--- Another mod sets values of the rule over the config with a BasicQOL.TeamPlanner declaration (a file or an embed).
-local RULE_KIND = "BasicQOL.TeamPlanner"
-local RULE, NOTES = VRFW.rarity_rule.from(VRFW.rarity_rule.with_declared(CONFIG, RULE_KIND), "options.toml [config.team_planner] and the " .. RULE_KIND .. " files")
-for _, note in ipairs(NOTES) do warn(note) end
+local RULE = Cards.RULE
+-- options.toml [config.team_planner]: the ghosts' alpha, read strictly (VRFW.settings: a missing or out-of-range value is
+-- an error naming it, never a default written again here).
 local GHOST_ALPHA = VRFW.settings.get("team_planner.ghost_alpha", 0.05, 1)
-local OWNED_TTL_MS = VRFW.settings.get("team_planner.owned_ttl_ms", 0, 60000)
-local BANK_CHUNK = math.floor(VRFW.settings.get("team_planner.bank_chunk", 1, math.huge))
 
--- The character bank's list (Profiles structs.toml [struct.CardBankList]) and its capacity; nil when the profile lacks one.
-local LIST, LIST_MISSING = VRFW.game.fields({ count = "CardBankList.Count", rows = "CardBankList.Rows", store = "CardBankList.Store",
-  filter = "CardBankList.FilterState", capacity = "Card.BankListCapacity" })
--- A list row's size (its pointer, and its store entry: the handle, then the card param when the handle is 0).
-local ROW_SIZE = 8
-local PARAM_IN_ROW = 4
-local STATE_BANK_PLAN = "BasicQOL.tp_bank_plan"
-local SORT_HOOK, FILTER_FUNCTION = "BasicQOL.TpBankSort", "BasicQOL.TpBankFilter"
+local STATE_COUNT_PLANNED = "BasicQOL.tp_count_planned"
+local BUILD_HOOK = "BasicQOL.TpTeamBuild"
 
 info("rule: " .. VRFW.rarity_rule.text(RULE))
-
--- ---------------------------------------------------------------- owned copies and the characters not owned
-
-local owned_cache, owned_at = nil, nil
-
--- param -> { { h, rarity, level } ... } of the saved characters (kept OWNED_TTL_MS).
-local function owned_index()
-  local now = VRFW.now_ms()
-  if owned_cache and owned_at and now - owned_at < OWNED_TTL_MS then return owned_cache end
-  local index = {}
-  -- one columns read (the saved rarity is a column): a VRFW.character.record call per saved character was ~25 ms of
-  -- the plan bank's open (owner log 2026-12-11)
-  local ok, columns = pcall(VRFW.character.saved_columns, { "handle", "param", "level", "rarity" })
-  if ok and type(columns) == "table" then
-    for n, handle in ipairs(columns.handle) do
-      local h, p = int(handle), u32(columns.param[n])
-      if h and h ~= 0 and p ~= 0 then
-        index[p] = index[p] or {}
-        table.insert(index[p], { h = h, rarity = int(columns.rarity[n]) or 0, level = int(columns.level[n]) or 0 })
-      end
-    end
-  else
-    warn("saved characters not read (" .. tostring(columns) .. ")")
-  end
-  owned_cache, owned_at = index, now
-  return index
-end
-
--- The normal card of every character that has a series, in the catalogue's order: { { base, param } }.
-local function plannable()
-  return VRFW.derived("basicqol_team_planner_cards", VRFW.rarity_rule.text(RULE), function()
-    local cards, n = VRFW.rarity_rule.normal_cards(RULE)
-    local Catalogue = VRFW.catalogue
-    local out = {}
-    for base, param in pairs(cards) do
-      local rank = Catalogue.character_rank(base)
-      if rank < Catalogue.NO_RANK then out[#out + 1] = { base, param, rank } end
-    end
-    table.sort(out, function(a, b)
-      if a[3] ~= b[3] then return a[3] < b[3] end
-      return a[1] < b[1]
-    end)
-    info(string.format("plannable: %d character(s) of a series (of %d with a normal card)", #out, n))
-    return out
-  end)
-end
-
--- Built (or read from the derived cache) at script load, off the game thread: built on the plan bank's first open it
--- held one game frame 159 ms (owner log 2026-12-11).
-plannable()
-
--- The normal card of every plannable character the save has no copy of (any card of him), in the catalogue's order.
--- A card's character comes from the framework's character index (VRFW.character.base_of): a whole chara_param
--- table.rows read here was 96 ms of the plan bank's open (owner log 2026-12-11).
-local function not_owned_params()
-  local have = {}
-  for p in pairs(owned_index()) do
-    local b = VRFW.character.base_of(p)
-    if b then have[u32(b)] = true end
-  end
-  local out = {}
-  for _, entry in ipairs(plannable()) do
-    if not have[entry[1]] then out[#out + 1] = entry[2] end
-  end
-  return out
-end
 
 -- ---------------------------------------------------------------- the plan file
 
@@ -186,6 +109,15 @@ function TP.List(set, ty)
   return Plans.list_text(f, key_of(set, ty)), RULE.display_rarity
 end
 
+--- CMND_BASICQOL_TP_TEMPLATE_LIST (template) -> "slot:param,..." planned in the 11-a-side squad of that team template
+--- ("" = none); planned players do not play online, so "" while the game plays online.
+function TP.TemplateList(template)
+  local f = ensure_store()
+  template = int(template)
+  if not f or not template or template <= 0 or VRFW.online_play() then return "" end
+  return Plans.list_text(f, Plans.squad_key(template, 0, 0))
+end
+
 --- CMND_BASICQOL_TP_SET (set, type, slot, param) -> ok; param 0 removes the plan.
 function TP.Set(set, ty, slot, param)
   local f = ensure_store()
@@ -215,7 +147,7 @@ function TP.Candidates(param)
   param = u32(param or 0)
   if param == 0 then return "" end
   local parts = {}
-  for _, c in ipairs(VRFW.rarity_rule.candidates(RULE, owned_index()[param])) do parts[#parts + 1] = tostring(c.h) end
+  for _, c in ipairs(VRFW.rarity_rule.candidates(RULE, Cards.owned()[param])) do parts[#parts + 1] = tostring(c.h) end
   return table.concat(parts, ",")
 end
 
@@ -229,7 +161,7 @@ function TP.Assigned(set, ty, slot, h)
   local param = squad and squad[slot] or 0
   Plans.set(f, key, slot, 0)
   info(string.format("squad %s slot %d: 0x%08X assigned (handle 0x%X)", key, slot, param, int(h) or 0))
-  owned_cache = nil
+  Cards.forget()
   commit("assigned")
   return true
 end
@@ -241,120 +173,70 @@ function TP.Pending()
   return Plans.pending_text(f, docked_sets())
 end
 
--- ---------------------------------------------------------------- the plan bank
+-- ---------------------------------------------------------------- the matches of a squad with planned players
 
-local plan = { on = false, list = nil, owned = 0, total = 0, params = nil, logged = nil }
-
-local function row_ptr(list, i)
-  return Memory.read_pointer(list + LIST.rows + i * ROW_SIZE)
-end
-
-local function row_handle(list, i)
-  local row = row_ptr(list, i)
-  return row and read("u32", row) or nil
-end
-
--- Before the bank sorts its list again: the rows of characters not owned leave it (they are added after the sort).
-VRFW.on("hook:" .. SORT_HOOK, function(ev)
-  local list = ev.args[1]
-  if not plan.on or plan.list ~= list or plan.total <= plan.owned then return nil end
-  if read("u32", list + LIST.count) == plan.total and row_handle(list, plan.owned) == 0 then
-    Memory.write("u32", list + LIST.count, plan.owned)
+-- The places of squad (set, ty) that hold a player: { [place] = true }; nil when the squad is not readable.
+local function taken_places(set, ty)
+  local squad = VRFW.squads.squad(set, VRFW.squads.party())
+  if squad == nil then return nil end
+  local taken = {}
+  for _, member in ipairs(VRFW.squads.members(squad, ty)) do
+    if member.position then taken[member.position] = true end
   end
-  plan.total = 0
-  return nil
-end)
+  return taken
+end
 
--- Writes `rows` (store words) and `ptrs` (row pointers) ending at row `n`: true when written.
-local function write_rows(list, n, rows, ptrs)
-  if #ptrs == 0 then return true end
-  local first = n - #ptrs
-  local ok = Memory.write_array("u32", list + LIST.store + first * ROW_SIZE, rows)
-    and Memory.write_array("u64", list + LIST.rows + first * ROW_SIZE, ptrs)
-  if not ok then warn("plan bank: rows not written: the list keeps its owned cards") end
+--- CMND_BASICQOL_TP_FILLS (set, type) -> true when that squad has empty starter places and each one is planned.
+function TP.Fills(set, ty)
+  set, ty = int(set), int(ty) or 0
+  local f = set and ensure_store()
+  if not f or VRFW.online_play() then return false end
+  local taken = taken_places(set, ty)
+  return taken ~= nil and Plans.fills_starters(f, key_of(set, ty), taken, VRFW.teams.config.starters_of(ty))
+end
+
+--- CMND_BASICQOL_TP_COUNT_PLANNED (on): while on, the game's team check takes an empty starter place for filled.
+function TP.CountPlanned(on)
+  local ok, e = pcall(VRFW.state.set, STATE_COUNT_PLANNED, on == true and 1 or 0)
+  if not ok then warn("state " .. STATE_COUNT_PLANNED .. " not published: " .. tostring(e)) end
   return ok
 end
 
--- After the bank sorted its list: every character not owned the bank's filter lets through is added after the owned cards.
-VRFW.on("hook:" .. SORT_HOOK .. ":post", function(ev)
-  local list = ev.args[1]
-  if not plan.on or not plan.params then return nil end
-  if plan.list == nil then
-    plan.list = list   -- the first list the open bank sorts is its list
-  elseif plan.list ~= list then
-    return nil
-  end
-  local n = read("u32", list + LIST.count)
-  local buf = Memory.buffer("basicqol_tp_bank_param", ROW_SIZE)
-  if not n or n >= LIST.capacity or buf == nil then return nil end
-  local owned, filter = n, list + LIST.filter
-  local rows, ptrs = {}, {}
-  for _, p in ipairs(plan.params) do
-    if n >= LIST.capacity then break end
-    Memory.write("u32", buf, p)
-    local okc, pass = pcall(VRFW.call, FILTER_FUNCTION, list, 0, buf, filter)
-    if okc and (pass == true or pass == 1) then
-      rows[#rows + 1] = 0
-      rows[#rows + 1] = p
-      ptrs[#ptrs + 1] = list + LIST.store + n * ROW_SIZE
-      n = n + 1
-      if #ptrs >= BANK_CHUNK then
-        if not write_rows(list, n, rows, ptrs) then return nil end
-        rows, ptrs = {}, {}
-      end
+-- The mean level of the saved characters rounded up: the level of a squad where every player is planned.
+local function mean_saved_level()
+  local sum, n = 0, 0
+  for _, copies in pairs(Cards.owned()) do
+    for _, copy in ipairs(copies) do
+      sum, n = sum + copy.level, n + 1
     end
   end
-  if not write_rows(list, n, rows, ptrs) then return nil end
-  Memory.write("u32", list + LIST.count, n)
-  plan.owned, plan.total = owned, n
-  local counts = owned .. ":" .. (n - owned)
-  if plan.logged ~= counts then
-    plan.logged = counts
-    info(string.format("plan bank: %d owned card(s) + %d character(s) not owned listed (of %d)%s", owned, n - owned,
-      #plan.params, n >= LIST.capacity and ", the list is full" or ""))
-  end
-  return nil
-end)
-
--- Publishes whether the plan bank is on (VRFW.state); a refusal is logged with its reason, never swallowed.
-local function publish_bank_plan(on)
-  local ok, e = pcall(VRFW.state.set, STATE_BANK_PLAN, on)
-  if not ok then warn("plan bank: state " .. STATE_BANK_PLAN .. " = " .. on .. " not published: " .. tostring(e)) end
+  return n > 0 and math.ceil(sum / n) or 1
 end
 
---- CMND_BASICQOL_TP_BANK_PLAN (on) -> on: the number of characters not owned the bank lists; off: 0.
-function TP.BankPlan(on)
-  if on ~= true then
-    if plan.on then
-      plan.on = false
-      publish_bank_plan(0)
-      info("plan bank: off")
-    end
-    plan.list, plan.owned, plan.total, plan.params, plan.logged = nil, 0, 0, nil, nil
+-- Puts the planned players of the squad `setup` builds in its empty places: how many joined.
+local function lend_planned(side, setup)
+  local squad = not VRFW.online_play() and VRFW.match.guests.squad_of(setup) or nil
+  local f = squad and ensure_store()
+  local cards = f and f.plans[key_of(squad.set, squad.kind)]
+  if not cards then return 0 end
+  local joined, refused = VRFW.match.guests.add(side, setup, cards, mean_saved_level())
+  if joined == nil then
+    warn("planned players not lent to the match: " .. tostring(refused))
     return 0
   end
-  if LIST == nil then
-    warn("plan bank: the game profile has no " .. tostring(LIST_MISSING) .. ": the bank lists only owned cards")
-    return false
+  for _, r in ipairs(refused) do
+    warn(string.format("squad %d:%d place %d: planned 0x%08X not in the match (%s)", squad.set, squad.kind, r.place, r.card, r.why))
   end
-  owned_cache = nil
-  plan.params = not_owned_params()
-  plan.list, plan.owned, plan.total, plan.logged = nil, 0, 0, nil
-  plan.on = true
-  publish_bank_plan(1)
-  if not VRFW.is_on(SORT_HOOK) or not VRFW.is_on(FILTER_FUNCTION) then
-    warn("plan bank: hook " .. SORT_HOOK .. " / function " .. FILTER_FUNCTION .. " off: the bank lists only owned cards")
+  if joined > 0 then
+    info(string.format("squad %d:%d: %d planned player(s) play this match", squad.set, squad.kind, joined))
   end
-  info(string.format("plan bank: on, %d character(s) not owned", #plan.params))
-  return #plan.params
+  return joined
 end
 
---- CMND_BASICQOL_TP_BANK_ENTRY (row) -> the card param of that row of the plan list when not owned, else 0.
-function TP.BankEntry(i)
-  i = int(i)
-  local list = plan.list
-  if not plan.on or not list or not i or i < plan.owned or i >= plan.total then return 0 end
-  local row = row_ptr(list, i)
-  if not row or read("u32", row) ~= 0 then return 0 end
-  return read("u32", row + PARAM_IN_ROW) or 0
-end
+-- A match the player plays with a planned player gives no rank above the lowest one: each build of his side sets the mark.
+VRFW.on("hook:" .. BUILD_HOOK .. ":post", function(ev)
+  local ok, joined = pcall(lend_planned, ev.args[1], ev.args[2])
+  if not ok then warn("planned players not lent to the match: " .. tostring(joined)) end
+  if VRFW.match.guests.is_user_side(ev.args[2]) and not VRFW.match.unranked.set(ok and joined > 0) then warn("the match's unranked mark was not written") end
+  return nil
+end)

@@ -6,7 +6,17 @@ id = "VR.Technique.Pegasus_Punch"
 trajectory = { straight = false, goal_points = [[38.45, 4.5], [0.0, 1.13]] }
 
 # Pegasus Punch: in-flight shot aura; its objects are frozen built files beside this file.
-[edit.shot_aura]
+[[edit.shot_aura]]
 id = "pegasus_punch"
+hide_ball = true
 base = "VR.Effect.Technique_Shot_Wind"
 object = "Effects/ev6182pp00/ev6182pp00.objbin"
+ground_effect = { effect = "pegasus_punch_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6182sk00/ev6182sk00.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+
+[[edit.shot_aura]]
+id = "pegasus_punch_k000990"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6182pp00/ev6182pp00.objbin"
+ground_effect = { effect = "pegasus_punch_k000990_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6182sk10/ev6182sk10.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+when = { aura_model = ["k000990"] }

@@ -19,13 +19,13 @@ local ACTIONS = {"wear", "colours", "copy", "rename", "delete"}
 local SLIDER_TEXTS = {"hue", "saturation", "brightness"}
 
 -- The layout: single numbers, boxes {left, top, width, height} and texts.
-local NUMBERS = {"text_scale", "text_node_x", "priority_panel", "priority_row", "priority_part", "priority_mark",
+local LAYOUT = {numbers = {"text_scale", "text_node_x", "priority_panel", "priority_row", "priority_part", "priority_mark",
   "priority_text", "design_step", "design_rows", "action_step", "row_step", "rows_shown", "swatch", "slider_step",
   "slider_pieces", "ready_side", "ready_step", "ready_columns", "doll_step", "rest_frames", "same_colour", "hue_step",
-  "percent_step", "name_max"}
-local BOXES = {"designs_panel", "design", "action", "colours_panel", "name_at", "tab", "row", "picker_at", "code_old", "code_new", "slider",
-  "ready_at", "kit_at", "mine_at", "note_at", "doll"}
-local SOUNDS = {"sound_move", "sound_pick", "sound_back", "sound_refused", "sound_wear"}
+  "percent_step", "name_max"},
+  boxes = {"designs_panel", "design", "action", "colours_panel", "name_at", "tab", "row", "picker_at", "code_old", "code_new", "slider",
+  "ready_at", "kit_at", "mine_at", "note_at", "doll"},
+  sounds = {"sound_move", "sound_pick", "sound_back", "sound_refused", "sound_wear"}}
 
 -- The fixed colours: the chosen tab, the frames, the slider knob, a kit without a colour and the fallback shapes. The
 -- windows, rows and texts take VRFW UI palette roles (ROLE), so they follow the dark theme or the light mode.
@@ -62,23 +62,10 @@ end
 -- ---- the layout ----
 
 local function LoadLayout()
-  local function read(name, kind)
-    return VRFW.host.config(MOD, CONFIG .. name, kind)
-  end
-  local out = {}
-  for _, name in ipairs(NUMBERS) do
-    out[name] = read(name, "number")
-  end
-  for _, name in ipairs(BOXES) do
-    local x, y, w, h = read(name, "number")
-    out[name] = {x = x, y = y, w = w or 0, h = h or 0}
-  end
-  for _, name in ipairs(SOUNDS) do
-    out[name] = VRFW.crc32(read(name, "string"))
-  end
+  local out = VRFW.list_screen.layout(MOD, CONFIG, LAYOUT)
   -- the ready colours, "FFFFFF=white": the colour and the name its text has
   out.ready = {}
-  for _, word in ipairs({read("ready", "string")}) do
+  for _, word in ipairs({VRFW.host.config(MOD, CONFIG .. "ready", "string")}) do
     local hex, name = string.match(word, "^(%x%x%x%x%x%x)=([%w_]+)$")
     out.ready[#out.ready + 1] = {rgb = tonumber(hex, 16), name = name}
   end
@@ -209,23 +196,13 @@ end
 
 -- ---- drawing ----
 
-local function Box(tint, x, y, w, h, priority, alpha)
-  Base.swatch(tint, x + w / 2, y + h / 2, w, h, priority, alpha)
-end
-
--- A box in VRFW UI palette role `role`'s colour.
-local function Fill(role, x, y, w, h, priority, alpha)
-  Base.fill(role, x + w / 2, y + h / 2, w, h, priority, alpha)
-end
-
 local function Shape(role, x, y, w, h)
   Base.plate(role, x, y, w, h, L.priority_mark)
 end
 
--- Queues a line in palette role `role` (the window's text without one): the lines are drawn after every width was
--- measured (Base.width).
+-- Queues a line in palette role `role` (the window's text without one).
 local function Line(text, x, y, scale, role)
-  S.lines[#S.lines + 1] = {text, x, y, scale or 1, role or ROLE.text}
+  Base.queue(text, x, y, scale or 1, role or ROLE.text)
 end
 
 -- The text role of a line on a row: on the gold focused row, or on a plain one.
@@ -248,12 +225,6 @@ local function Fitted(text, w, scale)
   return VRFW.text_fold.cut(text, math.max(1, math.floor(VRFW.text_fold.units(text) * w / width)))
 end
 
--- The pointer's box `id`: hovering runs `hover`, a click runs `click`.
-local function Zone(id, x, y, w, h, hover, click)
-  S.zones[id] = {x = x + w / 2, y = y + h / 2, hw = w / 2, hh = h / 2}
-  S.hover[id], S.click[id] = hover, click
-end
-
 local DrawAll
 
 -- The first row shown of a list of `count` rows, `shown` at a time, so that `sel` is in sight.
@@ -268,7 +239,7 @@ end
 local function DesignRow(i, y)
   local b, d = L.design, S.designs[i]
   local focused = i == S.design
-  Fill(focused and ROLE.focus or ROLE.row, b.x, y, b.w, b.h, L.priority_row)
+  Base.box(focused and ROLE.focus or ROLE.row, b.x, y, b.w, b.h, L.priority_row)
   if focused and S.area == "rows" then
     Shape("arrow", b.x - 20, y + b.h / 2, 24, 34)
   end
@@ -289,9 +260,9 @@ local function DesignRow(i, y)
   for look = 1, LOOKS do
     local two = Shown(d.kits[look], look, ReadColours(d.colours[look]), 2)
     local x, cy = chips_x + (look - 1) * (chip + gap), y + (b.h - chip) / 2
-    Box(two[1] ~= nil and Rgb(two[1]) or TINT.dim, x, cy, chip, chip, L.priority_part)
+    Base.box(two[1] ~= nil and Rgb(two[1]) or TINT.dim, x, cy, chip, chip, L.priority_part)
     if two[2] ~= nil then
-      Box(Rgb(two[2]), x, cy + chip * 0.65, chip, chip * 0.35, L.priority_mark)
+      Base.box(Rgb(two[2]), x, cy + chip * 0.65, chip, chip * 0.35, L.priority_mark)
     end
   end
   if d.id == S.worn then
@@ -326,13 +297,13 @@ local DecideDesign, DecideAction, DecideRow, DecidePick
 local function DrawDesigns()
   local p, b, a = L.designs_panel, L.design, L.action
   local count = #S.designs + 1
-  Fill(ROLE.panel, p.x, p.y, p.w, p.h, L.priority_panel, 0.96)
+  Base.box(ROLE.panel, p.x, p.y, p.w, p.h, L.priority_panel, 0.96)
   Line(T("title"), p.x + 46, p.y + 40, 1.1)
   S.top = Top(S.top, S.design, count, L.design_rows)
   for i = S.top, math.min(count, S.top + L.design_rows - 1) do
     local y = b.y + (i - S.top) * L.design_step
     DesignRow(i, y)
-    Zone("design" .. i, b.x, y, b.w, b.h, function() FocusDesign(i) end, function() FocusDesign(i) DecideDesign() end)
+    Base.zone("design" .. i, b.x, y, b.w, b.h, function() FocusDesign(i) end, function() FocusDesign(i) DecideDesign() end)
   end
   local d = FocusedDesign()
   if d == nil then
@@ -342,9 +313,9 @@ local function DrawDesigns()
   for i, action in ipairs(ACTIONS) do
     local y = a.y + (i - 1) * L.action_step
     local focused = S.area == "actions" and S.action == i
-    Fill(focused and ROLE.focus or ROLE.row, a.x, y, a.w, a.h, L.priority_row)
+    Base.box(focused and ROLE.focus or ROLE.row, a.x, y, a.w, a.h, L.priority_row)
     Line(T(action), a.x + 18, y + a.h / 2, 0.9, Ink(focused))
-    Zone("action" .. i, a.x, y, a.w, a.h, function() FocusAction(i) end, function() FocusAction(i) DecideAction() end)
+    Base.zone("action" .. i, a.x, y, a.w, a.h, function() FocusAction(i) end, function() FocusAction(i) DecideAction() end)
   end
 end
 
@@ -511,7 +482,7 @@ end
 local function ColourRow(i, y)
   local b, row = L.row, S.rows[i]
   local focused = i == S.row
-  Fill(focused and ROLE.focus or ROLE.row, b.x, y, b.w, b.h, L.priority_row)
+  Base.box(focused and ROLE.focus or ROLE.row, b.x, y, b.w, b.h, L.priority_row)
   if focused and S.area == "rows" then
     Shape("arrow", b.x - 20, y + b.h / 2, 24, 34)
   end
@@ -522,11 +493,11 @@ local function ColourRow(i, y)
   local side, cy = L.swatch, y + (b.h - L.swatch) / 2
   local now, mixed = RowColour(row)
   if row.own ~= nil then
-    Box(Rgb(row.own), b.x + 14, cy, side, side, L.priority_part)
+    Base.box(Rgb(row.own), b.x + 14, cy, side, side, L.priority_part)
     Shape("change", b.x + 14 + side + 14, y + b.h / 2, 12, 16)
   end
   if now ~= nil then
-    Box(Rgb(now), b.x + 42 + side, cy, side, side, L.priority_part)
+    Base.box(Rgb(now), b.x + 42 + side, cy, side, side, L.priority_part)
   end
   local text_x = b.x + 56 + 2 * side
   local room = b.x + b.w - text_x - 10
@@ -538,16 +509,16 @@ local function DrawSlider(line, i)
   local b = L.slider
   local y = b.y + (line.slider - 1) * L.slider_step
   if S.area == "pick" and S.line == i then
-    Box(TINT.frame, b.x - 10, y - 34, b.w + 20, b.h + 46, L.priority_row, 0.35)
+    Base.box(TINT.frame, b.x - 10, y - 34, b.w + 20, b.h + 46, L.priority_row, 0.35)
   end
   Line(T(SLIDER_TEXTS[line.slider]), b.x, y - 18, 0.8)
   Line(tostring(S.pick:shown(line.slider)), b.x + b.w - 50, y - 18, 0.8)
   local piece = b.w / L.slider_pieces
   for k = 0, L.slider_pieces - 1 do
-    Box(Rgb(S.pick:track(line.slider, (k + 0.5) / L.slider_pieces)), b.x + k * piece, y, piece + 1, b.h, L.priority_part)
+    Base.box(Rgb(S.pick:track(line.slider, (k + 0.5) / L.slider_pieces)), b.x + k * piece, y, piece + 1, b.h, L.priority_part)
   end
-  Box(TINT.light, b.x + S.pick:fraction(line.slider) * b.w - 5, y - 4, 10, b.h + 8, L.priority_mark)
-  Zone("line" .. i, b.x, y - 8, b.w, b.h + 16, nil, function()
+  Base.box(TINT.light, b.x + S.pick:fraction(line.slider) * b.w - 5, y - 4, 10, b.h + 8, L.priority_mark)
+  Base.zone("line" .. i, b.x, y - 8, b.w, b.h + 16, nil, function()
     FocusLine(i)
     S.pick:place(line.slider, (Ptr.x - b.x) / b.w)
     Give(S.pick:get())
@@ -562,10 +533,10 @@ local function DrawReady(line, i)
   for k, n in ipairs(line.colours) do
     local x = line.x + (k - 1) * step
     if S.area == "pick" and S.line == i and math.min(S.column, #line.colours) == k then
-      Fill(ROLE.text, x - 4, line.y - 4, side + 8, side + 8, L.priority_part)
+      Base.box(ROLE.text, x - 4, line.y - 4, side + 8, side + 8, L.priority_part)
     end
-    Box(Rgb(n), x, line.y, side, side, L.priority_mark)
-    Zone("ready" .. i .. "_" .. k, x, line.y, side, side, function() FocusLine(i, k) end, function()
+    Base.box(Rgb(n), x, line.y, side, side, L.priority_mark)
+    Base.zone("ready" .. i .. "_" .. k, x, line.y, side, side, function() FocusLine(i, k) end, function()
       FocusLine(i, k)
       DecidePick()
     end)
@@ -581,12 +552,12 @@ local function DrawPicker()
   local old, new = L.code_old, L.code_new
   Line(T("original"), old.x, old.y - 20, 0.7)
   Line(T("new"), new.x, new.y - 20, 0.7)
-  Box(row.own ~= nil and Rgb(row.own) or TINT.dim, old.x, old.y, old.w, old.h, L.priority_part)
+  Base.box(row.own ~= nil and Rgb(row.own) or TINT.dim, old.x, old.y, old.w, old.h, L.priority_part)
   if S.area == "pick" and S.line == 1 then
-    Box(TINT.frame, new.x - 5, new.y - 5, new.w + 10, new.h + 10, L.priority_row)
+    Base.box(TINT.frame, new.x - 5, new.y - 5, new.w + 10, new.h + 10, L.priority_row)
   end
-  Box(Rgb(S.pick:get()), new.x, new.y, new.w, new.h, L.priority_part)
-  Zone("line1", new.x, new.y, new.w, new.h, function() FocusLine(1) end, function()
+  Base.box(Rgb(S.pick:get()), new.x, new.y, new.w, new.h, L.priority_part)
+  Base.zone("line1", new.x, new.y, new.w, new.h, function() FocusLine(1) end, function()
     FocusLine(1)
     DecidePick()
   end)
@@ -612,37 +583,37 @@ local function DrawDolls()
     local tag_y = b.y + b.h - 72
     if on then
       local t = 4
-      Box(TINT.frame, x, b.y, b.w, t, L.priority_part)
-      Box(TINT.frame, x, b.y + b.h - t, b.w, t, L.priority_part)
-      Box(TINT.frame, x, b.y, t, b.h, L.priority_part)
-      Box(TINT.frame, x + b.w - t, b.y, t, b.h, L.priority_part)
+      Base.box(TINT.frame, x, b.y, b.w, t, L.priority_part)
+      Base.box(TINT.frame, x, b.y + b.h - t, b.w, t, L.priority_part)
+      Base.box(TINT.frame, x, b.y, t, b.h, L.priority_part)
+      Base.box(TINT.frame, x + b.w - t, b.y, t, b.h, L.priority_part)
     end
-    Fill(on and ROLE.focus or ROLE.row, x + 8, tag_y, b.w - 16, 62, L.priority_row)
+    Base.box(on and ROLE.focus or ROLE.row, x + 8, tag_y, b.w - 16, 62, L.priority_row)
     local name = Fitted(T(LOOK_TEXTS[i]), b.w - 24, 0.75)
     Centred(name, x + 8, b.w - 16, tag_y + 18, 0.75, Ink(on))
     local look = S.looks[i]
     local colours = Shown(look.kit, i, look.colours, 3)
     for k, n in ipairs(colours) do
-      Box(Rgb(n), x + b.w / 2 + (k - 1 - #colours / 2) * 28 + 2, tag_y + 34, 24, 22, L.priority_part)
+      Base.box(Rgb(n), x + b.w / 2 + (k - 1 - #colours / 2) * 28 + 2, tag_y + 34, 24, 22, L.priority_part)
     end
-    Zone("doll" .. i, x, b.y, b.w, b.h, nil, function() ChooseDoll(i) end)
+    Base.zone("doll" .. i, x, b.y, b.w, b.h, nil, function() ChooseDoll(i) end)
   end
 end
 
 local function DrawColours()
   local p, at, tab, b = L.colours_panel, L.name_at, L.tab, L.row
-  Fill(ROLE.panel, p.x, p.y, p.w, p.h, L.priority_panel, 0.96)
+  Base.box(ROLE.panel, p.x, p.y, p.w, p.h, L.priority_panel, 0.96)
   Line(Fitted(S.name ~= "" and S.name or T("new_design"), at.w, 1.1), at.x, at.y, 1.1)
   Line(T(LOOK_TEXTS[S.doll]), at.x, at.y + 34, 0.8)
   for i, name in ipairs({"tab_colours", "tab_sections"}) do
     local x = tab.x + (i - 1) * (tab.w + 10)
     if i == S.tab then
-      Box(TINT.tab, x, tab.y, tab.w, tab.h, L.priority_row)
+      Base.box(TINT.tab, x, tab.y, tab.w, tab.h, L.priority_row)
     else
-      Fill(ROLE.row, x, tab.y, tab.w, tab.h, L.priority_row)
+      Base.box(ROLE.row, x, tab.y, tab.w, tab.h, L.priority_row)
     end
     Centred(T(name), x, tab.w, tab.y + tab.h / 2, 0.85, Ink(i == S.tab))
-    Zone("tab" .. i, x, tab.y, tab.w, tab.h, nil, function() ChooseTab(i) end)
+    Base.zone("tab" .. i, x, tab.y, tab.w, tab.h, nil, function() ChooseTab(i) end)
   end
   if #S.rows == 0 then
     local lines = VRFW.text_fold.lines(T(S.sections == nil and "reading" or "no_palette"), 34)
@@ -654,7 +625,7 @@ local function DrawColours()
   for i = S.top, math.min(#S.rows, S.top + L.rows_shown - 1) do
     local y = b.y + (i - S.top) * L.row_step
     ColourRow(i, y)
-    Zone("row" .. i, b.x, y, b.w, b.h, nil, function() FocusRow(i) DecideRow() end)
+    Base.zone("row" .. i, b.x, y, b.w, b.h, nil, function() FocusRow(i) DecideRow() end)
   end
   DrawDolls()
   DrawPicker()
@@ -730,15 +701,11 @@ local function OwnHidden(layer)
 end
 
 local function DrawNow()
-  S.zones, S.hover, S.click, S.lines = {}, {}, {}, {}
   Base.begin()
   if S.page == DESIGNS then
     DrawDesigns()
   else
     DrawColours()
-  end
-  for _, line in ipairs(S.lines) do
-    Base.line(table.unpack(line))
   end
   Base.finish()
   Menu(VRFW.commands.SET_LAYER_VISIBLE, N.cursor, 0, false)
@@ -793,24 +760,25 @@ local function Leave(again)
   S.ready, S.closing = false, again and "again" or "back"
 end
 
--- Runs fn in a coroutine Step resumes: what asks the game's windows.
-local function Do(fn)
-  S.task = coroutine.create(fn)
-end
-
 local function AskName(initial)
-  return VRFW.question.name(initial, {title = VRFW.crc32(TextId("name_title")), max = L.name_max})
+  return VRFW.question.name(initial, {title = VRFW.crc32(TextId("name_title")), max = L.name_max,
+    -- closed without a final text: a cancel or an emptied field, as the bank's set names ask it
+    confirm = function(live) return VRFW.question.ask(VRFW.text_fold.fill_template(Kit.text("BasicQOL.Bank.SetNameKeep"), live)) end})
 end
 
--- Saves the coloured design, asking a new one its name (none typed: the default name), and the team wears it; the
--- player is told either way. Answers true when it is kept.
+-- Saves the coloured design, asking a new one its name (the default name when the keyboard cannot open), and the team
+-- wears it; the player is told either way. A name cancelled or left empty saves nothing: the colours stay as they are.
+-- Answers true when it is kept.
 local function Save()
   local name = S.name
   if name == "" then
     local default = T("default_name", #S.designs + 1)
     local typed = AskName(default)
-    name = type(typed) == "string" and typed or default
-    Log("save: name", tostring(typed), "->", name)
+    Log("save: name", tostring(typed), "for", default)
+    if typed == nil then
+      return false
+    end
+    name = typed or default
   end
   local id = Ask("SAVE", S.id, name, LookArgs(EditedKits(), EditedTexts()))
   local saved = type(id) == "number" and id ~= 0
@@ -829,10 +797,12 @@ local function Save()
   return true
 end
 
--- Back from the colours: what was changed is saved or not, as the player says; a window closed without an answer stays.
+-- Back from the colours: what was changed, or a new design (its four kits are only here), is saved or not, as the player
+-- says; a window closed without an answer stays.
 local function LeaveColours()
-  if Edited() ~= S.saved then
-    local yes, button = VRFW.question.ask(T("ask_save"))
+  local is_new = S.id == 0
+  if is_new or Edited() ~= S.saved then
+    local yes, button = VRFW.question.ask(T(is_new and "ask_save_new" or "ask_save"))
     if yes then
       Save()
       return
@@ -873,7 +843,7 @@ local function SwapDesign()
   if kits == nil then
     Sound("sound_refused")
     if d ~= nil then
-      Do(function() VRFW.question.notice(T("no_twin")) end)
+      Base.start_task(function() VRFW.question.notice(T("no_twin")) end)
     end
     return
   end
@@ -921,12 +891,12 @@ function DO.copy(d)
     DrawAll()
   else
     Sound("sound_refused")
-    Do(function() VRFW.question.notice(T("not_saved")) end)
+    Base.start_task(function() VRFW.question.notice(T("not_saved")) end)
   end
 end
 
 function DO.rename(d)
-  Do(function()
+  Base.start_task(function()
     local name = AskName(d.name)
     if name and Ask("NAME", d.id, name) == true then
       LoadDesigns()
@@ -936,7 +906,7 @@ function DO.rename(d)
 end
 
 function DO.delete(d)
-  Do(function()
+  Base.start_task(function()
     if VRFW.question.ask(T("ask_delete", d.name)) == true and Ask("DELETE", d.id) == true then
       Sound("sound_pick")
       OpenDesigns(0)
@@ -978,7 +948,7 @@ function DecidePick()
     Sound("sound_pick")
     DrawAll()
   else
-    Do(function()
+    Base.start_task(function()
       local text = VRFW.question.name(VRFW.colour_pick.hex(S.pick:get()), {title = VRFW.crc32(TextId("code_title")), max = 7})
       if not text then
         return
@@ -1011,7 +981,7 @@ local function Back()
     S.area = "rows"
     DrawAll()
   elseif S.page == COLOURS then
-    Do(LeaveColours)
+    Base.start_task(LeaveColours)
   else
     Leave(false)
   end
@@ -1067,7 +1037,7 @@ local function KeyY()
   if S.page == DESIGNS then
     SwapDesign()
   else
-    Do(Save)
+    Base.start_task(Save)
   end
 end
 
@@ -1116,7 +1086,7 @@ end
 
 function OnInit()
   Log = VRFW.logger.new("kit_designs")
-  S = {page = DESIGNS, designs = {}, worn = 0, zones = {}, hover = {}, click = {}, rows = {}, picks = {}, given = {},
+  S = {page = DESIGNS, designs = {}, worn = 0, rows = {}, picks = {}, given = {},
     design = 1, ready = false, lost = false}
   L = LoadLayout()
   local crc = VRFW.crc32
@@ -1195,7 +1165,7 @@ end
 
 -- Accept on what has the focus (a pointer click is handled by PollPointer).
 local function Accept()
-  if not S.ready or S.task ~= nil then
+  if not S.ready or Base.busy() then
     return
   end
   Kit.key_reported("ENTER")
@@ -1217,7 +1187,7 @@ end
 
 function OnFunction(a1, a2)
   local run = N.keys[a1] or N.keys[a2]
-  if run ~= nil and S.ready and S.task == nil then
+  if run ~= nil and S.ready and not Base.busy() then
     Ptr.key_step()
     run()
   end
@@ -1225,22 +1195,10 @@ function OnFunction(a1, a2)
 end
 
 function OnBack()
-  if S.ready and S.task == nil then
+  if S.ready and not Base.busy() then
     Back()
   end
   return 1
-end
-
--- One frame of what waits for a window of the game (its own coroutine steps).
-local function TaskStep()
-  local ok, why = coroutine.resume(S.task)
-  if not ok then
-    Log("failed:", tostring(why))
-  end
-  if not ok or coroutine.status(S.task) == "dead" then
-    S.task = nil
-    Ptr.reset()              -- a button still held from the window is no click
-  end
 end
 
 local function CloseNow()
@@ -1279,17 +1237,12 @@ function Step()
       Rested()
     end
   end
-  if S.task ~= nil then
-    TaskStep()
+  if Base.busy() then
+    Base.step_task(Log, Ptr)
     return
   end
-  local ev = Kit.poll_pointer(S.zones)
-  if ev.click ~= nil and S.click[ev.click] ~= nil then
-    Kit.key_reported("ENTER")
-    S.click[ev.click]()
-  elseif ev.hover ~= nil and S.hover[ev.hover] ~= nil then
-    S.hover[ev.hover]()
-  elseif type(ev.wheel) == "number" then
-    MoveVertical(ev.wheel < 0 and -1 or 1)
+  local step = Base.point()
+  if step ~= nil then
+    MoveVertical(step)
   end
 end

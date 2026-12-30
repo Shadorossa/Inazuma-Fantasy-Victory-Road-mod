@@ -14,11 +14,12 @@ BasicQOL.tp_carrier.CARRIER = { SET_CHARA = VRFW.commands.SET_MODEL_CHARA, MOTIO
 -- opens), `key` gets 2 at once when the layer has no such instance (its add_layer count), `kit` = the team kit it wears
 -- as "<uniform> <shirt number> <look flags>" (the uniform as unsigned decimal, often from 2^31 up; tonumber gives it
 -- back exactly; "" = none: a ball or keshin keeps its own look); poll: x = the parameter
--- key that gets 1 (built) or 2 (gave up); end: `open` 1 = the model is cleared and the instance closed again.
+-- key that gets 1 (built) or 2 (gave up); `row` = the row of the model table the character is drawn with (the match ball
+-- of the team in use), 0 = his own; end: `open` 1 = the model is cleared and the instance closed again.
 -- The kit is one argument: the game's cross-menu call drops a call with more than 8 arguments after menu and name
--- (nie.exe v7.2.1 handler 0xCA5D80), and a set with the kit as three arguments had 9 (owner test train56: no model
--- built, an empty preview).
-function BasicQOL.tp_carrier.carrier(op, layer, x, inst, open, key, kit)
+-- (nie.exe v7.3.1 handler 0xCA2BD0), and a set with the kit as three arguments had 9 (owner test train56: no model
+-- built, an empty preview). `row` is the eighth: nothing more fits.
+function BasicQOL.tp_carrier.carrier(op, layer, x, inst, open, key, kit, row)
   local T = BasicQOL.tp_carrier
   if type(layer) ~= "number" then return false end
   inst = type(inst) == "number" and inst or 0
@@ -32,6 +33,12 @@ function BasicQOL.tp_carrier.carrier(op, layer, x, inst, open, key, kit)
     end
     if open == 1 then VRFW.host.menu_command(VRFW.commands.OPEN_LAYER, layer, inst) end
     VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, layer, inst, false)
+    if type(row) == "number" and row ~= 0 then
+      -- before the character, as the game's model script reads it; the layer keeps it until the end clears it
+      VRFW.host.menu_command(VRFW.commands.MODEL_SET, layer, inst, row)
+      T.rows = T.rows or {}
+      T.rows[slot] = true
+    end
     VRFW.host.menu_command(T.CARRIER.SET_CHARA, layer, inst, x)
     local uniform, number, flags = tostring(kit or ""):match("^(%d+) (%d+) (%d+)$")
     uniform, number, flags = tonumber(uniform), tonumber(number), tonumber(flags)
@@ -58,6 +65,10 @@ function BasicQOL.tp_carrier.carrier(op, layer, x, inst, open, key, kit)
     end
     return true
   elseif op == "end" then
+    if T.rows ~= nil and T.rows[slot] then
+      VRFW.host.menu_command(VRFW.commands.MODEL_SET, layer, inst, 0)
+      T.rows[slot] = nil
+    end
     VRFW.host.menu_command(VRFW.commands.SET_LAYER_VISIBLE, layer, inst, false)
     if open == 1 then
       VRFW.host.menu_command(T.CARRIER.SET_CHARA, layer, inst, 0, 0)

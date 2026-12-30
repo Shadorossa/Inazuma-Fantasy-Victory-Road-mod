@@ -103,6 +103,20 @@ function M.list_text(f, key)
   return table.concat(parts, ",")
 end
 
+--- True when squad `key` has an empty starter place (0 .. starters - 1) and each empty one is planned; `taken`: the places
+--- that hold a player ({ [place] = true }).
+function M.fills_starters(f, key, taken, starters)
+  local squad = f.plans[key] or {}
+  local empty = false
+  for place = 0, starters - 1 do
+    if not taken[place] then
+      if squad[place] == nil then return false end
+      empty = true
+    end
+  end
+  return empty
+end
+
 --- "set:type,..." of the planned squads now in a team set; set_of(template, set) answers that team set or nil.
 function M.pending_text(f, set_of)
   local out = {}

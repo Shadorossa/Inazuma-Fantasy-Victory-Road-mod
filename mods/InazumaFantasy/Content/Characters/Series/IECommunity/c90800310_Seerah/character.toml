@@ -1,33 +1,18 @@
 type = "VRFW.Character"
 
-# Sarah Blossom (id `Seerah`, her name until 2026-12-15): forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
-# character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; keshin Clearbunny for Sacred Lance
-# Clarabunny; no miximax (owner 2026-12-04). Her look is the code the owner sent on 2026-12-13 (same body and hair,
-# new highlights, face sliders, colours and height). On 2026-12-15 the owner sent her new name, stats and moves; the id,
-# the folder and the row stay (saves and teams hold them).
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800310_Seerah/Model, Models/h90800310N, Content/Characters/Series/IECommunity/c90800310_Seerah/c90800310_Seerah.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 55)
+# Sarah Blossom (id `Seerah`, her name until 2026-12-15): forward (owner batch 2026-12-04). Stats, moves, spirit and
+# the description as the supporter asked; keshin Clearbunny for Sacred Lance Clarabunny; no miximax (owner
+# 2026-12-04). Her look is the code the owner sent on 2026-12-13 (same body and hair, new highlights, face sliders,
+# colours and height). On 2026-12-15 the owner sent her new name, stats and moves; the id, the folder and the row stay
+# (saves and teams hold them).
+# voice: row 55 of the editor's voices
 [[add]]
 id = "Seerah"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Sarah Blossom",
-  es = "Sarah Blossom",
-  fr = "Sarah Blossom",
-  de = "Sarah Blossom",
-  it = "Sarah Blossom",
-  pt = "Sarah Blossom",
-  ja = "Sarah Blossom",
-  zh_hans = "Sarah Blossom",
-  zh_hant = "Sarah Blossom",
+  all = "Sarah Blossom",
 }
 upper = "SARAH BLOSSOM"
 description = {
@@ -75,7 +60,6 @@ head_texture_path = "_face/20_EDIT/c90800310/c90800310.g4tx"
 skin = "#FBD6C8"
 exmesh_1 = "h908003101"
 exmesh_2 = "h908003102"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -107,4 +91,3 @@ name = {
   zh_hant = "女帝的領域",
 }
 effects = { technique_stat = "+5%", per = { who = ["gk", "df", "mf", "fw"], max = 10 } }
-icon = ""

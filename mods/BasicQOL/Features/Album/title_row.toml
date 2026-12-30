@@ -1,0 +1,17 @@
+type = "VRFW.Menu"
+# The main menu button «Player album», in the lower row before the game's own (docs/framework/title-row.md). It presses the title
+# item of the game's «Player Guide», the unseen frame of the page of the step `album` (docs/framework/page-visit.md):
+# Back returns to the main menu on this button.
+
+[[add]]
+host = "title_menu_2.lower"
+id = "album_button"
+text = "BasicQOL.Album.Row"
+icon = "title00_07:basicqol_album_icon_btn"
+order = 100
+action = { title = "1188921684", path = ["album"] }
+
+[add.title]
+plate = ["basicqol_album_btn_base_on", "basicqol_album_btn_base_off"]
+flavor = "BasicQOL.Album.RowHelp"
+players = 1

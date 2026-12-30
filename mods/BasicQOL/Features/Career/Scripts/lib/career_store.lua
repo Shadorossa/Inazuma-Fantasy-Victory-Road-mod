@@ -38,8 +38,10 @@ function S.mode_index(mode_is)
 end
 
 -- why a match is not counted (nil = counted)
-function S.exclusion(match_type, half_len, user_team, reserved_slot)
+function S.exclusion(match_type, half_len, user_team, reserved_slot, own_mode, watched)
+  if watched then return "a match of other teams, only watched" end
   if reserved_slot then return "reserved slot of a mod's own mode (that mode keeps its own counters)" end
+  if own_mode then return "mode " .. own_mode .. " keeps its own counters" end
   if user_team > 1 then return "no user team (spectator / CPU vs CPU)" end
   if match_type == S.MATCH_TYPE_TRAINING then return "training drill (engine match type 3)" end
   if half_len == 0 then return "no match clock (drill)" end
@@ -60,7 +62,7 @@ function S.role(main_position, matches, gk_matches)
   return 2
 end
 
--- the engine's on-pitch test of a team member (0xEB2900)
+-- the engine's on-pitch test of a team member (0xEAE8D0)
 function S.member_on_pitch(position, on_pitch_count, flags)
   return bit32.band(flags, 0x800) == 0 and bit32.band(flags, 0x8) == 0 and position < on_pitch_count
 end

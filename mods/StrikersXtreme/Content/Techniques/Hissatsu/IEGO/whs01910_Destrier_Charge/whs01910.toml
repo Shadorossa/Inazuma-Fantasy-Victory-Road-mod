@@ -1,0 +1,21 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Destrier_Charge"
+trajectory = { points = [[0.0, 1.4]] }
+
+# Destrier Charge: in-flight shot aura; its objects are frozen built files beside this file.
+[[edit.shot_aura]]
+id = "destrier_charge"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6191dc00/ev6191dc00.objbin"
+hide_ball = true
+ground_effect = { effect = "destrier_charge_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6191dk00/ev6191dk00.objbin", clips = { in = "in", loop = "loop", out = "out" }, follow = true }
+
+[[edit.shot_aura]]
+id = "destrier_charge_k000350"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6191dc00/ev6191dc00.objbin"
+hide_ball = true
+ground_effect = { effect = "destrier_charge_k000350_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6191sk10/ev6191sk10.objbin", clips = { in = "in", loop = "loop", out = "out" }, follow = true, full_height = 4.0, max_height = 8.0 }
+when = { aura_model = ["k000350"] }

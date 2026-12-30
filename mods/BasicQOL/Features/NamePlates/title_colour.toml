@@ -1,0 +1,11 @@
+type = "VRFW.Menu"
+# The medal's plate and symbol join the colour preset gray_out, which the game's nameplates have already: a medal the
+# player lacks is dimmed as any other missing item (Patches/user_name_plate_menu/910_missing_plates.lua).
+
+[[VRFW.MenuObjectSet]]
+object = "soccer00_43_user_title"
+add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "gray_out", values = ["usertitle_base01_mat_01"] },
+    { block = "CMenuChangeMaterialColor", parameter = "gray_out", values = ["icon_usertitle01_mat_01"] },
+]

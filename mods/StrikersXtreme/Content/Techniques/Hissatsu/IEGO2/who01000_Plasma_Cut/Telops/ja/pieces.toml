@@ -1,25 +1,31 @@
 type = "VRFW.TelopPieces"
-# MF/who0036_spark_edge_drible (scn.bin@0xC0C8000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+# Measured on the anime: each part where it stands and when it appears (24 frames a second there).
 fps = 60
-length = 100
-canvas = [640.0, 480.0]
-picture = "who01000.png"
+canvas = [1920.0, 1080.0]
 
 [[node]]
-name = "RootPane"
-position = [0.0, 0.0]
-size = [640.0, 480.0]
+name = "letter_01"
+box = [0, 0, 63, 58]
+position = [177.5, -215.0]
+size = [63.0, 58.0]
 
 [[node]]
-name = "Master"
-parent = "RootPane"
-position = [0.0, 0.0]
-size = [852.0, 436.0]
+name = "letter_02"
+box = [64, 0, 1284, 404]
+position = [-44.0, -200.0]
+size = [1284.0, 404.0]
+keys.alpha = [[0.0, 0.0], [12.0, 1.0]]
 
 [[node]]
-name = "all"
-parent = "Master"
-box = [0, 0, 536, 140]
-position = [0.0, -28.0]
-size = [536.0, 140.0]
-keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+name = "letter_03"
+box = [0, 404, 1214, 249]
+position = [124.0, -278.5]
+size = [1214.0, 249.0]
+keys.alpha = [[0.0, 0.0], [20.0, 1.0]]
+
+[[node]]
+name = "letter_04"
+box = [0, 656, 1443, 498]
+position = [-29.5, -153.0]
+size = [1443.0, 498.0]
+keys.alpha = [[0.0, 0.0], [48.0, 1.0]]

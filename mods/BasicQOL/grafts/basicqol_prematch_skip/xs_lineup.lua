@@ -8,7 +8,7 @@ local RIVAL_SHOWN = 1776220081
 
 -- The lineup group closes the retail way after a skip (StartGoToSoccerGame: layer 0 fades to black, already black after
 -- X, then the common timer and the group close). From there layer 0 is the game's, as after a retail lineup: the kick-off
--- state (soccerscene::RestartState, Match.RestartStateUpdate) fades every layer in (FadeInAll 0x1752120) once its
+-- state (soccerscene::RestartState, Match.RestartStateUpdate) fades every layer in (FadeInAll 0x174FA50) once its
 -- loading gates pass and its camera is set. A fade in of our own before it (the match HUD's OnInit did one until
 -- 2026-11-29) shows the pitch, dimmed and without HUD, under the camera the scene holds while the kick-off loads. The old direct-jump close ran the same two calls from this Step
 -- without the retail coroutine; it was the last lineup step logged before the game died on 2026-11-19 (free match).

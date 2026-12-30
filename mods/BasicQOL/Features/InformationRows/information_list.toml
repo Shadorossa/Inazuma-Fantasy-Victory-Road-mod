@@ -1,0 +1,20 @@
+type = "VRFW.Menu"
+# «Information» (information_top_menu) with eight rows: the game's four and «Victory Gallery», «Scene Archives», «Help» and
+# «Achievements» (Patches/information_top_menu/150_information_rows.lua). The rows stand 100 apart (retail 108) and start
+# 90 higher, so the first stays under the header and the eighth ends over the help line; attach_slots places the new
+# instances at that same step.
+
+[[VRFW.MenuPatch]]
+menu = "information_top_menu"
+layer = "mainmenu90_11_list_item_middle"
+count = 8
+attach_slots = true
+
+[[VRFW.MenuLayout]]
+file = "common/menu/55_information/info01/info01_01/info01_01.g4pkm"
+joints = [
+  { joint = "_list01", translate = [0.0, 90.0] },
+  { joint = "_list02", translate = [0.0, -10.0] },
+  { joint = "_list03", translate = [0.0, -110.0] },
+  { joint = "_list04", translate = [0.0, -210.0] },
+]

@@ -1,132 +1,66 @@
 type = "VRFW.TelopPieces"
-# SH/200170_buttobi_jump (scn_sh.bin@0xBA18000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+# Measured on the anime: each part where it stands and when it appears (24 frames a second there).
 fps = 60
-length = 100
-canvas = [640.0, 480.0]
-picture = "whs01490.png"
+canvas = [1920.0, 1080.0]
 
 [[node]]
-name = "RootPane"
-position = [0.0, 0.0]
-size = [640.0, 480.0]
+name = "letter_01"
+box = [0, 0, 345, 245]
+position = [-545.5, -254.5]
+size = [345.0, 245.0]
 
 [[node]]
-name = "Master"
-parent = "RootPane"
-position = [0.0, 0.0]
-size = [852.0, 436.0]
-inherit_alpha = true
+name = "letter_02"
+box = [348, 0, 356, 266]
+position = [-541.0, -244.0]
+size = [356.0, 266.0]
+keys.alpha = [[0.0, 0.0], [5.0, 1.0]]
 
 [[node]]
-name = "006pu_bg"
-parent = "Master"
-box = [244, 0, 102, 88]
-position = [164.0, -46.0]
-size = [102.0, 88.0]
-origin = 0
-alpha = 0.749
-keys.alpha = [[25.0, 0.0, 0.0], [26.0, 0.0, 0.0], [26.0, 0.749, 0.0]]
+name = "letter_03"
+box = [704, 0, 211, 217]
+position = [-318.5, -216.5]
+size = [211.0, 217.0]
+keys.alpha = [[0.0, 0.0], [15.0, 1.0]]
 
 [[node]]
-name = "005n_bg"
-parent = "Master"
-box = [152, 184, 72, 68]
-position = [104.0, -51.0]
-size = [72.0, 68.0]
-origin = 0
-alpha = 0.749
-keys.alpha = [[25.0, 0.0, 0.0], [26.0, 0.0, 0.0], [26.0, 0.749, 0.0]]
+name = "letter_04"
+box = [916, 0, 179, 85]
+position = [-146.5, -244.5]
+size = [179.0, 85.0]
+keys.alpha = [[0.0, 0.0], [20.0, 1.0]]
 
 [[node]]
-name = "004jya_bg"
-parent = "Master"
-box = [0, 96, 118, 86]
-position = [1.0, -33.0]
-size = [118.0, 86.0]
-origin = 0
-alpha = 0.749
-keys.alpha = [[25.0, 0.0, 0.0], [26.0, 0.0, 0.0], [26.0, 0.749, 0.0]]
+name = "letter_05"
+box = [1096, 0, 285, 238]
+position = [-101.5, -193.0]
+size = [285.0, 238.0]
+keys.alpha = [[0.0, 0.0], [25.0, 1.0]]
 
 [[node]]
-name = "003bi_bg"
-parent = "Master"
-box = [240, 96, 98, 84]
-position = [-77.0, -26.0]
-size = [98.0, 84.0]
-origin = 0
-alpha = 0.749
-keys.alpha = [[25.0, 0.0, 0.0], [26.0, 0.0, 0.0], [26.0, 0.749, 0.0]]
+name = "letter_06"
+box = [1384, 0, 141, 63]
+position = [97.5, -258.5]
+size = [141.0, 63.0]
+keys.alpha = [[0.0, 0.0], [30.0, 1.0]]
 
 [[node]]
-name = "002to_bg"
-parent = "Master"
-box = [0, 184, 74, 78]
-position = [-138.0, -36.0]
-size = [74.0, 78.0]
-origin = 0
-alpha = 0.749
-keys.alpha = [[25.0, 0.0, 0.0], [26.0, 0.0, 0.0], [26.0, 0.749, 0.0]]
+name = "letter_07"
+box = [0, 268, 320, 234]
+position = [167.0, -209.0]
+size = [320.0, 234.0]
+keys.alpha = [[0.0, 0.0], [35.0, 1.0]]
 
 [[node]]
-name = "001buxtsu_bg"
-parent = "Master"
-box = [0, 0, 120, 94]
-position = [-236.0, -38.0]
-size = [120.0, 94.0]
-origin = 0
-alpha = 0.749
-keys.alpha = [[25.0, 0.0, 0.0], [26.0, 0.0, 0.0], [26.0, 0.749, 0.0]]
+name = "letter_08"
+box = [320, 268, 190, 188]
+position = [405.0, -243.0]
+size = [190.0, 188.0]
+keys.alpha = [[0.0, 0.0], [45.0, 1.0]]
 
 [[node]]
-name = "006pu"
-parent = "Master"
-box = [348, 0, 102, 88]
-position = [158.0, -43.0]
-size = [102.0, 88.0]
-origin = 0
-keys.alpha = [[25.0, 0.0, 0.0], [26.0, 0.0, 0.0], [26.0, 1.0, 0.0]]
-
-[[node]]
-name = "005n"
-parent = "Master"
-box = [226, 184, 72, 68]
-position = [98.0, -47.0]
-size = [72.0, 68.0]
-origin = 0
-keys.alpha = [[20.0, 0.0, 0.0], [21.0, 0.0, 0.0], [21.0, 1.0, 0.0]]
-
-[[node]]
-name = "004jya"
-parent = "Master"
-box = [120, 96, 118, 86]
-position = [-5.0, -28.0]
-size = [118.0, 86.0]
-origin = 0
-keys.alpha = [[15.0, 0.0, 0.0], [16.0, 0.0, 0.0], [16.0, 1.0, 0.0]]
-
-[[node]]
-name = "003bi"
-parent = "Master"
-box = [340, 96, 98, 84]
-position = [-84.0, -22.0]
-size = [98.0, 84.0]
-origin = 0
-keys.alpha = [[10.0, 0.0, 0.0], [11.0, 0.0, 0.0], [11.0, 1.0, 0.0]]
-
-[[node]]
-name = "002to"
-parent = "Master"
-box = [76, 184, 74, 78]
-position = [-144.0, -32.0]
-size = [74.0, 78.0]
-origin = 0
-keys.alpha = [[5.0, 0.0, 0.0], [6.0, 0.0, 0.0], [6.0, 1.0, 0.0]]
-
-[[node]]
-name = "001buxtsu"
-parent = "Master"
-box = [122, 0, 120, 94]
-position = [-241.0, -34.0]
-size = [120.0, 94.0]
-origin = 0
-keys.alpha = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0]]
+name = "letter_09"
+box = [512, 268, 286, 247]
+position = [633.0, -260.5]
+size = [286.0, 247.0]
+keys.alpha = [[0.0, 0.0], [55.0, 1.0]]

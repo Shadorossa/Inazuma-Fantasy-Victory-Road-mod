@@ -60,11 +60,13 @@ end
 
 local trim = VRFW.strings.trim
 
-function M.team_names(doc)
+-- the original names the records of `entries` (BasicQOL.OriginalTeamNames) give: Japanese name -> original name, and how many
+function M.team_names(entries)
   local out, n = {}, 0
-  for _, t in ipairs(type(doc) == "table" and type(doc.team) == "table" and doc.team or {}) do
-    if type(t) == "table" and type(t.ja) == "string" and type(t.name) == "string" and trim(t.name) ~= "" then
-      out[VRFW.names.without_furigana(t.ja)] = trim(t.name)
+  for _, e in ipairs(entries) do
+    local t = e.record
+    if type(t.ja) == "string" and type(t.id) == "string" and trim(t.id) ~= "" then
+      out[VRFW.names.without_furigana(t.ja)] = trim(t.id)
       n = n + 1
     end
   end

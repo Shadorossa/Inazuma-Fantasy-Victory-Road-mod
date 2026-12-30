@@ -4,31 +4,11 @@ type = "VRFW.Game.Text"
 [[add]]
 # A date: {1} day, {2} month, {3} year in two digits (BasicQOL.page.date).
 id = "BasicQOL.cs_date"
-text = {
-  en = "{1}/{2}/{3}",
-  es = "{1}/{2}/{3}",
-  fr = "{1}/{2}/{3}",
-  de = "{1}.{2}.{3}",
-  it = "{1}/{2}/{3}",
-  pt = "{1}/{2}/{3}",
-  ja = "{3}/{2}/{1}",
-  zh_hans = "{3}/{2}/{1}",
-  zh_hant = "{3}/{2}/{1}",
-}
+text = "VRFW.Common.DayMonthYear"
 
 [[add]]
 id = "BasicQOL.cs_date_short"
-text = {
-  en = "{1}/{2}",
-  es = "{1}/{2}",
-  fr = "{1}/{2}",
-  de = "{1}.{2}.",
-  it = "{1}/{2}",
-  pt = "{1}/{2}",
-  ja = "{2}/{1}",
-  zh_hans = "{2}/{1}",
-  zh_hant = "{2}/{1}",
-}
+text = "VRFW.Common.DayMonth"
 
 [[add]]
 id = "BasicQOL.cs_no_data"
@@ -53,32 +33,8 @@ id = "BasicQOL.cs_l_mvp"
 text = "MVP"
 
 [[add]]
-id = "BasicQOL.cs_ellipsis"
-text = {
-  en = "...",
-  es = "...",
-  fr = "...",
-  de = "...",
-  it = "...",
-  pt = "...",
-  ja = "…",
-  zh_hans = "…",
-  zh_hant = "…",
-}
-
-[[add]]
 id = "BasicQOL.cs_l_record"
-text = {
-  en = "W-D-L",
-  es = "V-E-D",
-  fr = "V-N-D",
-  de = "S-U-N",
-  it = "V-P-S",
-  pt = "V-E-D",
-  ja = "勝-分-敗",
-  zh_hans = "胜-平-负",
-  zh_hant = "勝-平-負",
-}
+text = "BasicQOL.ClubStats.Record"
 
 [[add]]
 id = "BasicQOL.cs_v_record"
@@ -117,57 +73,36 @@ text = {
 [[add]]
 id = "BasicQOL.cs_pos1"
 text = {
-  en = "GK",
+  all = "GK",
   es = "POR",
   fr = "GB",
   de = "TW",
   it = "POR",
   pt = "GL",
-  ja = "GK",
-  zh_hans = "GK",
-  zh_hant = "GK",
 }
 
 [[add]]
 id = "BasicQOL.cs_pos2"
 text = {
-  en = "FW",
+  all = "FW",
   es = "DL",
   fr = "AT",
   de = "ST",
   it = "ATT",
   pt = "AT",
-  ja = "FW",
-  zh_hans = "FW",
-  zh_hant = "FW",
 }
 
 [[add]]
 id = "BasicQOL.cs_pos3"
-text = {
-  en = "MF",
-  es = "MC",
-  fr = "MI",
-  de = "MF",
-  it = "CC",
-  pt = "MC",
-  ja = "MF",
-  zh_hans = "MF",
-  zh_hant = "MF",
-}
+text = "VRFW.Common.MidfielderShort"
 
 [[add]]
 id = "BasicQOL.cs_pos4"
 text = {
-  en = "DF",
-  es = "DF",
-  fr = "DF",
+  all = "DF",
   de = "AB",
   it = "DIF",
   pt = "ZG",
-  ja = "DF",
-  zh_hans = "DF",
-  zh_hant = "DF",
 }
 
 [[add]]
@@ -186,40 +121,18 @@ text = {
 
 [[add]]
 id = "BasicQOL.cs_col_goals"
-text = {
-  en = "G",
-  es = "G",
-  fr = "B",
-  de = "T",
-  it = "G",
-  pt = "G",
-  ja = "得点",
-  zh_hans = "进球",
-  zh_hant = "進球",
-}
+text = "VRFW.Common.GoalsColumn"
 
 [[add]]
 id = "BasicQOL.cs_col_assists"
-text = {
-  en = "A",
-  es = "A",
-  fr = "PD",
-  de = "V",
-  it = "A",
-  pt = "A",
-  ja = "アシスト",
-  zh_hans = "助攻",
-  zh_hant = "助攻",
-}
+text = "BasicQOL.ClubStats.ColAssists"
 
 [[add]]
 id = "BasicQOL.cs_col_saves"
 text = {
+  all = "PAR",
   en = "SV",
-  es = "PAR",
   fr = "ARR",
-  de = "PAR",
-  it = "PAR",
   pt = "DEF",
   ja = "セーブ",
   zh_hans = "扑救",
@@ -229,12 +142,9 @@ text = {
 [[add]]
 id = "BasicQOL.cs_total"
 text = {
-  en = "TOTAL",
-  es = "TOTAL",
-  fr = "TOTAL",
+  all = "TOTAL",
   de = "GESAMT",
   it = "TOTALE",
-  pt = "TOTAL",
   ja = "合計",
   zh_hans = "合计",
   zh_hant = "合計",
@@ -242,31 +152,11 @@ text = {
 
 [[add]]
 id = "BasicQOL.cs_mode_story"
-text = {
-  en = "Story",
-  es = "Historia",
-  fr = "Histoire",
-  de = "Story",
-  it = "Storia",
-  pt = "História",
-  ja = "ストーリー",
-  zh_hans = "故事",
-  zh_hant = "故事",
-}
+text = "BasicQOL.Album.SourceStory"
 
 [[add]]
 id = "BasicQOL.cs_mode_chronicle"
-text = {
-  en = "Chronicle",
-  es = "Crónica",
-  fr = "Chronique",
-  de = "Chronik",
-  it = "Cronache",
-  pt = "Crônica",
-  ja = "クロニクル",
-  zh_hans = "编年史",
-  zh_hant = "編年史",
-}
+text = "VRFW.Common.ChronicleMode"
 
 [[add]]
 id = "BasicQOL.cs_mode_free"
@@ -316,17 +206,7 @@ text = {
 
 [[add]]
 id = "BasicQOL.cs_mode_other"
-text = {
-  en = "Others",
-  es = "Otros",
-  fr = "Autres",
-  de = "Andere",
-  it = "Altri",
-  pt = "Outros",
-  ja = "その他",
-  zh_hans = "其他",
-  zh_hant = "其他",
-}
+text = "VRFW.Common.Others"
 
 [[add]]
 id = "BasicQOL.cs_best_goals"

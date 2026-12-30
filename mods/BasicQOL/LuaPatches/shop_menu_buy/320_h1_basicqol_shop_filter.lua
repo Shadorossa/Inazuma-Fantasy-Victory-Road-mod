@@ -14,7 +14,7 @@ BasicQOL.shop_filter.BUTTON = 3170216173 -- keyboard Tab, the bank's filter key 
 BasicQOL.shop_filter.BTN_TEXT = 2352215829
 BasicQOL.shop_filter.CMD_SET = 3248164896
 BasicQOL.shop_filter.CMD_RESET = 281933370
--- shop slot type (tab, 0x118BCA0) -> inventory type of the item filter window
+-- shop slot type (tab, 0x1188CB0) -> inventory type of the item filter window
 BasicQOL.shop_filter.INV = {[4] = 0, [5] = 1, [6] = 2, [7] = 3, [2] = 4, [3] = 5, [16] = 6, [17] = 11}
 BasicQOL.shop_filter.DEFAULT = {[0] = {2}, [1] = {2}, [2] = {2}, [3] = {2}, [4] = {1}, [5] = {1}, [6] = {3, 4, 5}, [11] = {4, 6}}
 BasicQOL.shop_filter.PARAMS = {}

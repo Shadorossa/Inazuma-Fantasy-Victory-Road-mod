@@ -1,31 +1,16 @@
 type = "VRFW.Character"
 
-# Fäl Hanabira: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in
-# the game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; «Chance» = luck (owner 2026-12-04); the
-# SEEDs: the team group InazumaFantasy.seed below (the Fifth Sector's SEED teams in the game's data).
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800320_Fal_Hanabira/Model, Models/h90800320N, Content/Characters/Series/IECommunity/c90800320_Fal_Hanabira/c90800320_Fal_Hanabira.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 45)
+# Fäl Hanabira: midfielder (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked;
+# «Chance» = luck (owner 2026-12-04); the SEEDs: the team group InazumaFantasy.seed below (the Fifth Sector's SEED
+# teams in the game's data).
+# voice: row 45 of the editor's voices
 [[add]]
 id = "Fal_Hanabira"
 template = "VR.Character.Derek_Swing@IE1"
 
 [add.base]
 name = {
-  en = "Fäl Hanabira",
-  es = "Fäl Hanabira",
-  fr = "Fäl Hanabira",
-  de = "Fäl Hanabira",
-  it = "Fäl Hanabira",
-  pt = "Fäl Hanabira",
-  ja = "Fäl Hanabira",
-  zh_hans = "Fäl Hanabira",
-  zh_hant = "Fäl Hanabira",
+  all = "Fäl Hanabira",
 }
 upper = "FÄL HANABIRA"
 description = {
@@ -62,7 +47,6 @@ em God Eden como SEED do Quinto Setor.""",
 }
 gender = "male"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 voice_bank = "scoutMAW02"
 
@@ -93,18 +77,15 @@ spirit = { "VR.Keshin.Phantasma" = 20 }
 # Fäl Hanabira: SEED Contender — his seven stats +0.2 % for each SEED on the pitch, of either team (up to 11)
 [add.passive]
 name = {
+  all = "Aspirante SEED",
   en = "SEED Contender",
-  es = "Aspirante SEED",
   fr = "Prétendant SEED",
   de = "SEED-Anwärter",
-  it = "Aspirante SEED",
-  pt = "Aspirante SEED",
   ja = "シードの挑戦者",
   zh_hans = "种子挑战者",
   zh_hant = "種子挑戰者",
 }
 effects = { all_stats = "+0.2%", per = { who = "seed", max = 11, side = "any" } }
-icon = ""
 
 [[add.embed]]
 type = "VRFW.Synergy"

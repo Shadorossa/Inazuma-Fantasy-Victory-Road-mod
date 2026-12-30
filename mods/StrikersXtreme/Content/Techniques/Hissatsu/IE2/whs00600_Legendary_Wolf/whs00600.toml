@@ -1,0 +1,14 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Legendary_Wolf"
+# The three shots of the cut-in leave one point, open, rise and fall together into the goal: the arc is written for a shot of 30 m and stretches to each shot.
+trajectory = { points = [[0.0, 2.8], [0.36, 3.3], [1.5, 4.55], [2.7, 5.6], [4.2, 6.35], [5.7, 6.75], [6.9, 6.8], [9.3, 6.55], [12.0, 6.05], [15.0, 5.3], [18.0, 4.45], [21.0, 3.6], [24.6, 2.45], [27.6, 1.6], [30.0, 1.0]], length = 30, straight = false }
+
+# Legendary Wolf: the ball flies the middle shot; its two side shots and the three beams, joined to the kick point, are the ground effect, made for the same 30 m. Frozen built files beside this file.
+[edit.shot_aura]
+id = "legendary_wolf"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6060lw00/ev6060lw00.objbin"
+hide_ball = true
+ground_effect = { effect = "legendary_wolf_fan", base = "VR.Effect.Normal_Shot", object = "Effects/ev6060lt00/ev6060lt00.objbin", clips = { in = "in", loop = "loop", out = "out" }, anchor = "kick", drift = 0.75, length = 30 }

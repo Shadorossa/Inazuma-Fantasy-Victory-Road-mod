@@ -1,0 +1,49 @@
+type = "VRFW.Character"
+
+# Regina Mulgrave (Anna) in a Christmas look: reindeer antlers, ears and headband with a small Santa hat. A new player beside the
+# game's (owner 2026-12-24), with the original's name, voice, stats, moves, own passive and tags (VR.Character.Regina_Mulgrave).
+# * head: Model/, rigged from the owner's AnnaChristmas.glb by `head_glb_roundtrip --rig
+#   tools/InazumaFantasy/head_rig/christmas_2026.toml` (docs/guides/head-rig.md) on the retail head c11807010;
+# * clothes: the Christmas 2026 kit of VictoryRoadDeluxe, as the Christmas Shawn and Aiden Froste; in a team the team's;
+# * team: a member of the Fantasy series; the advent calendar gives the card on its day
+#   (options.toml [config.christmas_players]).
+[[add]]
+id = "Regina_Mulgrave_Christmas"
+template = "VR.Character.Regina_Mulgrave"
+
+[add.base]
+team = "evt_belong_team_fantasy"
+
+[add.model]
+from = "c11807010"
+head = "own"
+clothes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+shoes = "VictoryRoadDeluxe.Kit.Christmas_2026"
+
+[add.param]
+stats = { kick = 196, control = 213, technique = 201, pressure = 207, physical = 227, intelligence = 212, agility = 243, stamina = 192 }
+moment_kit = "VictoryRoadDeluxe.Kit.Christmas_2026"
+
+[add.skills]
+techniques = {
+  "VR.Technique.Combustion_Catch" = 13,
+  "VR.Technique.Flower_Power" = 20,
+  "VR.Technique.Double_Rocket" = 30,
+  "VR.Technique.Full_Power_Shield" = 38,
+}
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#FCB893"
+face = "#F9D5BD"
+iris = "#5597C3"
+skin = "#F9D5BD"
+
+# the original's own passive and archetype tags (the same person)
+[[edit]]
+id = "InazumaFantasy.Character.Regina_Mulgrave_Christmas"
+passive = "VR.Character.Regina_Mulgrave"
+tags = ["wall", "noble"]

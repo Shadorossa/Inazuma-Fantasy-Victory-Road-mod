@@ -5,7 +5,7 @@
 -- press it asks whether the cut-in can end (CHECK), fades the screen to black with the game's own fade, ends the cut-in
 -- under the black (END), waits until the match camera is the one drawn (BACK) and fades back in. It sends
 -- CMND_BASICQOL_CUTIN_SKIP_NOTE in the frames the input changed: the press check logs a cut-in the press did not end.
-local running_event = require("lib/running_event")
+local running_event = VRFW.match.running_event
 local input_controllers = require("lib/input_controllers")
 local log, warn = VRFW.logger("cut-in skip")
 

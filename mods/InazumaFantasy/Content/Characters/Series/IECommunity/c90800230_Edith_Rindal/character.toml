@@ -1,32 +1,16 @@
 type = "VRFW.Character"
 
-# Edith Rindal: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; the supporter's screenshot (DC card, Lv
-# 200) and «Extra data» sheet: Alpine kit, a wind forward; stats in the range of the Community forwards (owner
-# 2026-12-04); no description given: a short one.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800230_Edith_Rindal/Model, Models/h90800230N, Content/Characters/Series/IECommunity/c90800230_Edith_Rindal/c90800230_Edith_Rindal.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 81)
+# Edith Rindal: forward (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked; the
+# supporter's screenshot (DC card, Lv 200) and «Extra data» sheet: Alpine kit, a wind forward; stats in the range of
+# the Community forwards (owner 2026-12-04); no description given: a short one.
+# voice: row 81 of the editor's voices
 [[add]]
 id = "Edith_Rindal"
 template = "VR.Character.Roland_Climbstein@IE2"
 
 [add.base]
 name = {
-  en = "Edith Rindal",
-  es = "Edith Rindal",
-  fr = "Edith Rindal",
-  de = "Edith Rindal",
-  it = "Edith Rindal",
-  pt = "Edith Rindal",
-  ja = "Edith Rindal",
-  zh_hans = "Edith Rindal",
-  zh_hant = "Edith Rindal",
+  all = "Edith Rindal",
 }
 upper = "EDITH RINDAL"
 description = {
@@ -61,7 +45,6 @@ ataca rápida e fria como uma nevasca.""",
 }
 gender = "female"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 voice_bank = "scoutFAQ02"
 
@@ -72,7 +55,6 @@ head_texture_path = "_face/20_EDIT/c90800230/c90800230.g4tx"
 skin = "#FBDED3"
 exmesh_1 = "h908002301"
 exmesh_2 = "h908002302"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]

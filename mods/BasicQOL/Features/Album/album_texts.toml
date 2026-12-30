@@ -1,5 +1,5 @@
 type = "VRFW.Game.Text"
-# Player album texts (Caseta row Features/MenuPolish/Patches/play_guide_top_menu/140_clubroom_rows.lua, page basicqol_album_menu; read with VRFW.host.text(id)).
+# Player album texts (main menu button title_row.toml, page basicqol_album_menu; read with VRFW.host.text(id)).
 
 [[add]]
 id = "BasicQOL.Album.Row"
@@ -58,22 +58,12 @@ text = {
   zh_hant = "退出",
 }
 
-# the club rows' group in the filter window's declared tab (filter_tab.toml; the window names the tab by it when it lists only this group)
+# the name of the filter window's tab with the club rows (filter_tab.toml)
 [[add]]
 id = "BasicQOL.Album.FilterClub"
-text = {
-  en = "Club",
-  es = "Club",
-  fr = "Club",
-  de = "Verein",
-  it = "Club",
-  pt = "Clube",
-  ja = "クラブ",
-  zh_hans = "俱乐部",
-  zh_hant = "俱樂部",
-}
+text = "VRFW.Common.Club"
 
-# the mod rows' group in the filter window's declared tab (filter_tab.toml)
+# the name of the filter window's tab with the game or mod each player comes from (filter_tab.toml)
 [[add]]
 id = "BasicQOL.Album.FilterMods"
 text = {

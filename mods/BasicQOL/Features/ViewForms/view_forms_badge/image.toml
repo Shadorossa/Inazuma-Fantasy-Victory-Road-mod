@@ -1,149 +1,51 @@
 type = "VRFW.Image"
 atlas = "#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"
 
-[[VRFW.ImageTexture]]
-id = "basicqol_view_forms"
-size = [204, 136]
-
-# ---- the tiles (64 x 64 each, 3 per row) -----------------------------------------------------------------------------
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_vf_tile_normal"
-size = [64, 64]
-recipe = "tile_normal"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_vf_tile_miximax"
-x = 68
-size = [64, 64]
-recipe = "tile_miximax"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_vf_tile_armour"
-x = 136
-size = [64, 64]
-recipe = "tile_armour"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_vf_tile_armour_miximax"
-y = 68
-size = [64, 64]
-recipe = "tile_armour_miximax"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_vf_tile_mode"
-x = 68
-y = 68
-size = [64, 64]
-recipe = "tile_mode"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_vf_tile_key"
-x = 136
-y = 68
-size = [64, 64]
-recipe = "tile_key"
-
-[[VRFW.ImageRecipe]]
-id = "dark_plate"
-canvas = [64, 64]
-ops = [
-    { op = "opaque" },
-    { op = "fill", rgb = [22, 22, 26] },
-    { op = "round_corners", radius = 6 },
-]
-
-# the key's tile: the same square, light (the key glyphs, pad and keyboard, are dark keycaps)
-[[VRFW.ImageRecipe]]
-id = "tile_key"
-canvas = [64, 64]
-ops = [
-    { op = "opaque" },
-    { op = "fill", rgb = [236, 236, 240] },
-    { op = "round_corners", radius = 6 },
-]
-
-# a tab glyph of the skill list (white rounded tile, the figure cut out): its 80 x 80 tile, fitted to 48 x 48
-[[VRFW.ImageRecipe]]
-id = "glyph_miximax"
-game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
-sprite = "icon_list_tab_sp_area07"
-ops = [
+VRFW.ImageRecipe = [
+  { id = "dark_plate", canvas = [64, 64], ops = [{ op = "opaque" }, { op = "fill", rgb = [22, 22, 26] }, { op = "round_corners", radius = 6 }] },
+  # the key's tile: the same square, light (the key glyphs, pad and keyboard, are dark keycaps)
+  { id = "tile_key", canvas = [64, 64], ops = [{ op = "opaque" }, { op = "fill", rgb = [236, 236, 240] }, { op = "round_corners", radius = 6 }] },
+  # a tab glyph of the skill list (white rounded tile, the figure cut out): its 80 x 80 tile, fitted to 48 x 48
+  { id = "glyph_miximax", game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx", sprite = "icon_list_tab_sp_area07", ops = [
     { op = "crop", box = [32, 8, 112, 88] },
     { op = "fit", box = [48, 48] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "glyph_armour"
-game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
-sprite = "icon_list_tab_sp_area06"
-ops = [
+  ] },
+  { id = "glyph_armour", game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx", sprite = "icon_list_tab_sp_area06", ops = [
     { op = "crop", box = [32, 8, 112, 88] },
     { op = "fit", box = [48, 48] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "glyph_mode"
-game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
-sprite = "icon_list_tab_sp_area11"
-ops = [
+  ] },
+  { id = "glyph_mode", game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx", sprite = "icon_list_tab_sp_area11", ops = [
     { op = "crop", box = [32, 8, 112, 88] },
     { op = "fit", box = [48, 48] },
-]
-
-# the player bust (white silhouette): its drawn box, fitted to 40 x 40
-[[VRFW.ImageRecipe]]
-id = "glyph_player"
-game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
-sprite = "icon_list_tab_datafile05"
-ops = [
+  ] },
+  # the player bust (white silhouette): its drawn box, fitted to 40 x 40
+  { id = "glyph_player", game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx", sprite = "icon_list_tab_datafile05", ops = [
     { op = "alpha_crop" },
     { op = "fit", box = [40, 40] },
-]
-
-[[VRFW.ImageRecipe]]
-id = "tile_normal"
-from = "dark_plate"
-ops = [{ op = "paste", image = "glyph_player", centre = [32, 32] }]
-
-[[VRFW.ImageRecipe]]
-id = "tile_miximax"
-from = "dark_plate"
-ops = [{ op = "paste", image = "glyph_miximax", centre = [32, 32] }]
-
-[[VRFW.ImageRecipe]]
-id = "tile_armour"
-from = "dark_plate"
-ops = [{ op = "paste", image = "glyph_armour", centre = [32, 32] }]
-
-[[VRFW.ImageRecipe]]
-id = "tile_mode"
-from = "dark_plate"
-ops = [{ op = "paste", image = "glyph_mode", centre = [32, 32] }]
-
-[[VRFW.ImageRecipe]]
-id = "glyph_armour_small"
-from = "glyph_armour"
-ops = [{ op = "fit", box = [42, 42] }]
-
-[[VRFW.ImageRecipe]]
-id = "glyph_miximax_mark"
-from = "glyph_miximax"
-ops = [{ op = "fit", box = [24, 24] }]
-
-[[VRFW.ImageRecipe]]
-id = "mark_rim"
-canvas = [28, 28]
-ops = [
-    { op = "opaque" },
-    { op = "fill", rgb = [22, 22, 26] },
-    { op = "round_corners", radius = 4 },
-]
-
-[[VRFW.ImageRecipe]]
-id = "tile_armour_miximax"
-from = "dark_plate"
-ops = [
+  ] },
+  { id = "tile_normal", from = "dark_plate", ops = [{ op = "paste", image = "glyph_player", centre = [32, 32] }] },
+  { id = "tile_miximax", from = "dark_plate", ops = [{ op = "paste", image = "glyph_miximax", centre = [32, 32] }] },
+  { id = "tile_armour", from = "dark_plate", ops = [{ op = "paste", image = "glyph_armour", centre = [32, 32] }] },
+  { id = "tile_mode", from = "dark_plate", ops = [{ op = "paste", image = "glyph_mode", centre = [32, 32] }] },
+  { id = "glyph_armour_small", from = "glyph_armour", ops = [{ op = "fit", box = [42, 42] }] },
+  { id = "glyph_miximax_mark", from = "glyph_miximax", ops = [{ op = "fit", box = [24, 24] }] },
+  { id = "mark_rim", canvas = [28, 28], ops = [{ op = "opaque" }, { op = "fill", rgb = [22, 22, 26] }, { op = "round_corners", radius = 4 }] },
+  { id = "tile_armour_miximax", from = "dark_plate", ops = [
     { op = "paste", image = "glyph_armour_small", centre = [27, 27] },
     { op = "paste", image = "mark_rim", centre = [46, 46] },
     { op = "paste", image = "glyph_miximax_mark", centre = [46, 46] },
+  ] },
+]
+
+[[VRFW.ImageTexture]]
+id = "basicqol_view_forms"
+size = [204, 136]
+sprites = [
+  # ---- the tiles (64 x 64 each, 3 per row) -----------------------------------------------------------------------------
+  { id = "basicqol_vf_tile_normal", size = [64, 64], recipe = "tile_normal" },
+  { id = "basicqol_vf_tile_miximax", x = 68, size = [64, 64], recipe = "tile_miximax" },
+  { id = "basicqol_vf_tile_armour", x = 136, size = [64, 64], recipe = "tile_armour" },
+  { id = "basicqol_vf_tile_armour_miximax", y = 68, size = [64, 64], recipe = "tile_armour_miximax" },
+  { id = "basicqol_vf_tile_mode", x = 68, y = 68, size = [64, 64], recipe = "tile_mode" },
+  { id = "basicqol_vf_tile_key", x = 136, y = 68, size = [64, 64], recipe = "tile_key" },
 ]

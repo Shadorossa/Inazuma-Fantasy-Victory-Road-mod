@@ -9,7 +9,7 @@ BasicQOL = BasicQOL or {}
 BasicQOL.OriginalNames = BasicQOL.OriginalNames or {}
 
 local OPT_PREFIX, OPT_CUSTOM = "names.", "names.custom"
-local TEAMS_FILE = "Features/OriginalNames/teams.toml"
+local TEAMS_TYPE = "BasicQOL.OriginalTeamNames"
 -- offsets from the game profile
 local LAYOUT_NAMES = {
   character_names = "GameSettings.CharacterNames", text_language = "GameSettings.TextLanguage",
@@ -698,14 +698,12 @@ local function start()
     lang_set[l] = true
     loaded[l] = { chara = T.UNKNOWN, team = T.UNKNOWN }
   end
-  local doc, why = VRFW.files.toml(TEAMS_FILE)
+  local entries, why = VRFW.declarations.entries(TEAMS_TYPE)
   local n_names = 0
-  if doc then
-    team_names, n_names = T.team_names(doc)
+  team_names, n_names = T.team_names(entries)
+  if n_names == 0 then
+    warn(tostring(why or TEAMS_TYPE) .. ": no original team names")
   else
-    warn(tostring(why) .. ": no original team names")
-  end
-  if n_names > 0 then
     local ja = VRFW.files.text_rows(T.text_key("ja", T.TEAM))
     ja_names = {}
     for id, r in pairs(ja or {}) do

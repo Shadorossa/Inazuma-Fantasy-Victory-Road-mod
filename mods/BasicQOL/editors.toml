@@ -683,6 +683,85 @@ help = {
   zh_hant = "只保留遊戲原有 11 支隊伍的遊戲模式。",
 }
 [[VRFW.EditorShape.field]]
+key = "avatar_name"
+type = "table"
+label = {
+  en = "Avatar name",
+  es = "Nombre del avatar",
+  fr = "Nom de l'avatar",
+  de = "Avatarname",
+  it = "Nome dell'avatar",
+  pt = "Nome do avatar",
+  ja = "アバター名",
+  zh_hans = "虚拟形象名称",
+  zh_hant = "虛擬形象名稱",
+}
+help = {
+  en = "Length of the avatar's name and nickname.",
+  es = "Longitud del nombre y el apodo del avatar.",
+  fr = "Longueur du nom et du surnom de l'avatar.",
+  de = "Länge von Name und Spitzname des Avatars.",
+  it = "Lunghezza del nome e del soprannome dell'avatar.",
+  pt = "Comprimento do nome e do apelido do avatar.",
+  ja = "アバターの名前と愛称の長さ。",
+  zh_hans = "虚拟形象的名称与昵称的长度。",
+  zh_hant = "虛擬形象的名稱與暱稱的長度。",
+}
+[[VRFW.EditorShape.field]]
+key = "avatar_name.name_length"
+type = "int"
+min = 12
+max = 47
+label = {
+  en = "Longest name",
+  es = "Longitud máxima del nombre",
+  fr = "Nom le plus long",
+  de = "Längster Name",
+  it = "Nome più lungo",
+  pt = "Nome mais longo",
+  ja = "名前の最大長",
+  zh_hans = "最长名称",
+  zh_hant = "最長名稱",
+}
+help = {
+  en = "Characters the keyboard takes (12 to 47).",
+  es = "Caracteres que admite el teclado (12 a 47).",
+  fr = "Caractères que le clavier accepte (12 à 47).",
+  de = "Zeichen, die die Tastatur annimmt (12 bis 47).",
+  it = "Caratteri che la tastiera accetta (da 12 a 47).",
+  pt = "Caracteres que o teclado aceita (12 a 47).",
+  ja = "キーボードで入力できる文字数（12～47）。",
+  zh_hans = "键盘可输入的字符数（12 至 47）。",
+  zh_hant = "鍵盤可輸入的字元數（12 至 47）。",
+}
+[[VRFW.EditorShape.field]]
+key = "avatar_name.nickname_length"
+type = "int"
+min = 5
+max = 47
+label = {
+  en = "Longest nickname",
+  es = "Longitud máxima del apodo",
+  fr = "Surnom le plus long",
+  de = "Längster Spitzname",
+  it = "Soprannome più lungo",
+  pt = "Apelido mais longo",
+  ja = "愛称の最大長",
+  zh_hans = "最长昵称",
+  zh_hant = "最長暱稱",
+}
+help = {
+  en = "Characters the keyboard takes (5 to 47).",
+  es = "Caracteres que admite el teclado (5 a 47).",
+  fr = "Caractères que le clavier accepte (5 à 47).",
+  de = "Zeichen, die die Tastatur annimmt (5 bis 47).",
+  it = "Caratteri che la tastiera accetta (da 5 a 47).",
+  pt = "Caracteres que o teclado aceita (5 a 47).",
+  ja = "キーボードで入力できる文字数（5～47）。",
+  zh_hans = "键盘可输入的字符数（5 至 47）。",
+  zh_hant = "鍵盤可輸入的字元數（5 至 47）。",
+}
+[[VRFW.EditorShape.field]]
 key = "team_name"
 type = "table"
 label = {
@@ -1712,15 +1791,13 @@ help = {
 key = "route_map_speed.factor"
 type = "float"
 label = {
+  all = "倍率",
   en = "Multiplier",
   es = "Multiplicador",
   fr = "Multiplicateur",
   de = "Multiplikator",
   it = "Moltiplicatore",
   pt = "Multiplicador",
-  ja = "倍率",
-  zh_hans = "倍率",
-  zh_hant = "倍率",
 }
 help = {
   en = "How many times faster the cursor goes with R2 (1 to 5).",
@@ -1908,57 +1985,6 @@ help = {
   ja = "chronicle = クロニクルで所属チームに勝つ、story = ストーリーで勝つ、club = クラブに所属したことがある。",
   zh_hans = "chronicle = 在编年史中击败其球队，story = 在故事模式中击败，club = 曾在你的俱乐部。",
   zh_hant = "chronicle = 在編年史中擊敗其球隊，story = 在故事模式中擊敗，club = 曾在你的俱樂部。",
-}
-[[VRFW.EditorShape.field]]
-key = "clubroom_rows"
-type = "table"
-label = {
-  en = "Clubhouse rows",
-  es = "Filas de la Caseta del club",
-  fr = "Lignes du club-house",
-  de = "Zeilen des Clubhauses",
-  it = "Righe della Club house",
-  pt = "Linhas da Sede",
-  ja = "クラブハウスの項目",
-  zh_hans = "俱乐部会所的项目",
-  zh_hant = "俱樂部會所的項目",
-}
-help = {
-  en = "Order of the rows of the Clubhouse.",
-  es = "Orden de las filas de «Caseta del club».",
-  fr = "Ordre des lignes du club-house.",
-  de = "Reihenfolge der Zeilen des Clubhauses.",
-  it = "Ordine delle righe della Club house.",
-  pt = "Ordem das linhas da Sede.",
-  ja = "クラブハウスの項目の順番。",
-  zh_hans = "俱乐部会所各项目的顺序。",
-  zh_hant = "俱樂部會所各項目的順序。",
-}
-[[VRFW.EditorShape.field]]
-key = "clubroom_rows.order"
-type = "list"
-of = "string"
-label = {
-  en = "Row order",
-  es = "Orden de las filas",
-  fr = "Ordre des lignes",
-  de = "Reihenfolge der Zeilen",
-  it = "Ordine delle righe",
-  pt = "Ordem das linhas",
-  ja = "項目の順番",
-  zh_hans = "项目顺序",
-  zh_hant = "項目順序",
-}
-help = {
-  en = "Rows from the top: help, victory_gallery, scene_archive, achievements, club_stats, album.",
-  es = "Filas de arriba abajo: help, victory_gallery, scene_archive, achievements, club_stats, album.",
-  fr = "Lignes de haut en bas : help, victory_gallery, scene_archive, achievements, club_stats, album.",
-  de = "Zeilen von oben nach unten: help, victory_gallery, scene_archive, achievements, club_stats, album.",
-  it = "Righe dall'alto in basso: help, victory_gallery, scene_archive, achievements, club_stats, album.",
-  pt = "Linhas de cima para baixo: help, victory_gallery, scene_archive, achievements, club_stats, album.",
-  ja = "上から順の項目：help, victory_gallery, scene_archive, achievements, club_stats, album。",
-  zh_hans = "从上到下的项目：help, victory_gallery, scene_archive, achievements, club_stats, album。",
-  zh_hant = "從上到下的項目：help, victory_gallery, scene_archive, achievements, club_stats, album。",
 }
 [[VRFW.EditorShape.field]]
 key = "club_stats"
@@ -2570,12 +2596,10 @@ help = {
 key = "stoppage_time.seconds.goal"
 type = "int"
 label = {
+  all = "Gol",
   en = "Goal",
-  es = "Gol",
   fr = "But",
   de = "Tor",
-  it = "Gol",
-  pt = "Gol",
   ja = "ゴール",
   zh_hans = "进球",
   zh_hant = "進球",

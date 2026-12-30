@@ -1,0 +1,12 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Shadow_Ray"
+trajectory = { points = [[0.0, 1.2]] }
+
+# Shadow Ray: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "shadow_ray"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6136sr00/ev6136sr00.objbin"
+ground_effect = { effect = "shadow_ray_portal", base = "VR.Effect.Normal_Shot", object = "Effects/ev6136sp00/ev6136sp00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

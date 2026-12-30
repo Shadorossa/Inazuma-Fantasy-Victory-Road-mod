@@ -1,0 +1,40 @@
+type = "VRFW.Image"
+# The advent calendar button's picture (title_advent_card.toml): the two ends of the game card's own plate (info01_03
+# info_banner_base01, 640 x 212) joined at 320 wide, 17 px down, and title_advent_card.png over it: Silvia, Celia and
+# Nelly (their Inazuma Eleven Cross drawings), whose heads rise over the plate.
+atlas = "#/menu/55_information/info01/basicqol_title_info_card/basicqol_title_advent_card.g4tx"
+
+VRFW.ImageRecipe = [
+  { id = "advent_card_plate", game = "#/menu/55_information/info01/info01_03/info01_03.g4tx", sprite = "info_banner_base01" },
+  { id = "advent_card_plate_left", from = "advent_card_plate", ops = [{ op = "crop", box = [0, 0, 160, 212] }] },
+  { id = "advent_card_plate_right", from = "advent_card_plate", ops = [{ op = "crop", box = [480, 0, 640, 212] }] },
+  { id = "advent_card_people", png = "title_advent_card.png" },
+  { id = "advent_card_picture", canvas = [320, 229], ops = [
+    { op = "paste", image = "advent_card_plate_left", at = [0, 17] },
+    { op = "paste", image = "advent_card_plate_right", at = [160, 17] },
+    { op = "paste", image = "advent_card_people", at = [0, 0] },
+  ] },
+]
+
+[[VRFW.ImageTexture]]
+id = "basicqol_title_advent_card"
+size = [320, 232]
+sprites = [
+  { id = "basicqol_title_advent_card_picture", recipe = "advent_card_picture", size = [320, 229] },
+]
+
+# The word in the technique banners' letter («Inazuma Custom», owner 2026-12-25), one picture per language.
+[[VRFW.ImageTexture]]
+id = "basicqol_title_advent_word"
+atlas = "#/menu/55_information/info01/basicqol_title_info_card/<LG>/basicqol_title_advent_word.g4tx"
+size = [312, 100]
+sprites = [
+  { lang = "", id = "basicqol_title_advent_word", png = "title_advent_word/ja.png" },
+  { lang = ["en", "de"], id = "basicqol_title_advent_word", png = "title_advent_word/en.png" },
+  { lang = "es", id = "basicqol_title_advent_word", png = "title_advent_word/es.png" },
+  { lang = "fr", id = "basicqol_title_advent_word", png = "title_advent_word/fr.png" },
+  { lang = "it", id = "basicqol_title_advent_word", png = "title_advent_word/it.png" },
+  { lang = "pt", id = "basicqol_title_advent_word", png = "title_advent_word/pt.png" },
+  { lang = "zh_hans", id = "basicqol_title_advent_word", png = "title_advent_word/zh_hans.png" },
+  { lang = "zh_hant", id = "basicqol_title_advent_word", png = "title_advent_word/zh_hant.png" },
+]

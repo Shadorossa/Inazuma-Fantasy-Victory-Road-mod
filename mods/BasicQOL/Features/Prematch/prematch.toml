@@ -1,27 +1,7 @@
 type = "VRFW.Game.Code"
 
-# Pre-match X skip and the technique cut-in skip (Features/Prematch/Scripts/prematch_skip.lua, Features/Prematch/Scripts/cutin_skip.lua, Features/Prematch/Scripts/lib/running_event.lua;
+# Pre-match X skip and the technique cut-in skip (Features/Prematch/Scripts/prematch_skip.lua, Features/Prematch/Scripts/cutin_skip.lua, VRFW.match.running_event;
 # grafts basicqol_prematch_skip and basicqol_cutin_skip). docs/mods/basicqol.md, piece B14.
-
-# ------------------------------------------------------------------------------------------------ the running event
-
-# The game's event manager, its slots, an event's name row and its timeline (the game profile's structs EventManager,
-# EventSlot, EventNameRow, EventTimeline; the slots follow the manager, Features/Prematch/Scripts/lib/running_event.lua).
-[[VRFW.Struct]]
-name = "EventManager"
-game = "EventManager"
-
-[[VRFW.Struct]]
-name = "EventSlot"
-game = "EventSlot"
-
-[[VRFW.Struct]]
-name = "EventNameRow"
-game = "EventNameRow"
-
-[[VRFW.Struct]]
-name = "EventTimeline"
-game = "EventTimeline"
 
 # The camera drawn now (the cut-in skip fades back in once it is the match's again, Features/Prematch/Scripts/cutin_skip.lua):
 # the camera manager (an array of camera slots, slot 0 the drawn one, and their count), one slot, and the camera (the
@@ -103,7 +83,7 @@ needs = ["Event.Manager", "EventManager", "Input.ControllerSets", "InputControll
 # ------------------------------------------------------------------------------------------------ the input controllers
 
 # The game's controller table (Input.ControllerSets, the profile's InputControllerTable): its entries (InputController),
-# a link list of MenuInputLink entries at Links walked from First while below Count, highest priority first (v7.2.1 0x4C8530).
+# a link list of MenuInputLink entries at Links walked from First while below Count, highest priority first (v7.3.1 0x4C8AC0).
 [[VRFW.Struct]]
 name = "InputControllerTable"
 game = "InputControllerTable"
@@ -113,7 +93,7 @@ name = "MenuInputLink"
 game = "MenuInputLink"
 
 # One controller (the game profile's struct InputController): Name, Heard (not blocked by a higher one this frame),
-# Enabled, Exclusive (consumes its buttons), Priority, its action set Actions and override set Override (v7.2.1 0x4C8EC0).
+# Enabled, Exclusive (consumes its buttons), Priority, its action set Actions and override set Override (v7.3.1 0x4C9450).
 [[VRFW.Struct]]
 name = "InputController"
 game = "InputController"

@@ -37,9 +37,6 @@ add = [
 [[VRFW.MenuLayout]]
 file = "common/menu/20_cmn/cmn01/basicqol_player_name_plate/basicqol_player_name_plate.g4pkm"
 from = "common/menu/20_cmn/cmn01/cmn01_26/cmn01_26.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/20_cmn/cmn01/basicqol_player_name_plate/basicqol_player_name_plate.g4pkm"
 joint = "_num_sync_lv_dmy01"
 scale = [0.0, 0.0, 1.0]
 
@@ -59,318 +56,174 @@ add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/51_save/
 [[VRFW.MenuLayout]]
 file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
 from = "common/menu/51_save/save01/save01_02/save01_02.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_text_list01_on"
-translate = [-600.0, 17.0, 0.0]
-scale = [1200.0, 34.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_text_list01_off"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_list_base_s01_on"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_list_base_s01_off"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_list_base_s01_ol"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_list_base_s01_ok"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_list_icon_dmy_s01_on"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_list_icon_dmy_s01_off"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_list_icon_dmy_s01_ok"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/basicqol_player_name/basicqol_player_name.g4pkm"
-joint = "_touch_list01"
-scale = [0.0, 0.0, 1.0]
+joints = [
+  { joint = "_text_list01_on", translate = [-600.0, 17.0, 0.0], scale = [1200.0, 34.0, 1.0] },
+  { joint = "_text_list01_off", scale = [0.0, 0.0, 1.0] },
+  { joint = "_list_base_s01_on", scale = [0.0, 0.0, 1.0] },
+  { joint = "_list_base_s01_off", scale = [0.0, 0.0, 1.0] },
+  { joint = "_list_base_s01_ol", scale = [0.0, 0.0, 1.0] },
+  { joint = "_list_base_s01_ok", scale = [0.0, 0.0, 1.0] },
+  { joint = "_list_icon_dmy_s01_on", scale = [0.0, 0.0, 1.0] },
+  { joint = "_list_icon_dmy_s01_off", scale = [0.0, 0.0, 1.0] },
+  { joint = "_list_icon_dmy_s01_ok", scale = [0.0, 0.0, 1.0] },
+  { joint = "_touch_list01", scale = [0.0, 0.0, 1.0] },
+]
 
 # The pitch cards: the team dock, the formation screens, the pre-match team screens and the VS route rival screen.
 [[VRFW.MenuPatch]]
 menu = "soccer_team_dock_menu"
-add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_team_dock_menu", after = "basicqol_player_level_badge" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_team_dock_menu"
-add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_team_dock_menu", after = "basicqol_player_name_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_team_dock_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_team_dock_menu", after = "basicqol_player_level_badge" }] } },
+  { add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_team_dock_menu", after = "basicqol_player_name_plate" }] } },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_formation_menu"
-add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_formation_menu", after = "basicqol_player_level_badge" }, { group = "team_dock_formation_menu", after = "basicqol_player_level_badge" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_formation_menu"
-add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_formation_menu", after = "basicqol_player_name_plate" }, { group = "team_dock_formation_menu", after = "basicqol_player_name_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_formation_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_formation_menu", after = "basicqol_player_level_badge" }, { group = "team_dock_formation_menu", after = "basicqol_player_level_badge" }] } },
+  { add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_formation_menu", after = "basicqol_player_name_plate" }, { group = "team_dock_formation_menu", after = "basicqol_player_name_plate" }] } },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_mydock_menu"
-add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_player_level_badge" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_mydock_menu"
-add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_player_name_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_mydock_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_player_level_badge" }] } },
+  { add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_player_name_plate" }] } },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_vs_team_menu"
-add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "vs_route_town_vs_team_menu", after = "basicqol_player_level_badge" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_vs_team_menu"
-add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "vs_route_town_vs_team_menu", after = "basicqol_player_name_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_vs_team_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "vs_route_town_vs_team_menu", after = "basicqol_player_level_badge" }] } },
+  { add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "vs_route_town_vs_team_menu", after = "basicqol_player_name_plate" }] } },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_vs_enemy_formation_menu"
-add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "vs_route_town_vs_enemy_formation_menu", after = "team00_01_chara_card_for_soccer" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_vs_enemy_formation_menu"
-add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "vs_route_town_vs_enemy_formation_menu", after = "basicqol_player_name_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_vs_enemy_formation_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "vs_route_town_vs_enemy_formation_menu", after = "team00_01_chara_card_for_soccer" }] } },
+  { add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "vs_route_town_vs_enemy_formation_menu", after = "basicqol_player_name_plate" }] } },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_cpu_list_menu"
-add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_vs_cpu_list_menu", after = "basicqol_player_level_badge" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_cpu_list_menu"
-add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_vs_cpu_list_menu", after = "basicqol_player_name_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_cpu_list_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_vs_cpu_list_menu", after = "basicqol_player_level_badge" }] } },
+  { add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_vs_cpu_list_menu", after = "basicqol_player_name_plate" }] } },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_class_select_menu"
-add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "vs_route_town_class_select_menu", after = "basicqol_player_level_badge" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_class_select_menu"
-add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "vs_route_town_class_select_menu", after = "basicqol_player_name_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_class_select_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "vs_route_town_class_select_menu", after = "basicqol_player_level_badge" }] } },
+  { add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "vs_route_town_class_select_menu", after = "basicqol_player_name_plate" }] } },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_battle_setting_flow_vs_menu"
-add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "basicqol_player_level_badge" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_battle_setting_flow_vs_menu"
-add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "basicqol_player_name_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_battle_setting_flow_vs_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "basicqol_player_level_badge" }] } },
+  { add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "basicqol_player_name_plate" }] } },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }] },
+]
 
 # The team dock's bank: its pitch cards and its list cards.
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu"
-add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "chara_bank_menu", after = "basicqol_player_level_badge" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "chara_bank_menu", after = "basicqol_player_name_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }]
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-add_layer = { name = "basicqol_player_name_plate_list", object = "basicqol_player_name_plate", count = 72, after = "basicqol_player_level_badge_list", groups = [{ group = "chara_bank_menu", after = "basicqol_player_level_badge_list" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-add_layer = { name = "basicqol_player_name_list", object = "basicqol_player_name", count = 72, after = "basicqol_player_name_plate_list", groups = [{ group = "chara_bank_menu", after = "basicqol_player_name_plate_list" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-layer = "team00_01_chara_card_for_list"
-attach = [{ layer = "basicqol_player_name_plate_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_list", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_list", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate", object = "basicqol_player_name_plate", count = 19, after = "basicqol_player_level_badge", groups = [{ group = "chara_bank_menu", after = "basicqol_player_level_badge" }] } },
+  { add_layer = { name = "basicqol_player_name", object = "basicqol_player_name", count = 19, after = "basicqol_player_name_plate", groups = [{ group = "chara_bank_menu", after = "basicqol_player_name_plate" }] } },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_name_plate", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name", joint = "_pos_base02", indexed = true }] },
+  { add_layer = { name = "basicqol_player_name_plate_list", object = "basicqol_player_name_plate", count = 72, after = "basicqol_player_level_badge_list", groups = [{ group = "chara_bank_menu", after = "basicqol_player_level_badge_list" }] } },
+  { add_layer = { name = "basicqol_player_name_list", object = "basicqol_player_name", count = 72, after = "basicqol_player_name_plate_list", groups = [{ group = "chara_bank_menu", after = "basicqol_player_name_plate_list" }] } },
+  { layer = "team00_01_chara_card_for_list", attach = [{ layer = "basicqol_player_name_plate_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_list", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_list", joint = "_pos_base02", indexed = true }] },
+]
 
 # The player bank from the main menu: its list cards.
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu_for_search"
-add_layer = { name = "basicqol_player_name_plate_list", object = "basicqol_player_name_plate", count = 72, after = "basicqol_player_level_badge_list", groups = [{ group = "chara_bank_menu_for_search", after = "basicqol_player_level_badge_list" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu_for_search"
-add_layer = { name = "basicqol_player_name_list", object = "basicqol_player_name", count = 72, after = "basicqol_player_name_plate_list", groups = [{ group = "chara_bank_menu_for_search", after = "basicqol_player_name_plate_list" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu_for_search"
-layer = "team00_01_chara_card_for_list"
-attach = [{ layer = "basicqol_player_name_plate_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_list", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_list", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_list", object = "basicqol_player_name_plate", count = 72, after = "basicqol_player_level_badge_list", groups = [{ group = "chara_bank_menu_for_search", after = "basicqol_player_level_badge_list" }] } },
+  { add_layer = { name = "basicqol_player_name_list", object = "basicqol_player_name", count = 72, after = "basicqol_player_name_plate_list", groups = [{ group = "chara_bank_menu_for_search", after = "basicqol_player_name_plate_list" }] } },
+  { layer = "team00_01_chara_card_for_list", attach = [{ layer = "basicqol_player_name_plate_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_list", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_list", joint = "_pos_base02", indexed = true }] },
+]
 
 # The coach card (team00_01_chara_card_for_leader, one instance) of the same screens: the name plate only.
 [[VRFW.MenuPatch]]
 menu = "soccer_team_dock_menu"
-add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_team_dock_menu", after = "basicqol_player_name" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_team_dock_menu"
-add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_team_dock_menu", after = "basicqol_player_name_plate_leader" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_team_dock_menu"
-layer = "team00_01_chara_card_for_leader"
-attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_team_dock_menu", after = "basicqol_player_name" }] } },
+  { add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_team_dock_menu", after = "basicqol_player_name_plate_leader" }] } },
+  { layer = "team00_01_chara_card_for_leader", attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_formation_menu"
-add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_formation_menu", after = "basicqol_player_name" }, { group = "team_dock_formation_menu", after = "basicqol_player_name" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_formation_menu"
-add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_formation_menu", after = "basicqol_player_name_plate_leader" }, { group = "team_dock_formation_menu", after = "basicqol_player_name_plate_leader" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_formation_menu"
-layer = "team00_01_chara_card_for_leader"
-attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_formation_menu", after = "basicqol_player_name" }, { group = "team_dock_formation_menu", after = "basicqol_player_name" }] } },
+  { add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_formation_menu", after = "basicqol_player_name_plate_leader" }, { group = "team_dock_formation_menu", after = "basicqol_player_name_plate_leader" }] } },
+  { layer = "team00_01_chara_card_for_leader", attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_mydock_menu"
-add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_player_name" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_mydock_menu"
-add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_player_name_plate_leader" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_mydock_menu"
-layer = "team00_01_chara_card_for_leader"
-attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_player_name" }] } },
+  { add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_vs_mydock_menu", after = "basicqol_player_name_plate_leader" }] } },
+  { layer = "team00_01_chara_card_for_leader", attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_vs_team_menu"
-add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "vs_route_town_vs_team_menu", after = "basicqol_player_name" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_vs_team_menu"
-add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "vs_route_town_vs_team_menu", after = "basicqol_player_name_plate_leader" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_vs_team_menu"
-layer = "team00_01_chara_card_for_leader"
-attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "vs_route_town_vs_team_menu", after = "basicqol_player_name" }] } },
+  { add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "vs_route_town_vs_team_menu", after = "basicqol_player_name_plate_leader" }] } },
+  { layer = "team00_01_chara_card_for_leader", attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_vs_enemy_formation_menu"
-add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "vs_route_town_vs_enemy_formation_menu", after = "basicqol_player_name" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_vs_enemy_formation_menu"
-add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "vs_route_town_vs_enemy_formation_menu", after = "basicqol_player_name_plate_leader" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_vs_enemy_formation_menu"
-layer = "team00_01_chara_card_for_leader"
-attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "vs_route_town_vs_enemy_formation_menu", after = "basicqol_player_name" }] } },
+  { add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "vs_route_town_vs_enemy_formation_menu", after = "basicqol_player_name_plate_leader" }] } },
+  { layer = "team00_01_chara_card_for_leader", attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_cpu_list_menu"
-add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_vs_cpu_list_menu", after = "basicqol_player_name" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_cpu_list_menu"
-add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_vs_cpu_list_menu", after = "basicqol_player_name_plate_leader" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_cpu_list_menu"
-layer = "team00_01_chara_card_for_leader"
-attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_vs_cpu_list_menu", after = "basicqol_player_name" }] } },
+  { add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_vs_cpu_list_menu", after = "basicqol_player_name_plate_leader" }] } },
+  { layer = "team00_01_chara_card_for_leader", attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_class_select_menu"
-add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "vs_route_town_class_select_menu", after = "basicqol_player_name" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_class_select_menu"
-add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "vs_route_town_class_select_menu", after = "basicqol_player_name_plate_leader" }] }
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_class_select_menu"
-layer = "team00_01_chara_card_for_leader"
-attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "vs_route_town_class_select_menu", after = "basicqol_player_name" }] } },
+  { add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "vs_route_town_class_select_menu", after = "basicqol_player_name_plate_leader" }] } },
+  { layer = "team00_01_chara_card_for_leader", attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_battle_setting_flow_vs_menu"
-add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "basicqol_player_name" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_battle_setting_flow_vs_menu"
-add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "basicqol_player_name_plate_leader" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_battle_setting_flow_vs_menu"
-layer = "team00_01_chara_card_for_leader"
-attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "basicqol_player_name" }] } },
+  { add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "basicqol_player_name_plate_leader" }] } },
+  { layer = "team00_01_chara_card_for_leader", attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu"
-add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "chara_bank_menu", after = "basicqol_player_name" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "chara_bank_menu", after = "basicqol_player_name_plate_leader" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-layer = "team00_01_chara_card_for_leader"
-attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_name_plate_leader", object = "basicqol_player_name_plate", count = 1, after = "basicqol_player_name", groups = [{ group = "chara_bank_menu", after = "basicqol_player_name" }] } },
+  { add_layer = { name = "basicqol_player_name_leader", object = "basicqol_player_name", count = 1, after = "basicqol_player_name_plate_leader", groups = [{ group = "chara_bank_menu", after = "basicqol_player_name_plate_leader" }] } },
+  { layer = "team00_01_chara_card_for_leader", attach = [{ layer = "basicqol_player_name_plate_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_plate_leader", joint = "_pos_base02", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_name_leader", joint = "_pos_base02", indexed = true }] },
+]

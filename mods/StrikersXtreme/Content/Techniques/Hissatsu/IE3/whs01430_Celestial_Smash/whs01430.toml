@@ -1,0 +1,14 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Celestial_Smash"
+goal_event = "ev71_00130"
+trajectory = { points = [[0.0, 1.6]] }
+
+# Celestial Smash: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "celestial_smash"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6143cs00/ev6143cs00.objbin"
+hide_ball = true
+ground_effect = { effect = "celestial_smash_source", base = "VR.Effect.Normal_Shot", object = "Effects/ev6143cf00/ev6143cf00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

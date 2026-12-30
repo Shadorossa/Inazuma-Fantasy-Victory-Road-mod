@@ -1,0 +1,101 @@
+type = "VRFW.Character"
+
+# GalaxyDivinity: goalkeeper (the members' avatar channel; owner, 2026-12-23).
+# Starling's goalkeeper form (c90800380_Starling, the same avatar code), reached with his mode change «Switching Positions»
+# (mode_change_inazumafantasy_c90800380 in his folder). «Refresh your cooldowns» is written as no wait for 30 seconds; the
+# double effect of the totem and the second one (Mammoth) are left out: no piece says the first, a card has one spirit slot.
+# voice: row 0 of the editor's voices
+[[add]]
+id = "Galaxy_Divinity"
+template = "VR.Character.Joseph_King@IE1"
+
+[add.base]
+name = {
+  all = "GalaxyDivinity",
+}
+upper = "GALAXYDIVINITY"
+description = {
+  en = """
+Starling between the posts: an unpredictable
+all-rounder who turns goalkeeper
+when his team needs it.""",
+  es = """
+Starling bajo los palos: un todoterreno
+imprevisible que se vuelve portero
+cuando su equipo lo necesita.""",
+  fr = """
+Starling dans les buts : un joueur polyvalent
+imprévisible qui devient gardien
+quand son équipe en a besoin.""",
+  de = """
+Starling zwischen den Pfosten: ein unberechenbarer
+Allrounder, der zum Torwart wird,
+wenn sein Team ihn braucht.""",
+  it = """
+Starling tra i pali: un tuttofare imprevedibile
+che diventa portiere
+quando la squadra ne ha bisogno.""",
+  pt = """
+Starling no gol: um jogador versátil e imprevisível
+que vira goleiro
+quando o time precisa.""",
+  ja = """
+ゴールを守るスターリング。
+チームのためなら
+キーパーにもなる万能選手。""",
+  zh_hans = """
+镇守球门的斯塔林，
+只要球队需要，
+便化身守门员的全能球员。""",
+  zh_hant = """
+鎮守球門的斯塔林，
+只要球隊需要，
+便化身守門員的全能球員。""",
+}
+gender = "male"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutMAA01"
+
+[add.model]
+avatar_code = "Dxud 95Bq maqD xMgH LTpD PqD& 8hd= qpTw r864 YEDN 6*ys Fjap WGEs ?5qD EhDV wr&* wf9x 7&ge rp9k >"
+body = "male"
+head_texture_path = "_face/20_EDIT/c90800530/c90800530.g4tx"
+skin = "#EFA477"
+exmesh_1 = "h908005301"
+exmesh_2 = "h908005302"
+facial_motion = 0
+
+[add.param]
+position = "gk"
+element = "wind"
+stats = { kick = 1, control = 1, technique = 1, pressure = 202, physical = 202, intelligence = 435, agility = 396, stamina = 194, luck = 593, freedom = 148 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Savage_Beast_Fang" = 1,
+  "VR.Technique.Desecrater" = 20,
+  "VR.Technique.Dragon_Rage_Dunk" = 38,
+  "VR.Technique.Goal_Gobbler" = 60,
+  "VR.Technique.Icy_Grace" = 80,
+  "VR.Technique.Negative_Feedback" = 100,
+}
+totem = { "VR.Totem.Gigiras" = 20 }
+
+# GalaxyDivinity: Galaxy's Turn — for 30 seconds after a rival uses a technique, his own moves need no wait
+[add.passive]
+name = {
+  en = "Galaxy's Turn",
+  es = "El turno de la galaxia",
+  fr = "Le tour de la galaxie",
+  de = "Die Galaxie ist am Zug",
+  it = "Il turno della galassia",
+  pt = "A vez da galáxia",
+  ja = "銀河の出番",
+  zh_hans = "银河的时刻",
+  zh_hant = "銀河的時刻",
+}
+effects = { recast_time = "-100%", on = { event = "VR.Event.Technique_Performed", by = "rival" }, stack = { max = 1, seconds = 30 } }
+# no own_total cap: it would hold the -100 % at -25 %
+caps = []

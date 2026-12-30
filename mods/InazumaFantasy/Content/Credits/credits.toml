@@ -18,7 +18,16 @@ roles = ["InazumaFantasy.content_creator", "InazumaFantasy.patreon_supporter"]
 order = 2000
 people = [
   { id = "galaxydivinity", name = "Starling / GalaxyDivinity" },
-  { id = "mr_lupo", name = "Mr_lupo_" },
+]
+
+# Tab Integrated mods: who made a mod that is now part of the modpack (owner 2026-12-28). Mr_lupo_: the Nuzlocke mode
+# (VictoryRoadDeluxe Modes/Nuzlocke).
+[[add]]
+id = "integrated_mods_content_creator_patreon_supporter"
+roles = ["InazumaFantasy.integrated_mods", "InazumaFantasy.content_creator", "InazumaFantasy.patreon_supporter"]
+order = 2000
+people = [
+  { id = "mr_lupo", name = "Mr_lupo_", description = "inazuma_fantasy_credits_nuzlocke_mode" },
 ]
 
 [[add]]
@@ -27,7 +36,10 @@ roles = ["InazumaFantasy.content_creator"]
 people = [
   { id = "73_blitz", name = "73_Blitz" },
   { id = "a10rex_49762", name = "A10rex" },
+  { id = "daco6769", name = "Dyslaco" },
   { id = "jordanyt2002", name = "jordanyt2002" },
+  { id = "therealnobu", name = "nobu" },
+  { id = "oreon_vanilla", name = "oreoN" },
   { id = "punchodeistar", name = "puncho" },
   { id = "renzlotv", name = "RENZLO" },
   { id = "xhiro", name = "XhiroNL" },
@@ -39,6 +51,14 @@ roles = ["InazumaFantasy.honorary"]
 people = [
   # One card of the credits screen (docs/framework/credits-screen.md): tab Honorary, the Discord role «Honorary»
   { id = "consistent17", name = "Consistent" },
+]
+
+[[add]]
+id = "honorary_patreon_supporter"
+roles = ["InazumaFantasy.honorary", "InazumaFantasy.patreon_supporter"]
+order = 2000
+people = [
+  { id = "mukur0_hoshimiya", name = "Mukuro" },
 ]
 
 [[add]]
@@ -66,9 +86,11 @@ id = "patreon_supporter_2"
 roles = ["InazumaFantasy.patreon_supporter"]
 order = 2000
 people = [
+  # player and outfit: what each member asked for (the owner's credits sheet and the members channel, 2026-12-14).
   { id = "02kiza", name = "k." },
   { id = "alicebloodlilylegend", name = "Alice" },
   { id = "alvaritopeca", name = "Alvaritopeca" },
+  { id = "aryo_uzumaki", name = "Aryo" },
   { id = "bartek_x90", name = "Bartek_X90" },
   { id = "bbbbbeun", name = "bbeun" },
   { id = "benji1311", name = "Benji1311" },
@@ -77,31 +99,34 @@ people = [
   { id = "carolk2_17870", name = "carolk2" },
   { id = "chiiayame", name = "ChiiAyame" },
   { id = "cocheluis", name = "cocheluis" },
-  { id = "commissarbucket", name = "Drilla Buckoney" },
+  { id = "commissarbucket", name = "Drilla Buckoney", player = "VR.Character.Kevin_Dragonfly@IE1", outfit = "VR.Kit.Royal" },
   { id = "cylex921", name = "Cylex921" },
-  { id = "darckyy", name = "Darcky" },
+  { id = "darckyy", name = "Darcky", player = "InazumaFantasy.Character.Fal_Hanabira", outfit = "VR.Kit.Dragon_Link" },
   { id = "darkemperorkiro", name = "Kiro" },
+  { id = "denii", name = "Denii" },
   { id = "dodigy", name = "DodiGy" },
   { id = "domenica_hekate", name = "Jiando" },
   { id = "drama6689", name = "Drama" },
   { id = "eclypsi0n", name = "Eclypsi0n" },
-  { id = "ewent", name = "Ewent" },
+  { id = "ewent", name = "Ewent", player = "InazumaFantasy.Character.Neoma_Ayla", outfit = "VR.Kit.Gahl" },
   { id = "finnderman12", name = "Finn" },
   { id = "fxbredsinx", name = "Mananinh" },
-  { id = "fxtxlis", name = "Kamin" },
+  { id = "fxtxlis", name = "Kamin", player = "InazumaFantasy.Character.Gray", outfit = "VR.Kit.Team_Ogre" },
   { id = "gabigoler", name = "Gabigol" },
   { id = "general_boi", name = "General_boi" },
   { id = "ghost_jet00", name = "Ghost_jet00" },
-  { id = "gran_autismo", name = "Some French Baguette" },
+  { id = "gran_autismo", name = "Some French Baguette", player = "VR.Character.Lenora_Graves", outfit = "VR.Kit.Rose_Griffons" },
   { id = "haidenax", name = "HaidenaX" },
   { id = "hiboux3", name = "Hibou" },
   { id = "hiruki", name = "ひ『Hiruki』き" },
   { id = "hugoleo212", name = "hugoleo212" },
   { id = "isaiah_t1", name = "HYPEROYALTITAN" },
-  { id = "kaizur00", name = "Kaizur" },
+  { id = "jjisdame", name = "jjisdame" },
+  { id = "kaizur00", name = "Kaizur", player = "VR.Character.Shawn_Froste@IE2", outfit = "VR.Kit.Earth_Eleven" },
   { id = "katzesuesssauer", name = "katzesuesssauer" },
   { id = "kaz3hi", name = "Zehi" },
   { id = "kik0lasi", name = "kik0lasi" },
+  { id = "0kitsun0", name = "Kitsun0o" },
   { id = "kingaj_2", name = "KingAJ II" },
   { id = "komaz", name = "Koma (Grengo Flow)" },
   { id = "korenaka", name = "Korenaka" },
@@ -110,26 +135,27 @@ people = [
   { id = "lyd12345", name = "Dranty" },
   { id = "machasoft4108", name = "抹茶ソフト" },
   { id = "maybe", name = "Mαγbe" },
-  { id = "meteornovayt", name = "Calvin2501" },
+  { id = "mvzinguer", name = "Mazi" },
+  { id = "meteornovayt", name = "Calvin2501", player = "VR.Character.Bailong@GO1", outfit = "VR.Kit.Destroyers" },
   { id = "meunandes", name = "Meunandes" },
   { id = "mikado", name = "Mikado" },
-  { id = "mile_noukin", name = "Mile" },
+  { id = "mile_noukin", name = "Mile", player = "VR.Character.Flora@GO2", outfit = "VictoryRoadDeluxe.Kit.Flora_Outfit" },
   { id = "mquelamif", name = "Mquelamif" },
-  { id = "mukur0_hoshimiya", name = "Mukuro" },
   { id = "nearii", name = "Koda" },
   { id = "nepo25", name = "Nepo25" },
   { id = "neuroforce", name = "Neuro" },
   { id = "nineb", name = "Nineb" },
   { id = "oli_c37", name = "oli.c37" },
-  { id = "orioncorvus", name = "OrionCorvus77" },
+  { id = "orioncorvus", name = "OrionCorvus77", player = "VR.Character.Corvus_Cardson", outfit = "VR.Kit.Stormridge" },
   { id = "parkerthehellhoundwaifu", name = "PSF2004" },
   { id = "platinum995_85753", name = "SiartiTV" },
   { id = "polorolo20", name = "Polorolo" },
   { id = "qkrtjdals5841", name = "qkrtjdals" },
   { id = "riusuma", name = "Riusuma" },
-  { id = "ryuneko", name = "Ryu" },
+  { id = "rox_ming", name = "rox.ming" },
+  { id = "ryuneko", name = "Ryu", player = "InazumaFantasy.Character.Neko_Neeon", outfit = "VR.Item.Trendy_Girly_Outfit" },
   { id = "sebastiaan96", name = "Sebastiaan96" },
-  { id = "seerahtheweeb", name = "Seerah" },
+  { id = "seerahtheweeb", name = "Seerah", player = "InazumaFantasy.Character.Seerah", outfit = "VR.Kit.Revolutionary_Raimon" },
   { id = "sergiogomezsanchez2025", name = "sergiogomezsanchez2025" },
   { id = "srh1897", name = "Hime" },
   { id = "suzuno_fuusuke", name = "Suzuno" },
@@ -140,7 +166,7 @@ people = [
   { id = "wasshacendado", name = "Darío" },
   { id = "whiterabbitwrk", name = "White" },
   { id = "wiaaatu", name = "libertuskim" },
-  { id = "xdidxo", name = "Savio" },
+  { id = "xdidxo", name = "Savio", player = "VR.Character.Doug_Mcarthur", outfit = "VR.Kit.Japanese_Resistance" },
   { id = "yoymis", name = "yoymis buscadores de internet" },
   { id = "yup5627", name = "yup5627" },
 ]
@@ -159,6 +185,12 @@ roles = ["InazumaFantasy.resources"]
 people = [
   # Tab Recursos: the role «Recursos».
   { id = "adridebolsillo", name = "adridebolsillo", description = "inazuma_fantasy_credits_strikers_banners_adridebolsillo" },
+  # The five who made most of the move pictures in use (preview.png), from the community Discord threads, owner 2026-12-23.
+  { id = "aquampir", name = "Volt", description = "inazuma_fantasy_credits_move_pictures" },
+  { id = "mootje33", name = "Mootje33", description = "inazuma_fantasy_credits_move_pictures" },
+  { id = "danicotinas", name = "danifdez", description = "inazuma_fantasy_credits_move_pictures" },
+  { id = "cardboardhaha", name = "cardboard", description = "inazuma_fantasy_credits_move_pictures" },
+  { id = "edensbrain", name = "edens brain", description = "inazuma_fantasy_credits_move_pictures" },
 ]
 
 [[add]]
@@ -170,6 +202,8 @@ people = [
   { id = "dexter_zsp", name = "Dexter ZSP", player = "VR.Character.Nathan_Swift@IE1", outfit = "VR.Kit.Prodigy_Grammar", discord_id = "dexterzsp" },
   # player: Escavan Malice in the Stormridge away kit, owner 2026-12-13
   { id = "legendaryad", name = "LegendaryAd", player = "VR.Character.Escavan_Malice", outfit = "VR.Kit.Stormridge_Away" },
+  # The Discord role «Team» (census 2026-12-28).
+  { id = "lovahi", name = "Lovahi" },
   # player: Neppten in the White Deer kit («Ciervo Blanco»), owner 2026-12-13
   { id = "yellowalberto", name = "YellowAlberto", player = "VR.Character.Neppten", outfit = "VR.Kit.White_Deer" },
 ]

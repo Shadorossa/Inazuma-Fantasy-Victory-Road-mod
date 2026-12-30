@@ -1,0 +1,25 @@
+type = "VRFW.Game.Code"
+
+[[VRFW.SaveIds]]
+name = "BasicQOL.TeamTemplateIds"
+file = "team_templates.json"
+ids = [
+  { at = "templates.*.set", space = "any", form = "team_set" },
+  { at = "templates.*.members.*", space = "chara", form = "card_id" },
+]
+
+[[VRFW.SaveIds]]
+name = "BasicQOL.TeamTemplateBestIds"
+file = "team_templates.best.json"
+ids = [
+  { at = "templates.*.set", space = "any", form = "team_set" },
+  { at = "templates.*.members.*", space = "chara", form = "card_id" },
+]
+
+[[VRFW.SaveIds]]
+name = "BasicQOL.TeamTemplateRivalIds"
+file = "team_templates.rival.json"
+ids = [
+  { at = "set", space = "any", form = "team_set" },
+  { at = "members.*", space = "chara", form = "card_id" },
+]

@@ -1,15 +1,13 @@
 type = "VRFW.Hissatsu"
 # Angel Flight: a wind shot built on Firebird Flight (whs02360) with its own event ev60_90236 (Content/Techniques/Hissatsu/IEGO2/whs90236_Angel_Flight/Event/ev60_90236, effect object
 # Content/Techniques/Hissatsu/IEGO2/whs90236_Angel_Flight/Models/ev60902360), its own ball auras (colour row 13 of skill_config.toml, Content/Techniques/Hissatsu/IEGO2/whs90236_Angel_Flight/Models/rw90236a / b / c) and its
-# banner in Telops/. Ported from the scratch repository for Syanna Storm. Its key is fixed: saves keep it.
-# Built assets: `_frozen_assets.tsv` beside the files (family `release_assets`).
+# banner in Telops/. Ported from the scratch repository for Syanna Storm.
 
 [[add]]
 id = "Angel_Flight"
 base = "VR.Technique.Firebird_Flight"
-growth_type = "none"
+growth_type = "infinity_z"
 element = "wind"
-tp = 50
 barrier_damage = 95
 long_shot = true
 cells = { colorIdx = 13 }

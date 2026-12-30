@@ -8,9 +8,9 @@ trajectory = { points = [[0.0, 2.2]], goal_points = [[0.0, 0.5]], start = { heig
 
 # Teleport Shot: in-flight shot aura (the cut-in's purple fireball round the ball and its glow); its object ev6022ts00
 # is served by the game files in ShotFxes/. The fireball is centred
-# on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+# on the ball.
 [edit.shot_aura]
 id = "teleport_shot"
 base = "VR.Effect.Technique_Shot_Mountain"
 object = "ev6022ts00"
-ball_offset = [0.0, -0.14, 0.0]
+hide_ball = true

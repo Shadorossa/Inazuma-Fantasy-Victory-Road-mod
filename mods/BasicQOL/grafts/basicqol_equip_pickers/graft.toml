@@ -1,7 +1,8 @@
 # BasicQOL equip pickers (docs/mods/basicqol.md, B3): the kit picker (honeycomb of kit icons beside the four models,
 # Y = Home / Away, X = the kit's variant, the «C» tile of the kit combination, the tile of the kit designs) and the emblem picker (full-width honeycomb of whole rows, the series tab
-# row under it stepped with LB / RB over the game's and the mods' tabs, the info line under the row), both on
-# VRFW.equip_grid.
+# row under it stepped with LB / RB over the game's and the mods' tabs, the info line under the row) and the Special
+# Tactics picker (honeycomb beside the retail info panel, no tabs, the focused tactic's scene full screen on the preview
+# key), all on VRFW.equip_grid.
 name = "basicqol_equip_pickers"
 mod = "BasicQOL"
 order = 310
@@ -9,7 +10,7 @@ module = "lua_bridge"
 requires = []
 conflicts = []
 wraps = ["CheckTeamDockUniformEquip", "FinalizeMenu", "OnBack", "OnChangeFocus", "OnEnter", "OnFunction", "OnInit", "OnOpenLayer", "OnSetupLayer", "Step", "UpdateCharaModel", "UpdateItemEquipLine", "UpdateItemEquipMenu"]
-description = "BasicQOL: kit and emblem pickers"
+description = "BasicQOL: kit, emblem and tactics pickers"
 
 [[files]]
 stem = "equip_uniform_menu_list"
@@ -47,3 +48,21 @@ stem = "equip_emblem_menu_list"
   type = "append_block"
   source = "emblem_picker.lua"
   marker = "basicqol_equip_pickers_emblem"
+
+[[files]]
+stem = "equip_tactics_menu_list"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "picker_common.lua"
+  marker = "basicqol_equip_pickers_common"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "tactic_picker.lua"
+  marker = "basicqol_equip_pickers_tactic"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "tactic_preview.lua"
+  marker = "basicqol_equip_pickers_tactic_preview"

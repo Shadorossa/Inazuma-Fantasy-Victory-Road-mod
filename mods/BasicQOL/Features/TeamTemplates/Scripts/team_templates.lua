@@ -65,15 +65,25 @@ local function keep_ids(doc, slot)
   if not ok then warn("slot " .. slot .. ": template ids not kept (" .. tostring(why) .. ")") end
 end
 
--- The id of template `n` in `slot` (`fresh` gives it a new one) and whether it is new; nil when the slot has no
--- document. `later` leaves the write to the caller (keep_ids).
+-- Tells VRFW's kit combination that a team was copied or is gone, by the stable keys of its ids: the kit choice VRFW
+-- keeps for a team follows it (docs/framework/kit-combination.md).
+local function tell_kit_choice(name, ...)
+  local keys = {}
+  for i, id in ipairs({ ... }) do keys[i] = LOADOUT_KEY_PREFIX .. id end
+  local ok, e = pcall(VRFW.call_export, "VRFW", name, table.unpack(keys))
+  if not ok then warn(string.format("%s (%s) failed: %s", name, table.concat(keys, ", "), tostring(e))) end
+end
+
+-- The id of template `n` in `slot` (`fresh` gives it a new one, the team it had is gone) and whether it is new; nil when
+-- the slot has no document. `later` leaves the write to the caller (keep_ids).
 local function template_id(slot, n, fresh, later)
   local doc = IDS:get(slot)
   if type(doc) ~= "table" then return nil end
   local k = tostring(n)
-  local id = int(doc.ids[k], nil)
-  if id ~= nil and not fresh then return id, false end
-  id = math.max(int(doc.next, 1), 1)
+  local former = int(doc.ids[k], nil)
+  if former ~= nil and not fresh then return former, false end
+  if former ~= nil then tell_kit_choice("KitCombination.ForgetTeam", former) end
+  local id = math.max(int(doc.next, 1), 1)
   doc.next, doc.ids[k] = id + 1, id
   if not later then keep_ids(doc, slot) end
   return id, true
@@ -273,16 +283,6 @@ local function write_set(data, t, l, w, base)
   return true
 end
 
--- The 20-byte key of this build, false when the build has none (files are then read whatever build wrote them).
-local store_key_bytes
-local function store_key()
-  if store_key_bytes ~= nil then return store_key_bytes or nil end
-  local ok, hex = pcall(VRFW.build.store_key)
-  store_key_bytes = (ok and type(hex) == "string" and #hex == 40) and B.from_hex_text(hex) or false
-  if not store_key_bytes then warn("the build's store key is not available: template files are read whatever build wrote them") end
-  return store_key_bytes or nil
-end
-
 local SS = {
   state = nil,           -- the template state of the running game (lib/template_store)
   gen = 0,
@@ -397,7 +397,7 @@ end
 
 -- Makes document `name` of `slot` once from its older file (lib/older_templates.lua).
 local function from_older(name, slot)
-  return Older.convert(name, OLDER[name], slot, older_card, info, warn)
+  return Older.convert(name, OLDER[name], slot, older_card)
 end
 
 -- The text of document `name` of `slot` (nil when none; nil and why when unreadable), made once from its older file
@@ -410,15 +410,15 @@ end
 
 local no_file_logged = {}
 
--- The last decode of each document text: { text, slot, key, st, bad }. A slot read after each load and before each save
+-- The last decode of each document text: { text, slot, st, bad }. A slot read after each load and before each save
 -- decoded the same JSON of up to 999 templates every time (40-90 ms on the game thread, owner log 2026-12-06); the same
 -- text now answers a copy of its first decode (S.copy: the caller may change its templates).
 local decoded = {}
-local function decode(doc, text, slot, key)
+local function decode(doc, text, slot)
   local d = decoded[doc]
-  if d == nil or d.text ~= text or d.slot ~= slot or d.key ~= key then
-    local st, bad = S.decode(text, slot, key)
-    d = { text = text, slot = slot, key = key, st = st, bad = bad }
+  if d == nil or d.text ~= text or d.slot ~= slot then
+    local st, bad = S.decode(text, slot)
+    d = { text = text, slot = slot, st = st, bad = bad }
     decoded[doc] = d
   end
   if d.st == nil then return nil, d.bad end
@@ -457,7 +457,7 @@ local function read_file(slot, party, unloaded)
     end
     return S.fresh(slot, COUNT)
   end
-  local st, bad = decode("strict", bytes, slot, store_key())
+  local st, bad = decode("strict", bytes, slot)
   SS.committed = { slot = slot, bytes = bytes, st = st or decode("loose", bytes), strict = st ~= nil }
   if not st then
     err("the templates of slot " .. slot .. " were rejected: " .. tostring(bad) .. ": starting with the 11 docks only (the file stays until a template change replaces it)")
@@ -474,15 +474,6 @@ local function read_file(slot, party, unloaded)
   end
   info(string.format("slot %d: %d templates, stored %d", slot, #st.templates, S.stored_count(st)))
   return st
-end
-
-local function sha1_for(st)
-  local k = store_key()
-  if k then return k end
-  if st.sha1 then return st.sha1 end
-  local c = SS.committed
-  if c and c.st and c.st.sha1 then return c.st.sha1 end
-  return S.ZERO_SHA1
 end
 
 -- Stages the state of the running game for the game's next save of its slot; false when it must not be written.
@@ -510,7 +501,7 @@ local function stage(why)
       warn("slot " .. slot .. ": the running state had lost template(s) " .. S.numbers_text(back) .. " that the file on disk still stores: put back")
     end
   end
-  local bytes = S.encode(st, sha1_for(st), fp)
+  local bytes = S.encode(st, fp)
   local best
   if old and old.st then
     local lost = S.lost(old.st, st, SS.emptied[slot])
@@ -805,6 +796,17 @@ end
 --- The template number team set `set` holds, for BasicQOL's other scripts (mod.toml [exports] functions).
 BasicQOL.TemplateOfDock = TT.OfDock
 
+--- The [exports] function TemplateTeamKey(team set) ([[VRFW.TeamKey]] of Features/TeamTemplates/team_keys.toml): the
+--- stable key of the template that dock holds; nil when the set is no dock, nil and why while the templates are not
+--- readable (a slot whose save is not applied yet: its docks are still the former slot's).
+function BasicQOL.TemplateTeamKey(set)
+  set = int(set, -1)
+  if set < S.FIRST_DOCK or set > S.LAST_DOCK then return nil end
+  local key = VRFW.save.card_keys.ready() and TT.LoadoutKey(set) or nil
+  if key == nil then return nil, "the templates are not readable" end
+  return key
+end
+
 -- The card ids of the members of template `tpl` (number `n`): a stored one by the card ids it recorded, a docked one
 -- by the players its live team set holds. `base` is the set data and logical -> physical table (set_base). A docked
 -- one reads only its teams' member lists, not its whole team set: until 2026-12-05 each save read the 11 docks whole
@@ -1024,9 +1026,9 @@ function TT.WriteDock(set, words)
   local ok, why = rewrite_dock(set, words)
   if not ok then return false, why end
   local n = TT.OfDock(set)
-  if n then template_id(slot, n, true) end
+  local id = n and template_id(slot, n, true)
   info(string.format("slot %d: team set %d rewritten from a team file; saved with the next game save", slot, set))
-  return true
+  return true, id and (LOADOUT_KEY_PREFIX .. id) or nil
 end
 
 -- The words of a new, empty template, as a template walked into a dock as new starts; nil when not readable.
@@ -1123,6 +1125,9 @@ function TT.Copy(from, to)
   local dropped = drop_shadows(w)
   local ok, key = TT.WriteTemplate(to, w)
   if not ok then return false, key end
+  local slot = active_slot()
+  local source, copy = template_id(slot, from, false), template_id(slot, to, false)
+  if source and copy then tell_kit_choice("KitCombination.CopyTeam", source, copy) end
   info(string.format("template %d copied into template %d (%d repeated player place(s) left empty)", from, to, dropped))
   return true, key, dropped
 end
@@ -1142,6 +1147,7 @@ local function forget_id(slot, n)
   local k = tostring(n)
   local id = int(doc.ids[k], nil)
   if id == nil then return nil end
+  tell_kit_choice("KitCombination.ForgetTeam", id)
   doc.ids[k] = nil
   keep_ids(doc, slot)
   return LOADOUT_KEY_PREFIX .. id

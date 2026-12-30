@@ -35,6 +35,7 @@ kizuna_layer = "soccer08_04_kizuna_power_enemy"
 kizuna_top = "_kizuna_base01"
 kizuna_centre = "_pos_offset01"
 event = "BasicQOL.MinimapAnchor"                              # the menu event that carries it (VRFW.menu_event)
+box_event = "BasicQOL.MinimapBox"                             # the menu event that says where the settled map stands (hud_stacks.lua)
 
 # The constant menu that draws the minimap and takes the event (the 5 v 5 match runs the battle one).
 [constant_menu]
@@ -48,6 +49,8 @@ layer = "soccer00_03_minimap"
 # joint, so _rot_base01 is the map's centre and _map_bg01 one of its corners, whichever way the map is turned.
 centre = "_rot_base01"
 corner = "_map_bg01"
+# The pitch quad's short side in layout units: what the drawn map is measured against (its scale on screen).
+short_side = 192
 # The option row that picks the map's orientation (options.toml `minimap_orientation`) and its Horizontal value: the
 # layer is turned by [config.hud_layout] minimap_turn_deg only then; Vertical is the game's own map, unturned.
 orientation_option = "BasicQOL.minimap_orientation"

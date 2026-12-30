@@ -1,4 +1,4 @@
--- vrfw: allow = ["effects"]
+-- vrfw: allow = ["effects", "flags"]
 -- BasicQOL's scripts of CPU vs CPU (docs/mods/basicqol.md).
 -- CPU vs CPU (option row `cpu_vs_cpu`): Battle Bay matches, and matches against a beaten rival at the difficulties
 -- options.toml [config.cpu_vs_cpu] names, start in Commander mode; your team then plays the rival's AI profiles, so both
@@ -21,7 +21,7 @@ local SPEED_BUFFER = "BasicQOL.CommanderSpeed"
 local PATCH_SPEED_GATE = "BasicQOL.CommanderSpeedGate"
 local PATCH_SPEED_FACTOR = "BasicQOL.CommanderSpeedFactor"
 -- Match info flag: the game itself starts the match in Commander mode.
-local FORCED_FLAG = 0x200000
+local FORCED_FLAG = VRFW.game.field("Match.ForcedCommanderFlag")
 -- Match info: its flags word and the match row's id (the soccer_game_config key hash), by their profile fields (the
 -- same fields Career reads).
 local MATCH_FLAGS = VRFW.game.field("MatchInfo.Flags")
@@ -207,8 +207,9 @@ local function beaten_set()
   return beaten
 end
 
+-- CPU vs CPU plays this match: the option row is on, or the match is one of other teams the player only watches.
 local function option_on()
-  return config ~= nil and (tonumber(VRFW.option(OPTION)) or 0) ~= 0
+  return config ~= nil and ((tonumber(VRFW.option(OPTION)) or 0) ~= 0 or VRFW.match.watched.on())
 end
 
 -- The running match's flags, row and difficulty, or nil when not readable.
@@ -598,7 +599,12 @@ local function try_furor(team, manager, moment)
   end
 end
 
+-- Asks for a substitution when one is worth it (never in a match whose script directs its players: only the game
+-- changes that line-up).
 local function try_substitution(team, manager, squad, share)
+  if VRFW.match.scripted() then
+    return
+  end
   local s = manager_settings.substitutions
   local out, incoming, need = manager:substitution({
     squad = squad, share_played = share, stamina = stamina_of,

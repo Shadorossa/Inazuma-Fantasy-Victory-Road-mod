@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+
+# Amanda Blaze: forward (the members' avatar channel; owner, 2026-12-23).
+# «Shellbit Burst», «Tenku no Yaiba» and «Koku no Megami Athena» are the game's Shell Burst, Celestial Saw and Athene.
+# No custom passive came.
+# voice: row 54 of the editor's voices
+[[add]]
+id = "Amanda_Blaze"
+template = "VR.Character.Daniel_Hatch@IE1"
+
+[add.base]
+name = {
+  all = "Amanda Blaze",
+  ja = "アメリア・シュウヤ",
+}
+upper = "AMANDA BLAZE"
+description = {
+  en = """
+Captain of Dark Plasma and adopted daughter
+of Axel Blaze. The heroine of
+Inazuma Eleven GO Revolution.""",
+  es = """
+Capitana del Plasma Oscuro e hija adoptiva
+de Axel Blaze. La protagonista de
+Inazuma Eleven GO Revolution.""",
+  fr = """
+Capitaine du Plasma Noir et fille adoptive
+d'Axel Blaze. L'héroïne
+d'Inazuma Eleven GO Revolution.""",
+  de = """
+Kapitänin von Dunkles Plasma und Adoptivtochter
+von Axel Blaze. Die Heldin von
+Inazuma Eleven GO Revolution.""",
+  it = """
+Capitana del Plasma Oscuro e figlia adottiva
+di Axel Blaze. La protagonista di
+Inazuma Eleven GO Revolution.""",
+  pt = """
+Capitã do Plasma Escuro e filha adotiva
+de Axel Blaze. A protagonista de
+Inazuma Eleven GO Revolution.""",
+  ja = """
+暗黒プラズマのキャプテンで
+豪炎寺修也の養女。
+イナズマイレブンGOレボリューションの主人公。""",
+  zh_hans = """
+暗黑等离子的队长，
+豪炎寺修也的养女，
+《闪电十一人GO Revolution》的主角。""",
+  zh_hant = """
+暗黑電漿的隊長，
+豪炎寺修也的養女，
+《閃電十一人GO Revolution》的主角。""",
+}
+gender = "female"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutFAD01"
+
+[add.model]
+avatar_code = "D&ef Dn+7 k?pB dXrc LepD cqD? BhtY DKmP S5Mi rn#n BH>Q H<Wp WGr4 MQd5 LbxD wqpD wqEa g*B* rpJU H"
+body = "female"
+head_texture_path = "_face/20_EDIT/c90800470/c90800470.g4tx"
+skin = "#EFC7BE"
+exmesh_1 = "h908004701"
+exmesh_2 = "h908004702"
+facial_motion = 0
+
+[add.param]
+position = "fw"
+element = "wind"
+stats = { kick = 500, control = 300, technique = 300, pressure = 300, physical = 320, intelligence = 310, agility = 300, stamina = 192, freedom = 126 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Death_Zone" = 1,
+  "VR.Technique.Shell_Burst" = 20,
+  "VR.Technique.Fire_Tornado_DD" = 38,
+  "VR.Technique.Celestial_Saw" = 60,
+  "VR.Technique.Aurora_Dribble" = 80,
+}
+spirit = { "VR.Keshin.Athene" = 20 }

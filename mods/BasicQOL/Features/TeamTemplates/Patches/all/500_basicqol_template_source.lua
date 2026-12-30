@@ -14,6 +14,7 @@ if BasicQOL.template_source == nil then
     LET_GO = Crc("CMND_BASICQOL_TEMPLATE_LET_GO"),
     RIVAL_FREE = Crc("CMND_BASICQOL_TEMPLATE_RIVAL_FREE"),
     RIVAL = Crc("CMND_BASICQOL_TEMPLATE_RIVAL"),
+    PLANNED = Crc("CMND_BASICQOL_TP_TEMPLATE_LIST"),
     LOADOUT_KEY = Crc("CMND_BASICQOL_TEMPLATE_LOADOUT_KEY"),
     LOADOUT_TEAMS = Crc("CMND_BASICQOL_TEMPLATE_LOADOUT_TEAMS"),
     LOADOUT_PREFIX = Crc("CMND_BASICQOL_TEMPLATE_LOADOUT_PREFIX"),
@@ -59,9 +60,21 @@ if BasicQOL.template_source == nil then
     return out
   end
 
-  --- The card of `template` (BasicQOL.template_cards); nil when it is empty.
+  --- The card of `template` (BasicQOL.template_cards), the planned players who play in its empty places in its line-up; nil
+  --- when it is empty.
   function S.card(template)
-    return BasicQOL.template_cards.read(template)
+    local card = BasicQOL.template_cards.read(template)
+    if card == nil then
+      return nil
+    end
+    local slots = VRFW.team_slots()
+    for place, planned in tostring(command(C.PLANNED, template) or ""):gmatch("(%d+):(%d+)") do
+      place = tonumber(place)
+      if place <= slots.LAST_MANAGER_SLOT and card.lineup[place] == nil then
+        card.lineup[place] = tonumber(planned)
+      end
+    end
+    return card
   end
 
   --- Puts `template` into a dock for `owner`: the team set; nil and the refusal code.

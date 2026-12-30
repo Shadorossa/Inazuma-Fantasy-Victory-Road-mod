@@ -1,5 +1,6 @@
 # The update channel of the Inazuma Fantasy release from 0.4.0 on (docs/framework/auto-update.md, "Update channels").
-# A channel's mod list can never grow, so the 0.4.0 mod set is a new channel with its index on its own branch; the
+# A mod of `mods` with no `[release] download = "optional"` in its mod.toml is always downloaded. YokaiEleven joined in 0.6.0
+# (owner 2026-12-26): launchers from 2.0.2 on accept a new mod here. The 0.4.0 mod set is a channel with its own branch; the
 # 0.3.x channel (id InazumaFantasy, branch main) stays as it was, and the installer moves 0.3.x players here.
 [[VRFW.UpdateChannel]]
 id = "InazumaFantasyPack"
@@ -15,5 +16,6 @@ mods = [
     "StrikersXtreme",
     "VictoryRoadDeluxe",
     "InazumaFantasy",
+    "YokaiEleven",
 ]
 logo = 'Interface\Title\title_art\logos\logo_{lang}.png'

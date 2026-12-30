@@ -1,0 +1,14 @@
+type = "VRFW.Hissatsu"
+if_mod = "VictoryRoadDeluxe"
+
+[[edit]]
+id = "VictoryRoadDeluxe.Technique.Storm_Bolt"
+trajectory = { zigzag = { length = 7.0, low = 0.9, high = 2.9 } }
+
+# Storm Bolt: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "storm_bolt"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev8103zz00/ev8103zz00.objbin"
+ground_effect = { effect = "storm_bolt_band", base = "VR.Effect.Normal_Shot", object = "Effects/ev8103zb00/ev8103zb00.objbin", clips = { in = "in", loop = "loop", out = "out" }, anchor = "kick", drift = 0.75 }

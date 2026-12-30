@@ -3,9 +3,8 @@ INCLUDE("LUA_PROG_COMMON")
 
 -- The framework names are read in Names() at the first callback: VRFW exists only once the patch files ran, after this
 -- chunk loaded (docs/framework/recipes.md, menu screen scripts).
-local CMD, C, L, L_LINE, L_BACKDROP, CASETA, GUIDE, LINE_TEXT, FN, PLATE, CREST, FILTER, SOURCES, TEAM_ROWS
+local CMD, C, L, L_LINE, L_BACKDROP, FRAME, GUIDE, LINE_TEXT, FN, PLATE, CREST, FILTER, SOURCES, TEAM_ROWS
 local SY_MOVE, SY_PAGE, SY_ERROR, SY_BACK
-local TXT_BOX_W = 384               -- the text node's box width: a centred style centres on it
 
 local function Names()
   CMD = { OPEN = VRFW.commands.BASICQOL_ALBUM_OPEN, PAGE = VRFW.commands.BASICQOL_ALBUM_PAGE,
@@ -35,8 +34,8 @@ local function Names()
   TEAM_ROWS = { CREST = "album.team_rows.crest" }
   L_LINE = VRFW.crc32("mainmenu90_05_content_guide_line01")
   L_BACKDROP = VRFW.crc32("basicqol_alb_backdrop")
-  CASETA = { MENU = VRFW.crc32("play_guide_top_menu"), CROSS_CALL = VRFW.commands.CROSS_CALL,
-    BACKGROUND = "BasicQOL.album_visit.caseta_background" }
+  FRAME = { MENU = VRFW.crc32("play_guide_top_menu"), CROSS_CALL = VRFW.commands.CROSS_CALL,
+    BACKGROUND = "BasicQOL.album_visit.frame_background" }
   GUIDE = { BUTTON = VRFW.crc32("mainmenu01_07_button_guide"), GLYPH = VRFW.crc32("_text_btn01"), GLYPH_W = 50,
     GAP = 16, TEXT_PX = 26, REFRESH_NAME = "BasicQOL.album_visit.guide", SHOWN_NAME = "BasicQOL.album_visit.footer_shown" }
   LINE_TEXT = VRFW.crc32("_text_guide01")
@@ -68,7 +67,7 @@ end
 
 local STYLE = {
   section = "fs2_26_w_lc_2d2_001_nr", tab = "fs_28_b_lc_2d0_001", name = "fs_28_b_lc_2d0_001",
-  bar = "fs_28_w_cc_2d2_001",          -- white, centred: the group labels on the tab bar
+  bar = "fs_28_w_lc_2d0_001",          -- white, no outline: the group labels on the tab bar
   head = "fs2_26_w_lc_2d2_001_nr",
 }
 local P = { x = 60, width = 900, type_y = 168, type_h = 44, tabs_y = 206, tab_h = 58, tab_gap = 4, key_w = 46,
@@ -84,7 +83,7 @@ local RETAIL = {
   cursor = { tex = "#/menu/20_cmn/cmn05/cmn05_01/cmn05_01.g4tx", sprite = "cur01", w = 128, h = 152 },
   tabs = { tex = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx", w = 144, h = 96 },
   strip = { tex = "#/menu/20_cmn/cmn06/cmn06_01/cmn06_01.g4tx", w = 1036, h = 76, band_t = 14, band_b = 62,
-            slant = 8 / 42, tab_aspect = 1.5,
+            slant = 8 / 42, tab_aspect = 1.5, label_aspect = 2.5,   -- a tab's width per bar height: an icon's, a text's
             variants = { { sprite = "list_tab_base01", left = 162, right = 882 },
                          { sprite = "list_tab_base01_02", left = 122, right = 922 } } },
   focus = { tex = "#/menu/20_cmn/cmn06/cmn06_20/cmn06_20.g4tx", sprite = "icon_base01", w = 92, h = 52,
@@ -391,13 +390,13 @@ local function PlateShow(by_pointer)
   P_.now = rested and not by_pointer
 end
 
--- the page's backdrop on and the Caseta's background off (on = true), or the reverse, in one step
+-- the page's backdrop on and the frame's background off (on = true), or the reverse, in one step
 local function Cover(on)
   if S.cover == on then return end
   S.cover = on
   M(C.VISIBLE, L_BACKDROP, 0, on)
-  VRFW.host.command(CASETA.CROSS_CALL, CASETA.MENU, CASETA.BACKGROUND, not on)
-  Log("backdrop", on and "shown, caseta background hidden" or "hidden, caseta background shown")
+  VRFW.host.command(FRAME.CROSS_CALL, FRAME.MENU, FRAME.BACKGROUND, not on)
+  Log("backdrop", on and "shown, frame background hidden" or "hidden, frame background shown")
 end
 
 local function PlateStep()
@@ -543,7 +542,7 @@ local function SetLine()
   end
 end
 
--- the box of a locked row: the padlock, no price
+-- the box of a locked row, or of a player who cannot be signed yet (VRFW.album.locked): the padlock, no price
 local function LockExtra()
   return { text = "", count = 0, atlas = LOCK.atlas, sprite = LOCK.sprite }
 end
@@ -562,7 +561,8 @@ local function LoadRowExtras()
       local e = extras[k]
       local whole = type(e) == "table" and type(e.text) == "string" and type(e.atlas) == "string"
         and type(e.sprite) == "string"
-      r.extra = r.lock and LockExtra() or (whole and r.buyable and e or nil)
+      local locked = r.lock or not r.owned and VRFW.album.locked(r.param) ~= nil
+      r.extra = locked and LockExtra() or (whole and r.buyable and e or nil)
     end
     S.dirty = true
   end
@@ -735,10 +735,14 @@ local function DrawStripBar(gl, y, h)
       end
     end
   end
+  local aspect = R.label_aspect
+  for _, sg in ipairs(segs) do
+    if sg.icon then aspect = R.tab_aspect break end
+  end
   -- the first variant whose blue part holds every tab at its natural width, else the widest
   local variant = R.variants[#R.variants]
   for _, v in ipairs(R.variants) do
-    if (v.right - v.left) * sx >= #segs * R.tab_aspect * bh then variant = v break end
+    if (v.right - v.left) * sx >= #segs * aspect * bh then variant = v break end
   end
   Quad(L.PLATE, R.tex, variant.sprite, x0, y, w, h)
   -- a bar of several pages: a click on an end cap turns the page, wrapping (no key glyphs on the caps, owner
@@ -750,9 +754,9 @@ local function DrawStripBar(gl, y, h)
   end
   local mid = ((R.band_t + R.band_b) / 2 - R.band_t) * R.slant
   local il, ir = x0 + (variant.left - mid) * sx, x0 + (variant.right - mid) * sx
-  -- a tab keeps its natural width (tab_aspect x band height), never stretched
+  -- a tab keeps its natural width (aspect x band height), never stretched
   local tw = (ir - il) / math.max(1, #segs)
-  if S.search == nil then tw = math.min(tw, R.tab_aspect * bh) end
+  if S.search == nil then tw = math.min(tw, aspect * bh) end
   -- the tabs centred in the blue part
   local first = il + ((ir - il) - #segs * tw) / 2
   for n, sg in ipairs(segs) do
@@ -783,7 +787,7 @@ local function DrawStripBar(gl, y, h)
         local t = Fit(sg.label, tw - 12, 26)
         Text(t, x + (tw - Page.text_width(t, 26)) / 2, by + bh / 2 + 1, "section")
       else
-        Text(Fit(sg.label, tw - 12, 28 * sc), x + tw / 2 - TXT_BOX_W / 2 * sc, by + bh / 2 + 1, "bar", sc)
+        Page.text(Kit, L.TEXT, STYLE.bar, Fit(sg.label, tw - 12, 28 * sc), x + tw / 2, by + bh / 2 + 1, sc, 0.5)
       end
     end
   end
@@ -910,14 +914,14 @@ local function DrawHover()
   Kit.quad(L.ICON, RETAIL.list.tex, RETAIL.list.focus, z.x, z.y, z.w, z.h, { alpha = HOVER_ALPHA })
 end
 
--- the pointer zone of footer entry `entry`: {x, y, w, act}, or nil while the Caseta has not placed its button yet
+-- the pointer zone of footer entry `entry`: {x, y, w, act}, or nil while the frame has not placed its button yet
 local function GuideZone(entry, text, v)
-  local x, y = M(VRFW.commands.GET_MESH_GLOBAL_POSITION, GUIDE.BUTTON, entry, GUIDE.GLYPH, CASETA.MENU)
+  local x, y = M(VRFW.commands.GET_MESH_GLOBAL_POSITION, GUIDE.BUTTON, entry, GUIDE.GLYPH, FRAME.MENU)
   if type(x) ~= "number" or type(y) ~= "number" or (x == 0 and y == 0) then return nil end
   return { x, -y, GUIDE.GLYPH_W + GUIDE.GAP + Page.text_width(GameTx(text), GUIDE.TEXT_PX), v }
 end
 
--- The footer's pointer zones, read from the Caseta once a footer (its entries) and kept for every redraw after
+-- The footer's pointer zones, read from the frame once a footer (its entries) and kept for every redraw after
 local function GuideZones()
   local entries = Page.album_guide(S.multi)
   local key = {}
@@ -1485,10 +1489,10 @@ local function ReloadClub()
   LoadPage()
 end
 
--- What the album shows, as one set: the page, the Caseta under it (its footer) and the hub's top menu (the common
--- header the Caseta sets, the top bar); built on use: VRFW.ids comes from a patch file that runs after this chunk loads
+-- What the album shows, as one set: the page, the frame under it (its footer) and the hub's top menu (the common
+-- header the frame sets, the top bar); built on use: VRFW.ids comes from a patch file that runs after this chunk loads
 local function Veiled()
-  return { VRFW.ids.crc32("basicqol_album_menu"), CASETA.MENU, VRFW.name_ids.soccer_top_menu }
+  return { VRFW.ids.crc32("basicqol_album_menu"), FRAME.MENU, VRFW.name_ids.soccer_top_menu }
 end
 
 -- What an album action's full-screen presentation needs around it (VRFW.summon_presentation), run on a black screen:
@@ -1548,6 +1552,11 @@ local function ToggleMark(r)
     end
     if not r.buyable then
       NotBuyable(r)
+      return
+    end
+    if VRFW.album.locked(r.param) ~= nil then
+      Snd(SY_ERROR)
+      Log("mark refused: cannot be signed yet", r.param)
       return
     end
     S.marked, S.marked_seq = S.marked + 1, S.marked_seq + 1
@@ -1645,10 +1654,10 @@ OpenSearch = function()
   S.task = coroutine.create(SearchTask)
 end
 
--- the footer lives in the Caseta's menu; its entries take their places on the next frame, so the pointer zones are redrawn then
+-- the footer lives in the frame's menu; its entries take their places on the next frame, so the pointer zones are redrawn then
 local function SetMulti(on)
   S.multi = on
-  VRFW.host.command(CASETA.CROSS_CALL, CASETA.MENU, GUIDE.REFRESH_NAME, on)
+  VRFW.host.command(FRAME.CROSS_CALL, FRAME.MENU, GUIDE.REFRESH_NAME, on)
   S.dirty, S.redraw_at = true, S.frame + 1
   SetLine()
 end
@@ -1666,19 +1675,19 @@ end
 -- The game screen whose settings rows the album's quick settings panel lists (rows with screens = ["album"]).
 local SETTINGS_SCREEN = "album"
 
--- R3 / N: the quick settings panel over the album (VRFW.quick_settings). The album's footer (the Caseta's) is hidden
+-- R3 / N: the quick settings panel over the album (VRFW.quick_settings). The album's footer (the frame's) is hidden
 -- while the panel shows its own. After a change the footer follows the album action (recruiting on / off changes the
 -- A entry and the multiple selection) and the album is read again (TaskStep).
 local function SettingsTask()
-  VRFW.host.command(CASETA.CROSS_CALL, CASETA.MENU, GUIDE.SHOWN_NAME, false)
+  VRFW.host.command(FRAME.CROSS_CALL, FRAME.MENU, GUIDE.SHOWN_NAME, false)
   local changed = VRFW.quick_settings.show(SETTINGS_SCREEN, VRFW.ids.crc32("basicqol_album_menu"))
-  VRFW.host.command(CASETA.CROSS_CALL, CASETA.MENU, GUIDE.SHOWN_NAME, true)
+  VRFW.host.command(FRAME.CROSS_CALL, FRAME.MENU, GUIDE.SHOWN_NAME, true)
   if changed == nil or #changed == 0 then return false end
   if S.multi and VRFW.album.action("RunMany", "function") == nil then
     S.marks, S.marked = {}, 0
     SetMulti(false)
   else
-    VRFW.host.command(CASETA.CROSS_CALL, CASETA.MENU, GUIDE.REFRESH_NAME, S.multi)
+    VRFW.host.command(FRAME.CROSS_CALL, FRAME.MENU, GUIDE.REFRESH_NAME, S.multi)
     S.redraw_at = S.frame + 1
   end
   Log("settings changed:", table.concat(changed, ", "))
@@ -1722,7 +1731,7 @@ local ACT = {
 
 function OnInit()
   Bind()
-  Page.reports_leave("basicqol_album_menu")   -- the Caseta's visit ends on it (VRFW.page_visit, hub:wait_closed)
+  Page.reports_leave("basicqol_album_menu")   -- the frame's visit ends on it (VRFW.page_visit, hub:wait_closed)
   S.ready, S.ok, S.frame, S.dirty, S.plate, S.line, S.task = false, false, 0, true, nil, nil, nil
   S.search, S.before, S.hover = nil, nil, nil
   S.multi, S.marks, S.marked, S.marked_seq, S.balance, S.redraw_at = false, {}, 0, 0, 0, nil
@@ -1735,7 +1744,7 @@ function OnInit()
   -- the «Equipo» rows' crest size (options.toml [config.album.team_rows])
   S.team_crest = VRFW.host.config("BasicQOL", TEAM_ROWS.CREST, "number")
   S.ptr = VRFW.pointer.new()
-  S.ptr.reset()                    -- a button held from the Caseta's Accept is no click
+  S.ptr.reset()                    -- a button held from the frame's Accept is no click
   Kit = VRFW.screen_kit.new({ tex_ready = TexReady })
   S.texts, S.game_texts = {}, {}
   if VRFW.face_icon ~= nil then VRFW.face_icon.forget(L.FACE) end
@@ -1748,7 +1757,7 @@ function OnInit()
   BasicQOL.album = BasicQOL.album or {}
   BasicQOL.album.grid_place = GridPlace
   Load()
-  Page.reports_up("basicqol_album_menu")   -- last: a page that never says it is up is closed by the Caseta
+  Page.reports_up("basicqol_album_menu")   -- last: a page that never says it is up is closed by the frame
 end
 
 function OnSetupLayer(a1, a2)

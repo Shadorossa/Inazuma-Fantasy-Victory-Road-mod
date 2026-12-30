@@ -1,0 +1,105 @@
+type = "VRFW.Character"
+
+# Michael Barbosa: forward (the members' avatar channel, 2026-12-24).
+# The supporter also asks for the move «Abaddon Drop»: no move of the game or of the mods has that name, so it is left out
+# until he says which one it is. «Shoot+» is the Talent Shot+.
+# base_row.voice_bank: the code's editor voice
+[[add]]
+id = "Michael_Barbosa"
+template = "VR.Character.Daniel_Hatch@IE1"
+
+[add.base]
+name = {
+  en = "Michael Barbosa",
+  es = "Michael Barbosa",
+  fr = "Michael Barbosa",
+  de = "Michael Barbosa",
+  it = "Michael Barbosa",
+  pt = "Michael Barbosa",
+  ja = "Michael Barbosa",
+  zh_hans = "Michael Barbosa",
+  zh_hant = "Michael Barbosa",
+}
+upper = "MICHAEL BARBOSA"
+description = {
+  en = """
+Captain of the A.C. Devils. His offensive skills
+are unmatched, driven by the fire of his
+passion. Rosa's fiancé.""",
+  es = """
+Capitán del A.C. Devils. Su ataque no tiene
+rival, movido por el fuego de su pasión.
+Es el prometido de Rosa.""",
+  fr = """
+Capitaine de l'A.C. Devils. Son talent offensif
+est inégalé, porté par le feu de sa passion.
+Fiancé de Rosa.""",
+  de = """
+Kapitän der A.C. Devils. Seine Offensive ist
+unerreicht, getrieben vom Feuer seiner
+Leidenschaft. Rosas Verlobter.""",
+  it = """
+Capitano dell'A.C. Devils. In attacco non ha
+rivali, spinto dal fuoco della sua passione.
+È il fidanzato di Rosa.""",
+  pt = """
+Capitão do A.C. Devils. Suas habilidades
+ofensivas são inigualáveis, guiadas pela sua
+paixão ardente. Noivo da Rosa.""",
+  ja = """
+A.C.デビルズのキャプテン。
+燃える情熱が生む攻撃力は
+並ぶ者なし。ローザの婚約者。""",
+  zh_hans = """
+A.C.恶魔队的队长。
+在炽热激情的驱使下，
+进攻无人能及。罗莎的未婚夫。""",
+  zh_hant = """
+A.C.惡魔隊的隊長。
+在熾熱激情的驅使下，
+進攻無人能及。蘿莎的未婚夫。""",
+}
+gender = "male"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutMAL02"
+
+[add.model]
+avatar_code = "Dx=B jna7 uC7E HFj# JipD PqD& FW$= 8=HW &Ewq pDwq m4aQ H<yp WGB+ RVp9 M!fD SNnn wqDY cici rp3j S"
+body = "male"
+head_texture_path = "_face/20_EDIT/c90800540/c90800540.g4tx"
+skin = "#FBD6A8"
+exmesh_1 = "h908005401"
+exmesh_2 = "h908005402"
+exmesh_3 = "h908005403"
+facial_motion = 0
+
+[add.param]
+position = "fw"
+element = "fire"
+stats = { kick = 450, control = 425, technique = 350, pressure = 200, physical = 200, intelligence = 300, agility = 120, stamina = 192, freedom = 130 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Fire_Tornado_A" = 1,
+  "VR.Technique.Grand_Fire" = 20,
+  "VR.Technique.Meteoric_Fire_Tornado" = 38,
+  "VictoryRoadDeluxe.Technique.Shot_Plus" = 60,
+  "VictoryRoadDeluxe.Technique.Dribble_Plus" = 80,
+}
+
+# Michael Barbosa: Ace's Duty — while the score is tied, his shots +10 % (the supporter left the number open)
+[add.passive]
+name = {
+  en = "Ace's Duty",
+  es = "Deber del as",
+  fr = "Devoir de l'as",
+  de = "Pflicht des Asses",
+  it = "Dovere dell'asso",
+  pt = "Dever do Ás",
+  ja = "エースの務め",
+  zh_hans = "王牌的职责",
+  zh_hant = "王牌的職責",
+}
+effects = { shot_power = "+10%", if = { score = "drawing" } }

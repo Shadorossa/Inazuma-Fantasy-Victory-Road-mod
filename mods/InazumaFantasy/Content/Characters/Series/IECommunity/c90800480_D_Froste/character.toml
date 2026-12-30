@@ -1,0 +1,75 @@
+type = "VRFW.Character"
+
+# D Froste: forward (the members' avatar channel; owner, 2026-12-23).
+# «Demon Cut», «Disaster Break», «God Knows Impact» and «Cho Majin Evarth» are the game's Diabolical Cut, Disaster Strike,
+# God Alone Knows and Evera (his own card in the team file sent with him, Hyper Zeus). No custom passive came.
+# voice: row 0 of the editor's voices
+[[add]]
+id = "D_Froste"
+template = "VR.Character.Daniel_Hatch@IE1"
+
+[add.base]
+name = {
+  all = "D Froste",
+}
+upper = "D FROSTE"
+description = {
+  en = """
+Captain of Hyper Zeus, Byron Love's
+right-hand man and hero of IEGOR.""",
+  es = """
+Capitán del Hyper Zeus, mano derecha
+de Byron Love y protagonista de IEGOR.""",
+  fr = """
+Capitaine d'Hyper Zeus, bras droit
+de Byron Love et héros d'IEGOR.""",
+  de = """
+Kapitän von Hyper Zeus, rechte Hand
+von Byron Love und Held von IEGOR.""",
+  it = """
+Capitano dell'Hyper Zeus, braccio destro
+di Byron Love e protagonista di IEGOR.""",
+  pt = """
+Capitão do Hyper Zeus, braço direito
+de Byron Love e protagonista de IEGOR.""",
+  ja = """
+ハイパーゼウスのキャプテン。
+アフロディの右腕で
+IEGORの主人公。""",
+  zh_hans = """
+Hyper Zeus的队长，
+亚风炉照美的左右手，
+IEGOR的主人公。""",
+  zh_hant = """
+Hyper Zeus的隊長，
+亞風爐照美的左右手，
+IEGOR的主角。""",
+}
+gender = "male"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutMAA01"
+
+[add.model]
+avatar_code = "Dxyu 95?= uNXD a4rc DipD eqD? khtX ruFx -EMi rn#n B4yQ 3-Wp WGgr YRn5 UjxG G5ND wi5w neGi rpDt ="
+body = "male"
+head_texture_path = "_face/20_EDIT/c90800480/c90800480.g4tx"
+skin = "#FBC8B4"
+exmesh_1 = "h908004801"
+exmesh_2 = "h908004802"
+facial_motion = 0
+
+[add.param]
+position = "fw"
+element = "mountain"
+stats = { kick = 322, control = 279, technique = 198, pressure = 127, physical = 132, intelligence = 161, agility = 135, stamina = 192, luck = 193, freedom = 139 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Diabolical_Cut" = 1,
+  "VR.Technique.Heavens_Time" = 20,
+  "VR.Technique.Disaster_Strike" = 38,
+  "VR.Technique.God_Alone_Knows" = 60,
+}
+spirit = { "VR.Keshin.Evera" = 20 }

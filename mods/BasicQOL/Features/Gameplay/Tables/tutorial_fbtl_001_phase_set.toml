@@ -1,0 +1,21 @@
+type = "VRFW.Game.Table"
+game_path = "common/gamedata/soccer/game/tutorial_fbtl_001_phase_set"
+# The story's training match (tutorial_fbtl_001) has a step that is only passed with the auto-run of a focus battle,
+# which focus_auto_run.toml refuses: the story stopped there. The step leaves the match's ladder of phases, so the
+# defensive focus battle (220) leads to the scrambles (310).
+
+[[VRFW.Game.TableKeyed]]
+list = "DATA_ITEM"
+key_columns = ["#1"]
+
+[[VRFW.Game.TableKeyed.delete]]
+key = 230  # «Auto Focus Breakthroughs»
+
+# The number of phases the file announces: the game's 13 without that one.
+[[VRFW.Game.TableKeyed]]
+list = "DATA_COUNT"
+key_columns = ["#0"]
+
+[[VRFW.Game.TableKeyed.set]]
+key = 13
+cells = { "#0" = 12 }

@@ -5,25 +5,13 @@ type = "VRFW.Menu"
 [[VRFW.MenuLayout]]
 file = "common/menu/100_mainmenu/mainmenu90/basicqol_dock_list_row/basicqol_dock_list_row.g4pkm"
 from = "common/menu/100_mainmenu/mainmenu90/mainmenu90_31/mainmenu90_31.g4pkm"
-
-# The rows' root scale is the scale of the window's root win05_15_output (win05_15/ beside this file).
-[[VRFW.MenuLayout]]
-file = "common/menu/100_mainmenu/mainmenu90/basicqol_dock_list_row/basicqol_dock_list_row.g4pkm"
-joint = "mainmenu90_31_output"
-scale = [0.8, 0.8, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/100_mainmenu/mainmenu90/basicqol_dock_list_row/basicqol_dock_list_row.g4pkm"
-joint = "_sdock_gtxt_teamdock01"
-translate = [258.0, -15.4, 0.0]
-scale = [320.32, 35.2, 1.0]
-
-# The template number at the team plate's size (template_numbers.toml): this copy starts from the retail file.
-[[VRFW.MenuLayout]]
-file = "common/menu/100_mainmenu/mainmenu90/basicqol_dock_list_row/basicqol_dock_list_row.g4pkm"
-joint = "_pos_num_sdock01"
-translate = [220.0, -32.95, 0.0]
-scale = [0.7, 0.7, 1.0]
+joints = [
+  # The rows' root scale is the scale of the window's root win05_15_output (win05_15/ beside this file).
+  { joint = "mainmenu90_31_output", scale = [0.8, 0.8, 1.0] },
+  { joint = "_sdock_gtxt_teamdock01", translate = [258.0, -15.4, 0.0], scale = [320.32, 35.2, 1.0] },
+  # The template number at the team plate's size (template_numbers.toml): this copy starts from the retail file.
+  { joint = "_pos_num_sdock01", translate = [220.0, -32.95, 0.0], scale = [0.7, 0.7, 1.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "basicqol_dock_list_row"

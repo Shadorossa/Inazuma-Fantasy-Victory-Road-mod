@@ -1,0 +1,15 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Cosmic_Blaster"
+goal_event = "ev71_00140"
+trajectory = { points = [[0.0, 2.1]], speed = 25.0 }
+
+# Cosmic Blaster: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "cosmic_blaster"
+base = "VR.Effect.Technique_Shot_Forest"
+object = "Effects/ev6298cb00/ev6298cb00.objbin"
+hide_ball = true
+drift = 0.416667
+ground_effect = { effect = "cosmic_blaster_hole", base = "VR.Effect.Normal_Shot", object = "Effects/ev6298cp00/ev6298cp00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

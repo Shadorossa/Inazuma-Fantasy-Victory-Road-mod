@@ -15,41 +15,15 @@ type = "VRFW.Menu"
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
 from = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
-joint = "_num_at_cmd01"
-parent = "soccer08_10_output"
-translate = [-180.0, -27.0, 0.0]
-scale = [0.5, 0.5, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
-joint = "_text_cmd_sp01"
-parent = "soccer08_10_output"
-translate = [-250.0, -24.0, 0.0]
-scale = [155.0, 26.0, 1.0]
-
-# Every other group of the row is not drawn in the copy (size 0).
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
-joint = "_pos_base01"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
-joint = "_pos_base02"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
-joint = "_pos_cmd_base_sp_effect01"
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_basicqol_plate_cost.g4pkm"
-joint = "_pos_cmd_tp_cube01"
-scale = [0.0, 0.0, 1.0]
+joints = [
+  { joint = "_num_at_cmd01", parent = "soccer08_10_output", translate = [-180.0, -27.0, 0.0], scale = [0.5, 0.5, 1.0] },
+  { joint = "_text_cmd_sp01", parent = "soccer08_10_output", translate = [-250.0, -24.0, 0.0], scale = [155.0, 26.0, 1.0] },
+  # Every other group of the row is not drawn in the copy (size 0).
+  { joint = "_pos_base01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_pos_base02", scale = [0.0, 0.0, 1.0] },
+  { joint = "_pos_cmd_base_sp_effect01", scale = [0.0, 0.0, 1.0] },
+  { joint = "_pos_cmd_tp_cube01", scale = [0.0, 0.0, 1.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "basicqol_plate_cost_row"

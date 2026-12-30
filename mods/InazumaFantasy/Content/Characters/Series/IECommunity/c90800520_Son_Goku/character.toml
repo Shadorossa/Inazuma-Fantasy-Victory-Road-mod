@@ -1,0 +1,120 @@
+type = "VRFW.Character"
+
+# Son Goku: forward (the members' avatar channel; owner, 2026-12-23).
+# A guest from another anime, as the supporter asked. His sixth move came as «Espiral dividida», read as «Espiral divina»
+# (Divine Spiral, this mod's): no move has the first name.
+# voice: row 0 of the editor's voices
+[[add]]
+id = "Son_Goku"
+template = "VR.Character.Daniel_Hatch@IE1"
+
+[add.base]
+name = {
+  all = "Son Goku",
+  ja = "孫悟空",
+  zh_hans = "孙悟空",
+  zh_hant = "孫悟空",
+}
+upper = "SON GOKU"
+description = {
+  en = """
+A Saiyan raised on Earth with a pure heart, now
+the legendary warrior of his race,
+awakened by rage.""",
+  es = """
+Un Saiyajin criado en la Tierra, de corazón puro.
+Ahora es el guerrero legendario de su raza,
+despertado por la ira.""",
+  fr = """
+Un Saiyan élevé sur Terre, au cœur pur.
+Il est le guerrier légendaire de sa race,
+éveillé par la colère.""",
+  de = """
+Ein auf der Erde aufgewachsener Saiyajin reinen
+Herzens, nun der legendäre Krieger seines
+Volkes, durch Wut erweckt.""",
+  it = """
+Un Saiyan cresciuto sulla Terra, dal cuore puro.
+Ora è il guerriero leggendario della sua razza,
+risvegliato dall'ira.""",
+  pt = """
+Um Saiyajin criado na Terra, de coração puro.
+Agora é o guerreiro lendário da sua raça,
+despertado pela ira.""",
+  ja = """
+地球で育った
+清い心のサイヤ人。
+怒りで目覚めた伝説の戦士。""",
+  zh_hans = """
+在地球长大、
+心地纯净的赛亚人，
+因愤怒觉醒的传说战士。""",
+  zh_hant = """
+在地球長大、
+心地純淨的賽亞人，
+因憤怒覺醒的傳說戰士。""",
+}
+gender = "male"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutMAA01"
+
+[add.model]
+avatar_code = "Dv=T jwGX w8T6 3Nc5 A>pD cqD? Ghn= W7H8 6Ewq pDwq =Gpa 3EKp WGEm PREB GcED SNpD wqDw ecB* rp9h V"
+body = "tall_muscle"
+head_texture_path = "_face/20_EDIT/c90800520/c90800520.g4tx"
+skin = "#FBD8C4"
+exmesh_1 = "h908005201"
+exmesh_2 = "h908005202"
+facial_motion = 0
+
+[add.param]
+position = "fw"
+element = "mountain"
+stats = { kick = 305, control = 301, technique = 250, pressure = 179, physical = 301, intelligence = 103, agility = 301, stamina = 192, luck = 91, freedom = 133 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Ganymede_Ray" = 1,
+  "VR.Technique.The_Earth_Infinity" = 20,
+  "VR.Technique.Last_Resort" = 38,
+  "VR.Technique.Rising_Dragon" = 60,
+  "VR.Technique.Z_Slash" = 80,
+  "InazumaFantasy.Technique.Divine_Spiral" = 100,
+}
+
+# Son Goku: The Legend Made Flesh — first half: his techniques +10 %; second half: each focus battle he wins takes 10
+# tension from the rival team, and 5 more for each one he had already won in the match (up to 5 times)
+[add.passive]
+name = {
+  en = "The Legend Made Flesh",
+  es = "La leyenda encarnada",
+  fr = "La légende incarnée",
+  de = "Die leibhaftige Legende",
+  it = "La leggenda incarnata",
+  pt = "A lenda encarnada",
+  ja = "伝説の化身",
+  zh_hans = "传说的化身",
+  zh_hant = "傳說的化身",
+}
+description = {
+  en = "First half: Technique Power {value}. Second half: each\nduel he wins takes {value_2} tension from the rival team, and\n{value_3} more for each one he had already won (max 5)",
+  es = "Primera parte: poder de supertécnica {value}. Segunda parte:\ncada duelo que gana quita {value_2} de tensión al rival, y\n{value_3} más por cada uno que ya hubiera ganado (máx. 5)",
+  fr = "Première mi-temps : puissance des techniques {value}. Seconde :\nchaque duel gagné retire {value_2} de tension au rival, et\n{value_3} de plus par duel déjà gagné (max. 5)",
+  de = "1. Halbzeit: Technikstärke {value}. 2. Halbzeit: Jedes gewonnene\nDuell nimmt dem Gegner {value_2} Spannung und {value_3} mehr\nje bereits gewonnenem Duell (max. 5)",
+  it = "Primo tempo: potenza tecniche {value}. Secondo tempo: ogni\nduello vinto toglie {value_2} di tensione al rivale, e {value_3}\nin più per ogni duello già vinto (max 5)",
+  pt = "Primeiro tempo: poder das técnicas {value}. Segundo tempo: cada\nduelo vencido tira {value_2} de tensão do rival, e {value_3}\na mais por duelo já vencido (máx. 5)",
+  ja = "前半：必殺技威力{value}\n後半：デュエルに勝つたび相手のテンション{value_2}\nすでに勝った回数ごとにさらに{value_3}（最大5回）",
+  zh_hans = "上半场：必杀技威力{value}\n下半场：每赢一次对决，对手的紧张值{value_2}，\n此前每赢过一次再{value_3}（最多5次）",
+  zh_hant = "上半場：必殺技威力{value}\n下半場：每贏一次對決，對手的緊張值{value_2}，\n此前每贏過一次再{value_3}（最多5次）",
+}
+effects = [
+  { technique_power = "+10%", if = { half = 1 } },
+  { rival_tension = "-10", on = "VR.Event.Duel_Won", if = { half = 2 } },
+  { rival_tension = "-5", on = "VR.Event.Duel_Won", if = { half = 2, done = { duels = 2 } } },
+  { rival_tension = "-5", on = "VR.Event.Duel_Won", if = { half = 2, done = { duels = 3 } } },
+  { rival_tension = "-5", on = "VR.Event.Duel_Won", if = { half = 2, done = { duels = 4 } } },
+  { rival_tension = "-5", on = "VR.Event.Duel_Won", if = { half = 2, done = { duels = 5 } } },
+  { rival_tension = "-5", on = "VR.Event.Duel_Won", if = { half = 2, done = { duels = 6 } } },
+]

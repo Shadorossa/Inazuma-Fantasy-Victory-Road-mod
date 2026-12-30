@@ -6,39 +6,22 @@
 
 local M = {}
 
--- The older files and their formats: the templates, their best copy and the rival's record.
-M.TEMPLATES = { file = "team_templates.bin", format = "team_templates_v1" }
-M.BEST = { file = "team_templates.best.bin", format = "team_templates_v1" }
-M.RIVAL = { file = "team_templates.rival", format = "team_templates_rival_v1" }
--- The version the kept copy of an older file is named with.
-M.OLDER_VERSION = 1
+-- The older files, their formats and the version their kept copy is named with: the templates, their best copy and the
+-- rival's record.
+M.TEMPLATES = { file = "team_templates.bin", format = "team_templates_v1", version = 1 }
+M.BEST = { file = "team_templates.best.bin", format = "team_templates_v1", version = 1 }
+M.RIVAL = { file = "team_templates.rival", format = "team_templates_rival_v1", version = 1 }
 
---- Makes document `name` of `slot` once from its older file `older` (M.TEMPLATES, M.BEST, M.RIVAL); `card_of(h, par, ord)` answers the card id of a member
---- place. Answers the document text; nil when there is no older file; nil, why and true when the older file is damaged;
---- nil and why when the document could not be made from it (the older file then stays where it is).
-function M.convert(name, older, slot, card_of, info, warn)
-  local old, format = older.file, older.format
-  local bytes, why = VRFW.save.doc.read_text(old, slot)
-  if bytes == nil then
-    if why then return nil, "the older " .. old .. " cannot be read (" .. tostring(why) .. ")" end
-    return nil
+--- Makes document `name` of `slot` once from its older file `older` (M.TEMPLATES, M.BEST, M.RIVAL); `card_of(h, par, ord)`
+--- answers the card id of a member place. Answers as VRFW.save.doc.from_older, and nothing is made before the slot's
+--- cards are in memory: a member place becomes its card id against the cards of this load only.
+function M.convert(name, older, slot, card_of)
+  if not VRFW.save.card_keys.ready() then
+    local bytes, why = VRFW.save.doc.read_text(older.file, slot)
+    if bytes == nil and not why then return nil end
+    return nil, "the older " .. older.file .. " waits for the slot's cards"
   end
-  -- a member place becomes its card id against the cards of this load only
-  if not VRFW.save.card_keys.ready() then return nil, "the older " .. old .. " waits for the slot's cards" end
-  local ok, text, bad = pcall(VRFW.save.older_store, format, bytes, card_of)
-  if not ok then return nil, "the older " .. old .. " was not read: " .. tostring(text) end
-  if not text then return nil, "the older " .. old .. " is unusable: " .. tostring(bad), true end
-  local written, where = VRFW.save.doc.write_text(name, text, slot)
-  if not written then return nil, name .. " not written: " .. tostring(where) end
-  local kept, copy = VRFW.save.doc.keep_old(old, M.OLDER_VERSION, slot)
-  if not kept then
-    warn("slot " .. slot .. ": no copy of the older " .. old .. " kept (" .. tostring(copy) .. "): it stays where it is")
-  else
-    local aside, at = VRFW.save.doc.set_aside(old, slot)
-    if not aside then warn("slot " .. slot .. ": the older " .. old .. " stays where it is: " .. tostring(at)) end
-  end
-  info(string.format("slot %d: %s made from the older %s (the older file kept)", slot, name, old))
-  return text
+  return VRFW.save.doc.from_older(name, older, slot, card_of)
 end
 
 --- Sets aside the damaged older file `older` of `slot` (kept, never deleted): true, or false and where.

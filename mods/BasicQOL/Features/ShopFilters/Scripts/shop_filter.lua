@@ -195,26 +195,6 @@ local slot_of_item, inv_of_slot = {}, {}
 -- the raw shop row each seen item was listed by last: { row = address, shop = shop id } (VRFW.shop.row_facts / row_costs read it)
 local row_of_item = {}
 
--- The stock view of the limited rows (VRFW.shop.row_facts `limit`: the row's purchase limit, or the bag's max_stack for
--- an item never used up; rows without a limit are never hidden): nil = every row, "sold_out" = rows with nothing left
--- are hidden, "unbought" = only rows with their whole limit left stay.
-local STOCK_VIEWS = { [0] = false, [1] = "sold_out", [2] = "unbought" }
-local stock_view = nil
-
-local function stock_view_drops(row, shop)
-  if stock_view == nil then
-    return false
-  end
-  local facts = VRFW.shop.row_facts(row, shop)
-  if facts == nil or facts.limit == nil then
-    return false
-  end
-  if stock_view == "sold_out" then
-    return facts.remaining == 0
-  end
-  return facts.remaining < facts.limit
-end
-
 local name_search = nil
 
 local function rec_add(view, slot, row, item)
@@ -263,7 +243,7 @@ VRFW.on("hook:ShopTabOf:post", function(ev)
       row_of_item[item] = { row = row, shop = rec.shop }
     end
   end
-  if name_search_drops(item) or stock_view_drops(row, rec.shop) then
+  if name_search_drops(item) then
     return { ret = NO_TAB }
   end
   local f = filters[slot]
@@ -321,18 +301,6 @@ function BasicQOL.ShopFilterCount(inv, ...)
   return shown, total
 end
 
--- mode (0 every row, 1 hide sold-out limited rows, 2 only never-bought limited rows) -> live
-function BasicQOL.ShopStockView(mode)
-  local view = STOCK_VIEWS[math.floor(VRFW.value.number(mode, 0))]
-  if view == nil then
-    VRFW.warn("CMND_BASICQOL_SHOP_STOCK_VIEW: mode " .. tostring(mode) .. " is not 0, 1 or 2")
-    return false
-  end
-  stock_view = view or nil
-  VRFW.log("CMND_BASICQOL_SHOP_STOCK_VIEW: " .. tostring(stock_view or "every row"))
-  return live()
-end
-
 -- -> live, cleared
 function BasicQOL.ShopFilterReset()
   local n = 0
@@ -340,7 +308,6 @@ function BasicQOL.ShopFilterReset()
     n = n + 1
   end
   filters = {}
-  stock_view = nil
   if name_search ~= nil then
     name_search = nil
     n = n + 1

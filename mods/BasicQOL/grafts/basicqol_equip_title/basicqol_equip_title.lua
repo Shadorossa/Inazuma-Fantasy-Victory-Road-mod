@@ -90,7 +90,7 @@ do
     funcLuaMenuCommand(VRFW.commands.TOUCH_ENABLE, T.L_ROW, i, T.TOUCH, true)
   end
 
-  -- The game's own title pick (AbilityListMenu decide 0x100AA40, which writes it only while the learning board is
+  -- The game's own title pick (AbilityListMenu decide 0x1007B80, which writes it only while the learning board is
   -- open): the worn title again takes it off, another one is worn; the title taken off goes back to the bag when the
   -- bag holds none of it (a card's own default title). The card keeps it in its saved record (equipTitleId).
   function T.wear(before, picked)

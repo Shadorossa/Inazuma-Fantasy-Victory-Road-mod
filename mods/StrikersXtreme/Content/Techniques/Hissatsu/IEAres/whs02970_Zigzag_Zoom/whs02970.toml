@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Zigzag_Zoom"
+trajectory = { zigzag = { length = 7.0, low = 0.9, high = 2.9 } }
+
+# Zigzag Zoom: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "zigzag_zoom"
+hide_ball = true
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6297zz00/ev6297zz00.objbin"
+ground_effect = { effect = "zigzag_zoom_band", base = "VR.Effect.Normal_Shot", object = "Effects/ev6297zb00/ev6297zb00.objbin", clips = { in = "in", loop = "loop", out = "out" }, anchor = "kick", drift = 0.75 }

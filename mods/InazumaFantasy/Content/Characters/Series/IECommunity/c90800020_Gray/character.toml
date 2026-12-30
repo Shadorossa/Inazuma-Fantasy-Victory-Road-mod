@@ -1,58 +1,42 @@
 type = "VRFW.Character"
 
-# Gray: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
-# character editor and sent as her avatar code. The code is decoded at build time (docs/formats/avatar-code.md); she is
-# a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
-# supporter asked.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code (ears included) and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800020_Gray/Model, Models/h90800020N, Content/Characters/Series/IECommunity/c90800020_Gray/c90800020_Gray.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
 [[add]]
 id = "Gray"
 template = "VR.Character.Joseph_King@IE1"
 
 [add.base]
 name = {
-  en = "Gray",
-  es = "Gray",
-  fr = "Gray",
-  de = "Gray",
-  it = "Gray",
-  pt = "Gray",
-  ja = "Gray",
-  zh_hans = "Gray",
-  zh_hant = "Gray",
+  all = "Gray",
 }
 upper = "GRAY"
 description = {
   en = """
-A player of the
-Inazuma Fantasy community.""",
+Wears black contact lenses
+to intimidate her rivals.""",
   es = """
-Una jugadora de la comunidad
-de Inazuma Fantasy.""",
+Usa lentillas negras
+para intimidar a los rivales.""",
   fr = """
-Une joueuse de la communauté
-d'Inazuma Fantasy.""",
+Elle porte des lentilles noires
+pour intimider ses adversaires.""",
   de = """
-Eine Spielerin der
-Inazuma-Fantasy-Community.""",
+Sie trägt schwarze Kontaktlinsen,
+um die Gegner einzuschüchtern.""",
   it = """
-Una giocatrice della comunità
-di Inazuma Fantasy.""",
+Porta lenti a contatto nere
+per intimidire gli avversari.""",
   pt = """
-Uma jogadora da comunidade
-de Inazuma Fantasy.""",
+Usa lentes de contato pretas
+para intimidar os rivais.""",
   ja = """
-Inazuma Fantasyの
-コミュニティの選手。""",
+ライバルを威圧するため
+黒いコンタクトを着けている。""",
   zh_hans = """
-Inazuma Fantasy
-社区的球员。""",
+戴着黑色隐形眼镜，
+用来震慑对手。""",
   zh_hant = """
-Inazuma Fantasy
-社群的球員。""",
+戴著黑色隱形眼鏡，
+用來震懾對手。""",
 }
 gender = "female"
 team = 0
@@ -66,7 +50,6 @@ head_texture_path = "_face/20_EDIT/c90800020/c90800020.g4tx"
 skin = "#F7E4CC"
 exmesh_1 = "h908000201"
 exmesh_2 = "h908000202"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -96,4 +79,3 @@ name = {
   zh_hant = "暗影屏障",
 }
 effects = { technique_power = "+10%", if = { technique = ["VR.Technique.Shadow_Shield", "InazumaFantasy.Technique.Void_Fire"] } }
-icon = ""

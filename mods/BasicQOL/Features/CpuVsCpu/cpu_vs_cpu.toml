@@ -48,7 +48,7 @@ write = "ret"
 name = "BasicQOL.CoachAISet"
 kind = "function"
 pattern = "48 89 5C 24 20 57 48 83 EC 20 80 B9 E0 00 00 00 01 0F B6 FA 48 8B D9 0F 94 C0 3A C2 0F 84 ?? ?? ?? ?? 88 91 E0 00 00 00 E8"
-rva = 0x14AE0F0
+rva = 0x14ABA30
 steal = 17
 arguments = ["ptr", "u8"]
 
@@ -58,7 +58,7 @@ name = "BasicQOL.CommanderSpeedGate"
 kind = "stub"
 apply = "script"
 pattern = "44 38 2D ?? ?? ?? ?? 0F 44 C8 41 84 CB 74 18 F3 0F 10 05 ?? ?? ?? ?? F3 0F 59 05 ?? ?? ?? ?? F3 0F 11 05"
-rva = 0xF91BFB
+rva = 0xF8E18B
 offset = 0x0A
 expect = "41 84 CB 74 18"
 code = "48 B8 ?? ?? ?? ?? ?? ?? ?? ?? F3 0F 10 08 0F 57 D2 0F 2F CA 77 10 41 84 CB 74 14 B8 00 00 00 40 66 0F 6E C8 EB 04 84 C9 74 05 E9 ?? ?? ?? ?? E9 ?? ?? ?? ??"
@@ -70,7 +70,7 @@ imm = [{ at = 2, width = "u64", value = 0 }]
 [[VRFW.Patch]]
 name = "BasicQOL.CommanderSpeedFactor"
 pattern = "44 38 2D ?? ?? ?? ?? 0F 44 C8 41 84 CB 74 18 F3 0F 10 05 ?? ?? ?? ?? F3 0F 59 05 ?? ?? ?? ?? F3 0F 11 05"
-rva = 0xF91BFB
+rva = 0xF8E18B
 offset = 0x17
 expect = "F3 0F 59 05 ?? ?? ?? ??"
 bytes = "F3 0F 59 C1 90 90 90 90"

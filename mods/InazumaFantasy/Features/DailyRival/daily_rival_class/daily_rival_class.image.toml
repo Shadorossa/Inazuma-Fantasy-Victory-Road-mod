@@ -5,15 +5,10 @@ type = "VRFW.Image"
 # Features/DailyRival/sprites.toml.
 atlas = "#/menu/200_icon/inazuma_fantasy_own/<LG>/inazuma_fantasy_icon_class.g4tx"
 
-[[VRFW.ImageTexture]]
-id = "inazuma_fantasy_icon_class"
-size = [1024, 320]
-lang = ""
-
-[[VRFW.ImageTexture]]
-id = "inazuma_fantasy_icon_class"
-size = [512, 160]
-lang = ["en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+VRFW.ImageTexture = [
+  { id = "inazuma_fantasy_icon_class", size = [1024, 320], lang = "" },
+  { id = "inazuma_fantasy_icon_class", size = [512, 160], lang = ["en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"] },
+]
 
 # the «+» of BATALLA HEROICA+ (gtxt_class26, es file), its outline cut by the mask
 [[VRFW.ImageRecipe]]

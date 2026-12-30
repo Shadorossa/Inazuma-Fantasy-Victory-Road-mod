@@ -1,32 +1,17 @@
 type = "VRFW.Character"
 
-# Natsumi: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code (owner, December 2026 submission). The code is decoded at build
-# time (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read
-# or written. Position, element, stats, moves, spirit, passive and the description as the owner sent them; luck not
-# given: the template's. Dark Emperors kit: her template is a Dark Emperors forward.
+# Natsumi: forward (owner, December 2026 submission). Position, element, stats, moves, spirit, passive and the
+# description as the owner sent them; luck not given: the template's. Dark Emperors kit: her template is a Dark
+# Emperors forward.
 # TODO(credit): the supporter's name is not known yet (the purple bar «Clearbunny» of the owner's card is her Spirit).
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as an extra mesh
-# (Content/Characters/Series/IECommunity/c90800370_Natsumi/Model, Models/h908003701, Content/Characters/Series/IECommunity/c90800370_Natsumi/c90800370_Natsumi.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 70)
+# voice: row 70 of the editor's voices
 [[add]]
 id = "Natsumi"
 template = "VR.Character.Kevin_Dragonfly@IE2"
 
 [add.base]
 name = {
-  en = "Natsumi",
-  es = "Natsumi",
-  fr = "Natsumi",
-  de = "Natsumi",
-  it = "Natsumi",
-  pt = "Natsumi",
-  ja = "Natsumi",
-  zh_hans = "Natsumi",
-  zh_hant = "Natsumi",
+  all = "Natsumi",
 }
 upper = "NATSUMI"
 description = {
@@ -61,7 +46,6 @@ comum em uma atacante mortal.""",
 }
 gender = "female"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 voice_bank = "scoutFAL01"
 
@@ -71,8 +55,6 @@ body = "female"
 head_texture_path = "_face/20_EDIT/c90800370/c90800370.g4tx"
 skin = "#FBD6C8"
 exmesh_1 = "h908003701"
-exmesh_2 = 0
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -105,4 +87,3 @@ name = {
   zh_hant = "黑暗女王",
 }
 effects = { technique_power = "+10%", if = { technique = "InazumaFantasy.Technique.Dark_Fire_Storm" } }
-icon = ""

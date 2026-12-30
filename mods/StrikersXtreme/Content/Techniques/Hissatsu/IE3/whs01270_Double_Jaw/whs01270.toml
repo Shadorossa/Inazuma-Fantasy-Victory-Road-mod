@@ -7,10 +7,12 @@ type = "VRFW.Hissatsu"
 id = "VR.Technique.Double_Jaw"
 trajectory = { zigzag = { length = 3.206, low = 0.30, high = 1.16 } }
 
-# The band of jaw teeth stays on the pitch from the kick point and shows behind the ball on its ground distance.
+# The band of jaw teeth stays on the pitch from the kick point and shows behind the ball on its ground distance. A ground effect has no default clock:
+# without `anchor` and `drift` the band runs ahead of the ball at its own speed.
 # Double Jaw: in-flight shot aura and the jaw band left on the pitch; its objects are frozen built files beside this file.
 [edit.shot_aura]
 id = "double_jaw"
 base = "VR.Effect.Technique_Shot_Fire"
 object = "Effects/ev6127dj00/ev6127dj00.objbin"
-ground_effect = { effect = "double_jaw_band" , base = "VR.Effect.Normal_Shot", object = "Effects/ev6127db00/ev6127db00.objbin", clips = { in = "in", loop = "loop", out = "out" }}
+hide_ball = true
+ground_effect = { effect = "double_jaw_band" , base = "VR.Effect.Normal_Shot", object = "Effects/ev6127db00/ev6127db00.objbin", clips = { in = "in", loop = "loop", out = "out" }, anchor = "kick", drift = 0.75 }

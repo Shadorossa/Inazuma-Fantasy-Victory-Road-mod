@@ -31,101 +31,67 @@ add = [
 # The pitch cards: the team dock, the formation screens and the pre-match team screens.
 [[VRFW.MenuPatch]]
 menu = "soccer_team_dock_menu"
-add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_team_dock_menu", after = "team00_01_chara_card_for_soccer" }] }
-resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "soccer_team_dock_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_team_dock_menu", after = "team00_01_chara_card_for_soccer" }] }, resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"] },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_formation_menu"
-add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_formation_menu", after = "team00_01_chara_card_for_soccer" }, { group = "team_dock_formation_menu", after = "team00_01_chara_card_for_soccer" }] }
-resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "soccer_formation_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_formation_menu", after = "team00_01_chara_card_for_soccer" }, { group = "team_dock_formation_menu", after = "team00_01_chara_card_for_soccer" }] }, resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"] },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_mydock_menu"
-add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_vs_mydock_menu", after = "team00_01_chara_card_for_soccer" }] }
-resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_mydock_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_vs_mydock_menu", after = "team00_01_chara_card_for_soccer" }] }, resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"] },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_vs_team_menu"
-add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "vs_route_town_vs_team_menu", after = "team00_01_chara_card_for_soccer" }] }
-resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_vs_team_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "vs_route_town_vs_team_menu", after = "team00_01_chara_card_for_soccer" }] }, resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"] },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_cpu_list_menu"
-add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_vs_cpu_list_menu", after = "team00_01_chara_card_for_soccer" }] }
-resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_cpu_list_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_vs_cpu_list_menu", after = "team00_01_chara_card_for_soccer" }] }, resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"] },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_class_select_menu"
-add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "vs_route_town_class_select_menu", after = "team00_01_chara_card_for_soccer" }] }
-resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "vs_route_town_class_select_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "vs_route_town_class_select_menu", after = "team00_01_chara_card_for_soccer" }] }, resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"] },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }] },
+]
 
 [[VRFW.MenuPatch]]
 menu = "soccer_battle_setting_flow_vs_menu"
-add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "team00_01_chara_card_for_soccer" }] }
-resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "soccer_battle_setting_flow_vs_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "soccer_battle_setting_flow_formation_menu", after = "team00_01_chara_card_for_soccer" }] }, resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"] },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }] },
+]
 
 # The team dock's bank: its pitch cards and its list cards.
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu"
-add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "chara_bank_menu", after = "team00_01_chara_card_for_soccer" }] }
-resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-layer = "team00_01_chara_card_for_soccer"
-attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }]
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-add_layer = { name = "basicqol_player_level_badge_list", object = "basicqol_player_level_badge", count = 72, after = "team00_01_chara_card_for_list", groups = [{ group = "chara_bank_menu", after = "team00_01_chara_card_for_list" }] }
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu"
-layer = "team00_01_chara_card_for_list"
-attach = [{ layer = "basicqol_player_level_badge_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge_list", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_level_badge", object = "basicqol_player_level_badge", count = 19, after = "team00_01_chara_card_for_soccer", groups = [{ group = "chara_bank_menu", after = "team00_01_chara_card_for_soccer" }] }, resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"] },
+  { layer = "team00_01_chara_card_for_soccer", attach = [{ layer = "basicqol_player_level_badge", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge", joint = "_pos_base02", indexed = true }] },
+  { add_layer = { name = "basicqol_player_level_badge_list", object = "basicqol_player_level_badge", count = 72, after = "team00_01_chara_card_for_list", groups = [{ group = "chara_bank_menu", after = "team00_01_chara_card_for_list" }] } },
+  { layer = "team00_01_chara_card_for_list", attach = [{ layer = "basicqol_player_level_badge_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge_list", joint = "_pos_base02", indexed = true }] },
+]
 
 # The player bank from the main menu: its list cards.
 [[VRFW.MenuPatch]]
 menu = "chara_bank_menu_for_search"
-add_layer = { name = "basicqol_player_level_badge_list", object = "basicqol_player_level_badge", count = 72, after = "team00_01_chara_card_for_list", groups = [{ group = "chara_bank_menu_for_search", after = "team00_01_chara_card_for_list" }] }
-resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "chara_bank_menu_for_search"
-layer = "team00_01_chara_card_for_list"
-attach = [{ layer = "basicqol_player_level_badge_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge_list", joint = "_pos_base02", indexed = true }]
+changes = [
+  { add_layer = { name = "basicqol_player_level_badge_list", object = "basicqol_player_level_badge", count = 72, after = "team00_01_chara_card_for_list", groups = [{ group = "chara_bank_menu_for_search", after = "team00_01_chara_card_for_list" }] }, resources = ["#/menu/200_icon/100_num/num_menu01.g4tx"] },
+  { layer = "team00_01_chara_card_for_list", attach = [{ layer = "basicqol_player_level_badge_list", joint = "_pos_base01", indexed = true }, { layer = "basicqol_player_level_badge_list", joint = "_pos_base02", indexed = true }] },
+]

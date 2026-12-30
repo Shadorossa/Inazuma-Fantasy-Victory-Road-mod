@@ -237,7 +237,7 @@ function UpdateButtonGuide()
 end
 
 -- ===== EVT basicqol_equip_pickers_common BEGIN =====
--- BasicQOL equip pickers (docs/mods/basicqol.md, B3): what the kit picker and the emblem picker share.
+-- BasicQOL equip pickers (docs/mods/basicqol.md, B3): what the kit, emblem and tactics pickers share.
 BasicQOL = BasicQOL or {}
 BasicQOL.equip_pickers = BasicQOL.equip_pickers or {}
 local Pickers = BasicQOL.equip_pickers
@@ -245,7 +245,7 @@ local Pickers = BasicQOL.equip_pickers
 -- The pickers' own atlas (Interface/Images/equip_pickers/image.toml), named by its game path.
 Pickers.ART = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
 
---- The rules of VRFW.equip_grid both pickers share, with the screen's own fields `own` added.
+--- The rules of VRFW.equip_grid the pickers share, with the screen's own fields `own` added.
 function Pickers.rules(own)
   local rules = {
     -- the grey hex of the items the team does not wear and the fade bands over the grid's edges
@@ -264,7 +264,7 @@ function Pickers.rules(own)
   return rules
 end
 
---- The items of picker `kind` ("kit", "emblem") the player does not have yet show as dimmed tiles (VRFW.equip_grid
+--- The items of picker `kind` ("kit", "emblem", "tactic") the player does not have yet show as dimmed tiles (VRFW.equip_grid
 --- rules.missing): the picker's album is handed to VRFW once (Scripts/picker_album.lua); before the retail OnInit.
 function Pickers.ask_album(kind)
   VRFW.host.command(2048755599, kind)
@@ -338,7 +338,7 @@ end
 -- it keeps the design (the player confirms what he saved), Accept on another kit takes the design off.
 function Kit.on_design_kit(handle)
   return Kit.step == 0 and Kit.design_worn ~= nil and handle ~= nil and handle ~= 0 and handle ~= Kit.lead
-    and handle ~= Kit.designs and Kit.uniform_of(handle) == Kit.design_worn.kits[1]
+    and handle ~= Kit.designs and Kit.uniform_of(handle) == Kit.plain(Kit.design_worn.kits[1])
 end
 
 -- The slot's designs and the one the team set wears.
@@ -710,6 +710,11 @@ function Kit.shows_variant(handle)
   return base ~= nil and Kit.variant_chosen(base)
 end
 
+-- True when row `handle` is worn as its variant: not for a kit design, a variant has no palette to colour.
+function Kit.wears_variant(handle)
+  return not Kit.designing and Kit.shows_variant(handle)
+end
+
 -- The kit worn for kit `uniform`: its away twin when `away`, then that one's variant when `variant`.
 function Kit.dressed(uniform, away, variant)
   local dressed = uniform
@@ -723,6 +728,18 @@ function Kit.dressed(uniform, away, variant)
     end
   end
   return dressed
+end
+
+-- Kit `kit` of a combination as its role wears it on the other side: its away twin, a variant the twin's variant. A kit
+-- with no such twin keeps its one look.
+function Kit.other_side(kit)
+  local plain = Kit.plain(kit)
+  local twin = Kit.twin(plain)
+  if twin == nil or plain == kit then
+    return twin or kit
+  end
+  local declared = Kit.variant(twin)
+  return declared ~= nil and declared.variant or kit
 end
 
 -- True when the team wears the away twin of its kit item (any candidate twin maps back to the kit).
@@ -862,7 +879,7 @@ function Kit.saved_combination()
 end
 
 -- The combination worn the other way round: each look takes the kit of its role on the other side, as that kit's away
--- twin (Kit.twin, the twin Y gives a kit), so it looks on this side as it looked on the other; a kit with no twin keeps
+-- twin (Kit.other_side, the twin Y gives a kit), so it looks on this side as it looked on the other; a kit with no twin keeps
 -- its one look. 0 is the team's kit `team` and a kit equal to it is kept as 0. Applied twice it gives the combination
 -- back.
 function Kit.swap_sides(kits, team)
@@ -870,7 +887,7 @@ function Kit.swap_sides(kits, team)
   for look = 1, 4 do
     local other = kits[(look + 1) % 4 + 1]
     local kit = other ~= 0 and other or team
-    kit = Kit.twin(kit) or kit
+    kit = Kit.other_side(kit)
     swapped[look] = kit == team and 0 or kit
   end
   return swapped
@@ -976,8 +993,8 @@ function Kit.load_models(handle)
   local item, missing = Kit.item_of_row(handle), Kit.is_missing(handle)
   local uniform = Kit.uniform_of(item)
   local shown_kit = missing and Kit.uniform_of(handle) or uniform
-  if Kit.step == 0 and (item == handle or missing) and uniform ~= 0 and shown_kit ~= 0 then
-    local dressed = Kit.dressed(shown_kit, Kit.shows_away(handle), Kit.shows_variant(handle))
+  if (item == handle or missing) and uniform ~= 0 and shown_kit ~= 0 then
+    local dressed = Kit.dressed(shown_kit, Kit.step == 0 and Kit.shows_away(handle), Kit.wears_variant(handle))
     if dressed ~= uniform then
       Kit.swap_from, Kit.swap_to = uniform, dressed
     end
@@ -1045,7 +1062,7 @@ function Kit.refresh_ticks()
         kit = Kit.uniform_of(Kit.equipped_item())
       end
       if type(kit) == "number" and kit ~= 0 then
-        Kit.ticked[kit] = true
+        Kit.ticked[Kit.plain(kit)] = true
       end
     end
   end
@@ -1065,22 +1082,33 @@ function Kit.start_steps(designing)
   Kit.set_step(1)
 end
 
--- Step 4 picked: the team set wears the home player's kit item and the combination is saved (a kit equal to the team's
+-- Equips the kit item of row `handle` and wears it as kit `dressed`, the item's own or its variant; the kit the team then
+-- wears.
+function Kit.equip_as(handle, dressed)
+  VRFW.host.command(Kit.EQUIP, n4, 0, 2, handle)
+  local uniform = Kit.uniform_of(handle)
+  if dressed == uniform or VRFW.host.command(Kit.TEAM_UNIFORM, n4, 0, dressed) then
+    return dressed
+  end
+  Kit.log("kit refused for set", n4, ":", uniform, "->", dressed)
+  return uniform
+end
+
+-- Step 4 picked: the team set wears the home player's kit and the combination is saved (a kit equal to the team's
 -- kit is kept as 0, the team's kit).
 function Kit.finish_combination()
-  local team = Kit.picks[1]
+  local team = Kit.equip_as(Kit.home_row, Kit.picks[1])
+  Kit.play(Kit.SOUND_EQUIP)
   local kits, other = {}, false
   for step = 1, 4 do
     kits[step] = Kit.picks[step] == team and 0 or Kit.picks[step]
     other = other or kits[step] ~= 0
   end
-  VRFW.host.command(Kit.EQUIP, n4, 0, 2, Kit.home_row)
-  Kit.play(Kit.SOUND_EQUIP)
   if not other then
     Kit.log("set", n4, "picked one kit for every look:", team)
     Kit.erase_combination()
   elseif VRFW.host.command(Kit.COMBINATION, n4, kits[1], kits[2], kits[3], kits[4]) ~= true then
-    Kit.log("kit combination refused for set", n4, ":", kits[2], kits[3], kits[4])
+    Kit.log("kit combination refused for set", n4, ":", kits[1], kits[2], kits[3], kits[4])
   else
     Kit.log("set", n4, "wears the kit combination", team, kits[2], kits[3], kits[4])
   end
@@ -1091,18 +1119,18 @@ function Kit.finish_combination()
   Kit.set_step(0)
 end
 
--- Accept during the steps: the focused kit is the step's pick; the tiles before the kits are not one.
+-- Accept during the steps: the focused kit, as its row shows it, is the step's pick; the tiles before the kits are not one.
 function Kit.pick_step(handle)
   local uniform = Kit.uniform_of(handle)
   if Kit.on_lead() or Kit.on_designs() or uniform == 0 then
     Kit.play(Kit.SOUND_REFUSED)
     return
   end
-  Kit.picks[Kit.step] = uniform
+  Kit.picks[Kit.step] = Kit.dressed(uniform, false, Kit.wears_variant(handle))
   if Kit.step == 1 then
     Kit.home_row = handle
   end
-  Kit.log("set", n4, "combination step", Kit.step, "picks", uniform)
+  Kit.log("set", n4, "combination step", Kit.step, "picks", Kit.picks[Kit.step])
   if Kit.step == 4 and Kit.designing then
     return Kit.finish_design()
   end

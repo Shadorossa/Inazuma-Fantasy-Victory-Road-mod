@@ -19,8 +19,6 @@ if BasicQOL.team_planner == nil then
     ASSIGNED = Cmd.BASICQOL_TP_ASSIGNED,
     MOVE = Cmd.BASICQOL_TP_MOVE,
     PENDING = Cmd.BASICQOL_TP_PENDING,
-    BANK_PLAN = Cmd.BASICQOL_TP_BANK_PLAN,
-    BANK_ENTRY = Cmd.BASICQOL_TP_BANK_ENTRY,
     LAYER_VISIBLE = Cmd.SET_LAYER_VISIBLE,       -- (layer, instance, on)
     MESH_VISIBLE = Cmd.SET_MESH_VISIBLE,         -- (layer, mesh, on, instance)
     MODEL_ALPHA = Cmd.SET_LAYER_MODEL_ALPHA,     -- (layer, instance, 0, alpha)
@@ -47,10 +45,11 @@ if BasicQOL.team_planner == nil then
   TP.FROM_BANK = 16                              -- PLACE's «from set» of a card taken from the bank
   TP.SY_OK, TP.SY_ERROR = Crc("sy0000"), Crc("sy0003")
   -- Menu parameters between the screens: a bank request (team set, and the slot when it plans one), the plan bank's
-  -- squad, and the dock's X handed to the lineup screen.
+  -- squad, a bank opened to take an owned card (it lists no missing player), and the dock's X handed to the lineup screen.
   TP.KEY_BANK = Crc("basicqol_tp_bank_req")
   TP.KEY_BANK_SLOT = Crc("basicqol_tp_bank_slot")
   TP.KEY_PLAN = Crc("basicqol_tp_bank_plan")
+  TP.KEY_OWNED_ONLY = Crc("basicqol_tp_bank_owned")
   TP.KEY_AUTO_MOVE = Crc("basicqol_tp_auto_move")
   -- A plan code packs the squad and slot of the plan bank into one parameter: set * 256 + type * 32 + slot.
   TP.CODE_SET, TP.CODE_TYPE = 256, 32

@@ -1,28 +1,14 @@
 type = "VRFW.Character"
 
-# Syanna Storm: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# she is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves and the
-# description as the supporter asked; her passive Sunlight Angel: Content/Characters/Passives.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800120_Syanna_Storm/Model, Models/h90800120N, Content/Characters/Series/IECommunity/c90800120_Syanna_Storm/c90800120_Syanna_Storm.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
+# Syanna Storm: forward. Stats, moves and the description as the supporter asked; her passive Sunlight Angel:
+# Content/Characters/Passives.
 [[add]]
 id = "Syanna_Storm"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Syanna Storm",
-  es = "Syanna Storm",
-  fr = "Syanna Storm",
-  de = "Syanna Storm",
-  it = "Syanna Storm",
-  pt = "Syanna Storm",
-  ja = "Syanna Storm",
-  zh_hans = "Syanna Storm",
-  zh_hant = "Syanna Storm",
+  all = "Syanna Storm",
 }
 upper = "SYANNA STORM"
 description = {
@@ -75,7 +61,6 @@ head_texture_path = "_face/20_EDIT/c90800120/c90800120.g4tx"
 skin = "#FBC8B4"
 exmesh_1 = "h908001201"
 exmesh_2 = "h908001202"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -87,7 +72,7 @@ stats = { kick = 372, control = 363, technique = 317, pressure = 284, physical =
 techniques = {
   "VR.Technique.Grand_Glow" = 1,
   "VR.Technique.Divine_Dummy" = 20,
-  "InazumaFantasy.Technique.Celestial_Saw_Cuts" = 38,
+  "VR.Technique.Celestial_Saw" = 38,
   "InazumaFantasy.Technique.White_Rose" = 60,
   "InazumaFantasy.Technique.Celestial_Emperor_Penguin" = 80,
   "InazumaFantasy.Technique.Angel_Flight" = 100,
@@ -108,4 +93,3 @@ name = {
   zh_hant = "陽光天使",
 }
 effects = { technique_power = "+10%", if = { technique = "InazumaFantasy.Technique.White_Rose" } }
-icon = ""

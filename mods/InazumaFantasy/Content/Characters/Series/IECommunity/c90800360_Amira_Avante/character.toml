@@ -1,18 +1,11 @@
 type = "VRFW.Character"
 
-# Amira Avanté: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code (owner 2026-12-07). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Position, stats, moves, passive and the description as the owner sent them. The sheet gives «Wind/Void»; the game has
-# one element per player: void, the element of her four special moves and of her Void+ Talent.
+# Amira Avanté: forward (owner 2026-12-07). Position, stats, moves, passive and the description as the owner sent
+# them. The sheet gives «Wind/Void»; the game has one element per player: void, the element of her four special moves
+# and of her Void+ Talent.
 # An adult teacher: the code picks the adult female body (edit_body_tallfemale) and her row is an adult's (age group 50).
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair and glasses as extra meshes
-# (Content/Characters/Series/IECommunity/c90800360_Amira_Avante/Model, Models/h90800360N, Content/Characters/Series/IECommunity/c90800360_Amira_Avante/c90800360_Amira_Avante.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
 # Her four special moves at their last grade (5: the grade the game marks «∞», «GO» or «+5» by the move's growth type).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 93)
+# voice: row 93 of the editor's voices
 # base_row.age_group: adult (chara_base col 20, schemas/enums.toml chara_age_group): the template's row is a student's (20)
 [[add]]
 id = "Amira_Avante"
@@ -20,15 +13,7 @@ template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Amira Avanté",
-  es = "Amira Avanté",
-  fr = "Amira Avanté",
-  de = "Amira Avanté",
-  it = "Amira Avanté",
-  pt = "Amira Avanté",
-  ja = "Amira Avanté",
-  zh_hans = "Amira Avanté",
-  zh_hant = "Amira Avanté",
+  all = "Amira Avanté",
 }
 upper = "AMIRA AVANTÉ"
 description = {
@@ -108,4 +93,3 @@ name = {
   zh_hant = "教師特權",
 }
 effects = { duel_power = "+10%", if = { opponent = "child" } }
-icon = ""

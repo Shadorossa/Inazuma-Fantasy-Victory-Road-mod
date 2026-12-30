@@ -1,0 +1,19 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Roc_And_Roll"
+trajectory = { points = [[0.0, 0.75]] }
+
+# Roc And Roll: in-flight shot aura; its objects are frozen built files beside this file.
+[[edit.shot_aura]]
+id = "roc_and_roll"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6184rr00/ev6184rr00.objbin"
+ground_effect = { effect = "roc_and_roll_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6184sk00/ev6184sk00.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+
+[[edit.shot_aura]]
+id = "roc_and_roll_k000410"
+base = "VR.Effect.Technique_Shot_Mountain"
+object = "Effects/ev6184rr00/ev6184rr00.objbin"
+ground_effect = { effect = "roc_and_roll_k000410_spirit", base = "VR.Effect.Normal_Shot", object = "Effects/ev6184sk10/ev6184sk10.objbin", clips = { in = "in", loop = "loop", out = "out" } }
+when = { aura_model = ["k000410"] }

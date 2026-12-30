@@ -1,28 +1,12 @@
 type = "VRFW.Character"
 
-# White: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
-# supporter asked.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800030_White/Model, Models/h90800030N, Content/Characters/Series/IECommunity/c90800030_White/c90800030_White.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
 [[add]]
 id = "White"
 template = "VR.Character.Derek_Swing@IE1"
 
 [add.base]
 name = {
-  en = "White",
-  es = "White",
-  fr = "White",
-  de = "White",
-  it = "White",
-  pt = "White",
-  ja = "White",
-  zh_hans = "White",
-  zh_hant = "White",
+  all = "White",
 }
 upper = "WHITE"
 description = {
@@ -56,7 +40,6 @@ Inazuma Fantasy
 }
 gender = "male"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 
 [add.model]
@@ -66,7 +49,6 @@ head_texture_path = "_face/20_EDIT/c90800030/c90800030.g4tx"
 skin = "#FBDED3"
 exmesh_1 = "h908000301"
 exmesh_2 = "h908000302"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -89,5 +71,4 @@ spirit = { "VR.Keshin.Sir_Rabby" = 20 }
 [add.passive]
 name = "WonderLand"
 effects = { tension_cost = "-4%", to = "team" }
-icon = ""
 caps = ["VictoryRoadDeluxe.own_total"]

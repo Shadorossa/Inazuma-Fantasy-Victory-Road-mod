@@ -13,79 +13,23 @@ type = "VRFW.Menu"
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
 from = "common/menu/102_team/team09/team09_01/team09_01.g4pkm"
-joint = "_scissor_list01"
-scale = [1740.0, 728.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_scr_line01"
-scale = [28.0, 744.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_scr_obj01"
-scale = [28.0, 744.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_name_plate_list_base01"
-scale = [2640.0, 916.0]
-
-# Name plate list: row 08, four columns.
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_pos_name_plate08"
-parent = "_pos_name_plate_all"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_atc_name_plate08_01"
-parent = "_pos_name_plate08"
-translate = [318.0, -1131.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_atc_name_plate08_02"
-parent = "_pos_name_plate08"
-translate = [746.0, -1131.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_atc_name_plate08_03"
-parent = "_pos_name_plate08"
-translate = [1174.0, -1131.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_atc_name_plate08_04"
-parent = "_pos_name_plate08"
-translate = [1602.0, -1131.0]
-
-# Title list: row 08, three columns.
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_pos_usertitle_plate08"
-parent = "_pos_usertitle_plate_all"
-translate = [0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_atc_usertitle_plate08_01"
-parent = "_pos_usertitle_plate08"
-translate = [456.0, -1143.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_atc_usertitle_plate08_02"
-parent = "_pos_usertitle_plate08"
-translate = [960.0, -1143.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team09/basicqol_name_plate_list/basicqol_name_plate_list.g4pkm"
-joint = "_atc_usertitle_plate08_03"
-parent = "_pos_usertitle_plate08"
-translate = [1464.0, -1143.0]
+joints = [
+  { joint = "_scissor_list01", scale = [1740.0, 728.0] },
+  { joint = "_scr_line01", scale = [28.0, 744.0] },
+  { joint = "_scr_obj01", scale = [28.0, 744.0] },
+  { joint = "_name_plate_list_base01", scale = [2640.0, 916.0] },
+  # Name plate list: row 08, four columns.
+  { joint = "_pos_name_plate08", parent = "_pos_name_plate_all", translate = [0.0, 0.0] },
+  { joint = "_atc_name_plate08_01", parent = "_pos_name_plate08", translate = [318.0, -1131.0] },
+  { joint = "_atc_name_plate08_02", parent = "_pos_name_plate08", translate = [746.0, -1131.0] },
+  { joint = "_atc_name_plate08_03", parent = "_pos_name_plate08", translate = [1174.0, -1131.0] },
+  { joint = "_atc_name_plate08_04", parent = "_pos_name_plate08", translate = [1602.0, -1131.0] },
+  # Title list: row 08, three columns.
+  { joint = "_pos_usertitle_plate08", parent = "_pos_usertitle_plate_all", translate = [0.0, 0.0] },
+  { joint = "_atc_usertitle_plate08_01", parent = "_pos_usertitle_plate08", translate = [456.0, -1143.0] },
+  { joint = "_atc_usertitle_plate08_02", parent = "_pos_usertitle_plate08", translate = [960.0, -1143.0] },
+  { joint = "_atc_usertitle_plate08_03", parent = "_pos_usertitle_plate08", translate = [1464.0, -1143.0] },
+]
 
 [[VRFW.MenuObjectSet]]
 object = "team09_01_user_name_plate_list"
@@ -112,40 +56,13 @@ add = [
 # One instance per locator: the item layer and the layers its CMenuAttachLocator hangs on it by index.
 [[VRFW.MenuPatch]]
 menu = "user_name_plate_menu"
-layer = "team09_02_user_name_plate_base"
-count = 36
-
-[[VRFW.MenuPatch]]
-menu = "user_name_plate_menu"
-layer = "soccer00_40_username"
-count = 36
-
-[[VRFW.MenuPatch]]
-menu = "user_name_plate_menu"
-layer = "cmn01_10_new_icon"
-count = 36
-
-[[VRFW.MenuPatch]]
-menu = "user_name_plate_menu"
-layer = "team09_03_user_name_plate_check"
-count = 36
-
-[[VRFW.MenuPatch]]
-menu = "user_name_plate_menu"
-layer = "team09_04_user_title_base"
-count = 27
-
-[[VRFW.MenuPatch]]
-menu = "user_name_plate_menu"
-layer = "soccer00_43_user_title_item"
-count = 27
-
-[[VRFW.MenuPatch]]
-menu = "user_name_plate_menu"
-layer = "cmn01_10_uesr_title_new_icon"
-count = 27
-
-[[VRFW.MenuPatch]]
-menu = "user_name_plate_menu"
-layer = "team09_05_user_title_check"
-count = 27
+changes = [
+  { layer = "team09_02_user_name_plate_base", count = 36 },
+  { layer = "soccer00_40_username", count = 36 },
+  { layer = "cmn01_10_new_icon", count = 36 },
+  { layer = "team09_03_user_name_plate_check", count = 36 },
+  { layer = "team09_04_user_title_base", count = 27 },
+  { layer = "soccer00_43_user_title_item", count = 27 },
+  { layer = "cmn01_10_uesr_title_new_icon", count = 27 },
+  { layer = "team09_05_user_title_check", count = 27 },
+]

@@ -1,6 +1,6 @@
 -- basicqol_template_bank_menu: the team template bank (its [[VRFW.MenuScreen]] in menu.toml beside this file;
 -- docs/mods/basicqol.md B4), a large window over the team dock. Left: pages of template cells (VRFW.emblem_grid: the
--- crest with its number left of it and its name under it, on two lines when long; the active template ticked with its
+-- crest, with no plate behind it, its number left of it and its name under it, on two lines when long; the active template ticked with its
 -- label in the active colour, an empty one bare). The pages are those the saved templates need, the last one with a
 -- free cell to save into. Right: the preview of the focused template (its crest with «formation · level · players»
 -- beside it and the team dock's own lineup at the panel's
@@ -417,7 +417,8 @@ end
 local function DrawWindow()
   local L = S.L
   local top = L.window_y - L.window_h / 2
-  Plate("shade", L.screen_w / 2, L.screen_h / 2, L.screen_w, L.screen_h, L.priority_dim, L.dim)
+  local cover_w, cover_h = VRFW.screen_space.cover()
+  Plate("shade", L.screen_w / 2, L.screen_h / 2, cover_w, cover_h, L.priority_dim, L.dim)
   Plate("edge", L.window_x, L.window_y, L.window_w + 2 * L.edge, L.window_h + 2 * L.edge, L.priority_edge)
   Plate("window", L.window_x, L.window_y, L.window_w, L.window_h, L.priority_window)
   Plate("bar", L.window_x, top + L.bar_h / 2, L.window_w, L.bar_h, L.priority_bar)
@@ -493,29 +494,14 @@ end
 
 -- The footer layers over the window's veil: the window's plates draw at priority_dim and up in the one draw order of
 -- every open menu, so the top menu's button guide and return arrow (or this screen's own) are raised to priority_guide
--- while it is open, as the game's team build window raises the guide it opens over; GiveGuideBack restores them.
+-- while it is open, as the game's team build window raises the guide it opens over; CloseNow gives them their own back.
 local function RaiseGuide()
-  local N, L = S.N, S.L
-  local menu = S.owner or N.menu
-  S.guide = {}
-  for _, layer in ipairs({N.button_guide, N.button, N.back_arrow}) do
-    local priority = Menu(VRFW.commands.GET_DRAW_PRIORITY, layer, 0, menu)
-    if type(priority) == "number" then
-      S.guide[#S.guide + 1] = {layer = layer, priority = priority}
-      Menu(VRFW.commands.SET_DRAW_PRIORITY, layer, 0, L.priority_guide, true, menu)
-    else
-      Log("footer: no draw priority of layer", layer, "in menu", menu, ": left under the veil")
-    end
+  local N = S.N
+  local menu, layers = S.owner or N.menu, {N.button_guide, N.button, N.back_arrow}
+  S.guide = VRFW.bottom_bars.raise(layers, S.L.priority_guide, menu)
+  if #S.guide < #layers then
+    Log("footer:", #layers - #S.guide, "layer(s) of menu", menu, "have no draw priority: left under the veil")
   end
-end
-
--- Gives the footer layers RaiseGuide raised their own draw priority back.
-local function GiveGuideBack()
-  local menu = S.owner or S.N.menu
-  for _, raised in ipairs(S.guide or {}) do
-    Menu(VRFW.commands.SET_DRAW_PRIORITY, raised.layer, 0, raised.priority, true, menu)
-  end
-  S.guide = nil
 end
 
 -- The layers of this screen never drawn (the header, the background, the guide line), and those the top menu stands
@@ -890,7 +876,8 @@ local function CloseNow()
   VRFW.param.set(N.result, pick)
   VRFW.param.clear(N.changed)
   VRFW.param.set(N.changed, S.changed and 1 or 0)
-  GiveGuideBack()
+  VRFW.bottom_bars.lower(S.guide)
+  S.guide = nil
   S.grid:close()
   S.crest:close()
   Command(VRFW.commands.CLOSE_MENU_OBJECT, N.menu)
@@ -928,11 +915,12 @@ local function MakeGrids()
   local N, L = S.N, S.L
   S.grid = VRFW.emblem_grid.new({tile = N.tile, label = N.label, cols = L.grid_cols, rows = L.grid_rows,
     px = L.grid_dx, py = L.grid_dy, cx = L.grid_x, cy = L.grid_y, scale = L.tile_scale, prio = L.priority_tile,
-    fixed = true, log = Log, screen_opens = true, name_h = L.name_h,
+    fixed = true, bare = true, log = Log, screen_opens = true, name_h = L.name_h,
     side = {gap = L.number_gap, dy = L.number_dy, scale = L.number_scale}})
   local crest_x, crest_y = Header()
   S.crest = VRFW.emblem_grid.new({tile = N.crest, cols = 1, rows = 1, cx = crest_x, cy = crest_y,
-    scale = L.crest_scale / VRFW.emblem_grid.FOCUS_SCALE, prio = L.priority_tile, log = Log, screen_opens = true})
+    scale = L.crest_scale / VRFW.emblem_grid.FOCUS_SCALE, prio = L.priority_tile, bare = true,
+    log = Log, screen_opens = true})
   if not S.grid.ok or not S.crest.ok then
     return false
   end

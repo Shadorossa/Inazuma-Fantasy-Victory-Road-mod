@@ -1,0 +1,29 @@
+# The row of the effects stacked in the match, under the pitch minimap (hud_stacks.lua), written into the Lua by graft.toml
+# (op key `tables`). The player's tunables are BasicQOL options.toml [config.hud_layout] stacks_*.
+
+[stacks]
+# The added layers of soccer_team_buff_icon_list_menu (Features/HudLayout/match_stacks.toml): the tiles, and the thin
+# quads of each tile (its marks and its time line).
+tile = "basicqol_hud_stack_tile"
+bar = "basicqol_hud_stack_bar"
+# The tile's base quad in soccer00_51.g4pkm (64.8 x 64.8 from (-32.4, 32.4) of its _pos_base01) and its texture slot.
+node = "_teambuff_base01"
+slot = "teambuff_base01"
+quad = { x = -32.4, y = 32.4, w = 64.8, h = 64.8 }
+# The percent bar's quad under it (_gtxt_teambuff_per_base01: 72 x 20 from (-32, -31)): where the tile's drawing ends.
+percent_bottom = -51
+percent_width = 72
+# The frame quad of the thin quads' layout (VRFW hud_frame_layout.toml) and its texture slot.
+bar_node = "_hp_base01"
+bar_slot = "hp_base01"
+# The atlas the plates and the thin quads' sprites are in (match_stacks.image.toml), and the plate of an effect of the
+# user's team and of a rival's against it.
+atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx"
+plate = "basicqol_hud_tile_stack"
+rival_plate = "basicqol_hud_tile_malus"
+time_back = "basicqol_hud_stack_off"
+time_left = "basicqol_hud_stack_on"
+# The step marks: sprite <marks><stacks>_<most>, for a most of marks_min to marks_max; a higher one shows the count.
+marks = "basicqol_hud_marks_"
+marks_min = 2
+marks_max = 5

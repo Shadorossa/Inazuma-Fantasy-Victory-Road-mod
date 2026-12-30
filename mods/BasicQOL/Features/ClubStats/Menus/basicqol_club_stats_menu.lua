@@ -63,6 +63,7 @@ local P = { x = 60, width = 1800, top = 84, bottom = 900, block_title = 32, cell
   band_gap = 10, head_gap = 6, bar_w = 8, bar_gap = 16, detail_gap = 14, box_gap = 12, box_pad = 20,
   records_w = 600, records_gap = 20, dot = 18, dot_gap = 8, pill_w = 104, pill_h = 38, medal = 40,
   goal_line = 34, mvp_h = 64, form_label = 22,
+  figure_mid = 13,   -- from a figure's text line down to the middle of the text and its bar
   filter_at = 0.6 }   -- filter_at: the mode filter's centre, as a share of the band (between the tabs and the right end)
 -- the players list leaves room for the records box on its right
 P.players_w = P.width - P.records_w - P.records_gap
@@ -183,6 +184,13 @@ end
 -- a plain shape of the framework's neutral atlas (square, circle), tinted `rgb`
 local function Shape(layer, shape, x, y, w, h, rgb)
   return Quad(layer, FLAT.tex, FLAT[shape], x, y, w, h, 1, rgb)
+end
+
+-- a bar w wide of one or two colours side by side: `left` up to `split` px, `right` from there on. The two never overlap:
+-- plain quads of one layer have one draw priority, so a full-width back would hide the part laid over it.
+local function SplitBar(x, y, w, h, split, left, right)
+  if split > 0 then Shape(L.ICON, "square", x, y, split, h, left) end
+  if split < w then Shape(L.ICON, "square", x + split, y, w - split, h, right) end
 end
 
 -- the palette colours of this draw, role -> { r, g, b } (asked once per draw: a theme change shows on the next one)
@@ -635,10 +643,8 @@ local function DrawRow(r, rank, y, on, best_gpm)
   TextC(tostring(r.mvp), COL.mvp, mid, r.mvp > 0 and "cell" or "dim")
   local gpm = GoalsPerMatch(r)
   Text(gpm and Decimal(gpm) or Tx("Unknown"), COL.gpm, mid, gpm and gpm > 0 and "cell" or "dim")
-  Shape(L.ICON, "square", COL.gpm_bar, mid - 3, COL.gpm_bar_w, 6, RoleTint(ROLE.track))
-  if gpm and gpm > 0 and best_gpm > 0 then
-    Shape(L.ICON, "square", COL.gpm_bar, mid - 3, COL.gpm_bar_w * gpm / best_gpm, 6, TINT.club)
-  end
+  local filled = gpm and best_gpm > 0 and COL.gpm_bar_w * gpm / best_gpm or 0
+  SplitBar(COL.gpm_bar, mid - 3, COL.gpm_bar_w, 6, filled, TINT.club, RoleTint(ROLE.track))
 end
 
 -- the last LAST_RESULTS results of the filter as dots (oldest left), right-aligned at `rx`
@@ -830,7 +836,7 @@ local function DrawMatchBox(r, d, x, y, w, h)
 end
 
 -- the match's possession, shots and techniques as two-sided bars: club share from the left (club colour), rival from
--- the right (red); one grey sentence instead when the match kept none of them (matches before the figures were saved)
+-- the right (red), the bars spread over the box's height; one grey sentence instead when the match kept none of them (matches before the figures were saved)
 local FIGURES = { { "Possession", true }, { "Shots", false }, { "Techniques", false } }
 local function DrawFiguresBox(d, x, y, w, h)
   local ix, iy, iw = Box(x, y, w, h, Tx("Figures"))
@@ -847,10 +853,10 @@ local function DrawFiguresBox(d, x, y, w, h)
     end
     return
   end
-  local step = math.min(92, (h - 44 - P.box_pad) / #FIGURES)
+  local step = (h - 44 - P.box_pad) / #FIGURES
   for k, f in ipairs(FIGURES) do
     local us, them = d.pairs[k] and d.pairs[k][1] or -1, d.pairs[k] and d.pairs[k][2] or -1
-    local fy = iy + 12 + (k - 1) * step
+    local fy = iy + (k - 0.5) * step - P.figure_mid
     TextC(Tx(f[1]), ix + iw / 2, fy, "dim")
     local known = us >= 0 and them >= 0
     local total = known and us + them or 0
@@ -866,11 +872,10 @@ local function DrawFiguresBox(d, x, y, w, h)
     Text(a, ix, fy, "cell", 1, 0, known and RoleInk("text") or nil)
     TextR(b, ix + iw, fy, known and "cell_bad" or "dim")
     local by = fy + 30
-    Shape(L.ICON, "square", ix, by, iw, 10, RoleTint(ROLE.track))
-    if known and total > 0 then
-      local split = iw * us / total
-      if split > 0 then Shape(L.ICON, "square", ix, by, split, 10, TINT.club) end
-      if split < iw then Shape(L.ICON, "square", ix + split, by, iw - split, 10, TINT.loss) end
+    if total > 0 then
+      SplitBar(ix, by, iw, 10, iw * us / total, TINT.club, TINT.loss)
+    else
+      Shape(L.ICON, "square", ix, by, iw, 10, RoleTint(ROLE.track))
     end
   end
 end
@@ -1083,13 +1088,13 @@ function OnInit()
   S.ready, S.art_ok, S.sel, S.top, S.sort, S.dirty = false, false, 1, 1, 1, true
   S.tab, S.hsel, S.htop, S.mode_at, S.maps = TAB_PLAYERS, 1, 1, 1, {}
   Bind()
-  Page.reports_leave("basicqol_club_stats_menu")   -- the Caseta's visit ends on it (VRFW.page_visit, hub:wait_closed)
+  Page.reports_leave("basicqol_club_stats_menu")   -- the frame's visit ends on it (VRFW.page_visit, hub:wait_closed)
   Kit = VRFW.screen_kit.new({ redraw = function() S.dirty = true end })
   S.faces, S.texts = {}, {}
   if VRFW.face_icon ~= nil then VRFW.face_icon.forget(L.FACE) end
   Load()
   RequestTextures()
-  Page.reports_up("basicqol_club_stats_menu")   -- last: a page that never says it is up is closed by the Caseta
+  Page.reports_up("basicqol_club_stats_menu")   -- last: a page that never says it is up is closed by the frame
 end
 
 function OnSetupLayer(a1, a2)

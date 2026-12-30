@@ -208,9 +208,16 @@ local function HLB_GameTiles()
   return out
 end
 
+-- The game's tiles take their place from this row when the game draws them: a moved row has them drawn again.
+local function HLB_RedrawGameTiles()
+  if VRFW.buff_row ~= nil then
+    VRFW.buff_row.redraw()
+  end
+end
+
 -- What hud_passives.lua reads of the game's row: the game's step between two tiles (tile units), the place of a row
--- item in the anchor joint's pixels (x, y from its x in tile units), the shown game tiles with their side and the
--- version of the shown tiles (it changes whenever one is shown or hidden).
+-- item in the anchor joint's pixels (x, y from its x in tile units), the shown game tiles with their side, the version
+-- of the shown tiles (it changes whenever one is shown or hidden) and the ask to draw them again at a new place.
 BasicQOL.match_buff = {
   step = HLB_STEP,
   place = function(units)
@@ -220,6 +227,7 @@ BasicQOL.match_buff = {
   version = function()
     return HLB_version
   end,
+  redraw_game_tiles = HLB_RedrawGameTiles,
 }
 
 local function HLB_Apply(force)
@@ -235,6 +243,7 @@ local function HLB_Apply(force)
     HLB_applying = true
     pcall(VRFW.host.menu_command, HLB_CMND_POS, HLB_ANCHOR, x, BasicQOL.hud_layout.BUFF_UP, 0, 0)
     HLB_applying = false
+    HLB_RedrawGameTiles()        -- the round icons' place is measured from the anchor
   end
 end
 
@@ -452,6 +461,12 @@ local function HPS_DefaultSprite()
   return { HPS_ICON_ATLAS, sprite }
 end
 
+--- BasicQOL.match_passives.sprite(id): the atlas and sprite { atlas, sprite } of a game passive's buff icon, the game's
+--- first buff icon when it has none (hud_stacks.lua).
+function M.sprite(id)
+  return id ~= 0 and HPS_GamePassiveSprite(id) or HPS_DefaultSprite()
+end
+
 -- The atlas and sprite of a passive-category move's tile: its own team buff icon `own`, else its category's
 -- icon_common sprite `category` (sprite 0 = none; "" = not given).
 local function HPS_MoveIcon(own, category)
@@ -499,9 +514,12 @@ local function HPS_Read(hdl)
   return tiles
 end
 
--- The key of what a tile shows (a tile is redrawn only when it changes).
-local function HPS_Key(t)
-  return table.concat({ t.kind, t.atlas, t.sprite, t.level, t.seconds, t.amount or 0, tostring(t.percent == true) }, ":")
+-- Gives every tile read the key of what it shows (a tile is redrawn only when it changes).
+local function HPS_KeyTiles(tiles)
+  for _, t in ipairs(tiles) do
+    t.key = table.concat({ t.kind, t.atlas, t.sprite, t.level, t.seconds, t.amount or 0, tostring(t.percent == true) }, ":")
+  end
+  return tiles
 end
 
 -- The tint of a kind of tile's plate (1, 1, 1 = the plate's own colour).
@@ -622,6 +640,7 @@ end
 
 -- Lays the row out: his side (face, then his tiles, then the game's tiles of his side), the bar when both sides have
 -- tiles, then the team side. Each item gets `units`, the x of its centre from the row's first centre (tile units).
+-- Answers true when a game tile got another x than in the last layout.
 local function HPS_Layout()
   local sides = { [HPS_PLAYER] = {}, [HPS_TEAM] = {} }
   if M.hdl ~= 0 and M.ready[HPS_FACE] then
@@ -646,18 +665,20 @@ local function HPS_Layout()
       items[#items + 1] = item
     end
   end
-  local x = 0
+  local x, moved = 0, false
   for i, item in ipairs(items) do
     if i > 1 then
       x = x + HPS_HalfWidth(items[i - 1]) + HPS_HalfWidth(item)
     end
     item.units = x
     if item.kind == "game" then
+      moved = moved or M.game_units(item.layer, item.inst) ~= x
       game[item.layer] = game[item.layer] or {}
       game[item.layer][item.inst] = x
     end
   end
   M.layout = { items = items, last = x, game = game }
+  return moved
 end
 
 --- BasicQOL.match_passives.game_units(layer, inst): the x (tile units from the row's first centre) of a game buff
@@ -724,18 +745,24 @@ local function HPS_Step()
   -- Read once like every hud_layout value (hud_config.lua keeps them for the menu's life).
   M.refresh_every = M.refresh_every or math.max(1, HPS_Value("passives_refresh_frames"))
   if changed or M.frame % M.refresh_every == 0 then
-    M.tiles = hdl ~= 0 and HPS_Read(hdl) or {}
+    M.tiles = hdl ~= 0 and HPS_KeyTiles(HPS_Read(hdl)) or {}
     M.dirty = true
   end
+  local buff = BasicQOL.match_buff
+  local version = buff ~= nil and buff.version() or 0
+  if not M.dirty and version == M.buff_version then
+    return
+  end
+  M.dirty = false
+  M.buff_version = version
   local slots = tile_ready and (M.slots or HPS_Menu(HPS_CREATE_LAYER_NUM, HPS_TILE) or 0) or 0
   M.slots = tile_ready and slots or M.slots
   while #M.tiles > slots do
     table.remove(M.tiles)
-    M.dirty = true
   end
   for inst = 0, slots - 1 do
     local t = M.tiles[inst + 1]
-    local key = t and HPS_Key(t) or false
+    local key = t and t.key or false
     if M.shown[inst] ~= key then
       M.shown[inst] = key
       if t then
@@ -745,14 +772,9 @@ local function HPS_Step()
       end
     end
   end
-  local buff = BasicQOL.match_buff
-  local version = buff ~= nil and buff.version() or 0
-  if not M.dirty and version == M.buff_version then
-    return
+  if HPS_Layout() and buff ~= nil then
+    buff.redraw_game_tiles()
   end
-  M.dirty = false
-  M.buff_version = version
-  HPS_Layout()
   local bar = false
   for _, item in ipairs(M.layout.items) do
     bar = bar or item.kind == HPS_BAR
@@ -867,6 +889,556 @@ end)
 -- and moved copies are written.
 WrapAfter("BasicQOL.match_passives", "Step", function()
   HPS_Step()
+end)
+end
+child_chunk()
+end
+do
+local child_chunk = function()
+-- BasicQOL match HUD: the layout values of options.toml [config.hud_layout], read once at the first use inside a
+-- callback (BasicQOL.hud_layout.NAME reads key `name`); included at the top of each file of this graft.
+BasicQOL = BasicQOL or {}
+BasicQOL.hud_layout = BasicQOL.hud_layout or {}
+local hud_config = BasicQOL.hud_layout
+-- Layout size of a 16:9 screen, and the distance between two guides the game stacks.
+hud_config.SCREEN_W = 1920
+hud_config.SCREEN_H = 1080
+hud_config.CMDR_GAP = 57
+-- The crc of the soccer08_08 atlas path (#/menu/00_soccer/soccer08/soccer08_08/<LG>/soccer08_08.g4tx).
+local HUD_ATLAS_0808 = VRFW.crc32("#/menu/00_soccer/soccer08/soccer08_08/<LG>/soccer08_08.g4tx")
+if getmetatable(hud_config) == nil then
+  setmetatable(hud_config, {
+    __index = function(t, name)
+      if type(name) ~= "string" or name:upper() ~= name then
+        return nil
+      end
+      local value = VRFW.host.config("BasicQOL", "hud_layout." .. name:lower(), "number")
+      rawset(t, name, value)
+      return value
+    end,
+  })
+end
+-- The value of options.toml [config.hud_layout] `key`, named as options.toml names it, through the same cache.
+function BasicQOL.hud_layout_value(key)
+  return hud_config[key:upper()]
+end
+-- BasicQOL match HUD, the effects stacked in the match (soccer_team_buff_icon_list_menu; docs/mods/basicqol.md B15): a
+-- row of tiles under the pitch minimap, one per effect the user's team gained in the match (a passive that stacks: a
+-- goal, a steal, a save...) and per one a rival gained against it (red plate). The passives a player always carries stay
+-- in the passive strip (hud_passives.lua). An effect that reaches one player alone shows while he is the controlled one.
+-- A tile is a copy of the game's team buff tile: its icon, and its amount now in the percent bar under it. Under the bar
+-- one mark per stack it can take, the gained ones lit; at the foot of the icon a line that empties, for an effect that
+-- ends by itself.
+-- Data: the menu feed VRFW.passive_stacks (VRFW passive engine, sent only when a number changed). Place: the menu event
+-- BasicQOL.MinimapBox of minimap.lua, so nothing shows until the map stands on its place nor while the game hides the
+-- map (a duel, a cut-in). Layers:
+-- Features/HudLayout/match_stacks.toml; names and sizes: stacks_layout.toml; tunables: options.toml stacks_*.
+-- Advanced: VRFW hud:quad
+-- Places one quad of a layer a mod adds to a match HUD menu (soccer_constant_menu, soccer_battle_constant_menu) at a
+-- point given in the scoreboard's layout units (docs/framework/hud-quad.md). The layer's local units are measured, not
+-- assumed: two probe moves give how a local step moves the quad on screen; each placement then corrects itself until
+-- the quad stands where it was asked. Engine calls only inside the functions (nothing at chunk load).
+if VRFW.hud_quad == nil then
+  local Quad = {}
+  VRFW.hud_quad = Quad
+  --- Advanced: Layout units between the scoreboard's keeper bar locators _pos_hp01 (own) and _pos_hp02 (rival).
+  Quad.LOCATOR_SPAN = 670
+  --- Advanced: The frame quad _hp_base01 of the game's stamina gauge (btl06_13_stamina_gauge), the usual source of an added sprite layer: x, y, w, h in the layer's local units at scale 1.
+  Quad.STAMINA_FRAME = {x = 94, y = -816, w = 476, h = 44}
+  -- Probe and placement tuning (the probe move and its wait are VRFW.unit_probe's): the tries while an open animation
+  -- still moves the quad, the relative x / y unit difference accepted as uniform, frames between two corrections, the
+  -- error (global units) under which a placement counts as settled, and the frames before a failed measure starts over.
+  Quad.PROBE_TRIES = 6
+  Quad.UNIT_TOLERANCE = 0.02
+  Quad.SETTLE = 1
+  Quad.SNAP = 2
+  Quad.RETRY = 30
+
+  --- Advanced: The global position of node `node` of instance `instance` of `layer`; nil when the game gives none.
+  function Quad.global(layer, instance, node)
+    local x, y = VRFW.host.menu_command(VRFW.commands.GET_MESH_GLOBAL_POSITION, layer, instance, node)
+    if type(x) ~= "number" or type(y) ~= "number" then
+      return nil
+    end
+    return x, y
+  end
+
+  --- Advanced: The scoreboard's keeper bar locators: own x, own y, rival x, rival y, and the global units of one layout unit across; nil while the scoreboard is closed.
+  function Quad.scoreboard()
+    local ids = VRFW.name_ids
+    local layer = ids.soccer00_01_kp_scoreboard_kp
+    if VRFW.host.layers.open(layer, 0) ~= true then -- the kept answer (VRFW.host.layers)
+      return nil
+    end
+    local own_x, own_y = Quad.global(layer, 0, ids._pos_hp01)
+    local rival_x, rival_y = Quad.global(layer, 0, ids._pos_hp02)
+    if own_x == nil or rival_x == nil then
+      return nil
+    end
+    local board = (rival_x - own_x) / Quad.LOCATOR_SPAN
+    if math.abs(board) < 0.05 then
+      return nil
+    end
+    return own_x, own_y, rival_x, rival_y, board
+  end
+
+  local Placer = {}
+  Placer.__index = Placer
+
+  --- Advanced: A placer of instance `instance` of `layer` whose node `node` draws a quad `source` ({x, y, w, h}, local units at scale 1).
+  function Quad.new(layer, instance, node, source)
+    return setmetatable({layer = layer, instance = instance, node = node, source = source}, Placer)
+  end
+
+  --- Advanced: Forgets the measurement and the placement (the layer closed or opened again).
+  function Placer:reset()
+    self.mapping, self.probing, self.placed, self.tries, self.units, self.retry_wait = nil, nil, nil, nil, nil, nil
+  end
+
+  --- Advanced: Measures the layer's local units one step per call; true once measured, false before. A measure that fails (at a kick-off the HUD has no positions yet) starts over after RETRY frames.
+  function Placer:probe()
+    if self.mapping then
+      return true
+    end
+    if self.mapping == false then
+      self.retry_wait = (self.retry_wait or Quad.RETRY) - 1
+      if self.retry_wait <= 0 then
+        self:reset()
+      end
+      return false
+    end
+    local menu = VRFW.host.menu_command
+    if self.probing == nil then
+      menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, self.layer, 1, 1, 1, self.instance)
+      self.probing = VRFW.unit_probe.new({
+        place = function(x, y) menu(VRFW.commands.SET_LAYER_LOCAL_POS, self.layer, x, y, 0, self.instance) end,
+        read = function() return Quad.global(self.layer, self.instance, self.node) end,
+      })
+      self.units, self.scale_wait = nil, nil
+    end
+    if self.units == nil then
+      local units = self.probing:step()
+      if units == nil then
+        return false
+      end
+      if units == false then
+        self.mapping = false
+        return false
+      end
+      -- An open animation still moving the quad shows as x and y units that differ: measure again.
+      self.tries = (self.tries or 0) + 1
+      local unit_x, unit_y = units.unit_x, units.unit_y
+      if math.abs(unit_x - unit_y) > Quad.UNIT_TOLERANCE * math.max(math.abs(unit_x), math.abs(unit_y))
+          and self.tries < Quad.PROBE_TRIES then
+        self.probing = nil
+        return false
+      end
+      -- the probe put the origin back: at scale 2 the node moves by its own local offset once more
+      self.units, self.scale_wait = units, VRFW.unit_probe.WAIT
+      menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, self.layer, 2, 2, 1, self.instance)
+      return false
+    end
+    if self.scale_wait > 0 then
+      self.scale_wait = self.scale_wait - 1
+      return false
+    end
+    local x, y = Quad.global(self.layer, self.instance, self.node)
+    if x == nil then
+      self.mapping = false
+      return false
+    end
+    local u = self.units
+    local node_x, node_y = x - u.x0, y - u.y0
+    self.mapping = {unit_x = u.unit_x, unit_y = u.unit_y, node_x = node_x, node_y = node_y,
+      origin_x = u.x0 - node_x, origin_y = u.y0 - node_y}
+    return true
+  end
+
+  --- Internal: Reads where the last placement put the quad and moves the measured origin by the error; marks the placement settled once within SNAP.
+  function Placer:correct(placed)
+    local map = self.mapping
+    local x, y = Quad.global(self.layer, self.instance, self.node)
+    if x == nil then
+      return
+    end
+    local origin_x = x - map.unit_x * placed.px - placed.sx * map.node_x
+    local origin_y = y - map.unit_y * placed.py - placed.sy * map.node_y
+    local error_x, error_y = origin_x - map.origin_x, origin_y - map.origin_y
+    if math.abs(error_x) <= Quad.SNAP and math.abs(error_y) <= Quad.SNAP then
+      placed.settled = true
+    end
+    if math.abs(error_x) > 0.5 or math.abs(error_y) > 0.5 then
+      map.origin_x, map.origin_y = origin_x, origin_y
+    end
+  end
+
+  --- Advanced: Places the quad with its top-left corner `left` layout units right of and `top` above the global point (anchor_x, anchor_y), `width` x `height` layout units, `board` = global units per layout unit across; true once it stands there. `moving` = a quad placed anew every frame (a sparkle): no correction read, it counts as standing there at once. Call probe() first.
+  function Placer:place(anchor_x, anchor_y, board, left, top, width, height, moving)
+    local map = self.mapping
+    if not map then
+      return false
+    end
+    local menu = VRFW.host.menu_command
+    local src = self.source
+    local placed = self.placed
+    -- a moving quad is placed anew each frame: no correction read
+    if placed and not moving then
+      if placed.wait > 0 then
+        placed.wait = placed.wait - 1
+      else
+        self:correct(placed)
+      end
+    end
+    local board_y = board * map.unit_y / map.unit_x
+    local target_x, target_y = anchor_x + left * board, anchor_y + top * board_y
+    local sx = width * board / (map.unit_x * src.w)
+    local sy = height * board_y / (map.unit_y * src.h)
+    local px = (target_x - map.origin_x) / map.unit_x - sx * src.x
+    local py = (target_y - map.origin_y) / map.unit_y - sy * src.y
+    if placed == nil or math.abs(placed.px - px) > 0.05 or math.abs(placed.py - py) > 0.05
+        or math.abs(placed.sx - sx) > 0.0005 or math.abs(placed.sy - sy) > 0.0005 then
+      menu(VRFW.commands.SET_LAYER_LOCAL_SCALE, self.layer, sx, sy, 1, self.instance)
+      menu(VRFW.commands.SET_LAYER_LOCAL_POS, self.layer, px, py, 0, self.instance)
+      self.placed = {px = px, py = py, sx = sx, sy = sy, wait = moving and 0 or Quad.SETTLE,
+        settled = moving == true or (placed ~= nil and placed.settled)}
+      return self.placed.settled
+    end
+    return placed.settled
+  end
+end
+
+BasicQOL = BasicQOL or {}
+
+local L = {tile = "basicqol_hud_stack_tile", bar = "basicqol_hud_stack_bar", node = "_teambuff_base01", slot = "teambuff_base01", quad = {x = -32.4, y = 32.4, w = 64.8, h = 64.8}, percent_bottom = -51, percent_width = 72, bar_node = "_hp_base01", bar_slot = "hp_base01", atlas = "#/menu/00_soccer/soccer00/soccer00_51/soccer00_51.g4tx", plate = "basicqol_hud_tile_stack", rival_plate = "basicqol_hud_tile_malus", time_back = "basicqol_hud_stack_off", time_left = "basicqol_hud_stack_on", marks = "basicqol_hud_marks_", marks_min = 2, marks_max = 5}
+local FEED, FIELDS = "VRFW.passive_stacks", 9
+local OWNER = "BasicQOL.match_stacks"
+local BOX_EVENT = "BasicQOL.MinimapBox"   -- the menu event of minimap.lua
+local TILE, BAR = VRFW.crc32(L.tile), VRFW.crc32(L.bar)
+local ATLAS = VRFW.crc32(L.atlas)
+-- The thin quads of tile i are the instances i * PARTS + part of the bar layer.
+local PARTS, BACK, LEFT, MARKS = 3, 0, 1, 2
+local TIME_H, TIME_IN, MARK_H, MARK_GAP = 5, 4, 5, 3   -- tile units: the line's height and its margin, the marks' height and gap
+-- The tile's other parts (layout soccer00_51), as in hud_passives.lua.
+local ICON_SLOT = 3234721532
+local TARGET_MESH = 2299070650
+local PERCENT_BASE = 367792350
+local PERCENT_NODE = 3410518912
+local DECIMAL_NODE = 1380004410
+local PERCENT_NUMBER = 1804477518
+local PERCENT_DEBUFF = 4068963828
+local TIME_NUMBER = 933509312
+local COUNT_NUMBER = 638392512
+
+local M = BasicQOL.match_stacks or {}
+BasicQOL.match_stacks = M
+M.effects = M.effects or {}   -- the feed's effects: { id, to, n, max, value, percent, rival, ends, lasts } (`ends` below 0: the match stands still, minus the ms left)
+M.quads = M.quads or {}       -- ["<layer>:<instance>"] = { layer, inst, placer, shown, settled, at }
+M.tiles = M.tiles or {}       -- the effects drawn now, by tile
+M.drawn = M.drawn or {}       -- [tile] = the key of what it draws
+M.frame = M.frame or 0
+
+local function cfg(name)
+  return BasicQOL.hud_layout[name]
+end
+
+local function menu(...)
+  return VRFW.host.menu_command(...)
+end
+
+local function log(...)
+  M.logger = M.logger or VRFW.logger.new("BasicQOL match stacks:", VRFW.logger.FEW_LINES)
+  M.logger(...)
+end
+
+-- The feed: FIELDS numbers per effect (passives.lua K.GAINS_FEED).
+local function on_feed(...)
+  local v = { ... }
+  M.effects = {}
+  for at = 1, #v - FIELDS + 1, FIELDS do
+    M.effects[#M.effects + 1] = { id = v[at], to = v[at + 1], n = v[at + 2], max = v[at + 3], value = v[at + 4],
+      percent = v[at + 5] == 1, rival = v[at + 6] == 1, ends = v[at + 7], lasts = v[at + 8] }
+  end
+  M.dirty = true
+end
+
+local function on_box(left, right, bottom, unit, map_shown)
+  if type(left) == "number" and type(unit) == "number" and unit > 0 then
+    local b = M.box
+    M.map_shown, M.dirty = map_shown == true, true
+    if b ~= nil and b.left == left and b.right == right and b.bottom == bottom and b.unit == unit then
+      return   -- the map only came or went: the tiles stand where they stood
+    end
+    M.box = { left = left, right = right, bottom = bottom, unit = unit }
+    for _, q in pairs(M.quads) do
+      q.settled = false
+    end
+  end
+end
+
+-- Subscribes once, from the first layer set-up (never at load).
+local function listen()
+  if M.listening then
+    return
+  end
+  M.listening = true
+  if not VRFW.menu_event.listen(FEED, OWNER, on_feed) then
+    log("no menu feed reaches this menu: no stacked effects under the map")
+  end
+  local function ask()
+    VRFW.menu_event.emit(BOX_EVENT .. ":ask")
+  end
+  if VRFW.menu_event.on(BOX_EVENT, 0, OWNER .. "_box", on_box, ask) then
+    ask()
+  end
+end
+
+-- The time now on the clock the feed's ends are on (the difference of the two clocks is asked once).
+local function now()
+  local ms = VRFW.host.command(VRFW.commands.VRFW_CLOCK_MS)
+  if M.clock_ahead == nil then
+    M.clock_ahead = VRFW.host.command(VRFW.commands.VRFW_PASSIVE_CLOCK) - ms
+  end
+  return ms + M.clock_ahead
+end
+
+local function show(q, on)
+  if q ~= nil and q.shown ~= on then
+    q.shown = on
+    menu(VRFW.commands.SET_LAYER_VISIBLE, q.layer, q.inst, on)
+  end
+end
+
+local function number(inst, name, value)
+  menu(VRFW.commands.PRIM_VISIBLE, TILE, inst, name, value ~= nil)
+  if value ~= nil then
+    menu(VRFW.commands.PRIM_VALUE, TILE, inst, menu(VRFW.commands.PRIM_INDEX, TILE, inst, name), value)
+  end
+end
+
+local function bar_quad(tile, part)
+  return M.quads[BAR .. ":" .. (tile * PARTS + part)]
+end
+
+local function bar_sprite(tile, part, sprite)
+  menu(VRFW.commands.SET_SPRITE, BAR, ATLAS, VRFW.crc32(sprite), VRFW.crc32(L.bar_slot), 0, tile * PARTS + part)
+end
+
+local function has_marks(e)
+  return e.max >= L.marks_min and e.max <= L.marks_max
+end
+
+-- Draws effect `e` on tile `i`: plate, icon, amount, marks (or the count, for an effect with more stacks than marks).
+local function draw(i, e)
+  menu(VRFW.commands.SET_SPRITE, TILE, ATLAS, VRFW.crc32(e.rival and L.rival_plate or L.plate), VRFW.crc32(L.slot), 0, i)
+  local icon = BasicQOL.match_passives.sprite(e.id)
+  menu(VRFW.commands.SET_SPRITE, TILE, icon[1], icon[2], ICON_SLOT, 0, i)
+  menu(VRFW.commands.SET_MESH_VISIBLE, TILE, TARGET_MESH, false, i)
+  -- a flat amount has no place on the game's tile (its bar is a percent row)
+  local percent = e.percent and e.value ~= 0
+  menu(VRFW.commands.SET_MESH_VISIBLE, TILE, PERCENT_BASE, percent, i)
+  menu(VRFW.commands.NODE_VISIBLE, TILE, PERCENT_NODE, percent, i)
+  menu(VRFW.commands.NODE_VISIBLE, TILE, DECIMAL_NODE, false, i)
+  menu(VRFW.commands.PRIM_VISIBLE, TILE, i, PERCENT_DEBUFF, false)
+  number(i, PERCENT_NUMBER, percent and math.max(1, math.floor(math.abs(e.value) + 0.5)) or nil)
+  number(i, TIME_NUMBER, nil)
+  number(i, COUNT_NUMBER, e.n > 1 and not has_marks(e) and math.min(9, math.floor(e.n)) or nil)
+  if has_marks(e) then
+    local sprite = string.format("%s%d_%d", L.marks, math.min(math.floor(e.n), e.max), e.max)
+    bar_sprite(i, MARKS, sprite)
+  end
+  if e.ends ~= 0 then
+    bar_sprite(i, BACK, L.time_back)
+    bar_sprite(i, LEFT, L.time_left)
+  end
+end
+
+-- A placer corrects its own measure, so each quad takes a copy of the one it starts from.
+local function copy_of(mapping)
+  local copy = {}
+  for key, value in pairs(mapping) do
+    copy[key] = value
+  end
+  return copy
+end
+
+-- Puts quad `q` at (left, top) layout units from the map's bottom left corner; true once it stands there.
+-- One instance measures its layer's units, the others take them (every instance of a layer moves alike).
+local function place(q, left, top, width, height, moving)
+  local known = M[q.layer]
+  if q.placer.mapping == nil and known ~= nil then
+    q.placer.mapping = copy_of(known)
+  end
+  if not q.placer:probe() then
+    return false
+  end
+  M[q.layer] = known or copy_of(q.placer.mapping)
+  local b = M.box
+  return q.placer:place(b.left, b.bottom, b.unit, left, top, width, height, moving)
+end
+
+-- Places quad `q` until it stands on its place, then shows it.
+local function settle(q, left, top, width, height)
+  if q == nil then
+    return
+  end
+  local at = left .. ":" .. top
+  if q.at ~= at then
+    q.at, q.settled = at, false
+  end
+  if not q.settled then
+    q.settled = place(q, left, top, width, height)
+  end
+  show(q, q.settled)
+end
+
+-- The effects shown now: the team's, and the controlled player's own; the newest when they do not all fit.
+local function pick()
+  local hdl = BasicQOL.match_passives.ctrl or 0
+  local out = {}
+  for _, e in ipairs(M.effects) do
+    if e.to == 0 or e.to == hdl then
+      out[#out + 1] = e
+    end
+  end
+  while #out > (M.count or 0) do
+    table.remove(out, 1)
+  end
+  return out
+end
+
+-- The place of tile i's top left corner, from the map's bottom left corner (layout units, y up).
+local function corner(i)
+  local step, s = cfg("STACKS_STEP"), cfg("STACKS_SCALE")
+  local per_row = math.max(1, math.floor(((M.box.right - M.box.left) / M.box.unit + step - L.percent_width * s + 0.5) / step))
+  return (i % per_row) * step, -cfg("STACKS_GAP") - math.floor(i / per_row) * cfg("STACKS_ROW_STEP")
+end
+
+-- The line of the time left of tile i: full when the effect was gained.
+local function draw_time(i, e, x, y, s)
+  local back, left = bar_quad(i, BACK), bar_quad(i, LEFT)
+  if back == nil or left == nil then
+    return
+  end
+  local width = (L.quad.w - 2 * TIME_IN) * s
+  local top = y - (L.quad.h - TIME_IN - TIME_H) * s
+  if e.ends == 0 or e.lasts <= 0 then
+    show(back, false)
+    show(left, false)
+    return
+  end
+  settle(back, x + TIME_IN * s, top, width, TIME_H * s)
+  local ms_left = e.ends < 0 and -e.ends or e.ends - M.now
+  local share = math.max(0, math.min(1, ms_left / e.lasts))
+  if back.settled and share > 0.01 then
+    -- it moves on, so no correction is read: it starts from the measure its back corrected
+    left.placer.mapping = left.placer.mapping or copy_of(back.placer.mapping)
+    show(left, place(left, x + TIME_IN * s, top, width * share, TIME_H * s, true))
+  else
+    show(left, false)
+  end
+end
+
+-- A quad of the added layers at its own set-up: hidden, with a new placer.
+local function setup(layer, inst)
+  if layer ~= TILE and layer ~= BAR then
+    return
+  end
+  listen()
+  menu(VRFW.commands.SET_LAYER_VISIBLE, layer, inst, false)
+  local node = VRFW.crc32(layer == TILE and L.node or L.bar_node)
+  M.quads[layer .. ":" .. inst] = { layer = layer, inst = inst, shown = false,
+    placer = VRFW.hud_quad.new(layer, inst, node, layer == TILE and L.quad or VRFW.hud_quad.STAMINA_FRAME) }
+  M[layer] = nil
+  M.dirty = true
+  if layer == TILE then
+    M.drawn[inst] = nil
+    M.count = math.max(inst + 1, M.count or 0)
+    return
+  end
+  menu(VRFW.commands.SET_MESH_VISIBLE, BAR, node, true, inst)
+end
+
+local function step()
+  local ctrl = BasicQOL.match_passives.ctrl
+  if ctrl ~= M.ctrl then
+    M.ctrl, M.dirty = ctrl, true
+  end
+  if not M.map_shown then
+    -- hidden with the map; what changes meanwhile is drawn when the map comes back (M.dirty stays set)
+    if M.row_shown then
+      M.row_shown = false
+      for _, q in pairs(M.quads) do
+        show(q, false)
+      end
+    end
+    return
+  end
+  M.row_shown = true
+  M.frame = M.frame + 1
+  if M.box == nil or not (M.dirty or M.unsettled or (M.timed and M.frame % cfg("PASSIVES_REFRESH_FRAMES") == 0)) then
+    return
+  end
+  if M.dirty then
+    M.dirty = false
+    M.tiles = pick()
+    M.timed = false
+    for i = 0, (M.count or 0) - 1 do
+      local e = M.tiles[i + 1]
+      local key = e and table.concat({ e.id, e.n, e.max, e.value, tostring(e.percent), tostring(e.rival), tostring(e.ends ~= 0) }, ":") or nil
+      if e ~= nil and M.drawn[i] ~= key then
+        draw(i, e)
+      end
+      M.drawn[i] = key
+      if e == nil then
+        show(M.quads[TILE .. ":" .. i], false)
+        for part = 0, PARTS - 1 do
+          show(bar_quad(i, part), false)
+        end
+      elseif e.ends ~= 0 then
+        M.timed = true
+      end
+    end
+  end
+  M.now = M.timed and now() or 0
+  local s = cfg("STACKS_SCALE")
+  M.unsettled = false
+  for i, e in ipairs(M.tiles) do
+    local x, y = corner(i - 1)
+    local tile, marks = M.quads[TILE .. ":" .. (i - 1)], bar_quad(i - 1, MARKS)
+    settle(tile, x, y, L.quad.w * s, L.quad.h * s)
+    if marks ~= nil and has_marks(e) then
+      settle(marks, x, y - (L.quad.y - L.percent_bottom + MARK_GAP) * s, L.quad.w * s, MARK_H * s)
+    else
+      show(marks, false)
+    end
+    draw_time(i - 1, e, x, y, s)
+    local back = bar_quad(i - 1, BACK)
+    M.unsettled = M.unsettled or not tile.settled or (marks ~= nil and has_marks(e) and not marks.settled)
+      or (e.ends ~= 0 and back ~= nil and not back.settled)
+  end
+end
+
+--- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
+local function Wrap(owner, name, parts)
+  return VRFW.host.wrap_parts(name, owner, parts)
+end
+
+--- Wraps global `name` once for `owner`: runs `after` with the same arguments after the previous function (needs the Wrap section).
+local function WrapAfter(owner, name, after, on_error)
+  return Wrap(owner, name, { after = after, on_error = on_error })
+end
+
+WrapAfter(OWNER, "OnSetupLayer", function(layer, inst)
+  setup(layer, inst or 0)
+end)
+
+-- frame-calls: a frame with nothing new asks the game nothing. Tiles are drawn when the feed, the map or the controlled
+-- player changed and placed until they stand; a running time line moves every passives_refresh_frames frames.
+WrapAfter(OWNER, "Step", step, function(err)
+  if not M.failed then
+    M.failed = true
+    log("step error", tostring(err))
+  end
 end)
 end
 child_chunk()

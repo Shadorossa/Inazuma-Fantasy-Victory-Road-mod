@@ -16,18 +16,11 @@ set = [{ parameter = "m_drawPriority", match = { 1 = 450 }, values = { 1 = 653 }
 
 [[VRFW.MenuPatch]]
 menu = "setting_menu"
-add_layer = { name = "basicqol_jpn_face", object = "basicqol_jpn_face", count = 40, groups = [{ group = "setting_menu" }] }
-
-# Team grid: the framework's emblem grid (VRFW.emblem_grid), 24 tiles with three labels each (the name's two
-# lines, «chosen/players»).
-[[VRFW.MenuPatch]]
-menu = "setting_menu"
-add_layer = { name = "basicqol_jpn_emblem", object = "vrfw_emblem_tile", count = 24, groups = [{ group = "setting_menu" }] }
-
-[[VRFW.MenuPatch]]
-menu = "setting_menu"
-add_layer = { name = "basicqol_jpn_label", object = "vrfw_tile_label", count = 72, groups = [{ group = "setting_menu" }] }
-
-[[VRFW.MenuPatch]]
-menu = "setting_menu"
-add_layer = { name = "basicqol_jpn_panel", object = "basicqol_jpn_panel", count = 1, groups = [{ group = "setting_menu" }] }
+changes = [
+  { add_layer = { name = "basicqol_jpn_face", object = "basicqol_jpn_face", count = 40, groups = [{ group = "setting_menu" }] } },
+  # Team grid: the framework's emblem grid (VRFW.emblem_grid), 24 tiles with three labels each (the name's two
+  # lines, «chosen/players»).
+  { add_layer = { name = "basicqol_jpn_emblem", object = "vrfw_emblem_tile", count = 24, groups = [{ group = "setting_menu" }] } },
+  { add_layer = { name = "basicqol_jpn_label", object = "vrfw_tile_label", count = 72, groups = [{ group = "setting_menu" }] } },
+  { add_layer = { name = "basicqol_jpn_panel", object = "basicqol_jpn_panel", count = 1, groups = [{ group = "setting_menu" }] } },
+]

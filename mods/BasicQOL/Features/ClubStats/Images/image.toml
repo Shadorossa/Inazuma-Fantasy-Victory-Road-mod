@@ -8,195 +8,43 @@ atlas = "#/menu/220_img/basicqol_club_stats/basicqol_club_stats.g4tx"
 
 [[VRFW.ImageTexture]]
 png = "basicqol_club_stats.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_panel"
-size = [128, 512]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_head"
-x = 132
-size = [480, 72]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_foot"
-y = 516
-size = [480, 56]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_section_l"
-x = 484
-y = 516
-size = [80, 80]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_section_m"
-x = 568
-y = 516
-size = [64, 80]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_section_r"
-x = 636
-y = 516
-size = [80, 80]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_row"
-y = 600
-size = [312, 84]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_sel"
-x = 316
-y = 600
-size = [312, 84]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_focus"
-x = 632
-y = 600
-size = [312, 84]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_row_l"
-x = 948
-y = 600
-size = [48, 108]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_row_m"
-x = 1000
-y = 600
-size = [4, 108]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_row_r"
-y = 712
-size = [48, 108]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_focus_l"
-x = 52
-y = 712
-size = [48, 108]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_focus_m"
-x = 104
-y = 712
-size = [4, 108]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_focus_r"
-x = 112
-y = 712
-size = [48, 108]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_facebox"
-x = 164
-y = 712
-size = [104, 104]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_cursor"
-x = 272
-y = 712
-size = [128, 152]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_sbar"
-x = 404
-y = 712
-size = [8, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_sthumb"
-x = 416
-y = 712
-size = [8, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_edge"
-x = 428
-y = 712
-size = [8, 8]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_row_l"
-x = 440
-y = 712
-size = [64, 100]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_row_m"
-x = 508
-y = 712
-size = [4, 100]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_row_r"
-x = 516
-y = 712
-size = [64, 100]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_focus_l"
-x = 584
-y = 712
-size = [64, 100]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_focus_m"
-x = 652
-y = 712
-size = [4, 100]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_focus_r"
-x = 660
-y = 712
-size = [64, 100]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_owned_bar"
-x = 728
-y = 712
-size = [32, 44]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_missing_bar"
-x = 764
-y = 712
-size = [32, 44]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_marked_bar"
-x = 800
-y = 712
-size = [32, 44]
-
-# the album row's count badge (owner 2026-12-09): a slanted plate half the card's height, the row plate's slant
-# (16.5 px over 44), framed like the game's own badges (owner 2026-12-09, «badgeedge2»): a dark frame 1 texel wide all
-# the way round, a light teal line 1.5 texels inside it (whole on any pixel grid: a 1 texel line broke up in game
-# and left only the corners), a dark teal fill and a dark drop 1 texel below; drawn at its shown size (24 units, one
-# texel per unit, never shrunk into steps), edges anti-aliased, clear texels in the frame colour (no light fringe when
-# filtered); three slices, each cut edge repeated 2 texels beside it so filtering at the cut adds no seam
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_badge_l"
-x = 440
-y = 864
-size = [12, 24]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_badge_m"
-x = 468
-y = 864
-size = [2, 24]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_club_stats_album_badge_r"
-x = 476
-y = 864
-size = [12, 24]
+sprites = [
+  { id = "basicqol_club_stats_panel", size = [128, 512] },
+  { id = "basicqol_club_stats_head", x = 132, size = [480, 72] },
+  { id = "basicqol_club_stats_foot", y = 516, size = [480, 56] },
+  { id = "basicqol_club_stats_section_l", x = 484, y = 516, size = [80, 80] },
+  { id = "basicqol_club_stats_section_m", x = 568, y = 516, size = [64, 80] },
+  { id = "basicqol_club_stats_section_r", x = 636, y = 516, size = [80, 80] },
+  { id = "basicqol_club_stats_row", y = 600, size = [312, 84] },
+  { id = "basicqol_club_stats_sel", x = 316, y = 600, size = [312, 84] },
+  { id = "basicqol_club_stats_focus", x = 632, y = 600, size = [312, 84] },
+  { id = "basicqol_club_stats_row_l", x = 948, y = 600, size = [48, 108] },
+  { id = "basicqol_club_stats_row_m", x = 1000, y = 600, size = [4, 108] },
+  { id = "basicqol_club_stats_row_r", y = 712, size = [48, 108] },
+  { id = "basicqol_club_stats_focus_l", x = 52, y = 712, size = [48, 108] },
+  { id = "basicqol_club_stats_focus_m", x = 104, y = 712, size = [4, 108] },
+  { id = "basicqol_club_stats_focus_r", x = 112, y = 712, size = [48, 108] },
+  { id = "basicqol_club_stats_facebox", x = 164, y = 712, size = [104, 104] },
+  { id = "basicqol_club_stats_cursor", x = 272, y = 712, size = [128, 152] },
+  { id = "basicqol_club_stats_sbar", x = 404, y = 712, size = [8, 64] },
+  { id = "basicqol_club_stats_sthumb", x = 416, y = 712, size = [8, 64] },
+  { id = "basicqol_club_stats_edge", x = 428, y = 712, size = [8, 8] },
+  { id = "basicqol_club_stats_album_row_l", x = 440, y = 712, size = [64, 100] },
+  { id = "basicqol_club_stats_album_row_m", x = 508, y = 712, size = [4, 100] },
+  { id = "basicqol_club_stats_album_row_r", x = 516, y = 712, size = [64, 100] },
+  { id = "basicqol_club_stats_album_focus_l", x = 584, y = 712, size = [64, 100] },
+  { id = "basicqol_club_stats_album_focus_m", x = 652, y = 712, size = [4, 100] },
+  { id = "basicqol_club_stats_album_focus_r", x = 660, y = 712, size = [64, 100] },
+  { id = "basicqol_club_stats_album_owned_bar", x = 728, y = 712, size = [32, 44] },
+  { id = "basicqol_club_stats_album_missing_bar", x = 764, y = 712, size = [32, 44] },
+  { id = "basicqol_club_stats_album_marked_bar", x = 800, y = 712, size = [32, 44] },
+  # the album row's count badge (owner 2026-12-09): a slanted plate half the card's height, the row plate's slant
+  # (16.5 px over 44), framed like the game's own badges (owner 2026-12-09, «badgeedge2»): a dark frame 1 texel wide all
+  # the way round, a light teal line 1.5 texels inside it (whole on any pixel grid: a 1 texel line broke up in game
+  # and left only the corners), a dark teal fill and a dark drop 1 texel below; drawn at its shown size (24 units, one
+  # texel per unit, never shrunk into steps), edges anti-aliased, clear texels in the frame colour (no light fringe when
+  # filtered); three slices, each cut edge repeated 2 texels beside it so filtering at the cut adds no seam
+  { id = "basicqol_club_stats_album_badge_l", x = 440, y = 864, size = [12, 24] },
+  { id = "basicqol_club_stats_album_badge_m", x = 468, y = 864, size = [2, 24] },
+  { id = "basicqol_club_stats_album_badge_r", x = 476, y = 864, size = [12, 24] },
+]

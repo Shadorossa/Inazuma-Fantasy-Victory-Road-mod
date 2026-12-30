@@ -1,32 +1,17 @@
 type = "VRFW.Character"
 
-# Cait: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
-# character editor and sent as her avatar code (owner, 2026-12-13). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Position, element, stats, moves, spirit and passive as the supporter sent them; her stats came with no level
-# and are the card's level-200 values like every community player's. No description came: the community line.
+# Cait: forward (owner, 2026-12-13). Position, element, stats, moves, spirit and passive as the supporter sent them;
+# her stats came with no level and are the card's level-200 values like every community player's. No description came:
+# the community line.
 # Her spirit «Fiery Hellhound Dire Wolf» is one spirit in Victory Road (wko00810, Wolfram's Igni, as Mr_Lupo's).
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800400_Cait/Model, Models/h90800400N, Content/Characters/Series/IECommunity/c90800400_Cait/c90800400_Cait.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 89)
+# voice: row 89 of the editor's voices
 [[add]]
 id = "Cait"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Cait",
-  es = "Cait",
-  fr = "Cait",
-  de = "Cait",
-  it = "Cait",
-  pt = "Cait",
-  ja = "Cait",
-  zh_hans = "Cait",
-  zh_hant = "Cait",
+  all = "Cait",
 }
 upper = "CAIT"
 description = {
@@ -71,7 +56,6 @@ head_texture_path = "_face/20_EDIT/c90800400/c90800400.g4tx"
 skin = "#FBD6C8"
 exmesh_1 = "h908004001"
 exmesh_2 = "h908004002"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -102,4 +86,3 @@ name = {
   zh_hant = "熾熱之怒",
 }
 effects = { technique_power = "+15%", if = { technique = "VR.Technique.Cheat_Blaster" } }
-icon = ""

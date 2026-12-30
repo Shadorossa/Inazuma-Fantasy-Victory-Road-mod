@@ -179,9 +179,16 @@ local function HLB_GameTiles()
   return out
 end
 
+-- The game's tiles take their place from this row when the game draws them: a moved row has them drawn again.
+local function HLB_RedrawGameTiles()
+  if VRFW.buff_row ~= nil then
+    VRFW.buff_row.redraw()
+  end
+end
+
 -- What hud_passives.lua reads of the game's row: the game's step between two tiles (tile units), the place of a row
--- item in the anchor joint's pixels (x, y from its x in tile units), the shown game tiles with their side and the
--- version of the shown tiles (it changes whenever one is shown or hidden).
+-- item in the anchor joint's pixels (x, y from its x in tile units), the shown game tiles with their side, the version
+-- of the shown tiles (it changes whenever one is shown or hidden) and the ask to draw them again at a new place.
 BasicQOL.match_buff = {
   step = HLB_STEP,
   place = function(units)
@@ -191,6 +198,7 @@ BasicQOL.match_buff = {
   version = function()
     return HLB_version
   end,
+  redraw_game_tiles = HLB_RedrawGameTiles,
 }
 
 local function HLB_Apply(force)
@@ -206,6 +214,7 @@ local function HLB_Apply(force)
     HLB_applying = true
     pcall(VRFW.host.menu_command, HLB_CMND_POS, HLB_ANCHOR, x, BasicQOL.hud_layout.BUFF_UP, 0, 0)
     HLB_applying = false
+    HLB_RedrawGameTiles()        -- the round icons' place is measured from the anchor
   end
 end
 

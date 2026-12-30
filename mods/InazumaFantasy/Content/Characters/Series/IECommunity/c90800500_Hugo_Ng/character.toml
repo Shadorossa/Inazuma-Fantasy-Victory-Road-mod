@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+
+# Hugo Ng: forward (the members' avatar channel; owner, 2026-12-23).
+# His Chinese name, description and passive text are the supporter's own.
+# voice: row 44 of the editor's voices
+[[add]]
+id = "Hugo_Ng"
+template = "VR.Character.Daniel_Hatch@IE1"
+
+[add.base]
+name = {
+  all = "Hugo Ng",
+  ja = "煙雨羅羅",
+  zh_hans = "烟雨罗罗",
+  zh_hant = "煙雨羅羅",
+}
+upper = "HUGO NG"
+description = {
+  en = """
+An ultimate player who honed his skills across
+history and the universe. His power
+and potential are limitless.""",
+  es = """
+Un jugador definitivo que pulió su talento a través
+de la historia y el universo. Su poder
+y su potencial no tienen límite.""",
+  fr = """
+Un joueur ultime qui a affiné son talent à travers
+l'histoire et l'univers. Sa puissance
+et son potentiel sont sans limites.""",
+  de = """
+Ein ultimativer Spieler, der sein Können quer durch
+Geschichte und Universum schärfte. Seine Kraft
+und sein Potenzial sind grenzenlos.""",
+  it = """
+Un giocatore supremo che ha affinato il talento tra
+la storia e l'universo. Il suo potere
+e il suo potenziale sono illimitati.""",
+  pt = """
+Um jogador supremo que lapidou o talento através
+da história e do universo. Seu poder
+e seu potencial são ilimitados.""",
+  ja = """
+歴史と宇宙を越えて
+技を磨いた究極の選手。
+その力と可能性は無限大。""",
+  zh_hans = """
+一名跨越历史与宇宙
+磨练球技的究极球员，
+他的实力与潜力堪称无限。""",
+  zh_hant = """
+一名跨越歷史與宇宙
+磨練球技的究極球員，
+他的實力與潛力堪稱無限。""",
+}
+gender = "male"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutMAW01"
+
+[add.model]
+avatar_code = "Dx#v 75!= x=gE EWhY PenQ nrG7 hU-X <D!G J8RU MDhV -qiR HpDm 6JD? -ap6 8Cw& ?VpD wi6p gcgH rpAY E"
+body = "male"
+head_texture_path = "_face/20_EDIT/c90800500/c90800500.g4tx"
+skin = "#FBDED3"
+exmesh_1 = "h908005001"
+exmesh_2 = "h908005002"
+facial_motion = 0
+
+[add.param]
+position = "fw"
+element = "wind"
+stats = { kick = 350, control = 300, technique = 250, pressure = 150, physical = 180, intelligence = 250, agility = 220, stamina = 192, freedom = 134 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Excalibur" = 1,
+  "VR.Technique.Sword_Of_The_King" = 20,
+  "VR.Technique.Blade_Attack" = 38,
+  "VR.Technique.Ultimate_Eleven_Assault" = 60,
+}
+spirit = { "VR.Keshin.Victoria" = 20 }
+
+# Hugo Ng: Blade to Victory — all his stats +11 % until he scores; it comes back at the start of each half
+[add.passive]
+name = {
+  en = "Blade to Victory",
+  es = "Espada de la victoria",
+  fr = "Lame de la victoire",
+  de = "Klinge des Sieges",
+  it = "Lama della vittoria",
+  pt = "Lâmina da vitória",
+  ja = "約束された勝利の剣",
+  zh_hans = "誓约胜利之剑",
+  zh_hant = "誓約勝利之劍",
+}
+effects = { all_stats = "+11%", on = "VR.Event.Half_Start", stack = 1, until = { event = "VR.Event.Goal", by = "self" } }

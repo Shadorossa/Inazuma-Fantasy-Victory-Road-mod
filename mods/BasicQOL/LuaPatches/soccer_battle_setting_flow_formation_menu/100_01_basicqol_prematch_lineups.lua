@@ -139,9 +139,7 @@ function P.editor(own)
     end
     coroutine.yield()
   end
-  while funcLuaMenuCommand(2231168902, P.FORMATION_MENU) do
-    coroutine.yield()
-  end
+  VRFW.menu.wait_closed(P.FORMATION_MENU)
   VRFW.param.clear(P.SUB_KEY)
   P.was_held = true
   P.log("team editor closed: lineup shown again", own and "own" or "rival")

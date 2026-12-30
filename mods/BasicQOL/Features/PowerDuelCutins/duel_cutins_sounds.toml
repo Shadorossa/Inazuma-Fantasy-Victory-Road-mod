@@ -7,7 +7,7 @@ kind = "sfx"
 id = "BasicQOL_duel_charge_from20_me"
 from = "ev71_40010_me"
 bank = "waza_stream"
-segments = [[20, 180]]
+mix = [{ from = 20, to = 181 }]
 
 # vca0006: the hit of frame 109 lands on its frame 91
 [[add]]
@@ -15,7 +15,7 @@ kind = "sfx"
 id = "BasicQOL_duel_charge_from18_me"
 from = "ev71_40010_me"
 bank = "waza_stream"
-segments = [[18, 178]]
+mix = [{ from = 18, to = 179 }]
 
 # vca0015: the hit of frame 109 lands on its frame 75
 [[add]]
@@ -23,7 +23,7 @@ kind = "sfx"
 id = "BasicQOL_duel_charge_from34_me"
 from = "ev71_40010_me"
 bank = "waza_stream"
-segments = [[34, 172]]
+mix = [{ from = 34, to = 173 }]
 
 # vca0009, 0010: frame 96 lands on their frame 105; the frames their sync adds are silent, placed in the quiet before the block
 [[add]]
@@ -31,7 +31,10 @@ kind = "sfx"
 id = "BasicQOL_duel_block_gap50_me"
 from = "ev71_50010_me"
 bank = "waza_stream"
-segments = [[41, 89], { silence = 50 }, [90, 151]]
+mix = [
+  { from = 41, to = 90 },
+  { at = 99, from = 90, to = 152 },
+]
 
 # vca0012: frame 96 lands on its frame 104; the frames its sync adds are silent, placed in the quiet before the block
 [[add]]
@@ -39,7 +42,10 @@ kind = "sfx"
 id = "BasicQOL_duel_block_gap49_me"
 from = "ev71_50010_me"
 bank = "waza_stream"
-segments = [[41, 89], { silence = 49 }, [90, 152]]
+mix = [
+  { from = 41, to = 90 },
+  { at = 98, from = 90, to = 153 },
+]
 
 # vca0011: its first 61 frames come before the retail scene and are silent; frame 96 lands on its frame 104
 [[add]]
@@ -47,4 +53,4 @@ kind = "sfx"
 id = "BasicQOL_duel_block_late_me"
 from = "ev71_50010_me"
 bank = "waza_stream"
-segments = [{ silence = 61 }, [53, 152]]
+mix = [{ at = 61, from = 53, to = 153 }]

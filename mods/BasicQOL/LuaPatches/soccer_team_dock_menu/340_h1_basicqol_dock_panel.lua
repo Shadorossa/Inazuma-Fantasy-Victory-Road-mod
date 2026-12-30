@@ -32,13 +32,6 @@ layout.FORMATION_BOX = {
   {282284405, -333.69, -60.0},
   {4293674698, -162.67, -74.0},
 }
--- A twin of the FORMACIÓN box that spans the panel row (dock button spec.span: from the FORMACIÓN box's left edge to
--- the CONF. DE EQUIPO box's right edge, both measured on screen): the copied object keeps its retail box place, since a
--- layer's pointer zone is its retail rectangle and node writes do not move it (team00_12.g4pkm _base_formation01 at
--- (-403, -24), 410 x 76: the retail box is the panel's width, research/tools/BetterUI/betterui_dock_panel.py in the
--- scratch repo). Every other node keeps its FORMATION_BOX offset from the box's left edge, the title is centred on the
--- box as FORMACIÓN's is.
-layout.FORMATION_SPAN = {box_x = -403.0, box_y = -24.0, box_w = 410.0, title = 1803877747}
 -- The «TÁCTICAS» rows: slot 1 to 4 top to bottom at one pitch (owner 2026-12-06). The retail rows stack the other way
 -- (pad up = the next slot) and the fourth plate sits off the line (docs/plans/vrd-fourth-tactic.md: joint _atc_tactics04
 -- x -22, y -194 against rows 0 / -63 / -127). The rows are measured on screen when the dock places them: the top row
@@ -173,6 +166,11 @@ layout.DOCK_BUTTON = {
 }
 -- The team icons (VRFW.team_editor spec.icons): a row under the synergy buttons.
 layout.TEAM_ICONS = {dy = -292.6, panel_dx = -139.0, step = 132.8, scale = 0.9}
+-- The same icons as a column at the panel's left (spec.icons_column), one beside each of the first three «TÁCTICAS» rows.
+-- The row they leave empty goes away: the FORMACIÓN and CONF. DE EQUIPO boxes (and a twin dock button over them) move up
+-- by `rise`, and the attack / defense block sits under the FORMACIÓN box, `attack_defense_dy` below its bottom edge.
+layout.TEAM_ICON_COLUMN = {dy = -165.0, panel_dx = -409.0, step = 63.5, scale = 0.8, rise = 40.0,
+  attack_defense_dy = -34.0}
 layout.TEAM_ICON_JOINTS = {
   {3112134118, -271.8, -292.6},
   {544617564, -139.0, -292.6},
@@ -228,10 +226,9 @@ local L = Panel.layout
 -- spec.id ("<Mod>.<name>"), spec.layer (the button's layer), optional spec.help (menu_text id of its guide line),
 -- spec.column ("panel" = under the panel), spec.mesh ({node, x, y}: its reference mesh), spec.center ({x, y}),
 -- spec.extra (layers drawn on it), spec.step(placed) (its own Step), spec.twin (a panel layer whose object the button
--- copies: the button takes its node places and sits right above it instead of under the synergy buttons; its scale
--- mesh is the twin's box), spec.span (with spec.twin: a panel layer, CONF. DE EQUIPO, whose box's right edge the button
--- reaches; it keeps the copied object's retail box place, so its pointer zone covers it, and centres its title). The
--- first open layer of the list is shown.
+-- copies, FORMACIÓN or CONF. DE EQUIPO: the button takes its node places and sits right above it instead of under the
+-- synergy buttons; its scale mesh is the twin's box). The dock has two places for a button: above CONF. DE EQUIPO (its
+-- twin) and everything else; the first open layer of the list is shown in each.
 BasicQOL.dock_buttons = BasicQOL.dock_buttons or {}
 
 --- Adds or replaces (same id) a dock button; answers true, or false when the spec is not valid.
@@ -268,17 +265,17 @@ Panel.SYNERGY_UPPER = 830633104
 Panel.SYNERGY_LOWER = 1179455358
 Panel.ICON = 330027688
 -- The node places a twin dock button (spec.twin) copies from its panel layer.
-Panel.TWIN_NODES = {[Panel.FORMATION] = L.FORMATION_BOX}
--- A spanning twin's retail box (spec.span), and the panel layers whose box's right edge it can reach.
-Panel.TWIN_SPANS = {[Panel.FORMATION] = L.FORMATION_SPAN}
-Panel.SPAN_BOXES = {[Panel.TEAM_SETTINGS] = L.TEAM_SETTINGS}
+Panel.TWIN_NODES = {[Panel.FORMATION] = L.FORMATION_BOX, [Panel.TEAM_SETTINGS] = L.TEAM_SETTINGS}
+-- The places a dock button can take, by the pad element each one is: above CONF. DE EQUIPO, and any other place.
+Panel.BUTTON_PLACES = {"button", "button_settings"}
 Panel.FRAMES = {3321884270, 3518110933}
 Panel.GUIDE_LINE = 3078308064
 -- The Victory Road screen opens the dock with its own header: the dock keeps the panel layout there.
 Panel.VICTORY_ROAD_MENU = 1917973090
 -- Layers of the team's identity a team page can lock (VRFW.team_editor.foreign().lock_identity).
 Panel.LOCKED_LAYERS = {[1044086265] = true, [1922851874] = true,
-  [3822105360] = true, [72691397] = true}
+  [3822105360] = true, [72691397] = true,
+  [341370956] = true}
 -- The layers the pointer zones switch or measure: only their callbacks lay the zones again. Other layers of the dock open
 -- every frame (the team parameter guide closes and opens each frame with no setup: owner log 2026-12-05, ~40,000 opens
 -- in 10 minutes), and each open laid every zone again (IS_OPEN_LAYER, IS_MENU_LAYER_ACTIVE, GET_MESH_GLOBAL_POSITION,
@@ -343,7 +340,11 @@ Panel.kit_box = nil              -- the kit's drawn box (global): {x, y, half wi
 Panel.team_name_right = nil      -- the drawn team name plate's right edge (global)
 Panel.attack_defense = {x = 0, y = 0, scale = 1, wait = 0, live = 1, still = 0} -- placing runs while live (armed again by
 -- the events that move the field)
-Panel.button = {layer = nil, x = 0, y = 0, wait = 0, placed = false, extra = {}, live = 0, still = 0}
+-- The dock button of each place, as placed so far.
+Panel.buttons = {}
+for _, place in ipairs(Panel.BUTTON_PLACES) do
+  Panel.buttons[place] = {layer = nil, x = 0, y = 0, wait = 0, placed = false, extra = {}, live = 0, still = 0}
+end
 Panel.icons = nil
 -- The tactic rows' placing: per slot the local offset sent, the retail places measured once per arming.
 Panel.tactics = {offsets = {}, retail = nil, wait = 0, live = 0, still = 0}
@@ -454,14 +455,6 @@ end
 -- A node's global position; nil when it cannot be measured.
 local function global_position(layer, index, node)
   local x, y = menu_command(499270986, layer, index, node)
-  if type(x) == "number" and type(y) == "number" then
-    return x, y
-  end
-  return nil
-end
-
-local function pointer_position()
-  local x, y = menu_command(VRFW.commands.POINTER_POSITION)
   if type(x) == "number" and type(y) == "number" then
     return x, y
   end
@@ -586,6 +579,19 @@ end
 local function hide_team_settings_text()
   menu_command(1505208242, Panel.TEAM_SETTINGS, Panel.BUILD_TEXT, false, 0)
   menu_command(VRFW.commands.NODE_VISIBLE, Panel.TEAM_SETTINGS, Panel.BUILD_TEXT, false, 0)
+end
+
+-- A pitch frame's locator rows; with the icon column the boxes at the panel's bottom hang higher.
+local function frame_rows(frame)
+  if not Panel.read_icons().column then
+    return L.FRAME[frame]
+  end
+  local rows = {}
+  for i, row in ipairs(L.FRAME[frame]) do
+    local raised = row[1] ~= Panel.KIT_LOCATOR and L.TEAM_ICON_COLUMN.rise or 0
+    rows[i] = {row[1], row[2], row[3] + raised}
+  end
+  return rows
 end
 
 -- The kit's frame locator as placed last (starts at its layout place).
@@ -718,27 +724,9 @@ local function button_spec(layer)
   return nil
 end
 
--- Whether a dock button spec spans its twin's row (spec.span: a panel layer whose box's right edge it reaches).
-local function spans(spec)
-  return spec.twin ~= nil and spec.span ~= nil and Panel.TWIN_SPANS[spec.twin] ~= nil
-    and Panel.SPAN_BOXES[spec.span] ~= nil
-end
-
--- The node rows of a spanning twin `width` layout units wide: its retail box place, every other node at its twin row's
--- offset from the box's left edge, the title centred on the box (TWIN_SPANS).
-local function span_rows(spec, width)
-  local S, rows = Panel.TWIN_SPANS[spec.twin], Panel.TWIN_NODES[spec.twin]
-  local base = rows[1]
-  local out = {}
-  for _, row in ipairs(rows) do
-    local x = S.box_x + row[2] - base[2]
-    if row[1] == S.title then
-      x = S.box_x + width / 2 - (base[2] + base[4] / 2 - row[2])
-    end
-    local sized = row[4] ~= nil and width - (base[4] - row[4]) or nil
-    out[#out + 1] = {row[1], x, S.box_y + row[3] - base[3], sized, row[5]}
-  end
-  return out
+-- The place (Panel.BUTTON_PLACES) a dock button spec takes.
+local function button_place(spec)
+  return spec.twin == Panel.TEAM_SETTINGS and "button_settings" or "button"
 end
 
 local function apply_layer(layer, index)
@@ -749,16 +737,14 @@ local function apply_layer(layer, index)
     -- as it does for its own layers: left on, it holds the menu cursor and the pointer never follows the cards.
     menu_command(1774843228, layer, index, Panel.CURSOR, false)
   end
-  if twin ~= nil and spans(twin) then
-    local width = Panel.button.layer == layer and Panel.button.span_width or nil
-    place_nodes(layer, 0, span_rows(twin, width or Panel.TWIN_SPANS[twin.twin].box_w))
-  elseif twin ~= nil and twin.twin ~= nil and Panel.TWIN_NODES[twin.twin] ~= nil then
+  if twin ~= nil and twin.twin ~= nil and Panel.TWIN_NODES[twin.twin] ~= nil then
     place_nodes(layer, 0, Panel.TWIN_NODES[twin.twin])
   end
   if Panel.ZONE_LAYERS[layer] then
     Panel.zones_due = true
   end
-  if layer == L.ATTACK_DEFENSE.layer or moves_attack_defense(layer, index) then
+  if layer == L.ATTACK_DEFENSE.layer or moves_attack_defense(layer, index)
+    or (layer == Panel.FORMATION and Panel.read_icons().column) then
     Panel.attack_defense.live, Panel.attack_defense.still = 1, 0
   end
   if layer == Panel.KIT or layer == Panel.BAR or layer == Panel.TEAM_NAME or layer == Panel.PLAYER_PLATE then
@@ -766,7 +752,7 @@ local function apply_layer(layer, index)
   end
   if L.FRAME[layer] ~= nil then
     if index == 0 then
-      place_nodes(layer, 0, L.FRAME[layer])
+      place_nodes(layer, 0, frame_rows(layer))
       local at = kit_place(layer)
       if at ~= nil then
         set_kit_locator(layer, at)
@@ -921,7 +907,31 @@ local function fix_kit_position()
   end
 end
 
--- The attack / defense block under the goalkeeper, at the field's scale: one correction, then 2 Steps to let the global
+-- The drawn box of a layout block (global): {left, right, bottom, top}; nil when it cannot be measured.
+local function measure_box(layer, rows)
+  local base, free = rows[1], nil
+  for _, row in ipairs(rows) do
+    if row[1] == Panel.FREE_TEXT then
+      free = row
+    end
+  end
+  if free == nil or free[2] == base[2] or free[3] == base[3] or not is_open(layer, 0) then
+    return nil
+  end
+  local base_x, base_y = global_position(layer, 0, base[1])
+  local free_x, free_y = global_position(layer, 0, free[1])
+  if base_x == nil or free_x == nil then
+    return nil
+  end
+  local kx, ky = (free_x - base_x) / (free[2] - base[2]), (free_y - base_y) / (free[3] - base[3])
+  if not scales_ok(kx, ky) then
+    return nil
+  end
+  local x1, y1 = base_x + base[4] * kx, base_y - base[5] * ky
+  return {math.min(base_x, x1), math.max(base_x, x1), math.min(base_y, y1), math.max(base_y, y1)}
+end
+
+-- The attack / defense block under the goalkeeper (under the FORMACIÓN box with the icon column), at the field's scale: one correction, then 2 Steps to let the global
 -- positions follow. Once in place for still_seconds the joints are not read again until an event moves the field
 -- (until 2026-12-03 six node positions were read every Step of the dock).
 local function place_attack_defense()
@@ -953,7 +963,9 @@ local function place_attack_defense()
   local block_x = global_position(A.layer, 0, Panel.BASE)
   local scale_x, scale_y = global_position(A.layer, 0, A.scale_node)
   local _, number_y = global_position(A.layer, 0, A.number)
-  if frame_x == nil or field_x == nil or keeper_x == nil or block_x == nil or scale_x == nil or number_y == nil then
+  local column = Panel.read_icons().column
+  local box = column and measure_box(Panel.FORMATION, L.FORMATION_BOX) or nil
+  if (column and box == nil) or frame_x == nil or field_x == nil or keeper_x == nil or block_x == nil or scale_x == nil or number_y == nil then
     missed(state)
     return
   end
@@ -969,6 +981,9 @@ local function place_attack_defense()
     scale = A.scale
   end
   local target_x, target_y = keeper_x + spec.target_x * field_kx, keeper_y + spec.target_y * field_ky
+  if box ~= nil then
+    target_x, target_y = (box[1] + box[2]) / 2, box[3] + L.TEAM_ICON_COLUMN.attack_defense_dy * field_ky
+  end
   local dx, dy = (target_x - scale_x) / block_kx, (target_y - scale_y) / block_ky
   if math.abs(scale - state.scale) < 0.005 and math.abs(dx) < 0.5 and math.abs(dy) < 0.5 then
     if Panel.keys_dirty then
@@ -1244,19 +1259,29 @@ local function synergy_reference()
   return lower_x, lower_y, k
 end
 
--- The shown dock button: its layer and spec.
-function Panel.button_layer()
+-- The shown dock button of `place`: its layer and spec.
+function Panel.button_layer(place)
   for _, spec in ipairs(BasicQOL.dock_buttons) do
-    if type(spec) == "table" and type(spec.layer) == "number" and is_open(spec.layer, 0) then
+    if type(spec) == "table" and type(spec.layer) == "number" and button_place(spec) == place and is_open(spec.layer, 0) then
       return spec.layer, spec
     end
   end
   return nil
 end
 
-local function move_to_button(from, from_index)
-  local layer, spec = Panel.button_layer()
-  if layer == nil or not Panel.button.placed or (Panel.locked() and Panel.LOCKED_LAYERS[layer]) then
+-- The place and the spec of the shown dock button `layer`; nil when the layer is none.
+function Panel.button_at(layer)
+  local spec = button_spec(layer)
+  local place = spec ~= nil and button_place(spec) or nil
+  if place == nil or Panel.button_layer(place) ~= layer then
+    return nil
+  end
+  return place, spec
+end
+
+local function move_to_button(from, from_index, layer)
+  local place, spec = Panel.button_at(layer)
+  if place == nil or not Panel.buttons[place].placed or (Panel.locked() and Panel.LOCKED_LAYERS[layer]) then
     return false
   end
   move_focus(from, from_index, layer, 0)
@@ -1280,8 +1305,8 @@ local function step_layer_to(layer, index, state, target_x, target_y, kx, ky)
 end
 
 -- The spec's extra layers follow the placed button; each is hidden until it is on it.
-local function place_button_extras(spec, button_x, button_y, kx, ky)
-  local state = Panel.button
+local function place_button_extras(state, button_x, button_y, kx, ky)
+  local spec = state.spec
   for _, layer in ipairs(type(spec.extra) == "table" and spec.extra or {}) do
     if type(layer) == "number" and global_position(layer, 0, Panel.BASE) ~= nil then
       local extra = state.extra[layer]
@@ -1305,10 +1330,11 @@ function Panel.arm_placing()
   Panel.zones_due = true
   Panel.kit.live, Panel.kit.still = 1, 0
   Panel.attack_defense.live, Panel.attack_defense.still = 1, 0
-  local state = Panel.button
-  state.live, state.still = 1, 0
-  for _, extra in pairs(state.extra) do
-    extra.wait = 0
+  for _, state in pairs(Panel.buttons) do
+    state.live, state.still = 1, 0
+    for _, extra in pairs(state.extra) do
+      extra.wait = 0
+    end
   end
   local icons = Panel.icons
   if icons ~= nil then
@@ -1317,30 +1343,6 @@ function Panel.arm_placing()
       s.wait = 0
     end
   end
-end
-
--- The drawn box of a layout block (global): {left, right, bottom, top}; nil when it cannot be measured.
-local function measure_box(layer, rows)
-  local base, free = rows[1], nil
-  for _, row in ipairs(rows) do
-    if row[1] == Panel.FREE_TEXT then
-      free = row
-    end
-  end
-  if free == nil or free[2] == base[2] or free[3] == base[3] or not is_open(layer, 0) then
-    return nil
-  end
-  local base_x, base_y = global_position(layer, 0, base[1])
-  local free_x, free_y = global_position(layer, 0, free[1])
-  if base_x == nil or free_x == nil then
-    return nil
-  end
-  local kx, ky = (free_x - base_x) / (free[2] - base[2]), (free_y - base_y) / (free[3] - base[3])
-  if not scales_ok(kx, ky) then
-    return nil
-  end
-  local x1, y1 = base_x + base[4] * kx, base_y - base[5] * ky
-  return {math.min(base_x, x1), math.max(base_x, x1), math.min(base_y, y1), math.max(base_y, y1)}
 end
 
 -- A layer's global units per layout unit, measured on its mesh `mesh` ({node, x, y} from the layer's base); nil when
@@ -1375,30 +1377,9 @@ local function box_mesh(rows)
   return {node = rows[1][1], x = rows[1][2], y = rows[1][3]}
 end
 
--- A spanning twin's width (layout units): from its twin's box's left edge to its span box's right edge, measured on
--- screen; its nodes take it (span_rows) when it changed. Answers false while it is not settled.
-local function span_settled(layer, spec, kx)
-  local state = Panel.button
-  local left = measure_box(spec.twin, Panel.TWIN_NODES[spec.twin])
-  local right = measure_box(spec.span, Panel.SPAN_BOXES[spec.span])
-  if left == nil or right == nil then
-    return false
-  end
-  local width = (right[2] - left[1]) / kx
-  if state.span_width ~= nil and math.abs(width - state.span_width) < 0.5 then
-    return true
-  end
-  state.span_width = width
-  place_nodes(layer, 0, span_rows(spec, width))
-  state.wait, state.still = 2, 0
-  return false
-end
-
 -- A twin button's place: right above its panel layer (spec.twin), at that layer's scale (the button's scale is matched
--- first, then its base goes DOCK_BUTTON.twin_dy layout units above the twin's base). A spanning twin (spec.span) then
--- takes its width, and its box's left edge goes on the twin box's left edge.
-local function twin_target(layer, spec, kx)
-  local state = Panel.button
+-- first, then its base goes DOCK_BUTTON.twin_dy layout units above the twin's base).
+local function twin_target(state, layer, spec, kx)
   local rows = Panel.TWIN_NODES[spec.twin]
   local twin_x, twin_y = global_position(spec.twin, 0, Panel.BASE)
   local twin_kx, twin_ky = layer_scale(spec.twin, box_mesh(rows))
@@ -1411,20 +1392,13 @@ local function twin_target(layer, spec, kx)
     state.wait, state.still = 2, 0
     return nil
   end
-  local target_x = twin_x
-  if spans(spec) then
-    if not span_settled(layer, spec, kx) then
-      return nil
-    end
-    target_x = twin_x + (rows[1][2] - Panel.TWIN_SPANS[spec.twin].box_x) * twin_kx
-  end
-  return target_x, twin_y + L.DOCK_BUTTON.twin_dy * twin_ky
+  return twin_x, twin_y + L.DOCK_BUTTON.twin_dy * twin_ky
 end
 
--- Places the shown dock button while it is live (armed by its layer's open and by the events that move the field);
+-- Places the shown dock button of `place` while it is live (armed by its layer's open and by the events that move the field);
 -- no game call between armings (owner log 2026-12-06: the shown-layer lookup ran every Step of the idle dock).
-local function place_button()
-  local state = Panel.button
+local function place_button(place)
+  local state = Panel.buttons[place]
   local spec = state.spec
   if spec ~= nil and type(spec.step) == "function" then
     local ok, err = pcall(spec.step, state.placed)
@@ -1441,29 +1415,26 @@ local function place_button()
     return
   end
   local layer
-  layer, spec = Panel.button_layer()
+  layer, spec = Panel.button_layer(place)
   if layer == nil then
     state.live, state.spec = 0, nil
     return
   end
   if state.layer ~= layer then
-    Panel.button = {layer = layer, spec = spec, x = 0, y = 0, wait = 0, placed = false, extra = {}, live = 1, still = 0}
-    state = Panel.button
+    state = {layer = layer, spec = spec, x = 0, y = 0, wait = 0, placed = false, extra = {}, live = 1, still = 0}
+    Panel.buttons[place] = state
     set_layer_visible(layer, 0, false)
   end
   state.spec = spec
   if state.placed and state.scale ~= nil then
     local x, y = global_position(layer, 0, Panel.BASE)
     if x ~= nil then
-      place_button_extras(spec, x, y, state.scale[1], state.scale[2])
+      place_button_extras(state, x, y, state.scale[1], state.scale[2])
     end
   end
   local B = L.DOCK_BUTTON
   local mesh = type(spec.mesh) == "table" and spec.mesh or {node = B.mesh, x = B.mesh_x, y = B.mesh_y}
-  if spans(spec) then
-    local S = Panel.TWIN_SPANS[spec.twin]
-    mesh = {node = Panel.TWIN_NODES[spec.twin][1][1], x = S.box_x, y = S.box_y}
-  elseif spec.twin ~= nil and Panel.TWIN_NODES[spec.twin] ~= nil then
+  if spec.twin ~= nil and Panel.TWIN_NODES[spec.twin] ~= nil then
     mesh = box_mesh(Panel.TWIN_NODES[spec.twin])
   end
   local kx, ky = layer_scale(layer, mesh)
@@ -1474,7 +1445,7 @@ local function place_button()
   state.scale = {kx, ky}
   local target_x, target_y
   if spec.twin ~= nil and Panel.TWIN_NODES[spec.twin] ~= nil then
-    target_x, target_y = twin_target(layer, spec, kx)
+    target_x, target_y = twin_target(state, layer, spec, kx)
   else
     target_x, target_y = synergy_target(spec, kx, ky)
   end
@@ -1506,7 +1477,7 @@ function Panel.read_icons()
     local spec = foreign_spec()
     local count = type(spec) == "table" and type(spec.icons) == "table" and #spec.icons or 0
     Panel.icons = {count = math.min(count, Panel.ICON_MAX), hide_list = type(spec) == "table" and spec.hide_list == true,
-      live = 1, still = 0, placed = false, slots = {}, frame = nil}
+      column = count > 0 and spec.icons_column == true, live = 1, still = 0, placed = false, slots = {}, frame = nil}
   end
   return Panel.icons
 end
@@ -1566,7 +1537,7 @@ local function off_list(at, at_index, from, from_index)
 end
 
 local function place_icon(icons, index, ref_x, ref_y, k)
-  local I = L.TEAM_ICONS
+  local I = icons.column and L.TEAM_ICON_COLUMN or L.TEAM_ICONS
   local slot = icons.slots[index]
   if slot == nil then
     if not is_open(Panel.ICON, index) then
@@ -1592,8 +1563,9 @@ local function place_icon(icons, index, ref_x, ref_y, k)
   if not scales_ok(kx, ky) then
     return false
   end
-  local target_x = ref_x + (I.panel_dx + (index - (icons.count - 1) / 2) * I.step) * math.abs(k)
-  local target_y = ref_y + I.dy * k
+  local along = (index - (icons.count - 1) / 2) * I.step
+  local target_x = ref_x + (I.panel_dx + (icons.column and 0 or along)) * math.abs(k)
+  local target_y = ref_y + (I.dy - (icons.column and along or 0)) * k
   local dx, dy = (target_x - x) / kx * I.scale, (target_y - y) / ky * I.scale
   if math.abs(dx) < 0.5 and math.abs(dy) < 0.5 then
     if not slot.placed then
@@ -1674,7 +1646,7 @@ local function header_zones()
   if not header then
     return
   end
-  local x, y = pointer_position()
+  local x, y = VRFW.screen_space.pointer()
   if x == nil then
     return
   end
@@ -1702,41 +1674,46 @@ local function drawn_box(layer, rows)
   return box
 end
 
--- Whether the pointer is on the formation box and on the team settings; nil when not measurable.
-local function pointer_on_boxes()
-  local x, y = pointer_position()
+-- Whether the pointer is on the drawn box of each of `boxes` ({layer, node rows}): layer -> on; nil when one cannot be
+-- measured.
+local function pointer_on(boxes)
+  local x, y = VRFW.screen_space.pointer()
   if x == nil then
     return nil
   end
-  local formation = drawn_box(Panel.FORMATION, L.FORMATION_BOX)
-  local settings = drawn_box(Panel.TEAM_SETTINGS, L.TEAM_SETTINGS)
-  if formation == nil or settings == nil then
-    return nil
+  local on = {}
+  for _, entry in ipairs(boxes) do
+    local box = drawn_box(entry[1], entry[2])
+    if box == nil then
+      return nil
+    end
+    on[entry[1]] = x >= box[1] and x <= box[2] and -y >= box[3] and -y <= box[4]
   end
-  local function inside(box)
-    return x >= box[1] and x <= box[2] and -y >= box[3] and -y <= box[4]
-  end
-  return inside(formation), inside(settings)
+  return on
 end
 
--- The retail hit zones of the two boxes overlap after the re-layout: each zone is on only under its drawn box.
-local function box_guard()
-  if not Panel.zones_now then
-    return
-  end
-  if not layer_active(Panel.FORMATION) then
-    return
-  end
-  local off = {}
-  if is_team_settings_shown() then
-    local on_formation, on_settings = pointer_on_boxes()
-    if on_formation ~= nil then
-      off[Panel.FORMATION] = not on_formation
-      off[Panel.TEAM_SETTINGS] = not on_settings
+Panel.BOTTOM_BOXES = {{Panel.FORMATION, L.FORMATION_BOX}, {Panel.TEAM_SETTINGS, L.TEAM_SETTINGS}}
+
+-- The two dock buttons side by side, as boxes; nil unless both are placed.
+local function button_boxes()
+  local boxes = {}
+  for i, place in ipairs(Panel.BUTTON_PLACES) do
+    local layer, spec = Panel.button_layer(place)
+    local rows = spec ~= nil and Panel.TWIN_NODES[spec.twin] or nil
+    if rows == nil or not Panel.buttons[place].placed then
+      return nil
     end
+    boxes[i] = {layer, rows}
   end
-  for _, layer in ipairs({Panel.FORMATION, Panel.TEAM_SETTINGS}) do
-    local now, was = off[layer] == true, Panel.box_off[layer] == true
+  return boxes
+end
+
+-- Turns the zone of each of `boxes` on only under its drawn box (`shared` false: every zone on again).
+local function guard_boxes(boxes, shared)
+  local on = shared and pointer_on(boxes) or nil
+  for _, entry in ipairs(boxes) do
+    local layer = entry[1]
+    local now, was = on ~= nil and not on[layer], Panel.box_off[layer] == true
     -- A zone this guard did not switch off is never touched.
     if now or was then
       Panel.box_off[layer] = now
@@ -1745,12 +1722,22 @@ local function box_guard()
   end
 end
 
-local function pointer_on_box(layer)
-  local on_formation, on_settings = pointer_on_boxes()
-  if layer == Panel.FORMATION then
-    return on_formation == true
+-- The retail hit zones of two boxes side by side overlap after the re-layout: FORMACIÓN and CONF. DE EQUIPO, and the two
+-- dock buttons that copy them. A locked button's zone stays off (header_zones).
+local function box_guard()
+  if not Panel.zones_now or not layer_active(Panel.FORMATION) then
+    return
   end
-  return on_settings == true
+  guard_boxes(Panel.BOTTOM_BOXES, is_team_settings_shown())
+  local buttons = not Panel.locked() and button_boxes() or nil
+  if buttons ~= nil then
+    guard_boxes(buttons, true)
+  end
+end
+
+local function pointer_on_box(layer)
+  local on = pointer_on(Panel.BOTTOM_BOXES)
+  return on ~= nil and on[layer]
 end
 
 ------------------------------------------------------------------ pad
@@ -1758,21 +1745,28 @@ end
 -- Where each element's pad direction goes: the first target there is (or the nearest, for the cards).
 Panel.PAD_MAP = {
   list = {right = {"crest_from_cell", "coach", "tactic_top", "card"}},
-  coach = {left = {"list"}, right = {"flag", "pillar", "card"}, up = {"crest", "name"},
+  -- the icons as a column (spec.icons_column)
+  icon_column = {right = {"tactic_beside_icon", "card"}, up = {"icon_before", "coach"},
+    down = {"icon_after", "button", "formation"}},
+  coach = {left = {"column_top", "list"}, right = {"flag", "pillar", "card"}, up = {"crest", "name"},
     down = {"tactic_top", "icon_first", "button", "formation"}},
   flag = {left = {"coach", "list"}, right = {"card"}, up = {"name", "crest"},
     down = {"pillar", "tactic_top", "icon_first", "button", "formation"}},
   pillar = {left = {"coach", "list"}, right = {"card"}, up = {"flag", "name", "crest"},
     down = {"tactic_top", "icon_first", "button", "formation"}},
-  tactic = {left = {"list"}, right = {"card"}, up = {"tactic_above", "coach", "flag"},
+  tactic = {left = {"icon_beside_tactic", "list"}, right = {"card"}, up = {"tactic_above", "coach", "flag"},
     down = {"tactic_below", "icon_first", "button", "formation"}},
   icon = {left = {"icon_before", "list"}, right = {"icon_after", "card"}, up = {"tactic_bottom", "coach"},
     down = {"button", "formation"}},
-  button = {left = {"list"}, right = {"card"}, up = {"icon_first", "tactic_bottom", "coach"}, down = {"formation"}},
-  formation = {left = {"list"}, right = {"team_settings", "card"},
+  button = {left = {"column_bottom", "list"}, right = {"button_settings", "card"},
+    up = {"icon_first", "tactic_bottom", "coach"}, down = {"formation"}},
+  -- the dock button above the team settings
+  button_settings = {left = {"button", "column_bottom", "list"}, right = {"card"},
+    up = {"icon_last", "tactic_bottom", "coach"}, down = {"team_settings", "formation"}},
+  formation = {left = {"column_bottom", "list"}, right = {"team_settings", "card"},
     up = {"button", "icon_first", "tactic_bottom", "coach"}, down = {"kit_panel", "card"}},
   team_settings = {left = {"formation"}, right = {"card"},
-    up = {"button", "icon_last", "tactic_bottom", "coach"}, down = {"kit_panel"}},
+    up = {"button_settings", "button", "icon_last", "tactic_bottom", "coach"}, down = {"kit_panel"}},
   kit_panel = {left = {"team_settings", "formation"}, right = {"card"}, up = {"formation"}},
   crest = {left = {"list"}, right = {"name"}, down = {"coach", "tactic_top", "formation"}},
   name = {left = {"crest", "list"}, right = {"kit", "player_plate"}, down = {"card", "flag", "coach"}},
@@ -1780,7 +1774,7 @@ Panel.PAD_MAP = {
   player_plate = {left = {"kit", "name"}, down = {"card"}},
   card = {
     left = {nearest = "y", among = {"flag", "pillar", "coach", "tactic_top", "tactic_second", "tactic_third", "tactic_bottom",
-      "icon_first", "icon_last", "button", "team_settings", "formation", "kit_panel"}},
+      "icon_first", "icon_last", "button", "button_settings", "team_settings", "formation", "kit_panel"}},
     up = {nearest = "x", among = {"crest", "name", "kit", "player_plate"}},
   },
 }
@@ -1794,8 +1788,12 @@ local function pad_element(layer)
   if layer == Panel.KIT then
     return Panel.mode == "header" and "kit" or "kit_panel"
   end
-  if layer == Panel.button_layer() then
-    return "button"
+  local place = Panel.button_at(layer)
+  if place ~= nil then
+    return place
+  end
+  if layer == Panel.ICON and Panel.read_icons().column then
+    return "icon_column"
   end
   return Panel.PAD_ELEMENTS[layer]
 end
@@ -1880,6 +1878,33 @@ local function pad_icon(index)
   return Panel.ICON, index
 end
 
+-- The icon at `index` when the icons are a row under the panel (`column` false) or a column at its left (true).
+local function pad_icon_of(column, index)
+  if Panel.read_icons().column ~= column then
+    return nil
+  end
+  return pad_icon(index)
+end
+
+-- The place on screen (1 = top) of the tactic row of focus instance `index`; nil when it is not shown.
+local function tactic_place(index)
+  for place, row in ipairs(tactic_rows()) do
+    if row.index == index then
+      return place
+    end
+  end
+  return nil
+end
+
+-- The placed dock button of `place`; nil when there is none.
+local function pad_button(place)
+  local layer = Panel.button_layer(place)
+  if layer ~= nil and Panel.buttons[place].placed then
+    return pad_one(layer, 0)
+  end
+  return nil
+end
+
 -- Target name -> function(from layer, from index, direction) answering the target's layer and index.
 Panel.PAD_TARGETS = {
   list = function(from)
@@ -1916,15 +1941,22 @@ Panel.PAD_TARGETS = {
   tactic_bottom = function() return pad_tactic(-1) end,
   tactic_above = function(_, from_index) return pad_tactic_beside(from_index, -1) end,
   tactic_below = function(_, from_index) return pad_tactic_beside(from_index, 1) end,
-  button = function()
-    local layer = Panel.button_layer()
-    if layer ~= nil and Panel.button.placed then
-      return pad_one(layer, 0)
-    end
-    return nil
+  button = function() return pad_button("button") end,
+  button_settings = function() return pad_button("button_settings") end,
+  icon_first = function() return pad_icon_of(false, 0) end,
+  icon_last = function() return pad_icon_of(false, Panel.read_icons().count - 1) end,
+  column_top = function() return pad_icon_of(true, 0) end,
+  column_bottom = function() return pad_icon_of(true, Panel.read_icons().count - 1) end,
+  icon_beside_tactic = function(_, from_index)
+    return pad_icon_of(true, math.min(tactic_place(from_index) or 1, Panel.read_icons().count) - 1)
   end,
-  icon_first = function() return pad_icon(0) end,
-  icon_last = function() return pad_icon(Panel.read_icons().count - 1) end,
+  tactic_beside_icon = function(_, from_index)
+    local layer, index = pad_tactic(from_index + 1)
+    if layer == nil then
+      return pad_tactic(-1)
+    end
+    return layer, index
+  end,
   icon_before = function(_, from_index) return pad_icon(from_index - 1) end,
   icon_after = function(_, from_index) return pad_icon(from_index + 1) end,
   formation = function() return pad_one(Panel.FORMATION, 0) end,
@@ -1995,8 +2027,8 @@ local function pad_move(from, from_index, to, to_index)
     step_tactics(from_index, to_index)
   elseif to == Panel.ICON then
     to_icon(from, from_index, to_index)
-  elseif to == Panel.button_layer() then
-    move_to_button(from, from_index)
+  elseif Panel.button_at(to) ~= nil then
+    move_to_button(from, from_index, to)
   else
     move_focus(from, from_index, to, to_index)
     if to == Panel.LIST then
@@ -2071,10 +2103,12 @@ end
 
 -- A direction row of CMD_FUNCTION (dock_pad_rows.toml, a mod's dock button, the team icons).
 local function pad_from_row(direction)
-  local button = Panel.button_layer()
-  if button ~= nil and is_focus_active(button) then
-    pad(button, 0, direction)
-    return
+  for _, place in ipairs(Panel.BUTTON_PLACES) do
+    local button = Panel.button_layer(place)
+    if button ~= nil and is_focus_active(button) then
+      pad(button, 0, direction)
+      return
+    end
   end
   if is_focus_active(Panel.KIT) then
     pad(Panel.KIT, 0, direction)
@@ -2330,7 +2364,7 @@ local function on_open_layer(layer, index)
     Panel.draw_keys()
   end
   index = index or 0
-  -- By its spec, not Panel.button_layer(): a layer answers IS_OPEN_LAYER false inside its own OnOpenLayer, so the
+  -- By its spec, not Panel.button_at(): a layer answers IS_OPEN_LAYER false inside its own OnOpenLayer, so the
   -- open test missed the opening button and its copied box kept the object's focused look (owner 2026-12-06).
   if button_spec(layer) ~= nil then
     clear_focus_mark(layer, index)
@@ -2392,9 +2426,10 @@ local function on_focus_layer_shift(from, from_index, to, to_index)
   if Panel.going then
     return
   end
-  if to == Panel.button_layer() then
+  local place, spec = Panel.button_at(to)
+  if place ~= nil then
     Panel.shift = nil
-    show_help(select(2, Panel.button_layer()).help)
+    show_help(spec.help)
   elseif to == Panel.ICON then
     Panel.shift = nil
     icon_help(to_index)
@@ -2425,7 +2460,9 @@ local function on_step()
   header_zones()
   place_attack_defense()
   place_tactics()
-  place_button()
+  for _, place in ipairs(Panel.BUTTON_PLACES) do
+    place_button(place)
+  end
   place_icons()
   clear_ghost()
 end

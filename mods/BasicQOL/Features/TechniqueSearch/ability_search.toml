@@ -9,20 +9,19 @@ name = "BasicQOL.AbilityListBuild"
 game = "Transform.AbilityListBuildItems"
 kind = "function"
 
-# -> live: a new search
-[[VRFW.Command]]
-name = "CMND_BASICQOL_ABILITY_SEARCH_START"
-handler = "BasicQOL.AbilitySearchStart"
+[commands]
+prefix = "CMND_BASICQOL_"
+handlers = "BasicQOL"
+list = [
+  # -> live: a new search
+  "ABILITY_SEARCH_START",
 
-# -> live: no search
-[[VRFW.Command]]
-name = "CMND_BASICQOL_ABILITY_SEARCH_STOP"
-handler = "BasicQOL.AbilitySearchStop"
+  # -> live: no search
+  "ABILITY_SEARCH_STOP",
 
-# -> serial, "item:owned:equipped,…": the rows of the last build not judged yet with their copies, as one text
-[[VRFW.Command]]
-name = "CMND_BASICQOL_ABILITY_SEARCH_PENDING"
-handler = "BasicQOL.AbilitySearchPending"
+  # -> serial, "item:owned:equipped,…": the rows of the last build not judged yet with their copies, as one text
+  "ABILITY_SEARCH_PENDING",
+]
 
 # "item,item,…" -> n: those pending rows match, the other pending rows do not; n = the rows judged
 [[VRFW.Command]]
@@ -33,8 +32,7 @@ handler = "BasicQOL.AbilitySearchDecide"
 type = "VRFW.Menu.Input"
 # Shop technique name search key (Features/TechniqueSearch/Patches/shop_menu_buy/900_technique_search.lua): keyboard F, pad START, polled
 # only in the shop. Pad R3 is the technique preview there and in «Habilidades» (owner 2026-12-08); START is the shop's free
-# button (the shop's own rows take A, B, X, Y, L2 / R2, the cross keys and the right stick; L3 opens the top bar, SELECT
-# the stock view).
+# button (the shop's own rows take A, B, X, Y, L2 / R2, the cross keys and the right stick; L3 opens the top bar).
 
 [[VRFW.Command.embed.VRFW.Menu.InputAction]]
 id = "BasicQOL.TechniqueSearch.Open"

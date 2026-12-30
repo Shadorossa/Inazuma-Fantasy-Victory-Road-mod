@@ -1,32 +1,16 @@
 type = "VRFW.Character"
 
-# Akira Izumi: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as an avatar code (owner, December 2026 submission). The code is decoded at build time
-# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Position, element, stats, moves, spirit and description as the supporter sent them; the stats are the card's
-# level-200 values. `stamina` (the PE) is the median of the five most similar players of the game, of his position and
-# element; `freedom` follows from the total.
-# The look is the avatar recipe baked like the game's own editor-made characters: the body type of the code, a head model
-# with the face texture baked from the code and the hair as an extra mesh
-# (Content/Characters/Series/IECommunity/c90800440_Akira_Izumi/Model, Models/h908004401,
-# c90800440_Akira_Izumi.looks.toml; vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 24)
+# Akira Izumi: midfielder (owner, December 2026 submission). Position, element, stats, moves, spirit and description
+# as the supporter sent them; the stats are the card's level-200 values. `stamina` (the PE) is the median of the five
+# most similar players of the game, of his position and element; `freedom` follows from the total.
+# voice: row 24 of the editor's voices
 [[add]]
 id = "Akira_Izumi"
 template = "VR.Character.Derek_Swing@IE1"
 
 [add.base]
 name = {
-  en = "Akira Izumi",
-  es = "Akira Izumi",
-  fr = "Akira Izumi",
-  de = "Akira Izumi",
-  it = "Akira Izumi",
-  pt = "Akira Izumi",
-  ja = "Akira Izumi",
-  zh_hans = "Akira Izumi",
-  zh_hant = "Akira Izumi",
+  all = "Akira Izumi",
 }
 upper = "AKIRA IZUMI"
 description = {
@@ -60,7 +44,6 @@ o mundo inteiro conhecer o nome da sua irmã.""",
 }
 gender = "male"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 voice_bank = "scoutMAM01"
 
@@ -70,8 +53,6 @@ body = "male"
 head_texture_path = "_face/20_EDIT/c90800440/c90800440.g4tx"
 skin = "#F7BD9A"
 exmesh_1 = "h908004401"
-exmesh_2 = 0
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -104,7 +85,6 @@ name = {
   zh_hans = "永不褪色的约定",
   zh_hant = "永不褪色的約定",
 }
-effects = { shot_power = "+7%", on = { event = "VR.Event.Bond_Gain", if = { zone = "rival_half" } }, if = { technique = { element = "fire" } }, stack = 3, until = "VR.Event.Shot", to = "team" }
+effects = { shot_power = "+7%", on = { event = "VR.Event.Pass", if = { zone = "rival_half" } }, if = { technique = { element = "fire" } }, stack = 3, until = "VR.Event.Shot", to = "team" }
 # without the 8 % of the passives of a whole team, which would hold the three charges (21 %) at 8
 caps = ["VictoryRoadDeluxe.own_total"]
-icon = ""

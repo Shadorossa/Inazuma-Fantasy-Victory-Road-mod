@@ -1,5 +1,5 @@
 type = "VRFW.Game.Text"
-# Club stats texts (Caseta row Features/MenuPolish/Patches/play_guide_top_menu/140_clubroom_rows.lua, page basicqol_club_stats_menu; read with VRFW.host.text(id)).
+# Club stats texts (main menu button title_row.toml, page basicqol_club_stats_menu; read with VRFW.host.text(id)).
 
 [[add]]
 id = "BasicQOL.ClubStats.Row"
@@ -182,31 +182,17 @@ text = {
 # column: goals
 [[add]]
 id = "BasicQOL.ClubStats.ColGoals"
-text = {
-  en = "G",
-  es = "G",
-  fr = "B",
-  de = "T",
-  it = "G",
-  pt = "G",
-  ja = "得点",
-  zh_hans = "进球",
-  zh_hant = "進球",
-}
+text = "VRFW.Common.GoalsColumn"
 
 # column: assists
 [[add]]
 id = "BasicQOL.ClubStats.ColAssists"
 text = {
-  en = "A",
-  es = "A",
+  all = "A",
   fr = "PD",
   de = "V",
-  it = "A",
-  pt = "A",
   ja = "アシスト",
-  zh_hans = "助攻",
-  zh_hant = "助攻",
+  zh = "助攻",
 }
 
 # column: man of the match awards
@@ -217,17 +203,7 @@ text = "MVP"
 # sort: goals
 [[add]]
 id = "BasicQOL.ClubStats.SortGoals"
-text = {
-  en = "Goals",
-  es = "Goles",
-  fr = "Buts",
-  de = "Tore",
-  it = "Gol",
-  pt = "Gols",
-  ja = "得点",
-  zh_hans = "进球",
-  zh_hant = "進球",
-}
+text = "VRFW.Common.Goals"
 
 # sort: matches
 [[add]]
@@ -387,12 +363,10 @@ text = {
 [[add]]
 id = "BasicQOL.ClubStats.ColNumber"
 text = {
+  all = "Nº",
   en = "NO.",
-  es = "Nº",
-  fr = "Nº",
   de = "NR.",
   it = "N.",
-  pt = "Nº",
   ja = "No.",
   zh_hans = "序号",
   zh_hant = "序號",
@@ -476,17 +450,7 @@ text = {
 # a match row's result: win
 [[add]]
 id = "BasicQOL.ClubStats.ResultWin"
-text = {
-  en = "W",
-  es = "V",
-  fr = "V",
-  de = "S",
-  it = "V",
-  pt = "V",
-  ja = "勝",
-  zh_hans = "胜",
-  zh_hant = "勝",
-}
+text = "VRFW.Common.WonLetter"
 
 # a match row's result: draw
 [[add]]
@@ -507,12 +471,10 @@ text = {
 [[add]]
 id = "BasicQOL.ClubStats.ResultLoss"
 text = {
+  all = "D",
   en = "L",
-  es = "D",
-  fr = "D",
   de = "N",
   it = "S",
-  pt = "D",
   ja = "負",
   zh_hans = "负",
   zh_hant = "負",
@@ -671,211 +633,169 @@ text = {
 # the decimal mark of a number with decimals
 [[add]]
 id = "BasicQOL.ClubStats.DecimalMark"
-text = {
-  en = ".",
-  es = ",",
-  fr = ",",
-  de = ",",
-  it = ",",
-  pt = ",",
-  ja = ".",
-  zh_hans = ".",
-  zh_hant = ".",
-}
+text = "VRFW.Common.DecimalMark"
 
 # a short date: «{1}» = day, «{2}» = month name (MonthN)
 [[add]]
 id = "BasicQOL.ClubStats.DateShort"
 text = {
-  en = "{1} {2}",
-  es = "{1} {2}",
-  fr = "{1} {2}",
+  all = "{1} {2}",
   de = "{1}. {2}",
-  it = "{1} {2}",
-  pt = "{1} {2}",
   ja = "{2}{1}日",
-  zh_hans = "{2}{1}日",
-  zh_hant = "{2}{1}日",
+  zh = "{2}{1}日",
 }
 
 # a short date's month 1
 [[add]]
 id = "BasicQOL.ClubStats.Month1"
 text = {
+  all = "1月",
   en = "Jan",
   es = "ene",
   fr = "janv.",
   de = "Jan.",
   it = "gen",
   pt = "jan",
-  ja = "1月",
-  zh_hans = "1月",
-  zh_hant = "1月",
 }
 
 # a short date's month 2
 [[add]]
 id = "BasicQOL.ClubStats.Month2"
 text = {
+  all = "2月",
   en = "Feb",
   es = "feb",
   fr = "févr.",
   de = "Feb.",
   it = "feb",
   pt = "fev",
-  ja = "2月",
-  zh_hans = "2月",
-  zh_hant = "2月",
 }
 
 # a short date's month 3
 [[add]]
 id = "BasicQOL.ClubStats.Month3"
 text = {
+  all = "mar",
   en = "Mar",
-  es = "mar",
   fr = "mars",
   de = "März",
-  it = "mar",
-  pt = "mar",
   ja = "3月",
-  zh_hans = "3月",
-  zh_hant = "3月",
+  zh = "3月",
 }
 
 # a short date's month 4
 [[add]]
 id = "BasicQOL.ClubStats.Month4"
 text = {
+  all = "4月",
   en = "Apr",
   es = "abr",
   fr = "avr.",
   de = "Apr.",
   it = "apr",
   pt = "abr",
-  ja = "4月",
-  zh_hans = "4月",
-  zh_hant = "4月",
 }
 
 # a short date's month 5
 [[add]]
 id = "BasicQOL.ClubStats.Month5"
 text = {
+  all = "5月",
   en = "May",
   es = "may",
   fr = "mai",
   de = "Mai",
   it = "mag",
   pt = "mai",
-  ja = "5月",
-  zh_hans = "5月",
-  zh_hant = "5月",
 }
 
 # a short date's month 6
 [[add]]
 id = "BasicQOL.ClubStats.Month6"
 text = {
+  all = "6月",
   en = "Jun",
   es = "jun",
   fr = "juin",
   de = "Juni",
   it = "giu",
   pt = "jun",
-  ja = "6月",
-  zh_hans = "6月",
-  zh_hant = "6月",
 }
 
 # a short date's month 7
 [[add]]
 id = "BasicQOL.ClubStats.Month7"
 text = {
+  all = "7月",
   en = "Jul",
   es = "jul",
   fr = "juil.",
   de = "Juli",
   it = "lug",
   pt = "jul",
-  ja = "7月",
-  zh_hans = "7月",
-  zh_hant = "7月",
 }
 
 # a short date's month 8
 [[add]]
 id = "BasicQOL.ClubStats.Month8"
 text = {
+  all = "ago",
   en = "Aug",
-  es = "ago",
   fr = "août",
   de = "Aug.",
-  it = "ago",
-  pt = "ago",
   ja = "8月",
-  zh_hans = "8月",
-  zh_hant = "8月",
+  zh = "8月",
 }
 
 # a short date's month 9
 [[add]]
 id = "BasicQOL.ClubStats.Month9"
 text = {
+  all = "9月",
   en = "Sep",
   es = "sept",
   fr = "sept.",
   de = "Sep.",
   it = "set",
   pt = "set",
-  ja = "9月",
-  zh_hans = "9月",
-  zh_hant = "9月",
 }
 
 # a short date's month 10
 [[add]]
 id = "BasicQOL.ClubStats.Month10"
 text = {
+  all = "10月",
   en = "Oct",
   es = "oct",
   fr = "oct.",
   de = "Okt.",
   it = "ott",
   pt = "out",
-  ja = "10月",
-  zh_hans = "10月",
-  zh_hant = "10月",
 }
 
 # a short date's month 11
 [[add]]
 id = "BasicQOL.ClubStats.Month11"
 text = {
+  all = "nov",
   en = "Nov",
-  es = "nov",
   fr = "nov.",
   de = "Nov.",
-  it = "nov",
-  pt = "nov",
   ja = "11月",
-  zh_hans = "11月",
-  zh_hant = "11月",
+  zh = "11月",
 }
 
 # a short date's month 12
 [[add]]
 id = "BasicQOL.ClubStats.Month12"
 text = {
+  all = "12月",
   en = "Dec",
   es = "dic",
   fr = "déc.",
   de = "Dez.",
   it = "dic",
   pt = "dez",
-  ja = "12月",
-  zh_hans = "12月",
-  zh_hant = "12月",
 }
 
 # the detail panel title: «{1}» = match number, «{2}» = rival
@@ -902,15 +822,9 @@ text = "{1} · {2}"
 [[add]]
 id = "BasicQOL.ClubStats.Minute"
 text = {
-  en = "{1}'",
-  es = "{1}'",
-  fr = "{1}'",
-  de = "{1}'",
-  it = "{1}'",
-  pt = "{1}'",
+  all = "{1}'",
   ja = "{1}分",
-  zh_hans = "{1}分",
-  zh_hant = "{1}分",
+  zh = "{1}分",
 }
 
 # a goal by a player of the other side (own goal)
@@ -1231,17 +1145,7 @@ text = "{1} ×{2}"
 # what joins the names of a list
 [[add]]
 id = "BasicQOL.ClubStats.ListSeparator"
-text = {
-  en = ", ",
-  es = ", ",
-  fr = ", ",
-  de = ", ",
-  it = ", ",
-  pt = ", ",
-  ja = "、",
-  zh_hans = "、",
-  zh_hant = "、",
-}
+text = "VRFW.Common.ListSeparator"
 
 # the match box's line beside the score: a win against the rival {1}
 [[add]]
@@ -1352,15 +1256,12 @@ text = {
 [[add]]
 id = "BasicQOL.ClubStats.GoalOne"
 text = {
+  all = "{1} gol",
   en = "{1} goal",
-  es = "{1} gol",
   fr = "{1} but",
   de = "{1} Tor",
-  it = "{1} gol",
-  pt = "{1} gol",
   ja = "{1}ゴール",
-  zh_hans = "{1}球",
-  zh_hant = "{1}球",
+  zh = "{1}球",
 }
 
 # the MVP's goals in the match: more than one (or none)

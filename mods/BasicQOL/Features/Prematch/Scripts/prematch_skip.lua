@@ -1,7 +1,7 @@
 -- BasicQOL's scripts of the pre-match and cut-in skips (docs/mods/basicqol.md).
 -- Pre-match X skip, script side: the black cover of the bright fade's layer 1, the direct jump that ends the running
 -- pre-match event, and the hold time. The menu side is the graft basicqol_prematch_skip (docs/mods/basicqol.md, B14).
-local running_event = require("lib/running_event")
+local running_event = VRFW.match.running_event
 local log, warn = VRFW.logger("prematch skip")
 
 BasicQOL = BasicQOL or {}

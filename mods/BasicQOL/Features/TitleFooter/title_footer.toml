@@ -4,73 +4,42 @@ type = "VRFW.Menu"
 # copyright; the version label at 70 % bottom left, right of the corner key and face; the centre logo at 65 %; the
 # community corner label as its key and face at the left of the line. Patches/title_menu_2/130_dlc_badges.lua gives the
 # two new badges their rows, 140_corner_label.lua trims the corner label (docs/mods/basicqol.md «Title footer»).
+# A piece this file moves to another part of the screen also takes that part's `align` (docs/framework/screen-space.md):
+# the copyright and the help prompt the centre, the badges the right edge, the corner key, the face and the version the
+# left edge, so the line holds on a screen wider than 16:9. The align adds nothing at 16:9.
 
 # ---- six badges in one row --------------------------------------------------------------------------------------------
 [[VRFW.MenuPatch]]
 menu = "title_menu_2"
-layer = "title02_23_dlc_logo_simple"
-count = 6
-attach_slots = true
+changes = [
+  { layer = "title02_23_dlc_logo_simple", count = 6, attach_slots = true },
+  # the badges, their hover balloon and the balloon's logo hang on this locator: it follows the right edge (retail: centre)
+  { layer = "title02_20_dlc_buy_btn_atc_locator", align = ["right", "bottom"] },
+]
 
 # the row root: right end on the screen's right edge, bottom on the bottom edge (retail (1589, -981))
 [[VRFW.MenuLayout]]
 file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
-joint = "_pos_logo_icon_atc01"
-offset = [-140.0, -59.0, 0.0]
-
-# the two new badges first (left), the game's four after them (80 px apart)
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
-joint = "_atc_logo_icon05"
-parent = "_pos_logo_icon_atc01"
-translate = [0.0, 0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
-joint = "_atc_logo_icon06"
-parent = "_pos_logo_icon_atc01"
-translate = [80.0, 0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
-joint = "_atc_logo_icon01"
-offset = [160.0, 0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
-joint = "_atc_logo_icon02"
-offset = [160.0, 0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
-joint = "_atc_logo_icon03"
-offset = [160.0, 0.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
-joint = "_atc_logo_icon04"
-offset = [160.0, 0.0, 0.0]
-
-# the hover balloon follows the game's four badges (+160 - 140 = +20 across, -59 down)
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
-joint = "_pos_logo_atc01"
-offset = [20.0, -59.0, 0.0]
-
-# «Deluxe Edition» down onto the bottom line, right of the community corner key and face
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/title02_20/title02_20.g4pkm"
-joint = "_pos_atc01_l"
-offset = [74.0, -98.0, 0.0]
+joints = [
+  { joint = "_pos_logo_icon_atc01", offset = [-140.0, -59.0, 0.0] },
+  # the two new badges first (left), the game's four after them (80 px apart)
+  { joint = "_atc_logo_icon05", parent = "_pos_logo_icon_atc01", translate = [0.0, 0.0, 0.0] },
+  { joint = "_atc_logo_icon06", parent = "_pos_logo_icon_atc01", translate = [80.0, 0.0, 0.0] },
+  { joint = "_atc_logo_icon01", offset = [160.0, 0.0, 0.0] },
+  { joint = "_atc_logo_icon02", offset = [160.0, 0.0, 0.0] },
+  { joint = "_atc_logo_icon03", offset = [160.0, 0.0, 0.0] },
+  { joint = "_atc_logo_icon04", offset = [160.0, 0.0, 0.0] },
+  # the hover balloon over the middle of the six badges (x 1650, as the game's stands over its four), -59 down
+  { joint = "_pos_logo_atc01", offset = [-60.0, -59.0, 0.0] },
+  # «Deluxe Edition» down onto the bottom line, right of the community corner key and face
+  { joint = "_pos_atc01_l", offset = [74.0, -98.0, 0.0] },
+]
 
 # ---- the two big DLC logos: drawn off screen (their badges replace them) ---------------------------------------------
 # a copy of their layout, so the balloon's logo (title02_22_dlc_logo_for_balloon, same layout) stays
 [[VRFW.MenuLayout]]
 file = "common/menu/50_title/title02/basicqol_dlc_logo_hidden/basicqol_dlc_logo_hidden.g4pkm"
 from = "common/menu/50_title/title02/title02_22/title02_22.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title02/basicqol_dlc_logo_hidden/basicqol_dlc_logo_hidden.g4pkm"
 joint = "_pos_base01"
 offset = [0.0, 5000.0, 0.0]
 
@@ -92,9 +61,6 @@ object = "basicqol_dlc_logo_hidden"
 [[VRFW.MenuLayout]]
 file = "common/menu/50_title/title00/basicqol_title_copyright/basicqol_title_copyright.g4pkm"
 from = "common/menu/50_title/title00/title00_08/title00_08.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title00/basicqol_title_copyright/basicqol_title_copyright.g4pkm"
 joint = "_inc01"
 offset = [-756.0, 0.0, 0.0]
 
@@ -110,6 +76,7 @@ add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/50_title
 menu = "title_menu_2"
 layer = "title00_08_copyright"
 object = "basicqol_title_copyright"
+align = ["center", "bottom"]
 
 # ---- the help prompt «[V] ?» right of the copyright, on its line (12 px after the text, centred on it) ---------------
 [[VRFW.MenuLayout]]
@@ -117,7 +84,7 @@ file = "common/menu/50_title/title02/title02_08/title02_08.g4pkm"
 joint = "_pos_base01"
 offset = [223.0, -1.0, 0.0]
 
-# ---- the version label «ver.7.2.1 VRFW 0.4.10» at 70 % (retail scale 0.65 x 0.9), bottom left ------------------------
+# ---- the version label «ver.7.3.1 VRFW 0.4.10» at 70 % (retail scale 0.65 x 0.9), bottom left ------------------------
 # Both layers of the label: the game's and the framework's word (a copy of its layout, mods/VRFW title_version.toml).
 # Owner 2026-12-19: the label sits on the bottom line, right of the community corner key and face, centred on the key's
 # line (y -1041.6). The framework anchors it left (tools/data/title_version_word.toml `anchor`): «ver.» keeps its retail
@@ -129,13 +96,10 @@ offset = [223.0, -1.0, 0.0]
 # - 1004.4 down (the old +3.6, then 1008 down to the key's line).
 [[VRFW.MenuPatch]]
 menu = "title_menu_2"
-layer = "title02_04_version"
-align = ["left", "bottom"]
-
-[[VRFW.MenuPatch]]
-menu = "title_menu_2"
-layer = "vrfw_title_word"
-align = ["left", "bottom"]
+changes = [
+  { layer = "title02_04_version", align = ["left", "bottom"] },
+  { layer = "vrfw_title_word", align = ["left", "bottom"] },
+]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/50_title/title02/title02_04/title02_04.g4pkm"
@@ -164,26 +128,14 @@ scale = [0.52, 0.52, 1.0]
 [[VRFW.MenuLayout]]
 file = "common/menu/50_title/title00/basicqol_title_corner/basicqol_title_corner.g4pkm"
 from = "common/menu/50_title/title00/title00_10/title00_10.g4pkm"
-
-# the key: its right end at x 74, centred on the Deluxe Edition line (y -1041.6)
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title00/basicqol_title_corner/basicqol_title_corner.g4pkm"
-joint = "_text_inazumapost01"
-translate = [-634.0, -1009.6, 0.0]
-
-# the face at 68 % (88 x 100), right of the key
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title00/basicqol_title_corner/basicqol_title_corner.g4pkm"
-joint = "_icon_inazumapost01"
-translate = [88.0, -1007.6, 0.0]
-scale = [59.84, 68.0, 1.0]
-
-# the click area over the key and the face (place relative to _scl_base01 (1920, -173))
-[[VRFW.MenuLayout]]
-file = "common/menu/50_title/title00/basicqol_title_corner/basicqol_title_corner.g4pkm"
-joint = "_touch_btn01"
-translate = [-1906.0, -833.0, 0.0]
-scale = [140.0, 70.0, 1.0]
+joints = [
+  # the key: its right end at x 74, centred on the Deluxe Edition line (y -1041.6)
+  { joint = "_text_inazumapost01", translate = [-634.0, -1009.6, 0.0] },
+  # the face at 68 % (88 x 100), right of the key
+  { joint = "_icon_inazumapost01", translate = [88.0, -1007.6, 0.0], scale = [59.84, 68.0, 1.0] },
+  # the click area over the key and the face (place relative to _scl_base01 (1920, -173))
+  { joint = "_touch_btn01", translate = [-1906.0, -833.0, 0.0], scale = [140.0, 70.0, 1.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "basicqol_title_corner"
@@ -197,3 +149,4 @@ add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/50_title
 menu = "title_menu_2"
 layer = "title00_10_inazuma_post"
 object = "basicqol_title_corner"
+align = ["left", "bottom"]

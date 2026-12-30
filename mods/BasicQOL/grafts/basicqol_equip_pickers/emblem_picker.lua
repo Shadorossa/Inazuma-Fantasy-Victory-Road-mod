@@ -67,10 +67,39 @@ Emblem.screen = VRFW.equip_grid.attach(Emblem.OWNER, Emblem.RULES, function()
   BasicQOL.equip_pickers.ask_album(Emblem.RULES.missing)
   Emblem.dock = BasicQOL.equip_pickers.dock()
   Emblem.line, Emblem.missing_focus = nil, nil
+  Emblem.crests = {}
 end)
 
 local function menu_command(...)
   return VRFW.host.menu_command(...)
+end
+
+-- The emblem each entry of the info line shows left of its text: { [instance] = emblem }.
+Emblem.crests = {}
+
+--- An entry's emblem at its setup and after each change; an entry without one (the unlocked count, an entry not filled
+--- yet) hides the picture, whose placeholder is a white square. The game keeps a picture it already shows, and the
+--- picture stays hidden until its texture is in (docs/framework/paint.md §4).
+local function draw_crest(layer, instance)
+  if layer ~= Emblem.INFO then
+    return
+  end
+  local emblem = Emblem.crests[instance]
+  if emblem ~= nil then
+    menu_command(Emblem.C.EMBLEM, layer, instance, Emblem.ICON_MESH, Emblem.ICON_SLOT, emblem, 1)
+  end
+  menu_command(Emblem.C.MESH_VISIBLE, layer, Emblem.ICON_MESH, emblem ~= nil, instance)
+end
+
+VRFW.paint.every("BasicQOL.emblem_crest", draw_crest)
+
+--- `emblem` (0 = none) beside the text of entry `instance`.
+local function set_crest(instance, emblem)
+  emblem = emblem ~= 0 and emblem or nil
+  if Emblem.crests[instance] ~= emblem then
+    Emblem.crests[instance] = emblem
+    VRFW.paint.again(Emblem.INFO, instance)
+  end
 end
 
 --- The info line's places (options.toml [config.emblem_picker], screen px, y down): { [instance] = { x, y } }; nil
@@ -137,7 +166,6 @@ function Emblem.open_line()
     menu_command(Emblem.C.POS, Emblem.INFO, at.x, -at.y, 0, instance)
     menu_command(Emblem.C.VISIBLE, Emblem.INFO, instance, true)
   end
-  menu_command(Emblem.C.MESH_VISIBLE, Emblem.INFO, Emblem.ICON_MESH, false, Emblem.UNLOCKED)
   menu_command(Emblem.C.TEXT_VISIBLE, Emblem.INFO, Emblem.LINE_TEXT, false, Emblem.UNLOCKED)
   menu_command(Emblem.C.TEXT_VISIBLE, Emblem.INFO, Emblem.LINE_TEXT, true, Emblem.FOCUSED)
   menu_command(Emblem.C.TEXT_VISIBLE, Emblem.INFO, Emblem.LINE_TEXT, true, Emblem.WORN)
@@ -145,7 +173,7 @@ function Emblem.open_line()
   return line
 end
 
---- The info line after the retail focus update: the focused emblem's team and series (the retail code drew its icon),
+--- The info line after the retail focus update: the focused emblem, its team and series,
 --- the worn emblem when it changed, the unlocked count when the shown list or the tab changed.
 function Emblem.update_line(handle)
   local picker = Emblem.screen.picker
@@ -164,10 +192,10 @@ function Emblem.update_line(handle)
     line.focused, line.named_tab = handle, picker.current
     local emblem = picker:item_of(handle)
     if picker:missing_item(handle) ~= nil then
-      -- an emblem the player does not have yet: the retail code drew none, its icon is drawn here
+      -- an emblem the player does not have yet: the retail code let go of its item and hid the entry
       menu_command(Emblem.C.VISIBLE, Emblem.INFO, Emblem.FOCUSED, true)
-      menu_command(Emblem.C.EMBLEM, Emblem.INFO, Emblem.FOCUSED, Emblem.ICON_MESH, Emblem.ICON_SLOT, emblem, 1)
     end
+    set_crest(Emblem.FOCUSED, emblem)
     if emblem ~= 0 then
       local team, series = names_of(emblem, picker.current)
       menu_command(Emblem.C.SET_TEXT, Emblem.INFO, Emblem.NAME_TEXT, team, Emblem.FOCUSED)
@@ -185,7 +213,7 @@ function Emblem.update_line(handle)
   local worn = worn_emblem()
   if worn ~= line.worn then
     line.worn = worn
-    menu_command(Emblem.C.EMBLEM, Emblem.INFO, Emblem.WORN, Emblem.ICON_MESH, Emblem.ICON_SLOT, worn, 1)
+    set_crest(Emblem.WORN, worn)
     menu_command(Emblem.C.SET_TEXT, Emblem.INFO, Emblem.NAME_TEXT, (names_of(worn)), Emblem.WORN)
   end
   -- the player's own emblems: the list's rows less the ones he does not have yet

@@ -1,41 +1,18 @@
 type = "VRFW.Character"
 
-# Neko Neeon: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; her nickname «Neeon» is her short name.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800280_Neko_Neeon/Model, Models/h90800280N, Content/Characters/Series/IECommunity/c90800280_Neko_Neeon/c90800280_Neko_Neeon.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 49)
+# Neko Neeon: forward (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked; her
+# nickname «Neeon» is her short name.
+# voice: row 49 of the editor's voices
 [[add]]
 id = "Neko_Neeon"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Neko Neeon",
-  es = "Neko Neeon",
-  fr = "Neko Neeon",
-  de = "Neko Neeon",
-  it = "Neko Neeon",
-  pt = "Neko Neeon",
-  ja = "Neko Neeon",
-  zh_hans = "Neko Neeon",
-  zh_hant = "Neko Neeon",
+  all = "Neko Neeon",
 }
 short = {
-  en = "Neeon",
-  es = "Neeon",
-  fr = "Neeon",
-  de = "Neeon",
-  it = "Neeon",
-  pt = "Neeon",
-  ja = "Neeon",
-  zh_hans = "Neeon",
-  zh_hant = "Neeon",
+  all = "Neeon",
 }
 upper = "NEKO NEEON"
 description = {
@@ -83,7 +60,6 @@ head_texture_path = "_face/20_EDIT/c90800280/c90800280.g4tx"
 skin = "#EFC7BE"
 exmesh_1 = "h908002801"
 exmesh_2 = "h908002802"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -115,6 +91,17 @@ name = {
   zh_hans = "跳、跳跳企、企鹅？！",
   zh_hant = "跳、跳跳企、企鵝？！",
 }
+description = {
+  en = "Tension Cost of the forwards' *Penguin and Bunny* techniques:\n{value_3}. {value_2} if she is the only forward. {value} if her\nkeshin is out and no teammate's is",
+  es = "Coste de tensión de las técnicas de *pingüino y conejo* de los\ndelanteros: {value_3}. {value_2} si es la única delantera.\n{value} si solo ella tiene el keshin activo en el equipo",
+  fr = "Coût de tension des techniques *manchot et lapin* des\nattaquants : {value_3}. {value_2} si elle est seule en attaque.\n{value} si elle est la seule de l'équipe avec un keshin actif",
+  de = "Spannungskosten der *Pinguin- und Hasentechniken* der\nStürmer: {value_3}. {value_2}, wenn sie die einzige Stürmerin ist.\n{value}, wenn im Team nur ihr Keshin aktiv ist",
+  it = "Costo tensione delle tecniche di *pinguini e conigli* degli\nattaccanti: {value_3}. {value_2} se è l'unica attaccante.\n{value} se nella squadra solo lei ha il keshin attivo",
+  pt = "Custo de tensão das técnicas de *pinguim e coelho* dos\natacantes: {value_3}. {value_2} se for a única atacante.\n{value} se só ela tiver o keshin ativo na equipe",
+  ja = "FWの*ペンギンとウサギ*の必殺技のテンション消費{value_3}\n自分が唯一のFWなら{value_2}\nチームで自分だけが化身を出していれば{value}",
+  zh_hans = "前锋的*企鹅与兔子*必杀技士气消耗{value_3}\n自己是唯一的前锋时{value_2}\n队中只有自己发动化身时{value}",
+  zh_hant = "前鋒的*企鵝與兔子*必殺技士氣消耗{value_3}\n自己是唯一的前鋒時{value_2}\n隊中只有自己發動化身時{value}",
+}
 effects = [
     { tension_cost = "-20%", if = { active = "keshin", technique = { family = ["Penguin", "Bunny"] }, not = { teammate_active = "keshin" } }, to = "fw" },
     { tension_cost = "-15%", if = { only = "fw", technique = { family = ["Penguin", "Bunny"] }, not = { active = "keshin" } }, to = "fw" },
@@ -122,4 +109,3 @@ effects = [
     { tension_cost = "-10%", if = { technique = { family = ["Penguin", "Bunny"] }, not = { active = "keshin", only = "fw" } }, to = "fw" },
     { tension_cost = "-10%", if = { active = "keshin", teammate_active = "keshin", technique = { family = ["Penguin", "Bunny"] }, not = { only = "fw" } }, to = "fw" },
 ]
-icon = ""

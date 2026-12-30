@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Sonic_Shot"
+trajectory = { points = [[0.0, 1.0]] }
+
+# Sonic Shot: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "sonic_shot"
+base = "VR.Effect.Technique_Shot_Wind"
+object = "Effects/ev6161ss00/ev6161ss00.objbin"
+hide_ball = true
+ground_effect = { effect = "sonic_shot_rings", base = "VR.Effect.Normal_Shot", object = "Effects/ev6161sr00/ev6161sr00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

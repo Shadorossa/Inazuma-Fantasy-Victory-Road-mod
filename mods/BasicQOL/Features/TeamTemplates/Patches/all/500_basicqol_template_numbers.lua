@@ -9,8 +9,6 @@ if BasicQOL.template_numbers == nil then
     LIST = VRFW.crc32("CMND_BASICQOL_TEMPLATE_LIST"),       -- -> the templates that are not empty ("1,2,..."), count
     FIRST_DOCK = VRFW.commands.FIRST_DOCK_SET,              -- -> the team set of the first dock
     SET_NUMBER = VRFW.commands.SET_PRIM_NUMBER,             -- (layer, instance, primitive index, value)
-    -- The page dots of a pager layer (its 34 copies minus the two key glyphs): the rival list of «Compete against my team».
-    PAGER_DOTS = 32,
     CHANGE_GUIDE = VRFW.crc32("team14_04_team_dock_change_guide"),
   }
   --- The template numbers of the team plates and lineup guides.

@@ -1,28 +1,12 @@
 type = "VRFW.Character"
 
-# Mr_Lupo: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the
-# supporter asked.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800050_Mr_Lupo/Model, Models/h90800050N, Content/Characters/Series/IECommunity/c90800050_Mr_Lupo/c90800050_Mr_Lupo.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
 [[add]]
 id = "Mr_Lupo"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Mr_Lupo",
-  es = "Mr_Lupo",
-  fr = "Mr_Lupo",
-  de = "Mr_Lupo",
-  it = "Mr_Lupo",
-  pt = "Mr_Lupo",
-  ja = "Mr_Lupo",
-  zh_hans = "Mr_Lupo",
-  zh_hant = "Mr_Lupo",
+  all = "Mr_Lupo",
 }
 upper = "MR_LUPO"
 description = {
@@ -66,7 +50,6 @@ head_texture_path = "_face/20_EDIT/c90800050/c90800050.g4tx"
 skin = "#FBC09C"
 exmesh_1 = "h908000501"
 exmesh_2 = "h908000502"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -100,4 +83,3 @@ name = {
   zh_hant = "盧皮帕之力",
 }
 effects = { technique_power = "+30%", if = { technique = ["VR.Technique.Legendary_Wolf", "VR.Technique.Legendary_Silver_Wolf", "VR.Technique.Nocturne"] } }
-icon = ""

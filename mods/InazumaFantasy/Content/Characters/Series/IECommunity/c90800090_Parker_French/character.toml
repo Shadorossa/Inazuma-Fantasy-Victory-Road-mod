@@ -1,39 +1,17 @@
 type = "VRFW.Character"
 
-# Parker French: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# he is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Moves as the supporter
-# asked; stats picked at random by the owner's choice, in the range of the other community forwards.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800090_Parker_French/Model, Content/Characters/Series/IECommunity/c90800090_Parker_French/Models/h908000901, Content/Characters/Series/IECommunity/c90800090_Parker_French/c90800090_Parker_French.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
+# Parker French: forward. Moves as the supporter asked; stats picked at random by the owner's choice, in the range of
+# the other community forwards.
 [[add]]
 id = "Parker_French"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Parker French",
-  es = "Parker French",
-  fr = "Parker French",
-  de = "Parker French",
-  it = "Parker French",
-  pt = "Parker French",
-  ja = "Parker French",
-  zh_hans = "Parker French",
-  zh_hant = "Parker French",
+  all = "Parker French",
 }
 short = {
-  en = "Parker",
-  es = "Parker",
-  fr = "Parker",
-  de = "Parker",
-  it = "Parker",
-  pt = "Parker",
-  ja = "Parker",
-  zh_hans = "Parker",
-  zh_hant = "Parker",
+  all = "Parker",
 }
 upper = "PARKER FRENCH"
 description = {
@@ -76,8 +54,6 @@ body = "tall"
 head_texture_path = "_face/20_EDIT/c90800090/c90800090.g4tx"
 skin = "#FBDED3"
 exmesh_1 = "h908000901"
-exmesh_2 = 0
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -107,4 +83,3 @@ name = {
   zh_hant = "獵人之嚎",
 }
 effects = { tension = "+15", on = "VR.Event.Goal" }
-icon = ""

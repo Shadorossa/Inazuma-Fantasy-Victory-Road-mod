@@ -1,35 +1,19 @@
 type = "VRFW.Character"
 
-# Neoma Ayla: defender of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code (owner, 2026-12-09 submission). The code is decoded at build
-# time (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read
-# or written. Position, element, stats (luck included), moves, spirit, passive and the description as the supporter
-# sent them.
+# Neoma Ayla: defender (owner, 2026-12-09 submission). Position, element, stats (luck included), moves, spirit,
+# passive and the description as the supporter sent them.
 # Owner 2026-12-09: «Galactica Fall» is Galactic GigaFall (whs02630); Devouring Eclipse is in neither the game nor the
 # mods: its slot stays empty.
 # Her spirit «Glenr» and «Midnight Sun-Bringer Glenr» are one spirit in Victory Road (wko00820; its armed form
 # wao00820 is the game's own).
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair and accessory as extra meshes
-# (Content/Characters/Series/IECommunity/c90800390_Neoma_Ayla/Model, Models/h90800390N, Content/Characters/Series/IECommunity/c90800390_Neoma_Ayla/c90800390_Neoma_Ayla.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 93)
+# voice: row 93 of the editor's voices
 [[add]]
 id = "Neoma_Ayla"
 template = "VR.Character.Peter_Drent@IE1"
 
 [add.base]
 name = {
-  en = "Neoma Ayla",
-  es = "Neoma Ayla",
-  fr = "Neoma Ayla",
-  de = "Neoma Ayla",
-  it = "Neoma Ayla",
-  pt = "Neoma Ayla",
-  ja = "Neoma Ayla",
-  zh_hans = "Neoma Ayla",
-  zh_hant = "Neoma Ayla",
+  all = "Neoma Ayla",
 }
 upper = "NEOMA AYLA"
 description = {
@@ -75,7 +59,6 @@ até os conflitos do futuro os separarem.""",
 }
 gender = "female"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 voice_bank = "scoutFAW02"
 
@@ -118,7 +101,6 @@ name = {
   zh_hant = "第二階段之蝕",
 }
 effects = { stats = { value = "+5%", of = ["control", "technique"] }, per = { who = "second_phase_and_beta", max = 5 } }
-icon = ""
 
 # The Second Phase group of her passive: the players of the Second Stage Children's teams in the game's belong table
 # (Ragnah, Gihl, Gahl, Zan, Lunar Howl, Nosfanatica: VictoryRoadDeluxe's second_stage and team pools; Children of the

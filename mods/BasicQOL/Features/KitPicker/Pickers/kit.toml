@@ -9,13 +9,10 @@ type = "VRFW.Menu"
 # grid (retail x 980 and 1426).
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team07/team07_05/team07_05.g4pkm"
-joint = "_gtxt_home01"
-translate = [1010.0, -195.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team07/team07_05/team07_05.g4pkm"
-joint = "_gtxt_away01"
-translate = [1456.0, -195.0, 0.0]
+joints = [
+  { joint = "_gtxt_home01", translate = [1010.0, -195.0, 0.0] },
+  { joint = "_gtxt_away01", translate = [1456.0, -195.0, 0.0] },
+]
 
 # The grid object: list counts for 10 columns x 9 locator rows (7 shown); drawn over the tiles for its fade bands,
 # under the footer prompts (draw priority 654). The grid layout (basicqol_kit_grid/) is a built asset.
@@ -54,43 +51,25 @@ priority = 552
 
 [[VRFW.MenuPatch]]
 menu = "equip_uniform_menu"
-layer = "team06_01_uniform_list"
-object = "basicqol_kit_grid"
-resources = ["#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"]
-# Y switches the focused row between the kit and its away twin, X between the kit and its variant; LB / RB step the tab
-# row over every tab, the game's series and then the mods' kit tabs (the graft's OnFunction, VRFW.equip_grid
-# tab_keys). L2 / R2 turn the bar's pages when it has more tabs than it holds: VRFW's automatic tab pages (`tab_pages`:
-# the bar is a pager's).
-tab_pages = true
-add_commands = [
-    { layer = "team06_01_uniform_list", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "BasicQOL.kit_away_switch" },
-    { layer = "team06_01_uniform_list", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = "BasicQOL.kit_variant_switch" },
-    { layer = "team06_01_uniform_list", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "BasicQOL.kit_tab_previous" },
-    { layer = "team06_01_uniform_list", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "BasicQOL.kit_tab_next" },
+changes = [
+  # Y switches the focused row between the kit and its away twin, X between the kit and its variant; LB / RB step the tab
+  # row over every tab, the game's series and then the mods' kit tabs (the graft's OnFunction, VRFW.equip_grid
+  # tab_keys). L2 / R2 turn the bar's pages when it has more tabs than it holds: VRFW's automatic tab pages (`tab_pages`:
+  # the bar is a pager's).
+  { layer = "team06_01_uniform_list", object = "basicqol_kit_grid", resources = ["#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"], tab_pages = true, add_commands = [
+      { layer = "team06_01_uniform_list", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = "BasicQOL.kit_away_switch" },
+      { layer = "team06_01_uniform_list", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = "BasicQOL.kit_variant_switch" },
+      { layer = "team06_01_uniform_list", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "BasicQOL.kit_tab_previous" },
+      { layer = "team06_01_uniform_list", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "BasicQOL.kit_tab_next" },
+  ] },
+  { layer = "team07_02_uniform_list_item", object = "basicqol_picker_tile", count = 90 },
+  # The crest layer opens and closes with the retail kit detail card (same group flags); the graft hides that card.
+  { add_layer = { name = "basicqol_kit_crest", object = "basicqol_kit_crest", count = 1, after = "team07_03_uniform_info", groups = [{ group = "equip_uniform_menu_list", flags = [0, 1, 1, 0, 1, 0], after = "team07_03_uniform_info" }] } },
+  { layer = "cmn06_01_list_tab_attach", object = "basicqol_picker_tabs" },
+  # The series tabs: 10 instances, the most the retail bar holds («Todos» + the 9 retail series; with the mods' kit tabs
+  # the bar shows the part of the tabs that holds the open one).
+  { layer = "cmn06_20_list_tab_item", count = 10 },
 ]
-
-[[VRFW.MenuPatch]]
-menu = "equip_uniform_menu"
-layer = "team07_02_uniform_list_item"
-object = "basicqol_picker_tile"
-count = 90
-
-# The crest layer opens and closes with the retail kit detail card (same group flags); the graft hides that card.
-[[VRFW.MenuPatch]]
-menu = "equip_uniform_menu"
-add_layer = { name = "basicqol_kit_crest", object = "basicqol_kit_crest", count = 1, after = "team07_03_uniform_info", groups = [{ group = "equip_uniform_menu_list", flags = [0, 1, 1, 0, 1, 0], after = "team07_03_uniform_info" }] }
-
-[[VRFW.MenuPatch]]
-menu = "equip_uniform_menu"
-layer = "cmn06_01_list_tab_attach"
-object = "basicqol_picker_tabs"
-
-# The series tabs: 10 instances, the most the retail bar holds («Todos» + the 9 retail series; with the mods' kit tabs
-# the bar shows the part of the tabs that holds the open one).
-[[VRFW.MenuPatch]]
-menu = "equip_uniform_menu"
-layer = "cmn06_20_list_tab_item"
-count = 10
 
 [[VRFW.Game.File]]
 folder = "basicqol_kit_grid"

@@ -1,26 +1,31 @@
 type = "VRFW.TelopPieces"
-# GK/whk0021_shining_hole (scn.bin@0xC2A8000): the pane tree and keys of the GO Strikers 2013 telop; frames at `fps`, layout units (y up).
+# Measured on the anime: each part where it stands and when it appears (24 frames a second there).
 fps = 60
-length = 100
-canvas = [640.0, 480.0]
-picture = "whk01010.png"
+canvas = [1920.0, 1080.0]
 
 [[node]]
-name = "RootPane"
-position = [0.0, 0.0]
-size = [640.0, 480.0]
+name = "letter_01"
+box = [0, 0, 1439, 338]
+position = [3.5, -206.0]
+size = [1439.0, 338.0]
 
 [[node]]
-name = "Master"
-parent = "RootPane"
-position = [0.0, 0.0]
-size = [852.0, 436.0]
+name = "letter_02"
+box = [0, 340, 887, 259]
+position = [30.5, -258.5]
+size = [887.0, 259.0]
+keys.alpha = [[0.0, 0.0], [8.0, 1.0]]
 
 [[node]]
-name = "all"
-parent = "Master"
-box = [0, 0, 544, 184]
-position = [0.0, -58.0]
-size = [544.0, 184.0]
-alpha = 0.0
-keys.alpha = [[0.0, 0.0, 0.125], [8.0, 1.0, 0.125]]
+name = "letter_03"
+box = [888, 340, 683, 290]
+position = [43.5, -286.0]
+size = [683.0, 290.0]
+keys.alpha = [[0.0, 0.0], [15.0, 1.0]]
+
+[[node]]
+name = "letter_04"
+box = [0, 632, 321, 181]
+position = [16.5, -292.5]
+size = [321.0, 181.0]
+keys.alpha = [[0.0, 0.0], [20.0, 1.0]]

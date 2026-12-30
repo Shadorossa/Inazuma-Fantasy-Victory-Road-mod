@@ -1,30 +1,15 @@
 type = "VRFW.Character"
 
-# Mikado Tatsuya: midfielder / forward of the Community tab (how-to: docs/guides/community-character.md), made by a
-# supporter in the game's character editor and sent as his avatar code (owner 2026-12-05). The code is decoded at build
-# time (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read
-# or written. Position, element, stats, moves, passive and the description as the owner sent them.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair and glasses as extra meshes
-# (Content/Characters/Series/IECommunity/c90800350_Mikado_Tatsuya/Model, Models/h90800350N, Content/Characters/Series/IECommunity/c90800350_Mikado_Tatsuya/c90800350_Mikado_Tatsuya.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 30)
+# Mikado Tatsuya: midfielder / forward (owner 2026-12-05). Position, element, stats, moves, passive and the
+# description as the owner sent them.
+# voice: row 30 of the editor's voices
 [[add]]
 id = "Mikado_Tatsuya"
 template = "VR.Character.Derek_Swing@IE1"
 
 [add.base]
 name = {
-  en = "Mikado Tatsuya",
-  es = "Mikado Tatsuya",
-  fr = "Mikado Tatsuya",
-  de = "Mikado Tatsuya",
-  it = "Mikado Tatsuya",
-  pt = "Mikado Tatsuya",
-  ja = "Mikado Tatsuya",
-  zh_hans = "Mikado Tatsuya",
-  zh_hant = "Mikado Tatsuya",
+  all = "Mikado Tatsuya",
 }
 upper = "MIKADO TATSUYA"
 description = {
@@ -61,7 +46,6 @@ capaz de prever o que os outros farão antes deles.""",
 }
 gender = "male"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 voice_bank = "scoutMAP01"
 
@@ -104,4 +88,3 @@ name = {
   zh_hant = "流之眼·幻象",
 }
 effects = { technique_power = "+5%", on = { event = "VR.Event.Shot", by = "team" }, stack = 3 }
-icon = ""

@@ -1,0 +1,14 @@
+type = "VRFW.Image"
+# The header rows of the «Habilidades» groups (../move_groups.toml): the row's slanted plate, the same plate 4 px smaller
+# (the focused header: the row's own focus colour shows round it) and the arrow of a closed and an open group. White, one
+# picture; the plate takes its colour from options.toml [config.move_groups].
+atlas = "#/menu/220_img/basicqol_move_groups/basicqol_move_groups.g4tx"
+
+[[VRFW.ImageTexture]]
+png = "basicqol_move_groups.png"
+sprites = [
+  { id = "basicqol_move_group_plate", size = [956, 54] },
+  { id = "basicqol_move_group_plate_focused", y = 58, size = [956, 54] },
+  { id = "basicqol_move_group_closed", y = 116, size = [60, 60] },
+  { id = "basicqol_move_group_open", x = 64, y = 116, size = [60, 60] },
+]

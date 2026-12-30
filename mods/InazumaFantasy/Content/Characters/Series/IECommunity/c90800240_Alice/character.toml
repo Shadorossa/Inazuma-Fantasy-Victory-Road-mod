@@ -1,31 +1,15 @@
 type = "VRFW.Character"
 
-# Alice: defender of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the game's
-# character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; moves and spirit from the supporter's
-# screenshot.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800240_Alice/Model, Models/h90800240N, Content/Characters/Series/IECommunity/c90800240_Alice/c90800240_Alice.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 68)
+# Alice: defender (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked; moves and
+# spirit from the supporter's screenshot.
+# voice: row 68 of the editor's voices
 [[add]]
 id = "Alice"
 template = "VR.Character.Peter_Drent@IE1"
 
 [add.base]
 name = {
-  en = "Alice",
-  es = "Alice",
-  fr = "Alice",
-  de = "Alice",
-  it = "Alice",
-  pt = "Alice",
-  ja = "Alice",
-  zh_hans = "Alice",
-  zh_hant = "Alice",
+  all = "Alice",
 }
 upper = "ALICE"
 description = {
@@ -59,7 +43,6 @@ lhe rendeu o apelido de «Fortaleza Invisível».""",
 }
 gender = "female"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 voice_bank = "scoutFAK01"
 
@@ -70,7 +53,6 @@ head_texture_path = "_face/20_EDIT/c90800240/c90800240.g4tx"
 skin = "#FBDED3"
 exmesh_1 = "h908002401"
 exmesh_2 = "h908002402"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]

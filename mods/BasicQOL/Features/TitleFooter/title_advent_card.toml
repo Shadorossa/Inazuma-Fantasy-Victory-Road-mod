@@ -1,0 +1,37 @@
+type = "VRFW.Menu"
+# The advent calendar's button on the main menu, left of the roadmap card (owner 2026-12-25): a small card of
+# VRFW.title_cards (docs/framework/title-card.md) with LB on its left edge. Its pictures: title_advent_card.image.toml;
+# what it opens: Patches/title_menu_2/150_info_card.lua.
+#
+# In the layout title02_06 the roadmap card's key square ends at x -474.2; the button's body (210 wide) stands 28 px
+# further left, its centre at -474.2 - 28 - 105 = -607.2, and its own key square ends at -779.4.
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_06/title02_06.g4pkm"
+joints = [
+  { joint = "_pos_advent_card01", parent = "_pos_base01", translate = [-607.2, -105.0, 0.0], scale = [0.7, 0.7, 1.0] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+changes = [
+  { add_layer = { name = "basicqol_title_advent_card", object = "vrfw_title_card_small", after = "info01_03_banner_list_item", groups = [{ group = "title_menu_2", after = "info01_03_banner_list_item" }] } },
+  { layer = "title02_06_information_banner", attach = [{ layer = "basicqol_title_advent_card", joint = "_pos_advent_card01" }] },
+  # LB on a pad: free on the title. On the layers where the game takes X.
+  { add_commands = [
+      { layer = "title00_07_item_button_upper", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "basicqol_title_advent_key" },
+      { layer = "title00_07_item_button_lower", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "basicqol_title_advent_key" },
+      { layer = "title02_21_dlc_buy_btn", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "basicqol_title_advent_key" },
+      { layer = "title02_21_sw2_upgrade_pass_btn", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "basicqol_title_advent_key" },
+      { layer = "title02_10_my_team_banner", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "basicqol_title_advent_key" },
+      { layer = "title02_11_avatar_banner", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "basicqol_title_advent_key" },
+      { layer = "title02_07_victory_counter", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "basicqol_title_advent_key" },
+      { layer = "title02_23_dlc_logo_simple", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "basicqol_title_advent_key" },
+  ] },
+]
+
+[[VRFW.MenuObjectSet]]
+object = "vrfw_title_card_small"
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/basicqol_title_info_card/basicqol_title_advent_card.g4tx"] },
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/basicqol_title_info_card/<LG>/basicqol_title_advent_word.g4tx"] },
+]

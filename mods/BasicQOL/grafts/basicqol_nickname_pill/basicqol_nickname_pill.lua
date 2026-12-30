@@ -18,6 +18,9 @@ local function on_command(next_command, id, layer, index, visible, ...)
   if layer ~= pill.LAYER then
     return next_command(id, layer, index, visible, ...)
   end
+  if id == VRFW.commands.LAYER_VISIBLE_ALL then      -- (layer, visible): how the class window brings it back
+    return next_command(id, layer, false)
+  end
   if id == @crc:CMND_SET_LAYER_VISIBLE@ then
     return next_command(id, layer, index, false, ...)
   end
@@ -40,8 +43,8 @@ local function on_layer(layer, index)
   end
 end
 
-VRFW.host.hook_command({@crc:CMND_SET_LAYER_VISIBLE@, @crc:CMND_OPEN_LAYER@, @crc:CMND_OPEN_LAYER_ARRAY@}, on_command,
-  "BasicQOL.nickname_pill", {menu = true, priority = VRFW.host.INNERMOST})
+VRFW.host.hook_command({@crc:CMND_SET_LAYER_VISIBLE@, VRFW.commands.LAYER_VISIBLE_ALL, @crc:CMND_OPEN_LAYER@,
+  @crc:CMND_OPEN_LAYER_ARRAY@}, on_command, "BasicQOL.nickname_pill", {menu = true, priority = VRFW.host.INNERMOST})
 
 -- The two hosted dock screens that show the pill; each menu runs only the handlers of its own stem.
 for _, stem in ipairs({"soccer_team_dock_menu", "soccer_vs_cpu_list_menu"}) do

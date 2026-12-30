@@ -8,12 +8,10 @@ if_option_value = [1, 2]
 
 [[VRFW.MenuPatch]]
 menu = "title_menu_2"
-add_layer = { name = "vrfw_ms_label", object = "vrfw_mp_label", count = 7, after = "title02_04_version", groups = [{ group = "title_menu_2", after = "title02_04_version" }] }
-
-[[VRFW.MenuPatch]]
-menu = "title_menu_2"
-add_layer = { name = "vrfw_ms_frame", object = "vrfw_ms_frame", count = 13, after = "title02_04_version", groups = [{ group = "title_menu_2", after = "title02_04_version" }] }
-resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"]
+changes = [
+  { add_layer = { name = "vrfw_ms_label", object = "vrfw_mp_label", count = 7, after = "title02_04_version", groups = [{ group = "common", after = "title02_04_version" }] } },
+  { add_layer = { name = "vrfw_ms_frame", object = "vrfw_ms_frame", count = 13, after = "title02_04_version", groups = [{ group = "common", after = "title02_04_version" }] }, resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"] },
+]
 
 [[VRFW.MenuLayout]]
 file = "common/menu/50_title/title02/title02_03/title02_03.g4pkm"

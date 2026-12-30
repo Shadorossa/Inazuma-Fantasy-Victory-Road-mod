@@ -1,0 +1,94 @@
+type = "VRFW.Menu"
+
+# The Special Tactics picker (equip_tactics_menu, its list): the retail list becomes a honeycomb of 11 columns at the left,
+# every tactic a tile with its icon, 88 of them without scrolling; the retail info panel stays at the right (x 967 on).
+# Under the grid one line: the title at the left, «Unlocked: X / Y» at the right. No tabs: the graft hides the bar.
+# Screen rows (1080 p, y down): header to y 67, grid y 89-897, the line centred on y 922, the button guide at the bottom.
+
+# The grid layout (basicqol_tactic_grid/) is a built asset, like the emblem grid: the retail spirit grid team04_02 with 10
+# rows of 11 locators (the first row above the shown ones, the last one below), columns 81.6 px and rows 95.04 px apart,
+# odd columns half a row lower.
+[[VRFW.MenuObject]]
+name = "basicqol_tactic_grid"
+from = "team06_01_tactics_list"
+priority = 552
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team06/team06_01/team06_01.g4pkm" }, values = { 1 = "common/menu/102_team/team06/basicqol_tactic_grid/basicqol_tactic_grid.g4pkm" } },
+    { parameter = "mViewNum", values = { 1 = 8 } },
+    { parameter = "mLocatorStartName", values = { 1 = "_atc_list00_01" } },
+    { parameter = "mLocatorNum", values = { 1 = 110 } },
+]
+# the fade bands' two materials form the colour preset basicqol_picker_fade (the graft tints it with the theme's background)
+add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team04/team04_02/<LG>/team04_02.g4tx"] },
+    { block = "CMenuChangeMaterialColor", parameter = "basicqol_picker_fade", values = ["spirit_list_base01_mat_01"] },
+    { block = "CMenuChangeMaterialColor", parameter = "basicqol_picker_fade", values = ["gtxt_spirit01_mat_01"] },
+    { block = "CMenuListViewEquip", parameter = "mLineNum", values = [11] },
+    { block = "CMenuListViewEquip", parameter = "mScrollVert", values = [1] },
+    { block = "CMenuListViewEquip", parameter = "mLineOver", values = [1] },
+    { block = "CMenuListViewEquip", parameter = "m_isDisableMoveLine", values = [1] },
+    { block = "CMenuListViewEquip", parameter = "m_isEnableRemainLineMove", values = [1] },
+    { block = "CMenuListViewEquip", parameter = "mMatrixLocaterRootBaseName", values = ["_pos_atc_list"] },
+    { block = "CMenuListViewEquip", parameter = "mMatrixLocaterRootBaseDigitNum", values = [2] },
+]
+
+# The pickers' tile (shared.toml) at the size of this grid's cells.
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/basicqol_tactic_tile/basicqol_tactic_tile.g4pkm"
+from = "common/menu/107_vs/vs01/vs01_43/vs01_43.g4pkm"
+joints = [
+  { joint = "_pos_base01", scale = [0.74, 0.74, 1.0] },
+  { joint = "_touch_list01", scale = [105.0, 105.0, 1.0] },
+]
+
+[[VRFW.MenuObject]]
+name = "basicqol_tactic_tile"
+from = "vs01_43_enjoy_team_select_emblem_icon"
+priority = 551
+set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/107_vs/vs01/vs01_43/vs01_43.g4pkm" }, values = { 1 = "common/menu/102_team/team06/basicqol_tactic_tile/basicqol_tactic_tile.g4pkm" } }]
+add = [
+    { block = "CMenuChangeMaterialColor", parameter = "gray_out", values = ["enjoy_list_p1_base01_mat_01"] },
+    { block = "CMenuChangeMaterialColor", parameter = "gray_out", values = ["enjoy_list_p2_base01_mat_01"] },
+]
+
+# The line under the grid: the retail emblem card with only its two texts, the title and the count (right-aligned).
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team06/basicqol_tactic_line/basicqol_tactic_line.g4pkm"
+from = "common/menu/102_team/team06/team06_03/team06_03.g4pkm"
+joints = [
+  { joint = "_pos_base01", translate = [0.0, 0.0] },
+  { joint = "_win_emblem01", scale = [0.0, 0.0] },
+  { joint = "_base_emblem01", scale = [0.0, 0.0] },
+  { joint = "_icon_category01", scale = [0.0, 0.0] },
+  { joint = "_icon_emblem_dmy01", scale = [0.0, 0.0] },
+  { joint = "_text_emblem01", translate = [50.0, -900.0], scale = [440.0, 44.0] },
+  { joint = "_pos_flavor01", translate = [0.0, 0.0] },
+  { joint = "_flavor_balloon01", scale = [0.0, 0.0] },
+  { joint = "_text_detail01", translate = [505.0, -900.0], scale = [440.0, 44.0] },
+]
+
+[[VRFW.MenuObject]]
+name = "basicqol_tactic_line"
+from = "team06_03_emblem_info"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team06/team06_03/team06_03.g4pkm" }, values = { 1 = "common/menu/102_team/team06/basicqol_tactic_line/basicqol_tactic_line.g4pkm" } },
+    { parameter = "_text_emblem01", values = { 1 = "fs_32_b_lc_2d0_001" } },
+    { parameter = "_text_detail01", values = { 1 = "fs_32_w_rc_2d0_001_sclw" } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "equip_tactics_menu"
+changes = [
+  # The key of the list filter (all the tactics or only the player's own): the graft's OnFunction takes it.
+  { layer = "team06_01_tactics_list", object = "basicqol_tactic_grid", resources = ["#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"], add_commands = [
+      { layer = "team06_01_tactics_list", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = "BasicQOL.tactic_filter" },
+  ] },
+  { layer = "team03_05_tactics_list_item", object = "basicqol_tactic_tile", count = 110 },
+  { add_layer = { name = "basicqol_tactic_line", object = "basicqol_tactic_line", count = 1, align = ["left", "middle"], scale = 0.2, after = "team03_05_tactics_list_item", groups = [{ group = "equip_tactics_menu_list" }] } },
+]
+
+[[VRFW.Game.File]]
+folder = "basicqol_tactic_grid"
+game_path = "menu/102_team/team06/basicqol_tactic_grid"
+type = "VRFW.Menu"

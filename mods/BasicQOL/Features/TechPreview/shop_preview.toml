@@ -9,10 +9,11 @@ type = "VRFW.Menu"
 
 # The copies' object: the aura card without its anchor and armed list, with colour presets on its plate material
 # (`fs_win_base01_mat_01`, team00_30.g4pkm), so CMND_MATERIAL_COLOR tints the palette's white shape.
+# Without the card's mouse hit area (MenuCollisionSetting, on the retail plate since game 7.3.1): the box is only drawn.
 [[VRFW.MenuObject]]
 name = "basicqol_shop_card_part"
 from = "team00_30_aura_keshin_detail_info"
-remove_block = ["CMenuAttachLocator", "MenuListViewArmedChara"]
+remove_block = ["CMenuAttachLocator", "MenuListViewArmedChara", "MenuCollisionSetting"]
 add_block = [{ block = "CMenuChangeMaterialColor", after = "CMenuAnimation" }]
 add = [
     { block = "CMenuChangeMaterialColor", parameter = "basicqol_shop_card_plate_tint", values = ["fs_win_base01_mat_01"] },

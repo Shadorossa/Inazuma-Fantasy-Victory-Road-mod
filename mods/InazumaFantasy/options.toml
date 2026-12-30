@@ -35,6 +35,37 @@ help = {
 default = 0
 order = 124
 
+# Celestial Saw's scene with its kick played three times (Content/Techniques/Hissatsu/IEAres/whs02910_Celestial_Saw).
+[[add]]
+id = "celestial_saw_triple_kick"
+category_key = "mod_options.category_camera"
+section_key = "mod_options.section_scenes"
+label = {
+  en = "Celestial Saw: Three Kicks",
+  es = "Sierra celestial: tres patadas",
+  fr = "Scie céleste : trois frappes",
+  de = "Himmelsklinge: drei Tritte",
+  it = "Lama Celestiale: tre calci",
+  pt = "Serra Celestial: três chutes",
+  ja = "天空の刃：3連続キック",
+  zh_hans = "天空之刃：三连踢",
+  zh_hant = "天空之刃：三連踢",
+}
+help = {
+  en = "Celestial Saw shows its kick three times, each from another camera. Off: the game's own scene.",
+  es = "Sierra celestial muestra la patada tres veces, cada una desde otra cámara. Desactivado: la animación del propio juego.",
+  fr = "Scie céleste montre sa frappe trois fois, chacune sous un autre angle. Désactivé : la scène du jeu.",
+  de = "Himmelsklinge zeigt ihren Tritt dreimal, jeweils aus einer anderen Kamera. Aus: die Szene des Spiels.",
+  it = "Lama Celestiale mostra il calcio tre volte, ognuna da un'altra inquadratura. Disattivato: la scena del gioco.",
+  pt = "Serra Celestial mostra o chute três vezes, cada um de outra câmera. Desativado: a cena do próprio jogo.",
+  ja = "天空の刃のキックを、カメラを変えて3回見せます。オフ：本作の演出。",
+  zh_hans = "天空之刃的踢球会从不同镜头播放三次。关闭：使用本作的演出。",
+  zh_hant = "天空之刃的踢球會從不同鏡頭播放三次。關閉：使用本作的演出。",
+}
+default = 1
+restart = true  # the move table is read at the start
+order = 126
+
 # The mod serves its own title logo (Content/Title/title_art), so the framework's logo stays off.
 [config.VRFW.TitleArt]
 own = true
@@ -45,6 +76,20 @@ own = true
 [config.update_news]
 song_of_remembrance_start = [2026, 11, 25]
 
+# The Christmas players (owner 2026-12-24): each has his day in the advent calendar, "<day> <card>", from 24 December to
+# 6 January. That day of the calendar gives him, at `level`, and no item; once his day
+# is past, opening the calendar is enough, with no last day (Features/AdventCalendar/Patches/all/110_christmas_players.lua).
+# His day's cell shows him (Features/AdventCalendar/ChristmasPlayers/days.toml, the same days).
+[config.christmas_players]
+level = 1
+days = [
+  "2026-12-24 c90920040_card",
+  "2026-12-28 c90920020_card",
+  "2026-12-31 c90920010_card",
+  "2027-01-02 c90920030_card",
+  "2027-01-06 c90920000_card",
+]
+
 # Every short passive of the mod's characters ([add.passive], docs/framework/mod-layout-v2.md section 9g) is read only with
 # VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01; the archetype tags are always read, owner 2026-12-03)
 # and counts in the own passives' cap (`caps = []` in a passive: in none).
@@ -54,21 +99,11 @@ if_option = "VictoryRoadDeluxe.own_passives"
 caps = ["VictoryRoadDeluxe.own_total"]
 # of a passive that raises or lowers a whole team, his or the rival one
 caps_open = ["VictoryRoadDeluxe.own_total", "VictoryRoadDeluxe.own_open"]
-# the start of every icon: the pieces give the rest (`VictoryRoadDeluxe.passive_shoot_self_present`)
-icons = "VictoryRoadDeluxe.passive"
 # the characters whose passive had the game passive `own_<row>`, which the saves hold (the others: `signature_<row>`)
 former_game_passives = [
-    "c90370081", "c90620000", "c90640000", "c90650000", "c90660000", "c90670000", "c90680000", "c90690000",
-    "c90700000", "c90710000", "c90720000", "c90730000", "c90740000", "c90800010", "c90800020", "c90800030",
-    "c90800040", "c90800050", "c90800060", "c90800070", "c90800080", "c90800090", "c90800100", "c90800110",
-    "c90800120", "c90800130", "c90800140", "c90800150", "c90800160", "c90800180", "c90800190", "c90800200",
-    "c90800210", "c90800260", "c90800270", "c90800280", "c90800290", "c90800300", "c90800310", "c90800320",
-    "c90800330", "c90800340", "c90800350", "c90800360", "c90800370", "c90800380", "c90800390", "c90810000",
-    "c90820000", "c90840000",
+    "c90370081", "c90800010", "c90800020", "c90800030", "c90800040", "c90800050", "c90800060", "c90800070",
+    "c90800080", "c90800090", "c90800100", "c90800110", "c90800120", "c90800130", "c90800140", "c90800150",
+    "c90800160", "c90800180", "c90800190", "c90800200", "c90800210", "c90800260", "c90800270", "c90800280",
+    "c90800290", "c90800300", "c90800310", "c90800320", "c90800330", "c90800340", "c90800350", "c90800360",
+    "c90800370", "c90800380", "c90800390", "c90810000", "c90820000", "c90840000",
 ]
-
-# The effects this mod adds to the game's synergy effects: the line a synergy writes and the id the granted passive
-# (Content/Techniques/Synergies/Passives/enma_court.toml) is named by.
-[[defaults.synergy.effect]]
-line = { tension_gain = "+%" }
-id = "inazuma_fantasy_synergy_tension_gain"

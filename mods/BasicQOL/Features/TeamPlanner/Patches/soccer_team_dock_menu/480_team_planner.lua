@@ -1,5 +1,6 @@
--- Team dock: planned players join their squads on entry, ghosts are drawn in the squads, a squad with ghosts cannot
--- become the active one, X on a card hands the move to the lineup screen, and the planner's bank requests open the bank.
+-- Team dock: planned players join their squads on entry, ghosts are drawn in the squads, a squad with ghosts that
+-- becomes the active one says what its matches give, X on a card hands the move to the lineup screen, and the planner's
+-- bank requests open the bank.
 BasicQOL = type(BasicQOL) == "table" and BasicQOL or {}
 if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.D == nil then
   local TP = BasicQOL.team_planner
@@ -7,7 +8,6 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.D
   local D = {
     screen = "soccer_team_dock_menu",
     SET_ACTIVE = VRFW.menu_keys.SET_ACTIVE_TEAM, -- OnFunction: make the shown squad the active one
-    ATTACH_FORMATION = VRFW.crc32("team01_03_attach_formation"),
     LEFT = VRFW.crc32("left"),                  -- OnFunction's second argument of L1
     X_KEY = VRFW.menu_keys.NAME_FORM_KEY,       -- OnFunction: X on a card (the game's name form key)
   }
@@ -102,49 +102,23 @@ if VRFW.host ~= nil and BasicQOL.team_planner ~= nil and BasicQOL.team_planner.D
   TP.wrap(D.screen, "OnFunction", function(orig)
     return function(key, ...)
       if key == D.X_KEY and open_for_move() then return 1 end
-      D.setting_active = key == D.SET_ACTIVE
+      local before = VRFW.host.command(TP.C.VS_TEAM)
       local r = table.pack(orig(key, ...))
-      D.setting_active = false
-      return table.unpack(r, 1, r.n)
-    end
-  end)
-
-  -- A squad with ghosts cannot play.
-  TP.wrap(D.screen, "CanActiveTeam", function(orig)
-    return function(set, ...)
-      local r = table.pack(orig(set, ...))
-      local _, ty = squad()
-      if r[1] and TP.has_ghosts(set, ty) then
-        if D.setting_active then TP.msg("refuse_active") end
-        return false
+      local active = VRFW.host.command(TP.C.VS_TEAM)
+      if key == D.SET_ACTIVE and active ~= before and TP.has_ghosts(active, 0) then
+        TP.msg("active_planned")
       end
       return table.unpack(r, 1, r.n)
     end
   end)
 
-  -- The dock cannot be left while the active squad has ghosts.
-  TP.wrap(D.screen, "OnBack", function(orig)
-    return function(key, ...)
-      local moving = key == D.ATTACH_FORMATION and ask("IsChangeMemberMode") == true
-      if not moving then
-        local active = VRFW.host.command(TP.C.VS_TEAM)
-        if type(active) == "number" and TP.has_ghosts(active, 0) then
-          TP.snd(TP.SY_ERROR)
-          TP.msg("refuse_leave")
-          return 1
-        end
-      end
-      return orig(key, ...)
-    end
-  end)
-
-  -- Opens the game's bank (OpenCharaBank) for squad (set, ty); with `slot` the bank plans that slot.
+  -- Opens the game's bank (OpenCharaBank) for squad (set, ty); with `slot` the bank plans that slot, without it the
+  -- player takes an owned card there.
   local function open_bank(set, ty, slot)
-    VRFW.param.clear(TP.KEY_PLAN)
-    if slot ~= nil then VRFW.param.set(TP.KEY_PLAN, TP.plan_code(set, ty, slot)) end
+    local key = slot ~= nil and TP.KEY_PLAN or TP.KEY_OWNED_ONLY
+    VRFW.param.replace(key, slot ~= nil and TP.plan_code(set, ty, slot) or 1)
     OpenCharaBank()
-    VRFW.param.clear(TP.KEY_PLAN)   -- the bank has closed
-    if slot ~= nil then VRFW.host.command(TP.C.BANK_PLAN, false) end
+    VRFW.param.clear(key)   -- the bank has closed; it takes the parameter as it opens
   end
 
   -- Shows squad `set` on the dock: true when it moved there.

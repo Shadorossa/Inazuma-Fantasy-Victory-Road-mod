@@ -1,0 +1,38 @@
+type = "VRFW.Hissatsu"
+# Inner Soul («Alma interior»), a keeper move of Inazuma Fantasy's own (owner 2026-12-28). It began as an Ares version of Wormhole
+# and became another move: lights grow in the crossed hands, the arms are thrown wide and a web of light runs over the pitch, a
+# funnel leaves both hands, a hole opens at the chest and swallows the picture, the ball winds down the tunnel and comes out into
+# the hands. In the goal the hole bursts and throws the keeper back.
+# Its numbers (power, TP, recast) and its element are those of Wormhole, its base. Nobody learns it: it is sold in the Special
+# Moves shop (Content/Items/Shops/technique_shop.toml).
+# The effect object, the clips and the sound are frozen built assets, listed in `_frozen_assets.tsv` (family `inner_soul`).
+[[add]]
+id = "Inner_Soul"
+series = "InazumaFantasy.Series.IEFantasy"
+base = "VR.Technique.Wormhole"
+growth_type = "infinity_a"
+manual = true
+event = "InazumaFantasy.Technique.Inner_Soul"
+fail_event = "InazumaFantasy.inner_soul_fail"
+name = {
+  en = "Inner Soul",
+  es = "Alma interior",
+  fr = "Âme intérieure",
+  de = "Innere Seele",
+  it = "Anima interiore",
+  pt = "Alma interior",
+  ja = "インナーソウル",
+  zh_hans = "内在之魂",
+  zh_hant = "內在之魂",
+}
+description = {
+  en = "Let out the light of your soul\nand lose the shot in its depths.",
+  es = "Libera la luz de tu alma\ny haz que el tiro se pierda en su interior.",
+  fr = "Libérez la lumière de votre âme\net perdez le tir dans ses profondeurs.",
+  de = "Setze das Licht deiner Seele frei\nund lass den Schuss in ihrer Tiefe verschwinden.",
+  it = "Libera la luce della tua anima\ne fai perdere il tiro nelle sue profondità.",
+  pt = "Liberte a luz da sua alma\ne faça o chute se perder no seu interior.",
+  ja = "魂の光を解き放ち、\nシュートをその奥底へ飲み込む！",
+  zh_hans = "释放灵魂之光，\n让射门消失在其深处。",
+  zh_hant = "釋放靈魂之光，\n讓射門消失在其深處。",
+}

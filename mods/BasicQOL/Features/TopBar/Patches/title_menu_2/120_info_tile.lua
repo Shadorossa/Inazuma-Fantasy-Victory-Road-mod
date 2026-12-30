@@ -9,7 +9,8 @@ if BasicQOL.info_tile == nil then
     INFO_ITEM = 8,
     -- The new-icon instance the retail opens on the information tile.
     INFO_INSTANCE = 2,
-    -- The lower row position of «Guardar» when VRFW moved it there (CMND_VRFW_MM_STATE, 10th value).
+    -- The lower row position of «Guardar» when VRFW moved it there (CMND_VRFW_MM_STATE, 10th value), counted in the
+    -- game's own row: without the buttons the mods declare first (14th value), with the ones they hide (15th value).
     SAVE_POSITION = 2,
     removed = false,
   }
@@ -18,8 +19,9 @@ if BasicQOL.info_tile == nil then
 
   -- True when the title got the Mods row and «Guardar» sits on the freed place.
   local function save_moved()
-    local title, _, _, _, _, _, _, _, _, pos = VRFW.host.command(C.VRFW_MM_STATE)
-    return title == 1 and pos == I.SAVE_POSITION
+    local state = table.pack(VRFW.host.command(C.VRFW_MM_STATE))
+    local save, own = tonumber(state[10]), (tonumber(state[14]) or 0) - (tonumber(state[15]) or 0)
+    return state[1] == 1 and save ~= nil and save - own == I.SAVE_POSITION
   end
 
   VRFW.host.on("title_menu_2", "@edit", {

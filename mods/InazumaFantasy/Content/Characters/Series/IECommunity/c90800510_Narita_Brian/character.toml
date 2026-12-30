@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+
+# Narita Brian: forward (the members' avatar channel; owner, 2026-12-23).
+# No spirit came.
+# voice: row 54 of the editor's voices
+[[add]]
+id = "Narita_Brian"
+template = "VR.Character.Daniel_Hatch@IE1"
+tags = ["striker", "beast"]
+
+[add.base]
+name = {
+  all = "Narita Brian",
+  ja = "ナリタブライアン",
+}
+upper = "NARITA BRIAN"
+description = {
+  en = """
+The Shadow Roll Monster! A striker said to strike
+fear and awe in her rivals.""",
+  es = """
+¡El monstruo de la Shadow Roll! Una delantera que
+despierta miedo y asombro en sus rivales.""",
+  fr = """
+Le monstre au Shadow Roll ! Une attaquante qui
+inspire crainte et admiration à ses rivales.""",
+  de = """
+Das Shadow-Roll-Monster! Eine Stürmerin, die ihren
+Rivalen Furcht und Ehrfurcht einflößt.""",
+  it = """
+Il mostro della Shadow Roll! Un'attaccante che incute
+timore e ammirazione nelle rivali.""",
+  pt = """
+O monstro da Shadow Roll! Uma atacante que desperta
+medo e admiração nos rivais.""",
+  ja = """
+シャドーロールの怪物！
+ライバルに恐れと畏敬を
+抱かせるストライカー。""",
+  zh_hans = """
+影子鼻羁的怪物！
+令对手既恐惧又敬畏的
+前锋。""",
+  zh_hant = """
+影子鼻羈的怪物！
+令對手既恐懼又敬畏的
+前鋒。""",
+}
+gender = "female"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutFAD01"
+
+[add.model]
+avatar_code = "D&ew cV?= uSAB +idd $epD eqD? c8tX $Hyj C8S! qtpp B4yQ Fc&p WGr? +DqD ##pD SNkr WMJb i#t> rpAk B"
+body = "female"
+head_texture_path = "_face/20_EDIT/c90800510/c90800510.g4tx"
+skin = "#FBC8B4"
+exmesh_1 = "h908005101"
+exmesh_2 = "h908005102"
+exmesh_3 = "h908005103"
+facial_motion = 0
+
+[add.param]
+position = "fw"
+element = "forest"
+stats = { kick = 366, control = 256, technique = 236, pressure = 196, physical = 218, intelligence = 206, agility = 182, stamina = 192, freedom = 135 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Double_Jaw" = 1,
+  "VR.Technique.Shadow_Stitch" = 20,
+  "VR.Technique.Black_Ash" = 38,
+  "VR.Technique.Werewolf_Howl" = 60,
+}
+
+# Narita Brian: Curse of the Shadow Roll — the rival forwards' Control -1 % for each striker of her team on the pitch (max 5)
+[add.passive]
+name = {
+  en = "Curse of the Shadow Roll",
+  es = "Maldición de la Shadow Roll",
+  fr = "Malédiction du Shadow Roll",
+  de = "Fluch der Shadow Roll",
+  it = "Maledizione della Shadow Roll",
+  pt = "Maldição da Shadow Roll",
+  ja = "シャドーロールの呪い",
+  zh_hans = "影子鼻羁的诅咒",
+  zh_hant = "影子鼻羈的詛咒",
+}
+effects = { control = "-1%", per = { who = "striker", max = 5 }, to = { who = "rival", position = "fw" } }

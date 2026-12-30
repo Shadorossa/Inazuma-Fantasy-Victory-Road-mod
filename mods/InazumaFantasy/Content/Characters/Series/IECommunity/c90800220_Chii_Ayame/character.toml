@@ -1,31 +1,15 @@
 type = "VRFW.Character"
 
-# Chii Ayame: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; the supporter gave no description and no
-# passive: a short description from her moves.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800220_Chii_Ayame/Model, Models/h90800220N, Content/Characters/Series/IECommunity/c90800220_Chii_Ayame/c90800220_Chii_Ayame.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 51)
+# Chii Ayame: midfielder (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked;
+# the supporter gave no description and no passive: a short description from her moves.
+# voice: row 51 of the editor's voices
 [[add]]
 id = "Chii_Ayame"
 template = "VR.Character.Derek_Swing@IE1"
 
 [add.base]
 name = {
-  en = "Chii Ayame",
-  es = "Chii Ayame",
-  fr = "Chii Ayame",
-  de = "Chii Ayame",
-  it = "Chii Ayame",
-  pt = "Chii Ayame",
-  ja = "Chii Ayame",
-  zh_hans = "Chii Ayame",
-  zh_hant = "Chii Ayame",
+  all = "Chii Ayame",
 }
 upper = "CHII AYAME"
 description = {
@@ -60,7 +44,6 @@ e pinguins, sempre um passo à frente.""",
 }
 gender = "female"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 voice_bank = "scoutFAB02"
 
@@ -71,7 +54,6 @@ head_texture_path = "_face/20_EDIT/c90800220/c90800220.g4tx"
 skin = "#FBD8C4"
 exmesh_1 = "h908002201"
 exmesh_2 = "h908002202"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]

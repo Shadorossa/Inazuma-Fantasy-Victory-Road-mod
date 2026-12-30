@@ -8,65 +8,39 @@ type = "VRFW.Image"
 # and the mask its model draws. The corner radius is the style basicqol_scramble_portrait_corners (options.toml).
 atlas = "#/menu/00_soccer/soccer08/soccer08_40/<LG>/soccer08_40.g4tx"
 
-# the grey base: the game's grey, a 122 square with round corners, the game's 11-texel light rim around it, placed on
-# the game's 200 cell where the disc was (opaque from 39, rim from 28)
-[[VRFW.ImageRecipe]]
-id = "scramble_base"
-game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx"
-sprite = "icon_scramble02_off"
-ops = [
+VRFW.ImageRecipe = [
+  # the grey base: the game's grey, a 122 square with round corners, the game's 11-texel light rim around it, placed on
+  # the game's 200 cell where the disc was (opaque from 39, rim from 28)
+  { id = "scramble_base", game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx", sprite = "icon_scramble02_off", ops = [
     { op = "crop", box = [70, 70, 130, 130] },
     { op = "resize", size = [122, 122] },
     { op = "style", name = "basicqol_scramble_portrait_corners" },
     { op = "glow", radius = 11, rgb = [255, 255, 255], strength = 1.0 },
     { op = "crop", box = [-28, -28, 172, 172] },
-]
-
-# the blink: the game's white, the same square, no rim (the game's blink has none)
-[[VRFW.ImageRecipe]]
-id = "scramble_blink"
-game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx"
-sprite = "icon_scramble_blink01"
-ops = [
+  ] },
+  # the blink: the game's white, the same square, no rim (the game's blink has none)
+  { id = "scramble_blink", game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx", sprite = "icon_scramble_blink01", ops = [
     { op = "crop", box = [80, 80, 120, 120] },
     { op = "resize", size = [122, 122] },
     { op = "style", name = "basicqol_scramble_portrait_corners" },
     { op = "crop", box = [-39, -39, 161, 161] },
-]
-
-# the face's mask (read by its colour: white shows the face): the game's white in the same square at the game's [3, 3],
-# on the game's opaque black
-[[VRFW.ImageRecipe]]
-id = "scramble_mask_white"
-game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx"
-sprite = "icon_scramble_chr_msk01"
-ops = [
+  ] },
+  # the face's mask (read by its colour: white shows the face): the game's white in the same square at the game's [3, 3],
+  # on the game's opaque black
+  { id = "scramble_mask_white", game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx", sprite = "icon_scramble_chr_msk01", ops = [
     { op = "crop", box = [54, 54, 74, 74] },
     { op = "resize", size = [122, 122] },
     { op = "style", name = "basicqol_scramble_portrait_corners" },
-]
-
-[[VRFW.ImageRecipe]]
-id = "scramble_mask"
-game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx"
-sprite = "icon_scramble_chr_msk01"
-ops = [
+  ] },
+  { id = "scramble_mask", game = "#/menu/00_soccer/soccer08/soccer08_40/en/soccer08_40.g4tx", sprite = "icon_scramble_chr_msk01", ops = [
     { op = "crop", box = [0, 0, 2, 2] },
     { op = "resize", size = [128, 128] },
     { op = "paste", image = "scramble_mask_white", at = [3, 3] },
+  ] },
 ]
 
-[[VRFW.ImageSprite]]
-id = "icon_scramble02_off"
-recipe = "scramble_base"
-size = [200, 200]
-
-[[VRFW.ImageSprite]]
-id = "icon_scramble_blink01"
-recipe = "scramble_blink"
-size = [200, 200]
-
-[[VRFW.ImageSprite]]
-id = "icon_scramble_chr_msk01"
-recipe = "scramble_mask"
-size = [128, 128]
+VRFW.ImageSprite = [
+  { id = "icon_scramble02_off", recipe = "scramble_base", size = [200, 200] },
+  { id = "icon_scramble_blink01", recipe = "scramble_blink", size = [200, 200] },
+  { id = "icon_scramble_chr_msk01", recipe = "scramble_mask", size = [128, 128] },
+]

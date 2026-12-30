@@ -1,0 +1,13 @@
+type = "VRFW.Hissatsu"
+
+[[edit]]
+id = "VR.Technique.Doomsword_Slash"
+trajectory = { points = [[0.0, 1.8]] }
+
+# Doomsword Slash: in-flight shot aura; its objects are frozen built files beside this file.
+[edit.shot_aura]
+id = "doomsword_slash"
+base = "VR.Effect.Technique_Shot_Fire"
+object = "Effects/ev6047db00/ev6047db00.objbin"
+hide_ball = true
+ground_effect = { effect = "doomsword_slash_burst", base = "VR.Effect.Normal_Shot", object = "Effects/ev6047dp00/ev6047dp00.objbin", clips = { in = "in", loop = "loop", out = "out" } }

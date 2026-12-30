@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+
+# Kevin Blade: midfielder (the members' avatar channel; owner, 2026-12-23).
+# The supporter also asks for a fourth move, «White Heaven»: no move of the game or of the mods has that name, so it is
+# left out until he says which one it is.
+# voice: row 0 of the editor's voices
+[[add]]
+id = "Kevin_Blade"
+template = "VR.Character.Derek_Swing@IE1"
+
+[add.base]
+name = {
+  all = "Kevin Blade",
+}
+upper = "KEVIN BLADE"
+description = {
+  en = """
+A big friendly giant who protects his friends.
+He trains to tackle any problem for them.""",
+  es = """
+Un gigante bonachón que protege a sus amigos.
+Entrena para resolverles cualquier problema.""",
+  fr = """
+Un gentil géant qui protège ses amis.
+Il s'entraîne pour régler tous leurs soucis.""",
+  de = """
+Ein gutmütiger Riese, der seine Freunde beschützt.
+Er trainiert, um jedes Problem für sie zu lösen.""",
+  it = """
+Un gigante buono che protegge i suoi amici.
+Si allena per risolvere ogni loro problema.""",
+  pt = """
+Um gigante gentil que protege os amigos.
+Treina para resolver qualquer problema deles.""",
+  ja = """
+仲間思いの心優しい大男。
+友のためなら何でも
+解決できるよう鍛えている。""",
+  zh_hans = """
+守护朋友的温柔巨汉。
+为了替他们解决
+任何难题而刻苦训练。""",
+  zh_hant = """
+守護朋友的溫柔巨漢。
+為了替他們解決
+任何難題而刻苦訓練。""",
+}
+gender = "male"
+team = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutMAA01"
+
+[add.model]
+avatar_code = "Dxuu +*AF ncqG capd $epD eqD? s8tX q6#w 79Mi rn#n H4yQ F<Wp WGg? +DvB 3bwV wqpD wi5x 3WSw rpCj !"
+body = "male"
+head_texture_path = "_face/20_EDIT/c90800490/c90800490.g4tx"
+skin = "#EFB786"
+exmesh_1 = "h908004901"
+exmesh_2 = "h908004902"
+facial_motion = 0
+
+[add.param]
+position = "mf"
+element = "fire"
+stats = { kick = 291, control = 360, technique = 400, pressure = 295, physical = 299, intelligence = 395, agility = 301, stamina = 198, freedom = 127 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Criss_Cross" = 1,
+  "VR.Technique.Blade_Attack" = 20,
+  "VR.Technique.Sigma_Zone" = 38,
+}
+
+# Kevin Blade: Undying Loyalty — for 15 seconds after his team wins a focus battle (the rival lost it), his Physical +10 %
+[add.passive]
+name = {
+  en = "Undying Loyalty",
+  es = "Lealtad eterna",
+  fr = "Loyauté éternelle",
+  de = "Unsterbliche Treue",
+  it = "Lealtà imperitura",
+  pt = "Lealdade eterna",
+  ja = "不滅の忠誠",
+  zh_hans = "不灭的忠诚",
+  zh_hant = "不滅的忠誠",
+}
+effects = { physical = "+10%", on = { event = "VR.Event.Duel_Won", by = "team" }, stack = { max = 1, seconds = 15 } }

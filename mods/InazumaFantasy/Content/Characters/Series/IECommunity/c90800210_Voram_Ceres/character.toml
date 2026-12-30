@@ -1,33 +1,18 @@
 type = "VRFW.Character"
 
-# Voram Ceres: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; the supporter gave no description at first; the owner gave
-# his bio on 2026-12-05.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800210_Voram_Ceres/Model, Models/h90800210N, Content/Characters/Series/IECommunity/c90800210_Voram_Ceres/c90800210_Voram_Ceres.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 41)
+# Kiryo Ceres (Voram Ceres until 2026-12-23: his `id` and folder keep it, the saves know him by the `id`): forward
+# (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked; the supporter gave no
+# description at first; the owner gave his bio on 2026-12-05.
+# voice: row 41 of the editor's voices
 [[add]]
 id = "Voram_Ceres"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "Voram Ceres",
-  es = "Voram Ceres",
-  fr = "Voram Ceres",
-  de = "Voram Ceres",
-  it = "Voram Ceres",
-  pt = "Voram Ceres",
-  ja = "Voram Ceres",
-  zh_hans = "Voram Ceres",
-  zh_hant = "Voram Ceres",
+  all = "Kiryo Ceres",
 }
-upper = "VORAM CERES"
+upper = "KIRYO CERES"
 description = {
   en = """
 His mentor taught him that penguins hold
@@ -73,7 +58,6 @@ head_texture_path = "_face/20_EDIT/c90800210/c90800210.g4tx"
 skin = "#CF9E81"
 exmesh_1 = "h908002101"
 exmesh_2 = "h908002102"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -92,7 +76,7 @@ techniques = {
 }
 spirit = { "VR.Keshin.Corvus" = 20 }
 
-# Voram Ceres: Pingüinos a mí — the power of his moves of the Penguin family (VictoryRoadDeluxe Techniques/Rules/families.toml) +30 %
+# Kiryo Ceres: Pingüinos a mí — the power of his moves of the Penguin family (VictoryRoadDeluxe Techniques/Rules/families.toml) +30 %
 [add.passive]
 name = {
   en = "Penguins to Me",
@@ -106,4 +90,3 @@ name = {
   zh_hant = "企鵝到我身邊",
 }
 effects = { technique_power = "+30%", if = { technique = { family = "Penguin" } } }
-icon = ""

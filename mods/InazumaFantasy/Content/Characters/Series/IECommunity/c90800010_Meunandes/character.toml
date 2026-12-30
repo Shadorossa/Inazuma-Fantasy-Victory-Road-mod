@@ -1,27 +1,12 @@
 type = "VRFW.Character"
 
-# Meunandes: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a Patreon supporter in the game's character editor and sent as
-# its avatar code. The code is decoded at build time (docs/formats/avatar-code.md); he is a player drawn from that
-# recipe, not an avatar: no avatar save slot is read or written. Stats and moves as the supporter asked.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code (ears included) and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800010_Meunandes/Model, Models/h90800010N, Content/Characters/Series/IECommunity/c90800010_Meunandes/c90800010_Meunandes.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
 [[add]]
 id = "Meunandes"
 template = "VR.Character.Joseph_King@IE1"
 
 [add.base]
 name = {
-  en = "Meunandes",
-  es = "Meunandes",
-  fr = "Meunandes",
-  de = "Meunandes",
-  it = "Meunandes",
-  pt = "Meunandes",
-  ja = "Meunandes",
-  zh_hans = "Meunandes",
-  zh_hant = "Meunandes",
+  all = "Meunandes",
 }
 upper = "MEUNANDES"
 description = {
@@ -64,7 +49,6 @@ head_texture_path = "_face/20_EDIT/c90800010/c90800010.g4tx"
 skin = "#FBD6C8"
 exmesh_1 = "h908000101"
 exmesh_2 = "h908000102"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -93,4 +77,3 @@ name = {
   zh_hant = "王中之王",
 }
 effects = { save_power = "+5%", per = { who = "team_captains", self = true } }
-icon = ""

@@ -1,30 +1,14 @@
 type = "VRFW.Character"
 
-# Aoi Mizuki: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); she is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800250_Aoi_Mizuki/Model, Models/h90800250N, Content/Characters/Series/IECommunity/c90800250_Aoi_Mizuki/c90800250_Aoi_Mizuki.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 59)
+# Aoi Mizuki: goalkeeper (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked.
+# voice: row 59 of the editor's voices
 [[add]]
 id = "Aoi_Mizuki"
 template = "VR.Character.Joseph_King@IE1"
 
 [add.base]
 name = {
-  en = "Aoi Mizuki",
-  es = "Aoi Mizuki",
-  fr = "Aoi Mizuki",
-  de = "Aoi Mizuki",
-  it = "Aoi Mizuki",
-  pt = "Aoi Mizuki",
-  ja = "Aoi Mizuki",
-  zh_hans = "Aoi Mizuki",
-  zh_hant = "Aoi Mizuki",
+  all = "Aoi Mizuki",
 }
 upper = "AOI MIZUKI"
 description = {
@@ -72,7 +56,6 @@ head_texture_path = "_face/20_EDIT/c90800250/c90800250.g4tx"
 skin = "#F3C3A7"
 exmesh_1 = "h908002501"
 exmesh_2 = "h908002502"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]

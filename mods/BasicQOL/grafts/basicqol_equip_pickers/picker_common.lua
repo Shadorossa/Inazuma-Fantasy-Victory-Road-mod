@@ -1,4 +1,4 @@
--- BasicQOL equip pickers (docs/mods/basicqol.md, B3): what the kit picker and the emblem picker share.
+-- BasicQOL equip pickers (docs/mods/basicqol.md, B3): what the kit, emblem and tactics pickers share.
 BasicQOL = BasicQOL or {}
 BasicQOL.equip_pickers = BasicQOL.equip_pickers or {}
 local Pickers = BasicQOL.equip_pickers
@@ -6,7 +6,7 @@ local Pickers = BasicQOL.equip_pickers
 -- The pickers' own atlas (Interface/Images/equip_pickers/image.toml), named by its game path.
 Pickers.ART = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
 
---- The rules of VRFW.equip_grid both pickers share, with the screen's own fields `own` added.
+--- The rules of VRFW.equip_grid the pickers share, with the screen's own fields `own` added.
 function Pickers.rules(own)
   local rules = {
     -- the grey hex of the items the team does not wear and the fade bands over the grid's edges
@@ -25,7 +25,7 @@ function Pickers.rules(own)
   return rules
 end
 
---- The items of picker `kind` ("kit", "emblem") the player does not have yet show as dimmed tiles (VRFW.equip_grid
+--- The items of picker `kind` ("kit", "emblem", "tactic") the player does not have yet show as dimmed tiles (VRFW.equip_grid
 --- rules.missing): the picker's album is handed to VRFW once (Scripts/picker_album.lua); before the retail OnInit.
 function Pickers.ask_album(kind)
   VRFW.host.command(@crc:CMND_BASICQOL_PICKER_ALBUM@, kind)

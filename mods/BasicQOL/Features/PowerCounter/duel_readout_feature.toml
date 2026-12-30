@@ -20,16 +20,15 @@ game = "Duel.SkillClashResult"
 kind = "mid"
 needs = ["ClashResult", "DuelManager", "DuelChoiceSlot"]
 
-[[VRFW.Command]]
-name = "CMND_BASICQOL_DUEL_READOUT"
-handler = "BasicQOL.DuelReadout"
+[commands]
+prefix = "CMND_BASICQOL_"
+handlers = "BasicQOL"
+list = [
+  "DUEL_READOUT",
 
-# CMND_BASICQOL_DUEL_PLATE_LAYOUT() -> the tunables of options.toml [config.duel_counter] as a table, or nil when one is missing.
-[[VRFW.Command]]
-name = "CMND_BASICQOL_DUEL_PLATE_LAYOUT"
-handler = "BasicQOL.DuelPlateLayout"
+  # CMND_BASICQOL_DUEL_PLATE_LAYOUT() -> the tunables of options.toml [config.duel_counter] as a table, or nil when one is missing.
+  "DUEL_PLATE_LAYOUT",
 
-# CMND_BASICQOL_SHOT_MOVES(shooter, keeper) -> the shot's move and the keeper's move of their last keeper battle (0 = none).
-[[VRFW.Command]]
-name = "CMND_BASICQOL_SHOT_MOVES"
-handler = "BasicQOL.ShotMoves"
+  # CMND_BASICQOL_SHOT_MOVES(shooter, keeper) -> the shot's move and the keeper's move of their last keeper battle (0 = none).
+  "SHOT_MOVES",
+]

@@ -1,31 +1,15 @@
 type = "VRFW.Character"
 
-# Abel Eden: midfielder of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as his avatar code (owner batch 2026-12-04). The code is decoded at build time
-# (docs/formats/avatar-code.md); he is a player drawn from that recipe, not an avatar: no avatar save slot is read or
-# written. Stats, moves, spirit and the description as the supporter asked; his mode change «Divinity Unleashed» is
-# c90800170_Abel_Eden__divinity_unleashed.
-# His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair (and accessories) as extra meshes
-# (Content/Characters/Series/IECommunity/c90800160_Abel_Eden/Model, Models/h90800160N, Content/Characters/Series/IECommunity/c90800160_Abel_Eden/c90800160_Abel_Eden.looks.toml;
-# vrfw character from-player, docs/tools/character.md).
-# base_row.team_3: the bank's Community tab
-# base_row.voice_bank: the code's editor voice (field 76, m_CharaEditVoiceInfoList row 44)
+# Abel Eden: midfielder (owner batch 2026-12-04). Stats, moves, spirit and the description as the supporter asked; his
+# mode change «Divinity Unleashed» is c90800170_Abel_Eden__divinity_unleashed.
+# voice: row 44 of the editor's voices
 [[add]]
 id = "Abel_Eden"
 template = "VR.Character.Derek_Swing@IE1"
 
 [add.base]
 name = {
-  en = "Abel Eden",
-  es = "Abel Eden",
-  fr = "Abel Eden",
-  de = "Abel Eden",
-  it = "Abel Eden",
-  pt = "Abel Eden",
-  ja = "Abel Eden",
-  zh_hans = "Abel Eden",
-  zh_hant = "Abel Eden",
+  all = "Abel Eden",
 }
 upper = "ABEL EDEN"
 description = {
@@ -60,7 +44,6 @@ e gracioso quando se move pelo campo.""",
 }
 gender = "male"
 team = 0
-team_2 = 0
 team_3 = "evt_belong_team_community"
 voice_bank = "scoutMAW01"
 
@@ -101,7 +84,6 @@ name = {
   zh_hant = "神之祝福",
 }
 effects = { stats = { value = "+5%", of = ["kick", "control", "technique"] }, per = { who = "mf", max = 5, different = "element", self = true }, to = "mf" }
-icon = ""
 
 # His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
 [[add.embed]]

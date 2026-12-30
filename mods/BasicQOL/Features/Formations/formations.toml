@@ -1,10 +1,11 @@
 type = "VRFW.Game.Code"
 # The extra formations' lists for the formation picker's graft (Features/Formations/Scripts/formations.lua, docs/mods/basicqol.md B7).
 
-[[VRFW.Command]]
-name = "CMND_BASICQOL_FORMATION_LIST"
-handler = "BasicQOL.formations.list"
+[commands]
+prefix = "CMND_BASICQOL_FORMATION_"
+handlers = "BasicQOL.formations"
+list = [
+  "LIST",
 
-[[VRFW.Command]]
-name = "CMND_BASICQOL_FORMATION_GROUP"
-handler = "BasicQOL.formations.group"
+  "GROUP",
+]

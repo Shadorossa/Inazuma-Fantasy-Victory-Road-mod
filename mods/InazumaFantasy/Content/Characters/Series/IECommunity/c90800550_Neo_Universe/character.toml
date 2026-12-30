@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+
+# Neo Universe: midfielder (the members' avatar channel, 2026-12-27, the submission of January 2027).
+# Her Physical came as «16», ten times under every other stat: read as 160 until the supporter says otherwise.
+# No spirit came.
+# voice: row 79 of the editor's voices
+[[add]]
+id = "Neo_Universe"
+template = "VR.Character.Derek_Swing@IE1"
+tags = ["cosmic", "mystic"]
+
+[add.base]
+name = {
+  all = "Neo Universe",
+  ja = "ネオユニヴァース",
+}
+upper = "NEO UNIVERSE"
+description = {
+  en = """
+A strange girl who speaks like an alien. She calls
+herself "The Cosmicverse", but she is a regular
+person... or is she?""",
+  es = """
+Una chica extraña que habla como una alienígena.
+Se hace llamar «The Cosmicverse», pero es una
+persona normal... ¿o no?""",
+  fr = """
+Une fille étrange qui parle comme une extraterrestre.
+Elle se dit « The Cosmicverse », mais c'est une
+personne ordinaire... ou pas ?""",
+  de = """
+Ein seltsames Mädchen, das wie ein Alien spricht.
+Sie nennt sich „The Cosmicverse“, ist aber ein
+ganz normaler Mensch ... oder?""",
+  it = """
+Una ragazza strana che parla come un'aliena.
+Si fa chiamare "The Cosmicverse", ma è una
+persona normale... o forse no?""",
+  pt = """
+Uma garota estranha que fala como alienígena.
+Ela se diz "The Cosmicverse", mas é uma pessoa
+comum... ou será que não?""",
+  ja = """
+宇宙人のように話す不思議な少女。
+「The Cosmicverse」を名乗るが、
+ごく普通の人間…のはず？""",
+  zh_hans = """
+说话像外星人的奇怪少女。
+自称“The Cosmicverse”，
+其实只是普通人……真的吗？""",
+  zh_hant = """
+說話像外星人的奇怪少女。
+自稱「The Cosmicverse」，
+其實只是普通人……真的嗎？""",
+}
+gender = "female"
+team = 0
+team_2 = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutFAP02"
+
+[add.model]
+avatar_code = "D&hw cV!= u?B5 gN+7 BPpD eqD? dhtY d7<< 6A<F RjML B4yQ Fk&p WGr? +DGF G#pD SNpG WMFq gBn> rpDD L"
+body = "female"
+head_texture_path = "_face/20_EDIT/c90800550/c90800550.g4tx"
+skin = "#FBDED3"
+exmesh_1 = "h908005501"
+exmesh_2 = "h908005502"
+exmesh_3 = 0
+facial_motion = 0
+
+[add.param]
+position = "mf"
+element = "wind"
+stats = { kick = 286, control = 272, technique = 168, pressure = 198, physical = 160, intelligence = 292, agility = 176, stamina = 198, freedom = 139 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Warp_Drive" = 1,
+  "VR.Technique.Look_UFO" = 20,
+  "VR.Technique.Meteor_Blade" = 38,
+  "VR.Technique.Starstruck" = 60,
+}
+
+# Neo Universe: Ad Astra — her Technique +1 % for each duel won with a dribble move of hers (max 7)
+[add.passive]
+name = "Ad Astra"
+effects = { stats = { value = "+1%", of = ["technique"] }, on = { event = "VR.Event.Technique_Won", kind = "dribble" }, stack = 7 }

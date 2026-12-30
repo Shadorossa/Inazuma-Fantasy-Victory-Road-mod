@@ -8,8 +8,8 @@ if BasicQOL.album_visit == nil then
     BACKGROUND = VRFW.crc32("mainmenu90_00_background"),
     HEADER_TYPE = 9,
     TITLE = VRFW.crc32("BasicQOL.Album.Row"),
-    -- The step the top bar's album entry declares (Features/TopBar/top_bar.toml).
-    TOP_BAR_STEP = "album",
+    -- The step the top bar's album entry (Features/TopBar/top_bar.toml) and the main menu's button (Features/Album/title_row.toml) declare.
+    STEP = "album",
     -- menu news (a menu opened or closed somewhere, VRFW.menu.presence.on_change) heard during a visit
     news = 0,
     co = nil,
@@ -18,12 +18,12 @@ end
 
 local AL = BasicQOL.album_visit
 local Page = BasicQOL.page
-local Caseta = Page.caseta
+local Frame = Page.frame
 local Log = Page.logger("basicqol album")
 
 -- the page's cross-call when its multiple selection opens or closes: the footer lives in this menu
 function AL.guide(multi)
-  Caseta:guide(Page.album_guide(multi == true))
+  Frame:guide(Page.album_guide(multi == true))
 end
 
 -- the page's cross-call around a window with its own footer (the quick settings panel): the album's footer lives in
@@ -41,16 +41,16 @@ local function Background(on)
   if AL.background_on == on then return end
   AL.background_on = on
   VRFW.host.menu_command(AL.C.LAYER_VISIBLE, AL.BACKGROUND, 0, on)
-  Log("caseta background " .. (on and "shown" or "hidden"))
+  Log("frame background " .. (on and "shown" or "hidden"))
 end
 
-function AL.caseta_background(on)
+function AL.frame_background(on)
   Background(on == true)
 end
 
 -- the album page cross-calls these two by their global names
 rawset(_ENV, "BasicQOL.album_visit.guide", AL.guide)
-rawset(_ENV, "BasicQOL.album_visit.caseta_background", AL.caseta_background)
+rawset(_ENV, "BasicQOL.album_visit.frame_background", AL.frame_background)
 rawset(_ENV, "BasicQOL.album_visit.footer_shown", AL.footer_shown)
 
 -- [config.album] plate_close_seconds: the most the visit waits for a player plate the page left open to close.
@@ -62,9 +62,8 @@ end
 -- before it moves it and gives it back at its release; the retail plate never moves it.
 local function Visit()
   VRFW.menu.presence.on_change("BasicQOL.album_visit", function() AL.news = AL.news + 1 end)
-  local row = Caseta:leave(AL.PAGE, AL.HEADER_TYPE, AL.TITLE, Page.album_guide(false))
-  Log("page open asked (row " .. tostring(row) .. ")")
-  local how = Caseta:wait_closed(AL.PAGE)
+  Frame:leave(AL.PAGE, AL.HEADER_TYPE, AL.TITLE, Page.album_guide(false))
+  local how = Frame:wait_closed(AL.PAGE)
   Background(true)
   -- a plate the page left open is asked to close, and asked again at each menu news while it is still there (a close
   -- asked while it still opened is not taken); its presence is kept until a menu opens or closes (VRFW.menu.presence)
@@ -74,7 +73,7 @@ local function Visit()
       wait = VRFW.key_repeat.wait_seconds(PlateCloseSeconds())
       wait:start()
     elseif wait:over() then
-      Log("the player plate did not close within " .. PlateCloseSeconds() .. " s: back to the Caseta with it open")
+      Log("the player plate did not close within " .. PlateCloseSeconds() .. " s: left with it open")
       break
     end
     if asked_at ~= AL.news then
@@ -84,16 +83,16 @@ local function Visit()
     coroutine.yield()
   end
   Page.album_plate_release()
-  Caseta:go_back(row)
+  Frame:go_back()
   Log("back from the page (" .. how .. ")")
 end
 
 if BasicQOL.album_visit.hooked == nil then
   BasicQOL.album_visit.hooked = true
-  AL.open = Caseta:visits(AL, Visit, Log,
+  AL.open = Frame:visits(AL, Visit, Log,
     function() AL.co, AL.background_on = nil, nil end,
     function() Background(true) end)
-  Caseta:opens_on_step(AL.TOP_BAR_STEP, AL.open, Log)
+  Frame:direct(AL.STEP, AL.open)
 end
 BasicQOL.album = BasicQOL.album or {}
 BasicQOL.album.open = AL.open

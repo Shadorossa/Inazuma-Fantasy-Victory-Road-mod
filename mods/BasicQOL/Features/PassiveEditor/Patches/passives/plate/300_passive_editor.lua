@@ -103,6 +103,8 @@ if BasicQOL.passive_editor == nil then
     PASSIVE_TEXT = VRFW.commands.PASSIVE_DESCRIPTION,     -- (passive, 0) -> ok, its description
     -- The pointer zones (screen px): half sizes of a plate row, a list row's box from its layer position, the two
     -- category arrows from the filter layer's position, and the scroll bands above and below the list.
+    -- The align and scale of the plate's layers and of the editor's list (passive_editor.toml).
+    PLATE_ANCHOR = { "right", 0.2 }, LIST_ANCHOR = { "left", 0.2 },
     PLATE_ROW_HALF_WIDTH = 414,
     PLATE_ROW_HALF_HEIGHT = 46,
     LIST_ROW_X = -98,
@@ -563,6 +565,7 @@ if BasicQOL.passive_editor == nil then
   -- The pointer zones of the session: the plate rows that show.
   local function plate_row_zones(pointer)
     pointer.begin()
+    pointer.anchor(E.PLATE_ANCHOR[1], E.PLATE_ANCHOR[2])
     for row = 0, E.ROW_COUNT - 1 do
       if plate_row_shown(row) then
         pointer.inst(E.ROWS, row, E.PLATE_ROW_HALF_WIDTH, E.PLATE_ROW_HALF_HEIGHT, row)
@@ -578,6 +581,7 @@ if BasicQOL.passive_editor == nil then
   -- The pointer zones of the list: the two category arrows, the rows on screen and the scroll bands.
   local function list_zones(pointer, list, first)
     pointer.begin()
+    pointer.anchor(E.LIST_ANCHOR[1], E.LIST_ANCHOR[2])
     local filter_x, filter_y = layer_position(E.FILTER, 0)
     if filter_x ~= nil then
       local top = -(filter_y + E.CATEGORY_TOP)

@@ -1,0 +1,80 @@
+type = "VRFW.Character"
+
+# Aryo Rynzaki: midfielder (the members' avatar channel; owner, 2026-12-23).
+# His stats, moves and spirit are those of his card in the team file sent with him (Final Nova). «Vampire Lord», «Shark the
+# Deep», «Rock 'n' Roll Beat» and «Clara Bunny» are the game's Bloodsucker Bite, Shark Shooter, Amp Beat and Clearbunny.
+# His «custom passive» is the two Talents he plays with, Offensive Force and Full Throttle: his last two moves.
+# voice: row 29 of the editor's voices
+[[add]]
+id = "Aryo_Rynzaki"
+template = "VR.Character.Derek_Swing@IE1"
+
+[add.base]
+name = {
+  all = "Aryo Rynzaki",
+  ja = "リュウザキ・アリョ",
+}
+short = {
+  all = "Aryo",
+}
+upper = "ARYO RYNZAKI"
+description = {
+  en = """
+Captain of the Sea of the Moon military
+academy and hero of IEGOR.""",
+  es = """
+Capitán de la academia militar Mar de Luna
+y protagonista de IEGOR.""",
+  fr = """
+Capitaine de l'académie militaire Mer de Lune
+et héros d'IEGOR.""",
+  de = """
+Kapitän der Militärakademie Mondmeer
+und Held von IEGOR.""",
+  it = """
+Capitano dell'accademia militare Mare della Luna
+e protagonista di IEGOR.""",
+  pt = """
+Capitão da academia militar Mar da Lua
+e protagonista de IEGOR.""",
+  ja = """
+軍事アカデミー「月の海」の
+キャプテンにして
+IEGORの主人公。""",
+  zh_hans = """
+“月之海”军事学院的队长，
+IEGOR的主人公。""",
+  zh_hant = """
+「月之海」軍事學院的隊長，
+IEGOR的主角。""",
+}
+gender = "male"
+team = 0
+team_3 = "evt_belong_team_community"
+voice_bank = "scoutMAO02"
+
+[add.model]
+avatar_code = "Dxuv 7M?= wdTD h+sd $epD eqD? hhtX q6#w 79Mi rn#n 54yQ FjWp WGr? +s+6 NjxD wqpn ws5C 7CMV rpCK K"
+body = "male"
+head_texture_path = "_face/20_EDIT/c90800460/c90800460.g4tx"
+skin = "#FBC8B4"
+exmesh_1 = "h908004601"
+exmesh_2 = "h908004602"
+exmesh_3 = "h908004603"
+facial_motion = 0
+
+[add.param]
+position = "mf"
+element = "wind"
+stats = { kick = 353, control = 345, technique = 305, pressure = 208, physical = 196, intelligence = 225, agility = 180, stamina = 198, luck = 259, freedom = 135 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Bloodsucker_Bite" = 1,
+  "VR.Technique.Dark_Phoenix" = 20,
+  "VR.Technique.Shark_Shooter" = 38,
+  "VR.Technique.Amp_Beat" = 60,
+  "VictoryRoadDeluxe.Technique.Offensive_Force" = 80,
+  "VictoryRoadDeluxe.Technique.Full_Throttle" = 100,
+}
+spirit = { "VR.Keshin.Clearbunny" = 20 }

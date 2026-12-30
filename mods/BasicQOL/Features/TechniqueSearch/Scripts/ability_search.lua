@@ -5,6 +5,7 @@
 -- after each build of the list, the rows the menu judged as not matching leave; rows it has not judged yet stay and wait
 -- in `pending` with their owned and equipped copies. A build that leaves rows to judge is told to the menu with the
 -- menu feed BasicQOL.ability_search ([1] = the build's serial), so the menu never asks for pending rows every frame.
+-- While a search is on, the list's groups (docs/framework/ability-list-groups.md) wait for it and are made of what it leaves.
 local Memory = VRFW.memory
 local BUILD_FEED = "BasicQOL.ability_search"
 
@@ -59,22 +60,16 @@ local function write_rows(view, columns, n, kept)
   return Memory.write("u32", view + LIST.COUNT, #kept) ~= false
 end
 
-VRFW.on("hook:BasicQOL.AbilityListBuild:post", function(ev)
-  local view = ev.args[1]
-  if LIST == nil or not Memory.is_pointer(view) then
-    return nil
-  end
+-- takes the rows judged as not matching out of the list of `view`
+local function filter_rows(view)
   local n = Memory.read("u32", view + LIST.COUNT)
   if type(n) ~= "number" or n == 0 or n > LIST.CAPACITY then
-    return nil
+    return
   end
   local columns = read_columns(view, n)
   if columns == nil then
     VRFW.warn(string.format("ability search: list 0x%X not readable: its %d rows stay", view, n))
-    return nil
-  end
-  if not search.on or (search.view ~= 0 and search.view ~= view) then
-    return nil
+    return
   end
   search.view = view
   search.serial = search.serial + 1
@@ -96,19 +91,35 @@ VRFW.on("hook:BasicQOL.AbilityListBuild:post", function(ev)
   if #search.pending > 0 then
     VRFW.menu_feed.set(BUILD_FEED, { search.serial })
   end
+end
+
+VRFW.on("hook:BasicQOL.AbilityListBuild:post", function(ev)
+  local view = ev.args[1]
+  if LIST == nil or not search.on or not Memory.is_pointer(view) then
+    return nil
+  end
+  if search.view == 0 or search.view == view then
+    filter_rows(view)
+  end
+  VRFW.native.ability_list_groups_apply(view)
   return nil
 end)
 
+-- a new search state: the list's groups wait for the search while it is on
+local function begin(on)
+  search = { on = on, view = 0, decided = {}, pending = {}, serial = search.serial + 1 }
+  VRFW.native.ability_list_groups_wait(on and live())
+  return live()
+end
+
 -- Returns live and starts a new search: nothing is judged yet, so the next build keeps every row until the menu judges it.
 function BasicQOL.AbilitySearchStart()
-  search = { on = true, view = 0, decided = {}, pending = {}, serial = search.serial + 1 }
-  return live()
+  return begin(true)
 end
 
 -- -> live: no search; the next build keeps the game's rows
 function BasicQOL.AbilitySearchStop()
-  search = { on = false, view = 0, decided = {}, pending = {}, serial = search.serial + 1 }
-  return live()
+  return begin(false)
 end
 
 -- Returns the build serial and the rows the menu has not judged as one "item:owned:equipped,..." text, because a

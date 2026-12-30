@@ -1,28 +1,14 @@
 type = "VRFW.Character"
 
-# Freya Mane: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# she is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves and the
-# description as the supporter asked; her passive Moon Lover: Content/Characters/Passives.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800140_Freya_Mane/Model, Models/h90800140N, Content/Characters/Series/IECommunity/c90800140_Freya_Mane/c90800140_Freya_Mane.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
+# Freya Mane: goalkeeper. Stats, moves and the description as the supporter asked; her passive Moon Lover:
+# Content/Characters/Passives.
 [[add]]
 id = "Freya_Mane"
 template = "VR.Character.Joseph_King@IE1"
 
 [add.base]
 name = {
-  en = "Freya Mane",
-  es = "Freya Mane",
-  fr = "Freya Mane",
-  de = "Freya Mane",
-  it = "Freya Mane",
-  pt = "Freya Mane",
-  ja = "Freya Mane",
-  zh_hans = "Freya Mane",
-  zh_hant = "Freya Mane",
+  all = "Freya Mane",
 }
 upper = "FREYA MANE"
 description = {
@@ -67,7 +53,6 @@ head_texture_path = "_face/20_EDIT/c90800140/c90800140.g4tx"
 skin = "#FBD6C8"
 exmesh_1 = "h908001401"
 exmesh_2 = "h908001402"
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -99,4 +84,3 @@ name = {
   zh_hant = "月之戀人",
 }
 effects = { technique_power = "+10%", if = { technique = ["VR.Technique.Lunar_Eclipse", "VR.Technique.Crescent_Cross"] } }
-icon = ""

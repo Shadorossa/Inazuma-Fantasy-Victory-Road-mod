@@ -23,8 +23,7 @@ function RG.config(key)
 end
 
 local function is_open(layer)
-  local open = VRFW.host.menu_command(@crc:CMND_IS_OPEN_LAYER@, layer, 0)
-  return open == true
+  return VRFW.scoreboard_frame.guide_open(layer)
 end
 
 -- The retire prompt's right end sits right_gap layout units left of the right screen edge.
@@ -56,13 +55,11 @@ local function place_game_end()
 end
 
 VRFW.host.wrap_once("UpdateRetireButtonGuide", "BasicQOL.retire_guide", function(orig, ...)
-  local r = table.pack(orig(...))
+  orig(...)
   place_retire()
-  return table.unpack(r, 1, r.n)
 end)
 
 VRFW.host.wrap_once("UpdateGameEndButtonGuide", "BasicQOL.retire_guide", function(orig, ...)
-  local r = table.pack(orig(...))
+  orig(...)
   place_game_end()
-  return table.unpack(r, 1, r.n)
 end)

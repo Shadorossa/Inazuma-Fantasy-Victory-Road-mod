@@ -1,28 +1,14 @@
 type = "VRFW.Character"
 
-# k.: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
-# game's character editor and sent as her avatar code. The code is decoded at build time (docs/formats/avatar-code.md);
-# she is a player drawn from that recipe, not an avatar: no avatar save slot is read or written. Stats, moves and the
-# description as the supporter asked; her passive Samford's Rising Star: Content/Characters/Passives.
-# Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
-# code, a head model with the face texture baked from the code and the hair as extra meshes
-# (Content/Characters/Series/IECommunity/c90800130_K/Model, Models/h90800130N, Content/Characters/Series/IECommunity/c90800130_K/c90800130_K.looks.toml; scratch avatar baker, docs/guides/community-character.md).
-# base_row.team_3: the bank's Community tab
+# k.: forward. Stats, moves and the description as the supporter asked; her passive Samford's Rising Star:
+# Content/Characters/Passives.
 [[add]]
 id = "K"
 template = "VR.Character.Daniel_Hatch@IE1"
 
 [add.base]
 name = {
-  en = "k.",
-  es = "k.",
-  fr = "k.",
-  de = "k.",
-  it = "k.",
-  pt = "k.",
-  ja = "k.",
-  zh_hans = "k.",
-  zh_hant = "k.",
+  all = "k.",
 }
 upper = "K."
 description = {
@@ -68,8 +54,6 @@ body = "female"
 head_texture_path = "_face/20_EDIT/c90800130/c90800130.g4tx"
 skin = "#EFAB70"
 exmesh_1 = "h908001301"
-exmesh_2 = 0
-exmesh_3 = 0
 facial_motion = 0
 
 [add.param]
@@ -101,4 +85,3 @@ name = {
   zh_hant = "佐久間的新星",
 }
 effects = { technique_power = "+30%", if = { on_pitch = ["VR.Character.David_Samford@IE1", "VR.Character.David_Samford@IE2", "VR.Character.David_Samford@GO1", "VR.Character.David_Samford@Ares"], technique = { family = "Penguin" } } }
-icon = ""

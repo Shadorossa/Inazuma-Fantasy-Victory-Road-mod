@@ -1,0 +1,18 @@
+type = "VRFW.Menu"
+# The mark of a shop row chosen with X (Patches/shop_menu_buy/910_multi_buy.lua): a plain square, one per row on screen,
+# hung on the row so it moves with it. The Lua gives it its size, colour and opacity (options.toml
+# [config.shop_multi_buy]) and opens it with the first row chosen.
+
+[[VRFW.MenuObject]]
+name = "basicqol_shop_pick"
+from = "cmn01_10_new_icon"
+# the step after the row (shop01_02_list_item draws at 453)
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 454 } }]
+
+# One per row of the longest list (VictoryRoadDeluxe draws 20 rows; the script uses one per row there is), without an opening group.
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+changes = [
+  { add_layer = { name = "basicqol_shop_pick", object = "basicqol_shop_pick", count = 20, after = "shop01_02_list_item", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] }, resources = ["#/menu/220_img/vrfw_ui_flat/vrfw_ui_flat.g4tx"] },
+  { layer = "shop01_02_list_item", attach = [{ layer = "basicqol_shop_pick", joint = "_pos_select01", indexed = true }] },
+]

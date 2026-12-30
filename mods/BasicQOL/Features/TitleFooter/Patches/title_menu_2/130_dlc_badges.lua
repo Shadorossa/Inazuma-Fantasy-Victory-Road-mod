@@ -1,5 +1,6 @@
 -- BasicQOL title footer: the two big DLC logos join the game's four DLC badges as badges five and six (art
--- dlc_badges.image.toml, places title_footer.toml); their hover balloon shows the logo, with no tail.
+-- dlc_badges.image.toml, places title_footer.toml); the hover balloon shows the logo over the middle of the row, with no tail. The whole row takes
+-- its places when its locator is set up too (the game asks for them only at each badge's setup).
 BasicQOL = BasicQOL or {}
 if BasicQOL.dlc_badges == nil then
   local B = {
@@ -11,6 +12,10 @@ if BasicQOL.dlc_badges == nil then
     -- The locator joints of the new badges (title_footer.toml) and of the game's last badge.
     JOINTS = { "_atc_logo_icon05", "_atc_logo_icon06" },
     LAST_GAME_JOINT = "_atc_logo_icon04",
+    -- The badges' layer and the locator layer that places them.
+    ROW = VRFW.crc32("title02_23_dlc_logo_simple"),
+    LOCATOR = VRFW.crc32("title02_20_dlc_buy_btn_atc_locator"),
+    icons = {},               -- the title's badge rows ({textureName, locatorName}), the game's and the new ones
     -- A balloon tail mesh that does not exist: no tail is drawn.
     NO_TAIL = VRFW.crc32("basicqol_dlc_badge_no_tail"),
   }
@@ -53,11 +58,29 @@ if BasicQOL.dlc_badges == nil then
         else
           table.insert(icons, { textureName = badge.sprite, locatorName = locator_name(B.JOINTS[n], keep_underscore) })
           table.insert(pictures, { textureName = logo.textureName, texturePath = logo.texturePath })
-          table.insert(tails, B.NO_TAIL)
           added = added + 1
         end
       end
+      -- The game's four tails are drawn for a row of four badges: in the middle of six they point at the wrong ones.
+      for n = 1, #icons do
+        tails[n] = B.NO_TAIL
+      end
+      B.icons = icons
       log(added, "DLC badge(s) added,", #icons, "badges in the row")
     end,
   })
+
+  -- The game turns a badge's place on from the badge's own setup; a locator that is not loaded yet drops the command, and
+  -- the badge then stays at the screen's top left corner. The locator's setup turns every place on again.
+  VRFW.paint.every("BasicQOL.dlc_badges.places", function(layer, inst)
+    if layer ~= B.LOCATOR then
+      return
+    end
+    for _, row in ipairs(B.icons) do
+      VRFW.host.menu_command(VRFW.commands.SET_LAYER_ATTACH_LOCATOR_TRACE, layer, inst, row.locatorName, true)
+    end
+    if VRFW.paint.ready(B.ROW, 0) then
+      log("the badges were set up before their locator: their places are turned on at its setup")
+    end
+  end)
 end

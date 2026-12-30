@@ -7,43 +7,16 @@ type = "VRFW.Menu"
 # retail translate (-206.0, 35.0), scale (412.0, 70.0)
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
-joint = "_touch_btn01"
-translate = [-220.0, 36.0, 0.0]
-scale = [388.0, 72.0, 1.0]
-
-# retail translate (-220.0, 48.0), scale (440.0, 96.0)
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
-joint = "_restart_btn_base01"
-translate = [-220.0, 36.0, 0.0]
-scale = [388.0, 72.0, 1.0]
-
-# The button has no glow: the additive glow / blink joints have no size, so the retail «Active» blink animation, which
-# shows their meshes again on every loop, draws nothing (before 2026-12-11 the kick-off script hid them every frame).
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
-joint = "_restart_btn_base_add01"
-translate = [-220.0, 36.0, 0.0]
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
-joint = "_restart_btn_base_add02"
-translate = [-220.0, 36.0, 0.0]
-scale = [0.0, 0.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
-joint = "_text_btn01"
-translate = [-208.0, 24.0, 0.0]
-
-# retail translate x -143.0 (centred on the pill): centred between the glyph's right end (-160) and the right edge
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
-joint = "_text_guide01"
-translate = [-139.0, 35.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer00/soccer00_27/soccer00_27.g4pkm"
-joint = "_atc_guide01"
-translate = [-220.0, 120.0, 0.0]
+joints = [
+  { joint = "_touch_btn01", translate = [-220.0, 36.0, 0.0], scale = [388.0, 72.0, 1.0] },
+  # retail translate (-220.0, 48.0), scale (440.0, 96.0)
+  { joint = "_restart_btn_base01", translate = [-220.0, 36.0, 0.0], scale = [388.0, 72.0, 1.0] },
+  # The button has no glow: the additive glow / blink joints have no size, so the retail «Active» blink animation, which
+  # shows their meshes again on every loop, draws nothing (before 2026-12-11 the kick-off script hid them every frame).
+  { joint = "_restart_btn_base_add01", translate = [-220.0, 36.0, 0.0], scale = [0.0, 0.0, 1.0] },
+  { joint = "_restart_btn_base_add02", translate = [-220.0, 36.0, 0.0], scale = [0.0, 0.0, 1.0] },
+  { joint = "_text_btn01", translate = [-208.0, 24.0, 0.0] },
+  # retail translate x -143.0 (centred on the pill): centred between the glyph's right end (-160) and the right edge
+  { joint = "_text_guide01", translate = [-139.0, 35.0, 0.0] },
+  { joint = "_atc_guide01", translate = [-220.0, 120.0, 0.0] },
+]

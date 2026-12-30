@@ -1,0 +1,17 @@
+type = "VRFW.Menu"
+# The main menu button «Club stats», in the lower row before the game's own (docs/framework/title-row.md). It presses the title
+# item of the game's «Player Guide», the unseen frame of the page of the step `club_stats` (docs/framework/page-visit.md):
+# Back returns to the main menu on this button.
+
+[[add]]
+host = "title_menu_2.lower"
+id = "club_stats_button"
+text = "BasicQOL.ClubStats.Row"
+icon = "title00_07:basicqol_club_stats_icon_btn"
+order = 200
+action = { title = "1188921684", path = ["club_stats"] }
+
+[add.title]
+plate = ["basicqol_club_stats_btn_base_on", "basicqol_club_stats_btn_base_off"]
+flavor = "BasicQOL.ClubStats.RowHelp"
+players = 1

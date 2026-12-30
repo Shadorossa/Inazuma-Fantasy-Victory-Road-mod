@@ -1,0 +1,12 @@
+type = "VRFW.Game.TableEdit"
+# The talk that ends the defensive focus battle (row 40, ev16_00650) announces the auto-run step that
+# tutorial_fbtl_001_phase_set.toml takes out. The row runs the end of that step instead (RunCmd_Soccer49: the talk
+# ev16_00700, which introduces the scrambles, and the rival's tackle rate they need). Its answer (#4,
+# RunCmdRpd_Soccer40) stays: it ends the defensive phase.
+game_path = "common/gamedata/soccer/game/tutorial_fbtl_001_trigger"
+list = "DATA_ITEM"
+key_columns = ["#6"]
+
+[[edit]]
+id = 40
+cells = { "#6" = 49 }

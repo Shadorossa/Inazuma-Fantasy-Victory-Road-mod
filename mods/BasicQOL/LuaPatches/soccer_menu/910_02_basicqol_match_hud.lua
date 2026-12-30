@@ -47,7 +47,7 @@ end
 -- sent once it listens). Until 2026-11-29 it measured every PostStep (IS_OPEN_LAYER and 4 joints) and resent every
 -- 60 frames. Joint names and layout facts: minimap_layout.toml [anchor].
 local MinimapAnchor = {
-  NAMES = {tension_layer = 2546223804, tension_origin = 923022909, tension_bar = 1344003205, tension_bar_dx = 19, tension_bar_dy = 11, tension_bar_w = 304, tension_bar_h = 28, kizuna_layer = 1829362274, kizuna_top = 4111848178, kizuna_centre = 647478036, event = "BasicQOL.MinimapAnchor"},
+  NAMES = {tension_layer = 2546223804, tension_origin = 923022909, tension_bar = 1344003205, tension_bar_dx = 19, tension_bar_dy = 11, tension_bar_w = 304, tension_bar_h = 28, kizuna_layer = 1829362274, kizuna_top = 4111848178, kizuna_centre = 647478036, event = "BasicQOL.MinimapAnchor", box_event = "BasicQOL.MinimapBox"},
   sent_right = nil, sent_bottom = nil, listening = false,
 }
 

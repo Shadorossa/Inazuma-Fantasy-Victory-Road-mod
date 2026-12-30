@@ -1,0 +1,28 @@
+type = "VRFW.Menu"
+# The row of the effects stacked in the match, under the pitch minimap (soccer_team_buff_icon_list_menu; graft
+# basicqol_match_hud, hud_stacks.lua). Tiles: copies of the game's team buff tile, `count` = the most effects shown at
+# once (the graft reads it from the layer's instances). Bars: three thin quads per tile (the back and the front of its
+# time line, its stack marks), each the frame quad of the stamina gauge on VRFW's frame-only layout, so `count` is
+# three times the tiles'. The layers do not hang on the buff row's anchor: the graft places them on the map.
+
+[[VRFW.MenuObject]]
+name = "basicqol_hud_stack_tile"
+from = "soccer00_51_team_buff_icon"
+priority = 302
+
+[[VRFW.MenuObject]]
+name = "basicqol_hud_stack_bar"
+from = "btl06_13_stamina_gauge"
+priority = 309
+set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm" } }]  # frame-only layout (VRFW hud_frame_layout.toml)
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+changes = [
+  { add_layer = { name = "basicqol_hud_stack_tile", object = "basicqol_hud_stack_tile", count = 10, after = "soccer00_51_team_buff_icon_technical_combo", groups = [
+      { group = "soccer_team_buff_icon_list_menu" },
+  ] } },
+  { add_layer = { name = "basicqol_hud_stack_bar", object = "basicqol_hud_stack_bar", count = 30, after = "basicqol_hud_stack_tile", groups = [
+      { group = "soccer_team_buff_icon_list_menu" },
+  ] } },
+]

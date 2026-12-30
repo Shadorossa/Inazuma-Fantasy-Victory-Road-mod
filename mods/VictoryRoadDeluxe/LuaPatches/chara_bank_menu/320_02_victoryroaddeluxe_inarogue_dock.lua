@@ -7,7 +7,7 @@ do
     SLOT = 2876583817,           -- () -> rogueSlot, active, returnSlot, rogueHasGame
     BANK_COUNT = 1651969525,  -- () -> count, capacity, slot, budget
     BANK_GET = 4116989327,
-    PICK_STATE = 1203469680,  -- (uid) -> picked, starter cost (fragments applied), ...
+    BANK_COST = 239207634,   -- (uid) -> what he costs in a starting team
     STARTER = 3904107877,   -- () -> budget, ...
     RUN_INFO = 1422218456,      -- () -> exists, ...
     RESUME = 1340627669,
@@ -21,14 +21,8 @@ do
     on = false, run = false, set = 0, frames = 0, text = "", spent = 0, budget = 0, foreign = 0, logs = 0, map = nil,
     why = 0,
     T = {
-      MATCH11 = {1258636645},
-      MATCH5 = {160863787},
       POINTS = {3666713830},
       OVER = {1517262574},
-      FOREIGN = {3486778899},
-      BACK_MAP = {4210438133},
-      BACK_PLAY = {3481594280},
-      NEXT = {3938198923},
     },
   }
 
@@ -111,7 +105,7 @@ do
     for i = 0, n - 1 do
       local ok, uid, param = call(IRD.BANK_GET, i, 0)
       if ok == true and type(param) == "number" then
-        local _, cost = call(IRD.PICK_STATE, uid)
+        local cost = call(IRD.BANK_COST, uid)
         m[param] = {uid = uid, cost = type(cost) == "number" and cost or 0}
       end
     end
@@ -265,26 +259,6 @@ do
       end
     end
     return n
-  end
-
-  function IRD.summary()
-    local st, be = IRD.points()
-    local s
-    if IRD.pachanga() then
-      s = IRD.tx(IRD.T.MATCH5, IRD.starters5(), st + be)
-    else
-      s = IRD.tx(IRD.T.MATCH11, st, st + be)
-    end
-    if IRD.budget_on() then
-      s = s .. " · " .. IRD.points_text()
-    end
-    if IRD.foreign > 0 then
-      s = s .. " · " .. IRD.tx(IRD.T.FOREIGN)
-    end
-    if IRD.why == 3 and IRD.rival ~= nil then
-      s = s .. " · " .. IRD.tx(IRD.T.NEXT, IRD.rival, IRD.level or 0)
-    end
-    return s .. " · " .. IRD.tx(IRD.why == 3 and IRD.T.BACK_PLAY or IRD.T.BACK_MAP)
   end
   local function refresh()
     pcall(IRD.points)

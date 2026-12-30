@@ -35,16 +35,15 @@ Quest = "0x0"  # no objective list: DropsFrom would bring its story objectives (
 Level = 125
 
 [[VRFW.GameDrops]]
-Game = "vrfw_node_galaxy_shadows"
+Games = ["vrfw_node_galaxy_shadows"]
 SpiritChara = "0"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
+SpiritDrop = "VR.SpiritDrop.None"
+SpiritDrop2 = "VR.SpiritDrop.None"
 
-[[VRFW.GameRival]]
-Game = "vrfw_node_galaxy_shadows"
-Difficulties = [1]
-OwnTeam = "VictoryRoadDeluxe.Team.Cro_Galaxy_Own_Fbtl_Cro06_100_010"
-OwnLevel = 124
+[[rivals]]
+game = "vrfw_node_galaxy_shadows"
+own_team = "VictoryRoadDeluxe.Team.Cro_Galaxy_Own_Fbtl_Cro06_100_010"
+own_level = 124
 
 [[VRFW.LevelMap]]
 Name = "heroic_vrfw_node_galaxy_shadows"
@@ -56,8 +55,8 @@ Moves = false
 Sync = -9
 Clones = false
 
-# Their heroic battle gave no crest until 2026-12-12 (owner): every win gives it while the player has none, so who had already won it gets it too.
-# Their clothes have no kit item.
+# Their heroic battle gave no crest until 2026-12-12 and Magmavia's kit until 2026-12-27 (owner): every win gives their own crest and kit while the
+# player has none, so who had already won it gets them too.
 [[rewards]]
 match = "VictoryRoadDeluxe.Match.Galaxy_Shadows"
-heroic = { win_if_missing = ["rival_crest"] }
+heroic = { win_if_missing = ["rival_crest", "rival_kit"] }

@@ -1,55 +1,31 @@
 -- everyone
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.InaRogue = VictoryRoadDeluxe.InaRogue or {}
-local boss_loot = nil   -- a boss reward waiting for its item window
-local function StartOptions()
-  Call(RL_OPTIONS, 6)
-  local week = nil
-  if VRFW.daily ~= nil and VRFW.daily.period ~= nil then
-    week = VRFW.daily.period("week")
+-- Opens the screen of the next run's challenges (inarogue_challenges_menu). Answers whether the run starts: false when the
+-- player went back.
+local function ChooseChallenges()
+  VRFW.param.clear(CHALLENGES.START)
+  VRFW.menu_input.set(MENU, false)
+  local bars = VRFW.bottom_bars.hide(VRFW.bottom_bars.guides())
+  ShowOwnLayers(false)
+  local opened = VRFW.opened_menu.open(CHALLENGES.MENU, VRFW.host.config("VictoryRoadDeluxe", "inarogue.challenges_screen.open_wait", "number"))
+  RestoreOwnLayers()
+  VRFW.bottom_bars.show(bars)
+  VRFW.menu_input.set(MENU, true)
+  if not opened then
+    Log("challenges screen never shown: a run without them")
+    Call(CHALLENGES.OPTIONS, 0, 0)
+    Call(CHALLENGES.OPTIONS, 3, 0)
+    Message(T(CHALLENGES.MISSING))
+    return true
   end
-  if type(week) == "number" and week > 0 then
-    local ok, q = Call(RL_OPTIONS, 4, week)
-    if ok == true and type(q) == "string" and Ask(q) then
-      Call(RL_OPTIONS, 5, week)
-      Log("options: weekly run of week", week)
-      return
-    end
-  end
-  local open, _, n, ask_challenges = Call(RL_OPTIONS, 0)
-  open, n = Int(open), Int(n)
-  if open <= 0 then
-    return
-  end
-  local level = nil
-  if VRFW.pick_cards ~= nil and Call(RL_OPTIONS, 7) == true then
-    local pick = VRFW.pick_cards.show()
-    if pick ~= nil and pick > 0 then
-      level = pick - 1
-    end
-  end
-  if level ~= nil then
-    Call(RL_OPTIONS, 1, level)
-  else
-    local ok, q = Call(RL_OPTIONS, 1, open)
-    if not (ok == true and type(q) == "string" and Ask(q)) then
-      Call(RL_OPTIONS, 1, 0)
-    end
-  end
-  if n > 0 and type(ask_challenges) == "string" and ask_challenges ~= "" and Ask(ask_challenges) then
-    for i = 1, n do
-      local okc, qc = Call(RL_OPTIONS, 2, i)
-      if okc == true and type(qc) == "string" and Ask(qc) then
-        Call(RL_OPTIONS, 3, i)
-      end
-    end
-  end
-  Log("options: ascension up to", open, "challenges", n)
+  local start = VRFW.param.take(CHALLENGES.START) ~= nil
+  Log("challenges screen closed: start", tostring(start))
+  return start
 end
 
 -- Starts a new run and opens the map.
 function IRM.NewRun()
-  StartOptions()
   IRM.SpiritSpend()
   local budget, _, gift, _, size, pick_on = Call(RL_STARTER)
   if pick_on == true then
@@ -97,21 +73,29 @@ function IRM.RunOutro()
     Message(title)
   end
   if type(ask) == "string" and ask ~= "" and Ask(ask) then
-    local code, phase, theme = Call(RL_OUTRO, 1)
+    local code, phase, theme, opened = Call(RL_OUTRO, 1)
     Log("outro: endless -> code", Int(code), "phase", Int(phase))
-    if Int(code) == 0 then
-      if type(theme) == "string" and theme ~= "" then
-        Message(theme)
-      end
-      IRM.RefreshRun()
-      if DK.materialise() then
-        IRM.OpenMap()
-      end
+    if Int(code) ~= 0 then
+      Message(T(TXT.RUN_ERROR, Int(code)))   -- the run stays won and asks again
       return true
     end
+    for _, text in ipairs({opened, theme}) do
+      if type(text) == "string" and text ~= "" then
+        Message(text)
+      end
+    end
+    IRM.RefreshRun()
+    if DK.materialise() then
+      IRM.OpenMap()
+    end
+    return true
   end
   local code, text = Call(RL_OUTRO, 2)
   Log("outro: run ends -> code", Int(code))
+  if Int(code) ~= 0 then
+    Message(T(TXT.RUN_ERROR, Int(code)))
+    return true
+  end
   if type(text) == "string" and text ~= "" then
     Message(text)
   end
@@ -119,74 +103,6 @@ function IRM.RunOutro()
   IRM.RefreshRun()
   RefreshItems()
   return true
-end
-
-local function OfferPicks(exclusive)
-  if VRFW.pick_cards == nil then
-    return false
-  end
-  local shown = false
-  for _ = 1, 12 do
-    if Call(RL_OFFER, 5) ~= true then
-      return shown
-    end
-    local pick = VRFW.pick_cards.show()
-    if pick == nil then
-      return shown
-    end
-    shown = true
-    if pick <= 0 then
-      return true
-    end
-    local code, text = Call(RL_OFFER, 2, pick)
-    Log("offer pick", pick, "code", Int(code))
-    if Int(code) == 0 then
-      funcLuaCommand(C.SE, SE_OK)
-    end
-    if type(text) == "string" and text ~= "" then
-      Message(text)
-    end
-    if exclusive == true and Int(code) == 0 then
-      return true
-    end
-  end
-  return shown
-end
-
--- Handles the offers of the board waiting in the run (the players of the beaten rival, relics, talents).
-function IRM.Offers()
-  for _ = 1, 8 do
-    local ok, kind, intro, n, exclusive = Call(RL_OFFER, 0)
-    if ok ~= true then
-      return
-    end
-    Log("offer", tostring(kind), "choices", Int(n))
-    if Int(n) == 0 or not OfferPicks(exclusive) then
-      if type(intro) == "string" and intro ~= "" then
-        Message(intro)
-      end
-      for i = 1, Int(n) do
-        local can, q = Call(RL_OFFER, 1, i)
-        if can == true and Ask(type(q) == "string" and q or "") then
-          local code, text = Call(RL_OFFER, 2, i)
-          Log("offer choice", i, "code", Int(code))
-          if Int(code) == 0 then
-            funcLuaCommand(C.SE, SE_OK)
-          end
-          if type(text) == "string" and text ~= "" then
-            Message(text)
-          end
-          if exclusive == true and Int(code) == 0 then
-            break
-          end
-        end
-      end
-    end
-    local _, closing = Call(RL_OFFER, 3)
-    if type(closing) == "string" and closing ~= "" then
-      Message(closing)
-    end
-  end
 end
 
 -- Repeats until the player skips or nobody can buy more.
@@ -221,7 +137,9 @@ local function StartOrContinue()
   end
   if Call(RL_RUN_INFO) ~= true then
     Log("start: no run in progress, a new one")
-    IRM.NewRun()
+    if ChooseChallenges() then
+      IRM.NewRun()
+    end
     return
   end
   if IRM.RunOutro() then
@@ -239,6 +157,10 @@ local function NewGame()
     Message(T(TXT.NO_LOADER_RUN))
     return
   end
+  -- before the run in progress is given up: going back from the challenges keeps it
+  if not ChooseChallenges() then
+    return
+  end
   local exists, phase = Call(RL_RUN_INFO)
   if exists == true then
     if not Ask(T(RN.ASK, Int(phase))) then
@@ -251,17 +173,14 @@ local function NewGame()
   IRM.NewRun()
 end
 
--- Opens the map and the match it may reserve (result 3).
+-- Opens the map, and the VS preview of the match chosen on it (result 4).
 function IRM.OpenMap()
   while true do
     VRFW.param.clear(KEY_MAP_RESULT)
     OpenChild(MAP_MENU, T(TXT.NO_MAP), function() return Int(VRFW.param.get(KEY_MAP_RESULT)) == 4 end)
     local r = Int(VRFW.param.get(KEY_MAP_RESULT))
     VRFW.param.clear(KEY_MAP_RESULT)
-    if r == 3 then
-      IRM.LaunchMatch()
-      return
-    elseif r ~= 4 or IRM.VsPreview() ~= "map" then
+    if r ~= 4 or IRM.VsPreview() ~= "map" then
       return
     end
   end
@@ -356,31 +275,7 @@ function IRM.LaunchMatch(from_dock)
   DK.open(DK.R_MATCH)
 end
 
--- The name the game gives formation `id` ("" when it has none).
-function IRM.FormationName(id)
-  local ok, text = Call(VRFW.commands.GET_SOCCER_FORMATION_INFO, 7, id)   -- 7: the text id of its name
-  local name = ok == true and text ~= nil and Call(VRFW.commands.TEXT_OF_ID, text)
-  return type(name) == "string" and name or ""
-end
-
-function IRM.GiveLoot(l)
-  Log("loot", l.kind, tostring(l.id), l.tier, tostring(l.name))
-  if l.kind == 3 then
-    Message(T(LT.BOSS))
-    Message(T(LT.FORM, IRM.FormationName(l.id), l.tier, l.owned, l.total))
-  elseif (l.kind == 1 or l.kind == 2) and type(l.id) == "number" and l.id ~= 0 then
-    Message(T(LT.BOSS))
-    if Call(VRFW.commands.ITEM_FITS, l.id, 1) == false then
-      Message(T(LT.FULL))
-      return
-    end
-    Call(LT.ADD, l.id, 1)
-    RequestSave("boss loot")
-    funcLuaCommand(C.SE, SE_OK)
-    VRFW.menu_input.while_off(MENU, VRFW.question.item_get, l.id)
-    Message(T(l.kind == 1 and LT.USE_GEAR or LT.USE_MOVE))
-  end
-end
+--@lib victoryroaddeluxe_inarogue_screen.lua#FormationName
 
 -- Handles coming back from a match.
 function IRM.AfterMatchBoard()
@@ -396,7 +291,7 @@ function IRM.AfterMatch()
   Call(MT.SET_BYTE, MT.F_STATE, 1)
   local _, _, _, _, _, game, diff, _, level, rival = Call(RL_RESUME)
   Log("after match: game", tostring(game), "diff", Int(diff), "recorded result", res, "goals", gf, ga)
-  local code, outcome, boss, frags, players, fid, frar, fown, ftot = Call(RL_RESULT, res, gf, ga)
+  local code, outcome, boss, frags, players, fid, frar, fown, ftot, _, _, life = Call(RL_RESULT, res, gf, ga)
   code, outcome, frags = Int(code), Int(outcome), Int(frags)
   Log("result -> code", code, "outcome", outcome, "boss", tostring(boss), "frags", frags, "x", Int(players),
       "formation", tostring(fid))
@@ -414,23 +309,10 @@ function IRM.AfterMatch()
     return
   end
   if outcome == 1 then
-    if boss == true then
-      local done = Int(phase)
-      local lk, lid, ltier, lname, lown, ltot = Call(LT.CMD, -1, LT.SALT_BOSS)
-      boss_loot = {kind = Int(lk), id = lid, tier = Int(ltier), name = lname, owned = Int(lown), total = Int(ltot)}
-      local c3, p2 = Call(RL_NEXT)
-      Log("next phase code", Int(c3), "phase", Int(p2))
-      Message(T(frags == 1 and TXT.MATCH_WON_BOSS_ONE or TXT.MATCH_WON_BOSS, done, frags))
-    else
-      Message(T(frags == 1 and TXT.MATCH_WON_ONE or TXT.MATCH_WON, frags))
-    end
+    -- the map gives what the win left: a boss's prize and the next phase, then the offers
+    Message(T(frags == 1 and TXT.MATCH_WON_ONE or TXT.MATCH_WON, frags))
     if Int(fid) ~= 0 then
-      Message(T(LT.FORM, IRM.FormationName(fid), Int(frar), Int(fown), Int(ftot)))
-    end
-    IRM.Offers()
-    if boss_loot ~= nil then
-      IRM.GiveLoot(boss_loot)
-      boss_loot = nil
+      Message(T(TXT.FORMATION_WON, FormationName(fid), Int(frar), Int(fown), Int(ftot)))
     end
     if not DK.materialise(true) then
       return
@@ -442,6 +324,9 @@ function IRM.AfterMatch()
     IRM.RefreshRun()
     RefreshItems()
     return
+  elseif life == true then
+    local lives = select(20, Call(RL_RUN_INFO))
+    Message(T(TXT.LIFE_SPENT, Int(lives)))
   elseif res == 2 then
     Message(T(TXT.MATCH_REVIVED))
   else

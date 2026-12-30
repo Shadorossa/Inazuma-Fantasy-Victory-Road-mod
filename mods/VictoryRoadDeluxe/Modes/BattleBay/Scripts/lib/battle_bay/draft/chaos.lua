@@ -8,8 +8,11 @@ local floor = math.floor
 local info = Shared.info
 local warn = Shared.warn
 
--- The per-match state key that names the side whose team the match built from the Draft tile's team (Match.BuildTeam).
-local SIDE_KEY = "VictoryRoadDeluxe.battle_bay_draft.chaos_side"
+-- The per-match state key that is set while side `side`'s team was built from the Draft tile's team (Match.BuildTeam);
+-- both sides may play it.
+local function side_key(side)
+  return "VictoryRoadDeluxe.battle_bay_draft.chaos_side." .. side
+end
 
 -- The texts of list `list` (a config array), in its order.
 local function texts(list)
@@ -92,8 +95,7 @@ local function chaos_player(actor)
   if type(actor) ~= "table" or VRFW.online_play() then
     return nil
   end
-  local side = VRFW.match.state(SIDE_KEY)
-  if side == nil or actor.team ~= side then
+  if type(actor.team) ~= "number" or VRFW.match.state(side_key(actor.team)) == nil then
     return nil
   end
   local r = Shared.RT
@@ -123,12 +125,11 @@ VRFW.on("hook:VictoryRoadDeluxe.BattleBayDraftLoadout", function(ev)
   local team = u32(VRFW.memory.read("u32", request) or 0)
   local r = Shared.RT
   local chaos = r and r.draft and r.draft.moves and r.draft.moves.chaos
-  if team == Shared.TEAM and team ~= 0 and chaos then
-    VRFW.match.set_state(SIDE_KEY, side)
+  local drafted = team == Shared.TEAM and team ~= 0 and chaos
+  VRFW.match.set_state(side_key(side), drafted and true or nil)
+  if drafted then
     spirits()
     info("chaos: the Draft team plays on side " .. side)
-  elseif VRFW.match.state(SIDE_KEY) == side then
-    VRFW.match.set_state(SIDE_KEY, nil)
   end
   return nil
 end)

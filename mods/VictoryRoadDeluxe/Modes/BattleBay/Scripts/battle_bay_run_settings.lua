@@ -1,4 +1,4 @@
--- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save"], after = "battle_bay_difficulty.lua"
+-- vrfw: budget = 5000000, memory_kb = 65536, allow = ["save", "flags"], after = "battle_bay_difficulty.lua"
 -- The Campaign grid's settings (music, commentator) kept in the save slot, bound to the run they start and applied to
 -- each of its matches
 -- Victory Road Deluxe, Battle Bay part: the settings (Ajustes) of the Campaign grid, which a Campaign, Draft, Tournament
@@ -11,6 +11,8 @@
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 
 local Block = require "lib/battle_bay/campaign_block"
+local Keys = require "lib/battle_bay/state_keys"
+local Tiles = require "lib/battle_bay/tiles"
 
 local info, warn = VRFW.logger("VictoryRoadDeluxe.BattleBayRunSettings")
 
@@ -32,6 +34,7 @@ local CHOICES = VRFW.save.doc.new("battle_bay_run_settings.json", {
 local BOUND_VERSION = 1
 local BOUND = VRFW.save.doc.new("battle_bay_campaign_settings.json", {
   aside = false,
+  stage = true, -- written with the game's own save, as the Campaign it belongs to
   log = "Battle Bay Campaign settings",
   version = BOUND_VERSION,
   default = function() return nil end,
@@ -121,13 +124,13 @@ function VictoryRoadDeluxe.BattleBayBindCampaignSettings(text)
     return false
   end
   local block = Block.read()
-  pending = { text = text, before = Block.alive(block) and { player = block.player, first = block.rivals[1], clears = block.clears } or nil }
+  pending = { text = text, before = Block.alive(block) and { index = block.index, stamp = Block.stamp({}, block) } or nil }
   return true
 end
 
 -- Whether `block` is another Campaign than the one `before` describes.
 local function is_new_campaign(block, before)
-  return before == nil or block.player ~= before.player or block.rivals[1] ~= before.first or block.clears ~= before.clears
+  return before == nil or block.index ~= before.index or not Block.stamped(before.stamp, block)
 end
 
 -- After every grid decide: a start that made a new Campaign binds the pending settings to it.
@@ -141,9 +144,8 @@ VRFW.on("hook:BattleBayDecide:post", function()
   if not Block.alive(block) or Block.lent() or block.index ~= 0 or not is_new_campaign(block, p.before) then
     return nil
   end
-  local document = { version = BOUND_VERSION, player = VRFW.ids.unsigned(block.player or 0),
-    first_rival = VRFW.ids.unsigned(block.rivals[1] or 0), clears = block.clears, settings = p.text }
-  local written, why = BOUND:write(document, Block.slot(), true)
+  local document = Block.stamp({ version = BOUND_VERSION, settings = p.text }, block)
+  local written, why = BOUND:write(document, Block.slot())
   if not written then
     warn("Campaign settings not kept (" .. tostring(why) .. "): its matches play the stored rival level")
     return nil
@@ -155,11 +157,7 @@ end)
 -- The settings text of the Campaign in `block`, nil when it keeps none (started before the settings existed).
 local function campaign_settings(block)
   local document = BOUND:load(Block.slot())
-  if document == nil or VRFW.ids.unsigned(document.player or 0) ~= VRFW.ids.unsigned(block.player or 0)
-    or VRFW.ids.unsigned(document.first_rival or 0) ~= VRFW.ids.unsigned(block.rivals[1] or 0) or document.clears ~= block.clears then
-    return nil
-  end
-  return document.settings
+  return Block.stamped(document, block) and document.settings or nil
 end
 
 -- One id of `pool` (0 when empty).
@@ -209,6 +207,11 @@ function VictoryRoadDeluxe.BattleBayCampaignMatchSettings()
   local block = Block.read()
   if not Block.alive(block) or Block.lent() then
     return false
+  end
+  local draft = Tiles.draft_team()
+  if draft ~= 0 and VRFW.ids.unsigned(block.player or 0) == draft then
+    -- the Draft script puts the Campaign's drafted squad on the rows (another run's may be there)
+    pcall(VRFW.signal, Keys.draft_run_squad("campaign"))
   end
   local text = campaign_settings(block)
   if text == nil then

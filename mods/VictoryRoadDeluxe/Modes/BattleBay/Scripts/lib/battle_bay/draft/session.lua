@@ -5,7 +5,10 @@ local D = Shared.D
 local floor = math.floor
 local NONE = Shared.NONE
 local COMPLETE = Shared.COMPLETE
+local PICKING = Shared.PICKING
 local CAMPAIGN = Shared.CAMPAIGN
+local Keys = require "lib/battle_bay/state_keys"
+local Rows = require "lib/battle_bay/member_rows"
 local KEY_PHASE = Shared.KEY_PHASE
 local info = Shared.info
 local warn = Shared.warn
@@ -29,19 +32,36 @@ local draft_slots = Shared.draft_slots
 local draft_from_picks = Shared.draft_from_picks
 local filled = Shared.filled
 local draft_roster = Shared.draft_roster
-local roster_picks = Shared.roster_picks
-local save_roster = Shared.save_roster
-local load_roster = Shared.load_roster
+local use_players = Shared.use_players
+local squad_picks = Shared.squad_picks
+local drafted = Shared.drafted
+local keep_drafted = Shared.keep_drafted
+local squad_of = Shared.squad_of
+local save_squad = Shared.save_squad
 local release_moves = Shared.release_moves
 local give_moves = Shared.give_moves
 
-Shared.RT = nil       -- { pool, draft, phase, written, src }
+-- { pool, draft, phase, written, src }: the draft on the Draft tile's rows; `mode` = the run whose squad it is (phase
+-- CAMPAIGN); `played` = a complete draft a free match was built with (it is over, its packs are not dealt again)
+Shared.RT = nil
 Shared.FAILED = false
 Shared.BEGUN = 0
 
+-- The Draft team plays under `name` ("" = the active team's) -> the active team's name now, "" when unknown.
+local function play_as(name)
+  local asked, live = pcall(VRFW.call_script, "VictoryRoadDeluxe.BattleBayDraftName", name)
+  if not asked then
+    warn("the Draft team's match name not set: " .. tostring(live))
+    return ""
+  end
+  return type(live) == "string" and live or ""
+end
+
+-- A run's squad (phase CAMPAIGN) plays under the name its run started with, any other draft under the active team's.
 local function set_phase(r, p)
   r.phase = p
   pcall(VRFW.state.set, KEY_PHASE, p)
+  play_as(p == CAMPAIGN and r.draft and r.draft.team_name or "")
 end
 
 local function bb_squads(draft)
@@ -198,6 +218,30 @@ VRFW.on("game:reset", function()
   return nil
 end)
 
+-- the captain rows of the tile's own members, { [slot] = flag }, read before the first draft is written over them
+local OWN_CAPTAIN = {}
+
+-- The draft's captain is the captain of `rows` (just read, `want` written over them); without one, the tile's own.
+local function mark_captain(r, rows, want)
+  local captain = r.draft and r.draft.captain or nil
+  local on_rows = false
+  for _, row in ipairs(rows) do
+    on_rows = on_rows or (captain ~= nil and want[row.slot] == captain)
+  end
+  for _, row in ipairs(rows) do
+    if OWN_CAPTAIN[row.slot] == nil then
+      OWN_CAPTAIN[row.slot] = row.captain or 0
+    end
+    local on = OWN_CAPTAIN[row.slot] == 1
+    if on_rows then
+      on = want[row.slot] == captain
+    end
+    if not Rows.write_captain(row, on) then
+      warn("slot " .. row.slot .. ": captain not written")
+    end
+  end
+end
+
 local function apply(r, want)
   -- the drawn sets off first: the plan below sees each row with its own loadout
   release_moves(r)
@@ -214,6 +258,7 @@ local function apply(r, want)
       return nil, "write of row at " .. VRFW.ids.hex_text(w.row.address) .. " failed"
     end
   end
+  mark_captain(r, now, want)
   -- the team plays the draft's formation (the team's own when it has none / without a draft)
   local fm = (r.draft and r.draft.formation) or r.pool.formation
   local rec = now.record and VRFW.memory.struct("TeamRecord", now.record)
@@ -233,9 +278,10 @@ local function apply(r, want)
   return #plan
 end
 
--- placeholders back, no draft
+-- placeholders back, no draft, the whole pool (a draft's filters end with it)
 local function restore(r)
-  r.draft = nil
+  r.draft, r.mode, r.played = nil, nil, nil
+  use_players(r, r.src.all)
   set_phase(r, NONE)
   return apply(r, {})
 end
@@ -248,16 +294,47 @@ local function session_slots(r)
   return out
 end
 
-local function campaign_started(r)
-  if r.phase == COMPLETE then
-    set_phase(r, CAMPAIGN)
-    return true
-  end
-  return false
+-- Whether the draft on the rows is one the player still makes or has not played yet.
+local function is_open(r)
+  return r.phase == PICKING or r.phase == COMPLETE
 end
 
+-- The complete draft on the rows is the squad of the run of `mode` from now on.
+local function run_started(r, mode)
+  if r.draft == nil or r.phase ~= COMPLETE then
+    return false
+  end
+  drafted().open = nil
+  r.mode, r.played = mode, nil
+  local name = play_as("")
+  r.draft.team_name = name ~= "" and name or nil
+  set_phase(r, CAMPAIGN)
+  save_squad(r, mode)
+  return true
+end
+
+-- The open draft leaves the rows and waits in the save slot (one that was played is over); the placeholders come back.
+local function park(r)
+  local doc = drafted()
+  if r.played then
+    doc.open = nil
+    keep_drafted(doc, "the drafted squad was played: the draft is over")
+  else
+    doc.open = Shared.open_doc(r)
+    keep_drafted(doc, string.format("open draft kept (%d picks)", filled(r.draft)))
+  end
+  return restore(r)
+end
+
+-- The card the Draft tile shows: the draft's captain while he is on the rows, else the member of slot 0.
 local function leader_of(rows)
   local pick = rows[1]
+  local captain = Shared.RT and Shared.RT.draft and Shared.RT.draft.captain
+  for _, r in ipairs(rows) do
+    if captain and r.param == captain then
+      return captain
+    end
+  end
   for _, r in ipairs(rows) do
     if r.slot == 0 then
       pick = r
@@ -297,7 +374,7 @@ local function sync_leader(why)
   if pcall(function()
     er.Leader = lead
   end) then
-    info(string.format("Draft row leader %s -> %s (slot 0 member, %s)", VRFW.ids.hex_text(old), VRFW.ids.hex_text(lead), why))
+    info(string.format("Draft row leader %s -> %s (%s)", VRFW.ids.hex_text(old), VRFW.ids.hex_text(lead), why))
     return lead
   end
   err(string.format("Draft row leader NOT written (%s): %s stays, not a member", why, VRFW.ids.hex_text(old)))
@@ -331,27 +408,32 @@ local function rows_sane(r)
   return true
 end
 
-local function restore_run(r, why, slot)
+-- Puts the drafted squad of the run of `mode` on the rows -> the rows written; nil, why and the placeholders on the rows,
+-- and true when the stored squad can never be used (it is of another team or another number of places).
+local function restore_run(r, why, mode, slot)
   local n, e
-  local lost = false
-  if r.phase == CAMPAIGN and r.draft then
+  local unusable = false
+  if r.phase == CAMPAIGN and r.mode == mode and r.draft then
     n, e = apply(r, draft_roster(r.draft, r.pool))
   else
-    local doc, picks
-    doc, e = load_roster(slot)
-    if doc then
-      picks, e = roster_picks(doc, r.pool)
+    restore(r)
+    local squad = squad_of(mode, slot)
+    local picks = nil
+    if squad then
+      picks, e = squad_picks(squad, r)
+      unusable = picks == nil
+    else
+      e = "none stored"
     end
-    lost = picks == nil
     if picks then
-      local d = draft_from_picks(picks, r.pool, type(doc.formation) == "number" and VRFW.ids.unsigned(doc.formation) or nil,
-        doc.random_moves)
-      Shared.loadout.from_doc(d, doc.loadout)
+      local d = draft_from_picks(picks, r.pool, type(squad.formation) == "number" and VRFW.ids.unsigned(squad.formation) or nil,
+        squad.random_moves)
+      Shared.loadout.from_doc(d, squad.loadout)
+      d.captain = type(squad.captain) == "number" and VRFW.ids.unsigned(squad.captain) or nil
+      d.team_name = type(squad.team_name) == "string" and squad.team_name or nil
+      r.draft, r.mode = d, mode
+      set_phase(r, CAMPAIGN)
       n, e = apply(r, draft_roster(d, r.pool))
-      if n then
-        r.draft = d
-        set_phase(r, CAMPAIGN)
-      end
     end
   end
   sync_leader(why)
@@ -360,21 +442,15 @@ local function restore_run(r, why, slot)
     sane, serr = rows_sane(r)
   end
   if n and sane then
-    info(string.format("%s: the run's drafted squad on the rows (%d rows written)", why, n))
+    info(string.format("%s: the drafted squad of the %s on the rows (%d rows written)", why, mode, n))
     return n
   end
   e = n and ("check failed: " .. tostring(serr)) or e
   local back = restore(r)
   sync_leader(why .. ", fallback")
-  if lost then
-    info(string.format("%s: no stored drafted squad (%s): %s", why, tostring(e),
-      back and "placeholders on the rows" or "placeholders not written either"))
-  else
-    err(string.format("%s: the run's drafted squad NOT restored (%s; phase %s, draft in run %s, rows written %s): %s",
-      why, tostring(e), tostring(r.phase), tostring(r.draft ~= nil), tostring(n),
-      back and "placeholders on the rows" or "placeholders not written either"))
-  end
-  return nil, e, lost
+  err(string.format("%s: the drafted squad of the %s NOT restored (%s): %s", why, mode, tostring(e),
+    back and "placeholders on the rows" or "placeholders not written either"))
+  return nil, e, unusable
 end
 
 local SLOT_DONE = nil
@@ -383,24 +459,27 @@ function D.slot_roster(slot)
   if D.team() == 0 or Shared.FAILED then
     return
   end
-  local has = false
   local n = slot or VRFW.slots.active()
   SLOT_DONE = n
-  has = Shared.ROSTER_STORE:get(n) ~= nil
-  if not has and Shared.RT == nil then
+  local mode = nil
+  for _, m in ipairs(Keys.MODES) do
+    if mode == nil and squad_of(m, n) then
+      mode = m
+    end
+  end
+  if mode == nil and Shared.RT == nil then
     return
   end
   local r = with()
   if not r then
     return
   end
-  if has then
-    -- the roster of THIS slot (its blob), never what the last slot / session left in memory
-    r.draft = nil
-    set_phase(r, NONE)
-    restore_run(r, "save load (slot " .. n .. ")", n)
-  elseif r.phase ~= NONE then
-    local back = restore(r)
+  -- the squads of THIS slot, never what the last slot / session left in memory
+  local was = r.phase
+  local back = was ~= NONE and restore(r) or 0
+  if mode then
+    restore_run(r, "save load (slot " .. n .. ")", mode, n)
+  elseif was ~= NONE then
     sync_leader("save load")
     info("save load (slot " .. n .. "): no draft run stored, placeholders back (" .. tostring(back) .. " rows)")
   end
@@ -421,7 +500,9 @@ local function ensure_slot()
   end
 end
 
-function D.before_run_match(why)
+-- The run of `mode` needs its drafted squad on the rows (its match, its squad page): the squad of another run or an open
+-- draft gives way.
+function D.before_run_match(why, mode)
   local team = D.team()
   if team == 0 then
     return true
@@ -431,21 +512,43 @@ function D.before_run_match(why)
   if not r then
     return true
   end
-  if r.phase == CAMPAIGN and r.draft then
-    local ok = rows_sane(r)
-    if ok then
-      sync_leader(why)
-      return true
+  -- a run that started unseen takes the complete draft
+  if squad_of(mode) or not run_started(r, mode) then
+    if is_open(r) then
+      park(r)
     end
   end
-  restore_run(r, why)
+  if r.phase == CAMPAIGN and r.mode == mode and r.draft and rows_sane(r) then
+    sync_leader(why)
+    return true
+  end
+  restore_run(r, why, mode)
   return true
 end
 
--- a complete draft is on the rows (the campaign may start with it)
+-- a complete draft is on the rows: a run may start with it, a free match may play it (a run's own squad, phase CAMPAIGN,
+-- is not one: the free match beside a run starts a draft of its own)
 function D.ready_to_play()
   local r = with()
-  return r ~= nil and (r.phase == COMPLETE or r.phase == CAMPAIGN)
+  return r ~= nil and r.phase == COMPLETE
+end
+
+-- the draft on the rows needs nothing more: its players and its tactics are picked
+function D.finished()
+  return D.ready_to_play() and Shared.loadout.tactics_done(with().draft)
+end
+
+-- a match was built with the Draft team: an open draft it played is over once the player is back on the top menu
+function D.match_built()
+  local r = Shared.RT
+  if r and r.phase == COMPLETE and not r.played then
+    r.played = true
+    local doc = drafted()
+    if doc.open ~= nil then
+      doc.open = nil
+      keep_drafted(doc, "the open draft is played: it does not come back")
+    end
+  end
 end
 
 function D.before_campaign()
@@ -473,13 +576,19 @@ function D.before_campaign()
     table.concat(list, " "), VRFW.ids.hex_text(leader), tostring(member)))
 end
 
--- the campaign really started with the Draft team (the Decide post-phase saw the session block filled)
-function D.campaign_started()
+-- a run of `mode` really started with the Draft team (the Campaign: the Decide post-phase saw the session block filled)
+function D.run_started(mode)
   local r = with()
-  if r and campaign_started(r) then
-    save_roster(r)
-    info("campaign started with the drafted team")
+  if r and run_started(r, mode) then
+    info("the " .. mode .. " started with the drafted team")
   end
+end
+
+-- (mode) -> the name the Draft team of the run of `mode` started with, "" when none is kept; asked by the Tournament's
+-- script for its screens.
+function VictoryRoadDeluxe.BattleBayDraftRunName(mode)
+  local squad = squad_of(mode)
+  return squad and type(squad.team_name) == "string" and squad.team_name or ""
 end
 
 function VictoryRoadDeluxe.BattleBayDraftInfo()
@@ -489,6 +598,8 @@ function VictoryRoadDeluxe.BattleBayDraftInfo()
     -- The screen still learns the Draft tile's team id when no pool could be built (the tile then does nothing).
     return false, D.team()
   end
+  -- the grid asks: the draft that waits in the save slot is on the rows again
+  Shared.take_open(r)
   local n = r.draft and filled(r.draft) or 0
   return true, r.pool.team, r.phase, n, #r.pool.slots
 end
@@ -499,7 +610,9 @@ Shared.with = with
 Shared.apply = apply
 Shared.restore = restore
 Shared.session_slots = session_slots
-Shared.campaign_started = campaign_started
+Shared.run_started = run_started
+Shared.is_open = is_open
+Shared.park = park
 Shared.sync_leader = sync_leader
 Shared.restore_run = restore_run
 Shared.ensure_slot = ensure_slot

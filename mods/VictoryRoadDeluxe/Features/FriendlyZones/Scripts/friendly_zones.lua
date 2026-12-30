@@ -1,11 +1,11 @@
 -- vrfw: allow = ["save"], budget = 5000000
 -- the scout pachangas' commands (friendly_zones.toml); the won pachangas are kept in the save slot (won.<mod>.<pachanga>)
 -- the first read walks every active mod's team files once: a wider budget than the default
--- The South Cirrus street pachangas: the scout pachangas of every active mod's ScoutPachanga files (built by the
--- scout_pachangas builder: every scout in one five, Modes/SouthCirrus/ScoutPachangas.toml) with the stadium and music of
+-- The South Cirrus street pachangas: the scout pachangas of every active mod's ScoutPachanga files (every scout in one
+-- five, Modes/SouthCirrus/pachangas.toml: each table is a pachanga and its team) with the stadium and music of
 -- their friendly zone (the FriendlyZones files: the zones and their music and level rule; their Friendly records are the
 -- builder's data only), the armed pachanga's match and its won mark (save key won.<mod>.<pachanga>). Each pachanga is
--- one player NPC of the South Cirrus school (Modes/SouthCirrus), its leader, on the walk map the builder gave it, all of
+-- one player NPC of the South Cirrus school (Modes/SouthCirrus), its captain, on the walk map its table says, all of
 -- them from the start (Features/FriendlyZones/Patches/*/950_friendly_zones.lua asks the commands of friendly_zones.toml).
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 local P = {}
@@ -61,25 +61,24 @@ local function add_zone(record, by_zone)
   by_zone[record.id] = zone
 end
 
--- A scout pachanga of a ScoutPachanga file: its team (VRFW.teams.members), its zone, map, leader and keeper.
-local function add_pachanga(file, record, by_zone)
+-- The pachanga `[pachangas.<id>]` of a ScoutPachanga file: its zone and map, and the team the framework makes of the
+-- same table (VRFW.teams.members): its level, its captain, who stands on the map, and its players, the keeper first.
+local function add_pachanga(file, id, record, by_zone)
+  local key = file.mod .. "." .. id
   local zone = by_zone[record.zone]
-  local team, why = VRFW.teams.members(file.mod .. "." .. tostring(record.team))
-  local leader, keeper = tonumber(record.leader), tonumber(record.keeper)
-  if zone == nil or type(record.id) ~= "string" or team == nil or leader == nil or type(record.map) ~= "string"
-    or type(record.cards) ~= "table" then
-    warn(string.format("mods/%s/%s: pachanga %s: unknown zone %s or team %s (%s), or no leader, map or cards: left out",
-      tostring(file.mod), tostring(file.file), tostring(record.id), tostring(record.zone), tostring(record.team),
-      tostring(why)))
+  local team, why = VRFW.teams.members(key)
+  local leader, cards = nil, {}
+  for _, m in ipairs(team and team.members or {}) do
+    cards[#cards + 1] = m.card
+    if m.captain then leader = m.card end
+  end
+  if zone == nil or leader == nil or type(record.map) ~= "string" then
+    warn(string.format("mods/%s/%s: [pachangas.%s]: unknown zone %s, no map, or no team with a captain (%s): left out",
+      tostring(file.mod), tostring(file.file), id, tostring(record.zone), tostring(why)))
     return
   end
-  local cards = {}
-  for _, c in ipairs(record.cards) do
-    if tonumber(c) then cards[#cards + 1] = tonumber(c) end
-  end
-  local key = file.mod .. "." .. record.id
-  local entry = { key = key, zone = zone, team = team.id, level = math.floor(tonumber(record.level) or 1),
-                  level_offset = 0, map = record.map, leader = leader, keeper = keeper or 0, cards = cards }
+  local entry = { key = key, zone = zone, team = team.id, level = team.level, level_offset = 0, map = record.map,
+                  leader = leader, keeper = cards[1], cards = cards }
   PACHANGAS[#PACHANGAS + 1] = entry
   BY_KEY[key] = entry
 end
@@ -99,8 +98,9 @@ local function load_zones()
     end
   end
   for _, zone in ipairs(ZONES) do zone.music = music[zone.game] or 0 end
-  for _, file in ipairs(own_tables(SCOUT_TYPE)) do
-    for _, record in ipairs(file.value.ScoutPachanga or {}) do add_pachanga(file, record, by_zone) end
+  for _, file in ipairs(VRFW.files.declarations(SCOUT_TYPE)) do
+    local records = type(file.data) == "table" and file.data.pachangas or {}
+    for _, id in ipairs(VRFW.lists.sorted_keys(records)) do add_pachanga(file, id, records[id], by_zone) end
   end
   info(string.format("%d zone(s), %d scout pachanga(s)", #ZONES, #PACHANGAS))
   return ZONES

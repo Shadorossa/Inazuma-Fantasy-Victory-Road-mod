@@ -8,7 +8,7 @@ category = "basic"
 label = "VictoryRoadDeluxe.battle_bay_mode_switch_action"
 pad = "RS"
 keyboard = "B"
-screens = ["enjoy_team_select_menu_campaign"]  # the custom team pick's accept while its row shows (graft victoryroaddeluxe_battle_bay_tournament, grid.lua); the squad viewer is on X since 2026-12-19
+screens = ["enjoy_team_select_menu_campaign", "enjoy_team_select_menu_offline"]  # the local multiplayer sides (graft victoryroaddeluxe_battle_bay_draft, local_sides.lua); the custom team pick's accept while its row shows (graft victoryroaddeluxe_battle_bay_tournament, grid.lua); the squad viewer is on X since 2026-12-19
 
 [[VRFW.Menu.InputAction.embed]]
 type = "VRFW.Game.Text"
@@ -16,13 +16,13 @@ type = "VRFW.Game.Text"
 [[VRFW.Menu.InputAction.embed.add]]
 id = "VictoryRoadDeluxe.battle_bay_mode_switch_action"
 text = {
-  en = "Accept the team pick",
-  es = "Aceptar la elección de equipos",
-  fr = "Valider le choix des équipes",
-  de = "Teamauswahl bestätigen",
-  it = "Conferma la scelta delle squadre",
-  pt = "Aceitar a escolha de times",
-  ja = "チーム選択を決定",
-  zh_hans = "确定队伍选择",
-  zh_hant = "確定隊伍選擇",
+  en = "Local play / Accept the team pick",
+  es = "Multi local / Aceptar la elección de equipos",
+  fr = "Multi local / Valider le choix des équipes",
+  de = "Lokales Spiel / Teamauswahl bestätigen",
+  it = "Multi locale / Conferma la scelta delle squadre",
+  pt = "Multi local / Aceitar a escolha de times",
+  ja = "ローカルプレイ / チーム選択を決定",
+  zh_hans = "本地多人 / 确定队伍选择",
+  zh_hant = "本地多人 / 確定隊伍選擇",
 }

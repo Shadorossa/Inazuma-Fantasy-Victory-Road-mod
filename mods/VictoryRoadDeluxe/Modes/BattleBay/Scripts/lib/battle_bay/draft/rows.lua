@@ -115,6 +115,11 @@ local function plan_writes(rows, pool, written, want)
     return nil, #rows .. " member rows, the pool has " .. #pool.slots .. " slots"
   end
   local seen, out = {}, {}
+  -- the cards written last, on any slot: the League's line-up moves the drafted players between the slots
+  local ours = {}
+  for _, id in pairs(written) do
+    ours[id] = true
+  end
   for i, r in ipairs(rows) do
     local ph = placeholder_of(pool, r.slot)
     if not ph then
@@ -124,10 +129,9 @@ local function plan_writes(rows, pool, written, want)
       return nil, "row " .. (i - 1) .. ": slot " .. r.slot .. " twice"
     end
     seen[r.slot] = true
-    local last = written[r.slot] or ph
-    if r.param ~= r.uid or (r.param ~= ph and r.param ~= last) then
-      return nil, string.format("row %d (slot %d): holds %08X/%08X, expected %08X or %08X", i - 1, r.slot, r.param,
-        r.uid, ph, last)
+    if r.param ~= r.uid or (r.param ~= ph and not ours[r.param]) then
+      return nil, string.format("row %d (slot %d): holds %08X/%08X, expected %08X or a drafted card", i - 1, r.slot,
+        r.param, r.uid, ph)
     end
     local to = want[r.slot] or ph
     if to == 0 then

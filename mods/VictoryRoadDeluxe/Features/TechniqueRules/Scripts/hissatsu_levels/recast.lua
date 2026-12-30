@@ -1,5 +1,5 @@
 -- The recast of a move with a chosen technique power (powers.lua; owner 2026-12-17): the recast of the moves with that
--- tension cost ([config.hissatsu_levels] power_recast), grown to the last grade as the move's own recast grows.
+-- tension cost ([config.hissatsu_levels] power_recast).
 
 local S = require("hissatsu_levels/settings")
 local Grades = require("hissatsu_levels/grades")
@@ -16,19 +16,10 @@ local function of_tension(power)
   return seconds
 end
 
--- how much longer the recast of `move` is at the last grade than at its first one (nil: it has none)
-local function growth(move)
-  local first, last = Grades.at(move, 0), Grades.at(move, S.rank_max)
-  if (first.recast or 0) <= 0 or last.recast == nil then return nil end
-  if last.own then return last.recast / first.recast end
-  return 1 + S.general.recast_per_grade * S.rank_max
-end
-
---- The recast in seconds of `move` at its last grade with chosen power `power`; nil = the move keeps its own.
+--- The recast in seconds of `move` with chosen power `power`; nil = the move keeps its own, or has none.
 function M.of(move, power)
-  local seconds, by = of_tension(power), growth(move)
-  if seconds == nil or by == nil then return nil end
-  return math.floor(seconds * by + 0.0005)
+  if (Grades.at(move, 0).recast or 0) <= 0 then return nil end
+  return of_tension(power)
 end
 
 --- The power player `own` chose for `move`, nil when none or while the move is below its last grade.

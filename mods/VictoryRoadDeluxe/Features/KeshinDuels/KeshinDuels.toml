@@ -1,6 +1,6 @@
 type = "VRFW.Match.AuraDuel"
 if_option = "keshin_points"
-# The keshin duel of Chrono Stone (docs/research of the scratch repo: galaxy-keshin-clash.md, the resolver 0x471254): a
+# The keshin duel of Chrono Stone (docs/research of the scratch repo: galaxy-keshin-clash.md, the resolver 0x4717E4): a
 # focus duel where both players have a keshin or a keshin armour out. Plain duel = keep the ball, hard attack / hard
 # block = «Atacar», special move = special move. The side that loses takes damage on its keshin's PEG pool
 # (Features/MatchResources/keshin_points.toml); an empty pool ends the keshin through the Points script (aura end
@@ -37,7 +37,8 @@ bars_hold_ms = 2500
 
 # The keshin clash cut-ins as candidates of the power-duel cut-ins (docs/framework/scene-select.md): a winner with a
 # hyper technique keeps the game's own cut-in, and a clash scene plays only when the keshin duel forces it
-# (Rules/Behaviours/keshin_clash.toml: `play_scene` on the aura duel's result). A won power charge is Chrono Stone's
+# (Content/Techniques/Hypertechniques/Keshin/rules.toml: `play_scene` on the duel's `clash_*` events, power win or
+# special move win). A won power charge is Chrono Stone's
 # «Atacar» on the attacking side: the punch; a won power block keeps the ball: the catch.
 [[add.embed]]
 type = "VRFW.Match.DuelClip"

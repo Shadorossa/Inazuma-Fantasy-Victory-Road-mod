@@ -26,8 +26,8 @@ do
   local C = {
     LAYER = @crc:victoryroaddeluxe_keshin_passive_box@,
     ANCHOR = @crc:item01_20_detail_win_attach_locator@,
-    TAB_ITEM = @crc:cmn06_20_list_tab_item@,
-    LIST = @crc:team05_03_ability_list@,
+    TAB_ITEM = VictoryRoadDeluxe.skill_screen.tab,
+    LIST = VictoryRoadDeluxe.skill_screen.list,
     OPEN = @crc:CMND_OPEN_LAYER@,                         -- (layer, instance)
     VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,               -- (layer, instance, on)
     TRACE = @crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@,    -- (parent layer, instance, crc32(piece), on)
@@ -142,6 +142,12 @@ do
     menu(C.OPEN, layer, 0)
     menu(C.TRACE, C.ANCHOR, 0, layer, true)
     menu(C.POS, layer, x, y, 0, 0)
+    B.dress_copy(layer, pages, texts, plate)
+    menu(C.VISIBLE, layer, 0, false)
+  end
+
+  --- Shows on copy `layer` only what B.open_copy shows, whatever it showed before.
+  function B.dress_copy(layer, pages, texts, plate)
     local nodes, shown, kept = VRFW.commands.NODE_VISIBLE, set_of(pages), set_of(texts)
     -- pages first: showing a joint shows what hangs on it again
     for _, page in ipairs(ALL_PAGES) do
@@ -159,7 +165,6 @@ do
     for _, text in ipairs(ALL_TEXTS) do
       menu(VRFW.commands.TEXT_VISIBLE, layer, text, kept[text] == true, 0)
     end
-    menu(C.VISIBLE, layer, 0, false)
   end
 
   --- Sets on text node `node` of `layer` the first style of `styles` (retail font_style names) in which `text` is at

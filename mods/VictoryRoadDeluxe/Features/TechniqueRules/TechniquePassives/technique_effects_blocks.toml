@@ -1,920 +1,287 @@
 type = "VRFW.Rule.Behaviour"
 if_option = "technique_passives"
+# The own effect of every block, one record per idea: a technique joins the one that fits what it is.
+# The technique has no effect as it starts. Each amount of a list is a level-up, from the first one to the last: the
+# effect comes at the first, grows at each one and the last adds a second effect. The copies of a technique go with it.
 
+# Lone hunters and show-offs: with no teammate near
 [[add]]
-id = "te_whd00170"
-technique = ["VR.Technique.Bamboo_Pattern", "VR.Technique.Bamboo_Pattern_Override"]
-effects = { technique_power = "+15%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 } } }
+id = "te_block_alone"
+technique = [
+  "VR.Technique.Pterrordactyl_Swoop", "VR.Technique.Pterrordactyl_Swoop_Miximax",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { not = { on_pitch = { who = "anyone", metres = 12 } } } }
 
-# Sentencia final (whd00940)
+# Duels, calculation and calm: while drawing
 [[add]]
-id = "te_whd00940"
-technique = "VR.Technique.Grand_Finale"
-effects = { technique_power = "+18%", if = { half = 2, third = "last" } }
+id = "te_block_drawing"
+technique = [
+  "VR.Technique.Defence_Scan", "VR.Technique.La_Flamme", "VR.Technique.La_Flamme_Miximax",
+  "VR.Technique.Electric_Impedance", "VR.Technique.Defence_Equation", "VR.Technique.Copy_Cut", "VR.Technique.Warsaw",
+  "VR.Technique.Logicstical_Sync", "VR.Technique.Containment_Field", "VR.Technique.Foil_Formula",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { score = "drawing" } }
 
-# Fortaleza desesperada (whd10050)
+# Explosions, stars and finales: in the last third of a half
 [[add]]
-id = "te_whd10050"
-technique = "VR.Technique.Fortress_Of_Despair"
-effects = { technique_power = "+18%", if = { half = 2, score = "losing" } }
+id = "te_block_end"
+technique = [
+  "VR.Technique.Shooting_Star", "VR.Technique.Volcano_Cut", "VR.Technique.Duskfall", "VR.Technique.Grand_Finale",
+  "VR.Technique.Scattershot", "VR.Technique.Volcanic_Flight", "VR.Technique.Red_Hot_Shower",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { third = "last" } }
 
-# Jugarreta (rhd10040)
+# Dark and desperate moves: while losing
 [[add]]
-id = "te_rhd10040"
-technique = "VR.Technique.Cunning_Pull"
-effects = { technique_power = "+12%", if = { score = "losing" } }
+id = "te_block_losing"
+technique = [
+  "VR.Technique.Gravitation", "VR.Technique.Diabolical_Cut", "VR.Technique.Dark_Space", "VR.Technique.Shadow_Guard",
+  "VR.Technique.Sordid_Thorns", "VR.Technique.Dark_Mist",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { score = "losing" } }
 
-# Regate disimulado (rhd10010)
+# Magic, cards and games of chance: with luck
 [[add]]
-id = "te_rhd10010"
-technique = "VR.Technique.Feint_Play"
-effects = { technique_power = "+15%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" } } }
-
-# Robo rodante (rhd10050)
-[[add]]
-id = "te_rhd10050"
-technique = "VR.Technique.Rolling_Steal"
-effects = { technique_power = "+12%", if = { zone = "rival_half" } }
-
-[[add]]
-id = "te_whd00540"
-technique = "VR.Technique.Diabolical_Cut"
-effects = { technique_power = "+12%", if = { half = 2 } }
-
-# Parada en arco (rhd10030)
-[[add]]
-id = "te_rhd10030"
-technique = "VR.Technique.Curving_Cut"
-effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
-
-# Carga de hombro (rhd10020)
-[[add]]
-id = "te_rhd10020"
-technique = "VR.Technique.Shoulder_Tackle"
-effects = { technique_power = "+12%", if = { half = 1 } }
-
-# Salto dimensional (whd00880)
-[[add]]
-id = "te_whd00880"
+id = "te_block_luck"
 online_policy = "mirror"
-technique = "VR.Technique.Side_Swipe"
-effects = { technique_power = "+20%", chance = "25%" }
+technique = [
+  "VR.Technique.Sumo_Stomp", "VR.Technique.About_Face", "VR.Technique.Card_Shark", "VR.Technique.Side_Swipe",
+]
+effects = { technique_power = ["+8%", "+11%", "+14%", "+17%", "+20%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], chance = "35%" }
 
-# Torre perfecta (whd00530)
+# Tackles made on the run: in midfield
 [[add]]
-id = "te_whd00530"
-technique = "VR.Technique.Perfect_Tower"
-effects = { technique_power = "+15%", if = { goals = { ahead = 2 } } }
+id = "te_block_midfield"
+technique = [
+  "VR.Technique.Blade_Attack", "VR.Technique.Ignited_Steal", "VR.Technique.Frozen_Steal", "VR.Technique.Racing_Flame",
+  "VR.Technique.Zigzag_Flame", "VR.Technique.Runaway_Train", "VR.Technique.Aurora_Arrow",
+  "VR.Technique.Hunters_Spear", "VR.Technique.Shoulder_Tackle",
+]
+effects = { technique_power = ["+4%", "+6%", "+8%", "+10%", "+12%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { zone = "midfield" } }
 
-# Megaterremoto (whd00200)
+# Tackles made on the run: in midfield (light moves: they cost less)
 [[add]]
-id = "te_whd00200"
-technique = "VR.Technique.Mega_Quake"
-effects = { technique_power = "+15%", if = { zone = "own_box" } }
+id = "te_block_midfield_light"
+technique = [
+  "VR.Technique.Killer_Slide", "VR.Technique.Coil_Turn", "VR.Technique.Quick_Draw", "VR.Technique.Rolling_Slide",
+  "VR.Technique.Hyper_Swiper", "VR.Technique.Fancy_Footwork", "VR.Technique.Trina_Tumble", "VR.Technique.Feint_Play",
+]
+effects = { tension_cost = ["-8%", "-12%", "-16%", "-20%", "-25%"], technique_power = ["0%", "0%", "0%", "0%", "+5%"], if = { zone = "midfield" } }
 
-# Proyectil de ozono (whd00790)
+# Barriers in front of the goal: in his own box
+[[add]]
+id = "te_block_own_box"
+technique = [
+  "VR.Technique.Horn_Train", "VR.Technique.Divine_Stamp", "VR.Technique.Heavy_Mettle", "VR.Technique.Supreme_Spin",
+  "VR.Technique.Super_Sumo_Stomp", "VR.Technique.Asteroid_Belt", "VR.Technique.Perimeter_Zone",
+  "VR.Technique.Road_Roller", "VR.Technique.Snow_Angel", "VR.Technique.Barbarian_Shield", "VR.Technique.Ground_Quake",
+  "VR.Technique.Gravestone", "VR.Technique.Pancake_Defence", "VR.Technique.Asterocks",
+  "VR.Technique.Goopy_Gloopy_Goo", "VR.Technique.Rock_Hammer", "VR.Technique.Easter_Island_Header",
+  "VR.Technique.Ursa_Binder", "VR.Technique.Vigorous_Stomp",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { zone = "own_box" } }
+
+# Moves that defend or leave their own ground: in his own half
+[[add]]
+id = "te_block_own_half"
+technique = [
+  "VR.Technique.Desert_Blast", "VR.Technique.Fire_Drill", "VR.Technique.Under_Miner",
+]
+effects = { technique_power = ["+4%", "+6%", "+8%", "+10%", "+12%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { zone = "own_half" } }
+
+# Moves that defend or leave their own ground: in his own half (light moves: they cost less)
+[[add]]
+id = "te_block_own_half_light"
+technique = [
+  "VR.Technique.Rolling_Steal",
+]
+effects = { tension_cost = ["-8%", "-12%", "-16%", "-20%", "-25%"], technique_power = ["0%", "0%", "0%", "0%", "+5%"], if = { zone = "own_half" } }
+
+# Beasts and phoenixes that rise again: after losing with it
+[[add]]
+id = "te_block_revenge"
+technique = [
+  "VR.Technique.Frankenstun",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { losses = 1 } }
+
+# Moves of the night, the moon and tiredness: in the second half
+[[add]]
+id = "te_block_second_half"
+technique = [
+  "VR.Technique.Sleeping_Dust", "VR.Technique.Owl_Swipe", "VR.Technique.Horned_Owl_Swipe",
+]
+effects = { technique_power = ["+4%", "+6%", "+8%", "+10%", "+12%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { half = 2 } }
+
+# Bursts of light and speed: in the first third of a half
+[[add]]
+id = "te_block_start"
+technique = [
+  "VR.Technique.Photon_Crash", "VR.Technique.Dawnrise", "VR.Technique.Solar_Surprise",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { third = "first" } }
+
+# Wide or brutal moves: with two rivals near
+[[add]]
+id = "te_block_surrounded"
+technique = [
+  "VR.Technique.Earthquake", "VR.Technique.Spider_Web", "VR.Technique.Mega_Quake", "VR.Technique.Land_Of_Ice",
+  "VR.Technique.Flame_Dance", "VR.Technique.Power_Charge", "VR.Technique.Stone_Prison", "VR.Technique.Killer_Whale",
+  "VR.Technique.Titanic_Slam", "VR.Technique.Tesla_Coil", "VR.Technique.Magnetism", "VR.Technique.Okehazama_Ravine",
+  "VR.Technique.Bindweed", "VR.Technique.Ratel_Claw", "VR.Technique.Kulupe_Claw", "VR.Technique.Gyorom_Claw",
+  "VR.Technique.Buffalo_Crusher", "VR.Technique.Gandoran_Crusher", "VR.Technique.Dandrol_Crusher",
+  "VR.Technique.Twister_Trap", "VR.Technique.Kraken_Seaquake", "VR.Technique.Runaway_Bull",
+  "VR.Technique.Metal_Hammer",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" } } }
+
+# Moves about friendship and the team: with two teammates near
+[[add]]
+id = "te_block_team"
+technique = [
+  "VR.Technique.Hunters_Net", "VR.Technique.Hunters_Net_Miximax", "VR.Technique.Master_Stroke",
+  "VR.Technique.Floral_Fiesta", "VR.Technique.Valkyries_Signal", "VR.Technique.Maestros_Call",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { on_pitch = { who = "anyone", min = 2, metres = 15 } } }
+
+# Moves that need room to run: on the wings (light moves: they cost less)
+[[add]]
+id = "te_block_wings_light"
+technique = [
+  "VR.Technique.Cyclone_Sprint", "VR.Technique.Dynamic_Dash", "VR.Technique.Dramatic_Swipe",
+  "VR.Technique.Curving_Cut",
+]
+effects = { tension_cost = ["-8%", "-12%", "-16%", "-20%", "-25%"], technique_power = ["0%", "0%", "0%", "0%", "+5%"], if = { zone = "wings" } }
+
+# Divine, royal and protective moves: while winning
+[[add]]
+id = "te_block_winning"
+technique = [
+  "VR.Technique.The_Wall", "VR.Technique.The_Tower", "VR.Technique.Stone_Wall", "VR.Technique.Stone_Wall_Override",
+  "VR.Technique.Planet_Shield", "VR.Technique.Mega_Wall", "VR.Technique.Iron_Wall", "VR.Technique.The_Mountain",
+  "VR.Technique.Great_Wall", "VR.Technique.Wall_Of_Atlantis", "VR.Technique.Overnight_Fortress",
+  "VR.Technique.Tortoise_Shield", "VR.Technique.Phalanx", "VR.Technique.Formidable_Fortress",
+  "VR.Technique.Last_Lion_Of_Defence", "VR.Technique.Fortress_Of_Despair", "VR.Technique.The_Stronghold",
+  "VR.Technique.Dreamscape_The_Wall",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { score = "winning" } }
+
+# Whirls, machines and flows that gather strength: for each use in the half
+[[add]]
+id = "te_block_build_up"
+technique = [
+  "VR.Technique.Cyclone", "VR.Technique.Spinning_Cut", "VR.Technique.Whirlwind_Force", "VR.Technique.Vac_Attack",
+  "VR.Technique.Ozone_Flayer", "VR.Technique.Particle_Accelerator", "VR.Technique.Willy_Willy",
+  "VR.Technique.Waterfall", "VR.Technique.Tornado_Barrier", "VR.Technique.Twirling_Turtle",
+]
+effects = { technique_power = ["+2%", "+2.5%", "+3%", "+3.5%", "+4%"], tension_cost = ["0%", "0%", "0%", "0%", "-4%"], per = { event = "VR.Event.Technique_Performed", max = 3, per = "half" } }
+
+# Dragons: for each teammate with one of them
+[[add]]
+id = "te_block_dragon"
+technique = [
+  "VR.Technique.Dragon_Storm",
+]
+effects = { technique_power = ["+2%", "+2.5%", "+3%", "+3.5%", "+4%"], tension_cost = ["0%", "0%", "0%", "0%", "-4%"], per = "Dragon" }
+
+# Combined moves: with a partner near
+[[add]]
+id = "te_block_partners_1"
+technique = [
+  "VR.Technique.Harvest", "VR.Technique.Circus_Block", "VR.Technique.Dual_Storm", "VR.Technique.Double_Cyclone",
+  "VR.Technique.Double_Cyclone_Override", "VR.Technique.Whale_Guard", "VR.Technique.Am_Bush",
+  "VR.Technique.Whirlpool", "VR.Technique.Slice_And_Dice", "VR.Technique.Pincer_Pinch", "VR.Technique.Jumbo_Sandwich",
+  "VR.Technique.Center_Scythe_Slice", "VR.Technique.Psychic_Lift",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { partners = { min = 1, metres = 15 } } }
+
+# Combined moves: with 2 partners near
+[[add]]
+id = "te_block_partners_2"
+technique = [
+  "VR.Technique.Hurricane_Arrows", "VR.Technique.Bamboo_Pattern", "VR.Technique.Bamboo_Pattern_Override",
+  "VR.Technique.Sigma_Zone", "VR.Technique.No_Escape", "VR.Technique.Body_Shield", "VR.Technique.Mad_Express",
+  "VR.Technique.Perfect_Tower", "VR.Technique.Fractal_Repeller", "VR.Technique.Jungle_Jam", "VR.Technique.Acrobotics",
+  "VR.Technique.Judgment_Ray", "VR.Technique.Gravity_Cage",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { partners = { min = 2, metres = 15 } } }
+
+# Combined moves: with 3 partners near
+[[add]]
+id = "te_block_partners_3"
+technique = [
+  "VR.Technique.Wall_For_One", "VR.Technique.Wall_For_One_Override",
+]
+effects = { technique_power = ["+5%", "+8%", "+10%", "+12%", "+15%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"], if = { partners = { min = 3, metres = 15 } } }
+
+# Moves that grow with success: for each time it won
+[[add]]
+id = "te_block_streak"
+technique = [
+  "VR.Technique.Yo_Yo_Ball", "VR.Technique.Skytree_Hop", "VR.Technique.Dolphanus_Splash",
+  "VR.Technique.Garius_Bounce", "VR.Technique.Gyrius_Bounce", "VR.Technique.Deep_Diver",
+]
+effects = { technique_power = ["+3%", "+3.5%", "+4%", "+4.5%", "+5%"], tension_cost = ["0%", "0%", "0%", "0%", "-4%"], per = { event = "VR.Event.Technique_Won", max = 3 } }
+
+# Illusions and feints: the rival who faces them is weaker
+[[add]]
+id = "te_block_trick"
+technique = [
+  "VR.Technique.Fake_Ball", "VR.Technique.Shadow_Stitch", "VR.Technique.Ghost_Pull", "VR.Technique.Doppelganger",
+  "VR.Technique.Clone_Defence", "VR.Technique.Fake_Bomber", "VR.Technique.Mystifying_Mist", "VR.Technique.Thiefs_Eye",
+  "VR.Technique.Spatial_Portal", "VR.Technique.Spatial_Portal_Miximax", "VR.Technique.Mystic_Mist",
+  "VR.Technique.Mystic_Mist_Miximax", "VR.Technique.Oglitteration", "VR.Technique.Oglitteration_Miximax",
+  "VR.Technique.Feather_Duster", "VR.Technique.Stealth_Step", "VR.Technique.Fox_Mirage", "VR.Technique.Flamey_Mirage",
+  "VR.Technique.Cunning_Pull",
+]
+effects = { rival_power = ["-4%", "-5%", "-6%", "-7%", "-8%"], tension_cost = ["0%", "0%", "0%", "0%", "-10%"] }
+
+# What only some of them do besides, from the first level-up on (a rule counts the grades from 1)
 [[add]]
 id = "te_whd00790"
 on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00790"
-when = { technique = ["VR.Technique.Ozone_Flayer"] }
+when = { grade = { min = 2 }, technique = ["VR.Technique.Ozone_Flayer"] }
 do = { power = "-10%" }
 
-# Gran torbellino (whd00750)
-[[add]]
-id = "te_whd00750"
-technique = "VR.Technique.Whirlpool"
-effects = { technique_power = "+4%", per = { event = "VR.Event.Technique_Won", max = 3, per = "half" } }
-
-[[add]]
-id = "te_whd00060"
-technique = "VR.Technique.Spider_Web"
-effects = { technique_power = "+12%", if = { element = "forest" } }
-
-# Barrido defensivo (whd00020)
-[[add]]
-id = "te_whd00020"
-technique = "VR.Technique.Killer_Slide"
-effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", metres = 8 } } }
-
-# Segadora (whd00180)
-[[add]]
-id = "te_whd00180"
-technique = "VR.Technique.Harvest"
-effects = { technique_power = "+5%", if = { partners = { min = 1, metres = 15 } } }
-
-[[add]]
-id = "te_whd00250"
-technique = "VR.Technique.Clone_Defence"
-effects = { technique_power = "+12%", if = { third = "last" } }
-
-# Escudo corporal (whd00430)
-[[add]]
-id = "te_whd00430"
-technique = "VR.Technique.Body_Shield"
-effects = { technique_power = "+12%", if = { zone = "own_half" } }
-
-# Corte giratorio (whd00130)
-[[add]]
-id = "te_whd00130"
-technique = "VR.Technique.Spinning_Cut"
-effects = { technique_power = "+12%", if = { opponent = { technique = "long_shot" } } }
-
-# Portal dimensional (whd00840)
-[[add]]
-id = "te_whd00840"
-technique = ["VR.Technique.Spatial_Portal", "VR.Technique.Spatial_Portal_Miximax"]
-effects = { technique_power = "+15%", if = { not = { on_pitch = { who = "anyone", metres = 12 } } } }
-
-# Entrada rodante (whd00660)
-[[add]]
-id = "te_whd00660"
-technique = "VR.Technique.Rolling_Slide"
-effects = { technique_power = "+12%", if = { half = 2, third = "last" } }
-
-# Voltereta circense (whd00260)
-[[add]]
-id = "te_whd00260"
-technique = "VR.Technique.Circus_Block"
-effects = { technique_power = "+12%", if = { zone = "midfield" } }
-
-# Picadora (whd00820)
-[[add]]
-id = "te_whd00820"
-technique = "VR.Technique.Slice_And_Dice"
-effects = { technique_power = "+12%", if = { partners = 1 } }
-
-# Emboscada defensiva (whd00400)
-[[add]]
-id = "te_whd00400"
-technique = "VR.Technique.No_Escape"
-effects = { technique_power = "+12%", if = { goals = { ahead = 2 } } }
-
-[[add]]
-id = "te_whd00900"
-technique = ["VR.Technique.Mystic_Mist", "VR.Technique.Mystic_Mist_Miximax"]
-effects = { technique_power = "+12%", if = { goals = { behind = 2 } } }
-
-[[add]]
-id = "te_whd00050"
-technique = "VR.Technique.Quick_Draw"
-effects = { technique_power = "+12%", if = { half = 2, score = "losing" } }
-
-# Muro de hierro (whd00620)
 [[add]]
 id = "te_whd00620"
 on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00620"
-when = { technique = ["VR.Technique.Iron_Wall"] }
+when = { grade = { min = 2 }, technique = ["VR.Technique.Iron_Wall"] }
 do = { power = "-8%" }
 
-[[add]]
-id = "te_whd01110"
-technique = "VR.Technique.Acrobotics"
-effects = { technique_power = "+12%", if = { half = 2, score = "drawing" } }
-
-# Red de caza (whd00730)
-[[add]]
-id = "te_whd00730"
-technique = ["VR.Technique.Hunters_Net", "VR.Technique.Hunters_Net_Miximax"]
-effects = { technique_power = "+12%", if = { half = 1, score = "drawing" } }
-
-# Mirada ladrona (whd00770)
-[[add]]
-id = "te_whd00770"
-technique = "VR.Technique.Thiefs_Eye"
-effects = { technique_power = "+15%", if = { goals = { behind = 2 } } }
-
-# Zona de seguridad (whd00440)
-[[add]]
-id = "te_whd00440"
-technique = "VR.Technique.Perimeter_Zone"
-effects = { technique_power = "+12%", if = { zone = "wings" } }
-
-# Flash de fotones (whd00290)
-[[add]]
-id = "te_whd00290"
-technique = "VR.Technique.Photon_Crash"
-effects = { technique_power = "+15%", if = { half = 1, score = "winning" } }
-
-# Torre inexpugnable (whd00280)
-[[add]]
-id = "te_whd00280"
-technique = "VR.Technique.The_Tower"
-effects = { technique_power = "+12%", if = { half = 1, score = "winning" } }
-
-# Defensa propulsada (whd00810)
-[[add]]
-id = "te_whd00810"
-technique = "VR.Technique.Pancake_Defence"
-effects = { tension_cost = "-20%", if = { partners = 1 } }
-
-# Pinzas cortantes (whd00830)
-[[add]]
-id = "te_whd00830"
-technique = "VR.Technique.Pincer_Pinch"
-effects = { technique_power = "+12%", if = { zone = "own_box" } }
-
-# Bola falsa (whd00080)
-[[add]]
-id = "te_whd00080"
-technique = "VR.Technique.Fake_Ball"
-effects = { technique_power = "+15%", if = { half = 2, score = "drawing" } }
-
-[[add]]
-id = "te_whd00640"
-technique = "VR.Technique.Vac_Attack"
-effects = { technique_power = "+12%", if = { zone = "centre_lane" } }
-
-# Carga de elefantes (whd00850)
 [[add]]
 id = "te_whd00850"
 on = "VR.Event.Knockdown"
 text = "VictoryRoadDeluxe.te_whd00850"
-when = { technique = ["VR.Technique.Jumbo_Sandwich"] }
+when = { grade = { min = 2 }, technique = ["VR.Technique.Jumbo_Sandwich"] }
 do = { down = "+20%" }
 
-[[add]]
-id = "te_whd01100"
-technique = "VR.Technique.Okehazama_Ravine"
-effects = { technique_power = "+12%", if = { opponent = { technique_element = "fire" } } }
-
-[[add]]
-id = "te_whd00300"
-technique = "VR.Technique.Gravitation"
-effects = { technique_power = "+12%", if = { opponent = { zone = "outside_rival_box" } } }
-
-# Sismo (whd00040)
-[[add]]
-id = "te_whd00040"
-technique = "VR.Technique.Earthquake"
-effects = { technique_power = "+12%", if = { not = { on_pitch = { who = "anyone", metres = 12 } } } }
-
-[[add]]
-id = "te_whd00100"
-online_policy = "mirror"
-technique = "VR.Technique.Sumo_Stomp"
-effects = { technique_power = "+12%", chance = "25%" }
-
-# La niebla (whd00720)
-[[add]]
-id = "te_whd00720"
-technique = "VR.Technique.Mystifying_Mist"
-effects = { rival_power = "-8%" }
-
-# Giro bobina (whd00030)
-[[add]]
-id = "te_whd00030"
-technique = "VR.Technique.Coil_Turn"
-effects = { technique_power = "+12%", if = { element = "forest" } }
-
-[[add]]
-id = "te_whd00740"
-technique = "VR.Technique.Runaway_Train"
-effects = { technique_power = "+12%", if = { element = "wind" } }
-
-# Zona sigma (whd00380)
-[[add]]
-id = "te_whd00380"
-technique = "VR.Technique.Sigma_Zone"
-effects = { technique_power = "+12%", if = { element = "fire" } }
-
-# Grumo pegapasta (whd01060)
-[[add]]
-id = "te_whd01060"
-technique = "VR.Technique.Goopy_Gloopy_Goo"
-effects = { technique_power = "+12%", if = { element = "mountain" } }
-
-[[add]]
-id = "te_whd00980"
-technique = "VR.Technique.Hyper_Swiper"
-effects = { technique_power = "+12%", if = { element = "void" } }
-
-# Cinto astral (whd00420)
-[[add]]
-id = "te_whd00420"
-technique = "VR.Technique.Asteroid_Belt"
-effects = { technique_power = "+15%", if = { half = 2, third = "last" } }
-
-# Presa fractal (whd00970)
-[[add]]
-id = "te_whd00970"
-technique = "VR.Technique.Fractal_Repeller"
-effects = { technique_power = "+12%", if = { half = 1, score = "winning" } }
-
-[[add]]
-id = "te_whd00360"
-technique = "VR.Technique.Super_Sumo_Stomp"
-effects = { technique_power = "+12%", if = { half = 2, score = "winning" } }
-
-# Gran catarata (whd01310)
-[[add]]
-id = "te_whd01310"
-technique = "VR.Technique.Waterfall"
-effects = { technique_power = "+12%", if = { score = "winning", third = "first" } }
-
-# Sorpresa (whd00220)
-[[add]]
-id = "te_whd00220"
-online_policy = "mirror"
-technique = "VR.Technique.About_Face"
-effects = { technique_power = "+18%", chance = "35%" }
-
-# Magnetismo (whd01030)
-[[add]]
-id = "te_whd01030"
-technique = "VR.Technique.Magnetism"
-effects = { technique_power = "+12%", if = { score = "winning", third = "last" } }
-
-[[add]]
-id = "te_whd00140"
-technique = "VR.Technique.Defence_Scan"
-effects = { technique_power = "+12%", if = { half = 2, score = "winning", third = "last" } }
-
-[[add]]
-id = "te_whd00990"
-technique = ["VR.Technique.Pterrordactyl_Swoop", "VR.Technique.Pterrordactyl_Swoop_Miximax"]
-effects = { technique_power = "+12%", if = { opponent = { technique_element = "wind" } } }
-
-# Fiesta floral (whd01090)
-[[add]]
-id = "te_whd01090"
-technique = "VR.Technique.Floral_Fiesta"
-effects = { technique_power = "+12%", if = { score = "winning", zone = "rival_half" } }
-
-# Embestida (whd00110)
-[[add]]
-id = "te_whd00110"
-technique = "VR.Technique.Horn_Train"
-effects = { technique_power = "+12%", if = { score = "winning", zone = "centre_lane" } }
-
-[[add]]
-id = "te_whd01010"
-technique = ["VR.Technique.Oglitteration", "VR.Technique.Oglitteration_Miximax"]
-effects = { technique_power = "+15%", if = { half = 2, score = "losing" } }
-
-# La flamme (whd01050)
-[[add]]
-id = "te_whd01050"
-technique = ["VR.Technique.La_Flamme", "VR.Technique.La_Flamme_Miximax"]
-effects = { technique_power = "+12%", if = { score = "winning", zone = "wings" } }
-
-# Robo sigiloso (whd01340)
-[[add]]
-id = "te_whd01340"
-technique = "VR.Technique.Stealth_Step"
-effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" }, score = "winning" } }
-
-# Campo minado (whd01140)
-[[add]]
-id = "te_whd01140"
-technique = "VR.Technique.Particle_Accelerator"
-effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", metres = 8 }, score = "winning" } }
-
-# Tuneladora (whd01300)
-[[add]]
-id = "te_whd01300"
-technique = "VR.Technique.Under_Miner"
-effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 }, score = "winning" } }
-
-[[add]]
-id = "te_whd00650"
-technique = "VR.Technique.Yo_Yo_Ball"
-effects = { technique_power = "+12%", if = { score = "winning", not = { on_pitch = { who = "anyone", metres = 12 } } } }
-
-# Defensa radial (whd01290)
-[[add]]
-id = "te_whd01290"
-technique = "VR.Technique.Warsaw"
-effects = { technique_power = "+12%", if = { score = "drawing", third = "first" } }
-
-[[add]]
-id = "te_whd01490"
-technique = "VR.Technique.Containment_Field"
-effects = { technique_power = "+12%", if = { score = "drawing", third = "last" } }
-
-[[add]]
-id = "te_whd10030"
-technique = "VR.Technique.Foil_Formula"
-effects = { technique_power = "+12%", if = { half = 2, score = "drawing", third = "last" } }
-
-# Fortaleza nocturna (whd01080)
-[[add]]
-id = "te_whd01080"
-technique = "VR.Technique.Overnight_Fortress"
-effects = { technique_power = "+15%", if = { half = 2, third = "last" } }
-
-# Presa de zarcillo (whd01330)
-[[add]]
-id = "te_whd01330"
-technique = "VR.Technique.Bindweed"
-effects = { technique_power = "+12%", if = { score = "drawing", zone = "own_half" } }
-
-# Olor embriagador (whd00470)
-[[add]]
-id = "te_whd00470"
-technique = "VR.Technique.Sleeping_Dust"
-effects = { technique_power = "+12%", if = { score = "drawing", zone = "rival_half" } }
-
-# Remolino polvoriento (whd01260)
-[[add]]
-id = "te_whd01260"
-technique = "VR.Technique.Willy_Willy"
-effects = { technique_power = "+12%", if = { score = "drawing", zone = "centre_lane" } }
-
-# Bloqueo ballena (whd00490)
-[[add]]
-id = "te_whd00490"
-technique = "VR.Technique.Whale_Guard"
-effects = { technique_power = "+12%", if = { score = "drawing", zone = "wings" } }
-
-[[add]]
-id = "te_whd01250"
-technique = "VR.Technique.Copy_Cut"
-effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" }, score = "drawing" } }
-
-# Siega central (whd01280)
-[[add]]
-id = "te_whd01280"
-technique = "VR.Technique.Center_Scythe_Slice"
-effects = { technique_power = "+12%", if = { partners = { min = 1, different = "element" } } }
-
-# Bombazo (whd00330)
-[[add]]
-id = "te_whd00330"
-technique = "VR.Technique.Fake_Bomber"
-effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 }, score = "drawing" } }
-
-[[add]]
-id = "te_whd01370"
-technique = "VR.Technique.Phalanx"
-effects = { technique_power = "+12%", if = { score = "drawing", not = { on_pitch = { who = "anyone", metres = 12 } } } }
-
-[[add]]
-id = "te_whd01380"
-technique = "VR.Technique.Psychic_Lift"
-effects = { technique_power = "+12%", if = { half = 1, score = "losing" } }
-
-[[add]]
-id = "te_whd01560"
-technique = "VR.Technique.Formidable_Fortress"
-effects = { technique_power = "+12%", if = { half = 2, score = "losing" } }
-
-[[add]]
-id = "te_whd00560"
-technique = "VR.Technique.Barbarian_Shield"
-effects = { technique_power = "+12%", if = { score = "losing", third = "first" } }
-
-[[add]]
-id = "te_whd01390"
-technique = "VR.Technique.Logicstical_Sync"
-effects = { technique_power = "+12%", if = { score = "losing", third = "last" } }
-
-# Jungla profunda (whd01020)
-[[add]]
-id = "te_whd01020"
-technique = "VR.Technique.Jungle_Jam"
-effects = { technique_power = "+12%", if = { half = 2, score = "losing", third = "last" } }
-
-# Bola de hojas (whd01240)
-[[add]]
-id = "te_whd01240"
-technique = "VR.Technique.Trina_Tumble"
-effects = { technique_power = "+12%", if = { score = "losing", zone = "own_half" } }
-
-# El fuerte (whd10060)
-[[add]]
-id = "te_whd10060"
-technique = "VR.Technique.The_Stronghold"
-effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
-
-# Orca peligrosa (whd00800)
-[[add]]
-id = "te_whd00800"
-technique = "VR.Technique.Killer_Whale"
-effects = { technique_power = "+12%", if = { score = "losing", zone = "centre_lane" } }
-
-# Juego de piernas (whd01230)
-[[add]]
-id = "te_whd01230"
-technique = "VR.Technique.Fancy_Footwork"
-effects = { technique_power = "+12%", if = { score = "losing", zone = "wings" } }
-
-# Clave de sol (whd01270)
-[[add]]
-id = "te_whd01270"
-technique = "VR.Technique.Maestros_Call"
-effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" }, score = "losing" } }
-
-# Tortuga danzarina (whd10010)
-[[add]]
-id = "te_whd10010"
-technique = "VR.Technique.Twirling_Turtle"
-effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", metres = 8 }, score = "losing" } }
-
-# Gravedad grave (whd00270)
 [[add]]
 id = "te_whd00270"
 on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00270"
-when = { technique = ["VR.Technique.Heavy_Mettle"] }
+when = { grade = { min = 2 }, technique = ["VR.Technique.Heavy_Mettle"] }
 do = { power = "-8%" }
 
-# Placaje extremo (whd00630)
-[[add]]
-id = "te_whd00630"
-technique = "VR.Technique.Power_Charge"
-effects = { technique_power = "+12%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 }, score = "losing" } }
-
-# Maremoto umibozu (whd10080)
-[[add]]
-id = "te_whd10080"
-technique = "VR.Technique.Kraken_Seaquake"
-effects = { technique_power = "+12%", if = { score = "losing", not = { on_pitch = { who = "anyone", metres = 12 } } } }
-
-[[add]]
-id = "te_whd00570"
-technique = "VR.Technique.Ground_Quake"
-effects = { tension_cost = "-20%", if = { score = "drawing" } }
-
-[[add]]
-id = "te_whd01220"
-technique = "VR.Technique.Defence_Equation"
-effects = { tension_cost = "-20%", if = { score = "winning" } }
-
-# Nudo atrapaosos (whd01540)
-[[add]]
-id = "te_whd01540"
-technique = "VR.Technique.Ursa_Binder"
-effects = { tension_cost = "-20%", if = { score = "losing" } }
-
-# Submarinismo salvaje (whd10040)
-[[add]]
-id = "te_whd10040"
-technique = "VR.Technique.Deep_Diver"
-effects = { tension_cost = "-20%", if = { half = 1 } }
-
-# Robo planetario (whd00370)
-[[add]]
-id = "te_whd00370"
-technique = "VR.Technique.Planet_Shield"
-effects = { tension_cost = "-20%", if = { half = 2 } }
-
-# Emboscada (whd00590)
-[[add]]
-id = "te_whd00590"
-technique = "VR.Technique.Am_Bush"
-effects = { tension_cost = "-20%", if = { third = "first" } }
-
-# Jaula gravitatoria (whd01470)
-[[add]]
-id = "te_whd01470"
-technique = "VR.Technique.Gravity_Cage"
-effects = { tension_cost = "-20%", if = { third = "last" } }
-
-# Doppelgänger (whd00160)
-[[add]]
-id = "te_whd00160"
-technique = "VR.Technique.Doppelganger"
-effects = { tension_cost = "-20%", if = { half = 2, third = "last" } }
-
-# Aplanadora (whd00460)
-[[add]]
-id = "te_whd00460"
-technique = "VR.Technique.Road_Roller"
-effects = { tension_cost = "-20%", if = { half = 2, third = "last" } }
-
-[[add]]
-id = "te_whd01520"
-technique = "VR.Technique.Easter_Island_Header"
-effects = { tension_cost = "-20%", if = { goals = { ahead = 2 } } }
-
-# Superpeonza (whd00320)
-[[add]]
-id = "te_whd00320"
-technique = "VR.Technique.Supreme_Spin"
-effects = { tension_cost = "-20%", if = { goals = { behind = 2 } } }
-
-# Coleccionista de cartas (whd00760)
-[[add]]
-id = "te_whd00760"
-technique = "VR.Technique.Card_Shark"
-effects = { tension_cost = "-20%", if = { half = 2, score = "losing" } }
-
-# Frankendefensa (whd01510)
-[[add]]
-id = "te_whd01510"
-technique = "VR.Technique.Frankenstun"
-effects = { tension_cost = "-20%", if = { half = 2, score = "drawing" } }
-
-[[add]]
-id = "te_whd01590"
-technique = "VR.Technique.Last_Lion_Of_Defence"
-effects = { tension_cost = "-20%", if = { half = 1, score = "drawing" } }
-
-[[add]]
-id = "te_whd10090"
-technique = "VR.Technique.Vigorous_Stomp"
-effects = { tension_cost = "-20%", if = { half = 1, score = "winning" } }
-
-[[add]]
-id = "te_whd10100"
-technique = "VR.Technique.Runaway_Bull"
-effects = { tension_cost = "-20%", if = { half = 2, score = "losing", third = "last" } }
-
-[[add]]
-id = "te_whd10110"
-technique = "VR.Technique.Metal_Hammer"
-effects = { tension_cost = "-20%", if = { element = "mountain" } }
-
-# Robo teatral (whd10130)
-[[add]]
-id = "te_whd10130"
-technique = "VR.Technique.Dramatic_Swipe"
-effects = { tension_cost = "-20%", if = { zone = "own_half" } }
-
-# Tren loco (whd00510)
-[[add]]
-id = "te_whd00510"
-technique = "VR.Technique.Mad_Express"
-effects = { tension_cost = "-20%", if = { zone = "rival_half" } }
-
-# Lanza tornado (whd00920)
-[[add]]
-id = "te_whd00920_family"
-technique = "VR.Technique.Dragon_Storm"
-effects = { technique_power = "+4%", per = "Dragon" }
-
-[[add]]
-id = "te_whd00930"
-technique = "VR.Technique.Titanic_Slam"
-effects = { tension_cost = "-20%", if = { zone = "own_box" } }
-
-[[add]]
-id = "te_whd00950"
-technique = "VR.Technique.Scattershot"
-effects = { tension_cost = "-20%", if = { zone = "centre_lane" } }
-
-# Pirueta rascacielos (whd01120)
-[[add]]
-id = "te_whd01120"
-technique = "VR.Technique.Skytree_Hop"
-effects = { technique_power = "+12%", if = { uses = { is = 0, per = "half" } } }
-
-# Estandarte de valquiria (whd01150)
-[[add]]
-id = "te_whd01150"
-technique = "VR.Technique.Valkyries_Signal"
-effects = { tension_cost = "-20%", if = { zone = "wings" } }
-
-[[add]]
-id = "te_whd01160"
-technique = "VR.Technique.Tortoise_Shield"
-effects = { tension_cost = "-20%", if = { zone = "midfield" } }
-
-[[add]]
-id = "te_whd01170"
-technique = "VR.Technique.Aurora_Arrow"
-effects = { tension_cost = "-20%", if = { on_pitch = { who = "anyone", min = 2, metres = 8, side = "rival" } } }
-
-# Lanza de cazador (whd01180)
-[[add]]
-id = "te_whd01180"
-technique = "VR.Technique.Hunters_Spear"
-effects = { tension_cost = "-20%", if = { on_pitch = { who = "anyone", metres = 8 } } }
-
-# Danza de plumas (whd01200)
-[[add]]
-id = "te_whd01200"
-technique = "VR.Technique.Feather_Duster"
-effects = { tension_cost = "-20%", if = { on_pitch = { who = "anyone", min = 2, metres = 15 } } }
-
-# Espinas insidiosas (whd01210)
-[[add]]
-id = "te_whd01210"
-technique = "VR.Technique.Sordid_Thorns"
-effects = { tension_cost = "-20%", if = { not = { on_pitch = { who = "anyone", metres = 12 } } } }
-
-# Espejismo de zorro (whd01400)
-[[add]]
-id = "te_whd01400"
-online_policy = "mirror"
-technique = "VR.Technique.Fox_Mirage"
-effects = { tension_cost = "-20%", chance = "25%" }
-
-[[add]]
-id = "te_whd01410"
-online_policy = "mirror"
-technique = "VR.Technique.Owl_Swipe"
-effects = { tension_cost = "-20%", chance = "35%" }
-
-[[add]]
-id = "te_whd01411"
-technique = "VR.Technique.Horned_Owl_Swipe"
-effects = { tension_cost = "-20%", if = { element = "forest" } }
-
-[[add]]
-id = "te_whd01420"
-technique = "VR.Technique.Ratel_Claw"
-effects = { tension_cost = "-20%", if = { element = "fire" } }
-
-[[add]]
-id = "te_whd01421"
-technique = "VR.Technique.Kulupe_Claw"
-effects = { tension_cost = "-20%", if = { element = "wind" } }
-
-# Garra de Giorom (whd01422)
-[[add]]
-id = "te_whd01422"
-technique = "VR.Technique.Gyorom_Claw"
-effects = { tension_cost = "-20%", if = { element = "mountain" } }
-
-[[add]]
-id = "te_whd01430"
-technique = "VR.Technique.Buffalo_Crusher"
-effects = { tension_cost = "-20%", if = { element = "void" } }
-
-# Cornada de Gandoran (whd01431)
-[[add]]
-id = "te_whd01431"
-technique = "VR.Technique.Gandoran_Crusher"
-effects = { tension_cost = "-20%", if = { half = 1, score = "winning" } }
-
-# Cornada de Dandor (whd01432)
-[[add]]
-id = "te_whd01432"
-technique = "VR.Technique.Dandrol_Crusher"
-effects = { tension_cost = "-20%", if = { half = 2, score = "winning" } }
-
-# Zambullida de Dolfinus (whd01440)
-[[add]]
-id = "te_whd01440"
-technique = "VR.Technique.Dolphanus_Splash"
-effects = { tension_cost = "-20%", if = { score = "winning", third = "first" } }
-
-# Rebote de Garius (whd01450)
-[[add]]
-id = "te_whd01450"
-technique = "VR.Technique.Garius_Bounce"
-effects = { tension_cost = "-20%", if = { score = "winning", third = "last" } }
-
-# Rebote de Guirius (whd01451)
-[[add]]
-id = "te_whd01451"
-technique = "VR.Technique.Gyrius_Bounce"
-effects = { tension_cost = "-20%", if = { half = 2, score = "winning", third = "last" } }
-
-# Entrada deslumbrante (whd01500)
-[[add]]
-id = "te_whd01500"
-technique = "VR.Technique.Dynamic_Dash"
-effects = { tension_cost = "-20%", if = { score = "winning", zone = "own_half" } }
-
-[[add]]
-id = "te_whd00120"
-technique = "VR.Technique.Hurricane_Arrows"
-effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
-
-# Ataque afilado (whd00210)
-[[add]]
-id = "te_whd00210"
-technique = "VR.Technique.Blade_Attack"
-effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
-
-# Estrella fugaz (whd00230)
 [[add]]
 id = "te_whd00230"
 on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00230"
-when = { technique = ["VR.Technique.Shooting_Star"] }
+when = { grade = { min = 2 }, technique = ["VR.Technique.Shooting_Star"] }
 do = { power = "-12%" }
-
-# Paisaje helado (whd00240)
-[[add]]
-id = "te_whd00240"
-technique = "VR.Technique.Land_Of_Ice"
-effects = { technique_power = "+12%", if = { opponent = { technique = "any" } } }
-
-[[add]]
-id = "te_whd00310"
-technique = "VR.Technique.Dual_Storm"
-effects = { technique_power = "+10%", if = { element = "forest" } }
 
 [[add]]
 id = "te_whd00340"
 on = "VR.Event.Shot_Through"
 text = "VictoryRoadDeluxe.te_whd00340"
-when = { technique = ["VR.Technique.Volcano_Cut"] }
+when = { grade = { min = 2 }, technique = ["VR.Technique.Volcano_Cut"] }
 do = { power = "-15%" }
 
-# Cortafuegos (whd00480)
-[[add]]
-id = "te_whd00480"
-technique = "VR.Technique.Ignited_Steal"
-effects = { technique_power = "+12%", if = { half = 1, score = "winning", third = "first" } }
-
-# Tormenta de arena (whd00580)
-[[add]]
-id = "te_whd00580"
-technique = "VR.Technique.Desert_Blast"
-effects = { technique_power = "+3%", per = { event = "VR.Event.Technique_Performed", max = 3, per = "half" } }
-
-# Dientes de roca (whd00600)
-[[add]]
-id = "te_whd00600"
-technique = "VR.Technique.Gravestone"
-effects = { technique_power = "+12%", if = { opponent = { technique = "none" } } }
-
-[[add]]
-id = "te_whd00610"
-technique = "VR.Technique.Racing_Flame"
-effects = { tension_cost = "-15%", if = { half = 1, score = "winning", third = "first" } }
-
-# Zigzag de fuego (whd00690)
-[[add]]
-id = "te_whd00690"
-technique = "VR.Technique.Zigzag_Flame"
-effects = { technique_power = "+12%", if = { score = "winning", third = "last" } }
-
-[[add]]
-id = "te_whd00700"
-technique = "VR.Technique.Dawnrise"
-effects = { technique_power = "+15%", if = { uses = { is = 0 } } }
-
-[[add]]
-id = "te_whd00710"
-technique = "VR.Technique.Duskfall"
-effects = { technique_power = "+12%", if = { losses = 1 } }
-
-[[add]]
-id = "te_whd00780"
-technique = "VR.Technique.Cyclone_Sprint"
-effects = { technique_power = "+12%", if = { score = "drawing", third = "last" } }
-
-# Luz cegadora (whd00870)
-[[add]]
-id = "te_whd00870"
-technique = "VR.Technique.Solar_Surprise"
-effects = { technique_power = "+12%", if = { half = 1, third = "first" } }
-
-# Espacio oscuro (whd00960)
-[[add]]
-id = "te_whd00960"
-technique = "VR.Technique.Dark_Space"
-effects = { technique_power = "+10%", if = { losses = { min = 1, per = "half" } } }
-
-[[add]]
-id = "te_whd01000"
-technique = "VR.Technique.Tesla_Coil"
-effects = { technique_power = "+12%", if = { third = "first" } }
-
-# Estrella de roca (whd01040)
-[[add]]
-id = "te_whd01040"
-technique = "VR.Technique.Asterocks"
-effects = { tension_cost = "-20%", if = { wins = 2 } }
-
-[[add]]
-id = "te_whd01130"
-technique = "VR.Technique.Electric_Impedance"
-effects = { technique_power = "+12%", if = { score = "winning", third = "first" } }
-
-[[add]]
-id = "te_whd01190"
-technique = "VR.Technique.Shadow_Guard"
-effects = { technique_power = "+12%", if = { half = 2, score = "losing", third = "last" } }
-
-[[add]]
-id = "te_whd01320"
-technique = "VR.Technique.Volcanic_Flight"
-effects = { tension_cost = "-15%", if = { score = "winning", third = "last" } }
-
-# Maza rocosa (whd01350)
-[[add]]
-id = "te_whd01350"
-technique = "VR.Technique.Rock_Hammer"
-effects = { technique_power = "+12%", if = { half = 2, score = "winning", third = "first" } }
-
-[[add]]
-id = "te_whd01360"
-technique = "VR.Technique.Judgment_Ray"
-effects = { technique_power = "+12%", if = { score = "drawing", third = "first" } }
-
-# Torbellino interceptor (whd01460)
-[[add]]
-id = "te_whd01460"
-technique = "VR.Technique.Twister_Trap"
-effects = { technique_power = "+12%", if = { score = "losing", third = "last" } }
-
-[[add]]
-id = "te_whd01570"
-technique = "VR.Technique.Tornado_Barrier"
-effects = { tension_cost = "-15%", if = { third = "last" } }
-
-# Meteorito ardiente (whd01580)
 [[add]]
 id = "te_whd01580"
 on = "VR.Event.Knockdown"
 text = "VictoryRoadDeluxe.te_whd01580"
-when = { technique = ["VR.Technique.Red_Hot_Shower"], score = "trailing" }
+when = { grade = { min = 2 }, technique = ["VR.Technique.Red_Hot_Shower"], score = "trailing" }
 do = { down = "+25%" }

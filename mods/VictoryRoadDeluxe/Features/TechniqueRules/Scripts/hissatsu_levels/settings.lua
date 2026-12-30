@@ -116,8 +116,7 @@ local function load()
     families = kinds,
     count_on = counts,
     -- what a move takes at the grades its file says nothing of (VRFW.technique_grades.set_general)
-    general = { uses = list, item = item_name("raise_item"), last_item = item_name("last_grade_item"),
-      recast_per_grade = setting("recast_per_grade", 0.025, 0, 1) },
+    general = { uses = list, item = item_name("raise_item"), last_item = item_name("last_grade_item") },
     banner = setting("banner", true),
     banner_ms = setting("banner_seconds", 8, 1, 60) * MS_PER_SECOND,
     banner_queue = setting("banner_queue", 16, 1, 64),
@@ -135,8 +134,8 @@ local function load()
   end
   -- the item taken once per use a move still misses, 0 when none is set
   s.raise_item = s.general.item and VRFW.ids.item(s.general.item) or 0
-  info(string.format("thresholds [%s], last grade +%d, recast +%.1f %% per grade, items: raise %s, last grade %s",
-    table.concat(list, ", "), rank_max, s.general.recast_per_grade * 100, tostring(s.general.item), tostring(s.general.last_item)))
+  info(string.format("thresholds [%s], last grade +%d, items: raise %s, last grade %s",
+    table.concat(list, ", "), rank_max, tostring(s.general.item), tostring(s.general.last_item)))
   return s
 end
 

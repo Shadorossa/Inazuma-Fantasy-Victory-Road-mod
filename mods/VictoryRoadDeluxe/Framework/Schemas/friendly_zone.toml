@@ -1,5 +1,5 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of VictoryRoadDeluxe.FriendlyZone (the Zones folder): the friendly zones and their friendlies, the data the South Cirrus scout pachangas take their stadium, music, level and kit from (the scout_pachangas builder). `vrfw check` validates the files with it and the ModManager draws their forms from it.
+# Declaration schema of VictoryRoadDeluxe.FriendlyZone (the Zones folder): the friendly zones and their friendlies, the data the South Cirrus scout pachangas take their stadium and music from, and a new one its level (the scout_pachangas builder). `vrfw check` validates the files with it and the ModManager draws their forms from it.
 
 [[add]]
 label = {
@@ -7,15 +7,22 @@ label = {
   es = "Zonas de pachangas",
 }
 doc = {
-  en = "Friendly zones and their 5v5 friendlies: the stadium, music, levels and kits of the South Cirrus scout pachangas (the scout_pachangas builder reads them; Features/FriendlyZones/Scripts/friendly_zones.lua reads the zones, music and level rule).",
-  es = "Zonas de pachangas y sus pachangas 5 contra 5: el estadio, la música, los niveles y las equipaciones de las pachangas de ojeo de South Cirrus (las lee el builder scout_pachangas; Features/FriendlyZones/Scripts/friendly_zones.lua lee las zonas, la música y la regla de niveles).",
+  en = "Friendly zones and their 5v5 friendlies: the stadium, music and levels of the South Cirrus scout pachangas (the scout_pachangas builder reads them; Features/FriendlyZones/Scripts/friendly_zones.lua reads the zones, music and level rule).",
+  es = "Zonas de pachangas y sus pachangas 5 contra 5: el estadio, la música y los niveles de las pachangas de ojeo de South Cirrus (las lee el builder scout_pachangas; Features/FriendlyZones/Scripts/friendly_zones.lua lee las zonas, la música y la regla de niveles).",
 }
 id = "VictoryRoadDeluxe.FriendlyZone"
 version = 1
-kind_folder = "Zones"
+kind_folder = "Features/FriendlyZones"
 
 [add.entry.FriendlyZone]
-doc = "a friendly zone: its friendlies show together once its Chronicle game is won"
+label = {
+  en = "Friendly zone",
+  es = "Zona de amistosos",
+}
+doc = {
+  en = "a friendly zone: its friendlies show together once its Chronicle game is won",
+  es = "una zona: sus amistosos salen juntos al ganar su partido de Crónica",
+}
 game = { type = "string", required = true, values = ["ie1", "ie2", "ie3", "go", "cs", "galaxy"], doc = "the saga the zone belongs to (its music)" }
 after = { type = "string", required = true, doc = "the Chronicle board game (soccer_game_config name) whose win shows the zone's friendlies" }
 after_won = { type = "ints", required = true, doc = "the difficulties of `after` whose win counts (any one of them)" }
@@ -28,7 +35,14 @@ required = true
 doc = "the zone's name (a-z 0-9 _); the friendlies name it in zone"
 
 [add.entry.Friendly]
-doc = "a 5v5 friendly against a team of the zone: the players and the name are the team's"
+label = {
+  en = "Friendly",
+  es = "Amistoso",
+}
+doc = {
+  en = "a 5v5 friendly against a team of the zone: the players and the name are the team's",
+  es = "un amistoso de 5 contra 5 contra un equipo de la zona",
+}
 zone = { type = "string", required = true, ref = "entry:FriendlyZone", doc = "the zone whose list shows it" }
 team = { type = "string", required = true, ref = "team", doc = "the rival team, a VRFW.Team id of the same mod" }
 level = { type = "int", required = true, min = 1, max = 999, doc = "the rival players' level" }
@@ -40,13 +54,27 @@ required = true
 doc = "the friendly's name (a-z 0-9 _); its win is kept in the save as won.<mod>.<name>"
 
 [add.entry.FriendlyMusic]
-doc = "the match music of one saga's friendlies"
+label = {
+  en = "Friendly music",
+  es = "Música de amistosos",
+}
+doc = {
+  en = "the match music of one saga's friendlies",
+  es = "la música de los amistosos de una saga",
+}
 game = { type = "string", required = true, values = ["ie1", "ie2", "ie3", "go", "cs", "galaxy"], doc = "the saga whose zones play it" }
 set = { type = "string", required = true, doc = "the match BGM set: a retail set name (bg30160) or a library track's own set (<cue>_set)" }
 
 [add.entry.FriendlyLevel]
+label = {
+  en = "Friendly level",
+  es = "Nivel de los amistosos",
+}
 single = true
-doc = "how the friendly levels scale (one per file)"
+doc = {
+  en = "how the friendly levels scale (one per file)",
+  es = "cómo sube el nivel de los amistosos",
+}
 scale = { type = "string", default = "data", values = ["data", "team"], doc = "\"data\": each friendly's level; \"team\": the user's team level plus the friendly's level_offset" }
 min = { type = "int", default = 1, doc = "the lowest level" }
 max = { type = "int", default = 200, doc = "the highest level" }

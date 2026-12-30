@@ -218,10 +218,10 @@ LearnUserMoves = "${config.destin_must_lose.moves.learn_user_moves}"
 # cheapest move that beats your best answer, else the one with the best chance.
 # strongest_shot_when_stopped = 1: when your keeper stops every shot it still shoots its move nearest to beating him.
 # margin: its power must be at least yours x this; save_tension = 1: no move when nothing wins; force = 1: a picked
-# keeper / block / shot move is always used. keeper_free_save (on unless 0): the keeper knows the kick's rolls: with a
-# «parada» it saves without a move, against a «brecha» it spends nothing. Switch a part off with keeper / blocks /
+# keeper / block / shot move is always used. keeper_free_save (on unless 0): the keeper knows the kick's rolls (this mod
+# switches both off: Features/CriticalArchetype/no_breach_or_save.toml). Switch a part off with keeper / blocks /
 # shots / duels = 0.
-PowerAware = { margin = "${config.destin_must_lose.moves.power_aware_margin}", save_tension = "${config.destin_must_lose.moves.power_aware_save_tension}", force = "${config.destin_must_lose.moves.power_aware_force}", strongest_shot_when_stopped = "${config.destin_must_lose.moves.power_aware_strongest_shot_when_stopped}" }
+PowerAware = { margin = "${config.destin_must_lose.moves.power_aware_margin}", save_tension = "${config.destin_must_lose.moves.power_aware_save_tension}", force = "${config.destin_must_lose.moves.power_aware_force}", strongest_shot_when_stopped = "${config.destin_must_lose.moves.power_aware_strongest_shot_when_stopped}", keeper_keep_bar = "${config.destin_must_lose.moves.power_aware_keeper_keep_bar}", duel_gamble = "${config.destin_must_lose.moves.power_aware_duel_gamble}" }
 AuraElementCounter = "${config.destin_must_lose.moves.aura_element_counter}"
 # it reads your stick (where you go, the side you take in a duel) and your buttons (shot, pass, tackle, sprint), a
 # little late and a little off at the lower levels, exact at Destin Must Lose; its keeper picks his move at your shot press
@@ -274,7 +274,7 @@ FirstTimePass = { chance = "${config.destin_must_lose.first_time_pass.chance}", 
 # comes within the moves' reach ([config.skill_moves] reach_m), only one it wins and can pay, at most once every every_s
 # (owner 2026-12-08)
 SkillMoves = { rate = "${config.destin_must_lose.skill_moves.rate}", react_s = "${config.destin_must_lose.skill_moves.react_s}", every_s = "${config.destin_must_lose.skill_moves.every_s}", moves = "${config.destin_must_lose.skill_moves.moves}" }
-PressCarrier = { forwards = "${config.destin_must_lose.press.forwards}", midfielders = "${config.destin_must_lose.press.midfielders}", defenders = "${config.destin_must_lose.press.defenders}", range_m = "${config.destin_must_lose.press.range_m}", max = "${config.destin_must_lose.press.max}", speed_mult = "${config.destin_must_lose.press.speed_mult}", keep_m = "${config.destin_must_lose.press.keep_m}" }
+PressCarrier = { forwards = "${config.destin_must_lose.press.forwards}", midfielders = "${config.destin_must_lose.press.midfielders}", defenders = "${config.destin_must_lose.press.defenders}", range_m = "${config.destin_must_lose.press.range_m}", max = "${config.destin_must_lose.press.max}", speed_mult = "${config.destin_must_lose.press.speed_mult}", keep_m = "${config.destin_must_lose.press.keep_m}", lead_s = "${config.destin_must_lose.press.lead_s}", cover = "${config.destin_must_lose.press.cover}", cover_m = "${config.destin_must_lose.press.cover_m}", cover_nearest = "${config.destin_must_lose.press.cover_nearest}" }
 # when you attack, its 4 defenders hold one flat line just behind your most advanced forward (0.5 m) instead of
 # dropping deep; when you press pass or a through-ball lane to him opens, after 0.3 s it steps the line up 3.5 m
 # together for 0.7 s so he is caught offside (offside_trap_miss of the reads miss, then a cooldown_s pause); never with your carrier

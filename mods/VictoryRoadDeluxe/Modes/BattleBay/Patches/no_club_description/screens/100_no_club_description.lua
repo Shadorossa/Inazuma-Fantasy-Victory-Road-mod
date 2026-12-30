@@ -4,7 +4,7 @@
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 if VictoryRoadDeluxe.no_club_description == nil then
   VictoryRoadDeluxe.no_club_description = {
-    TEXT = 2781839533,   -- menu_text «Descripción», the retail UpdateButtonGuide's X entry
+    TEXT = VRFW.menu_keys.TEXT_DESCRIPTION,   -- the retail UpdateButtonGuide's X entry
   }
   VRFW.footer_prompts.hide({
     name = "VictoryRoadDeluxe.battle_bay_no_description",

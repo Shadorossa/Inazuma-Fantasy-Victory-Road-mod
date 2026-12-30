@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "ares_legend"` in chain_ares_legend_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "ares_legend"
@@ -23,7 +21,6 @@ title = {
 }
 board = { layout = "hex", cols = 6, rows = 3 }  # the honeycomb of the GO boards (owner 2026-11-25: every board isometric like GO); its row and column links stay neighbours
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -258,7 +255,7 @@ id = "c_new1"
 kind = "chest"
 at = [6, 2]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # supertechnique upgrade (an ability manual or a move VR lacks)
+  { item = "VR.Tactic.Omega_Maelstrom" },  # super tactic of The Princelings; no other source gives it
 ]
 
 # a new lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -275,6 +272,5 @@ id = "c_new2"
 kind = "chest"
 at = [5, 3]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Zoned_Out" },  # super tactic of Ares Vanguard; no other source gives it
 ]

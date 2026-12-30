@@ -1,0 +1,17 @@
+type = "VRFW.Animation"
+owner = "match"
+# The opening of Saint Flash: its 3DS scene (Inazuma Eleven GO Galaxy) on the game's players, then the shots of the game event
+# after its first one.
+
+[[add]]
+id = "saint_flash"
+base = "VictoryRoadDeluxe.tactic_charge"
+game_id = "ev65_80914"
+telop = "wht90070"
+blank = true
+seats = 5
+sound_cue = "ev65_80914_me"
+voices = [{ cue = "1_03_TACTICS" }]
+cuts = [
+  { glb = "clips/saint_flash_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02" } },
+]

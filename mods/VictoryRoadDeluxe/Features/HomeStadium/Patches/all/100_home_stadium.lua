@@ -5,7 +5,8 @@ VictoryRoadDeluxe.HomeStadium = VictoryRoadDeluxe.HomeStadium or {}
 do
   local H = VictoryRoadDeluxe.HomeStadium
   H.CMD = {
-    LIST = VRFW.commands.VICTORYROADDELUXE_HOME_STADIUM_LIST,          -- CMND_VICTORYROADDELUXE_HOME_STADIUM_LIST () -> { { map, item }, … }
+    LIST = VRFW.commands.VICTORYROADDELUXE_HOME_STADIUM_LIST,          -- CMND_VICTORYROADDELUXE_HOME_STADIUM_LIST () -> { { map, item, photo, photo_off, series }, … }
+    SEASONS = VRFW.commands.VICTORYROADDELUXE_HOME_STADIUM_SEASONS,   -- CMND_VICTORYROADDELUXE_HOME_STADIUM_SEASONS () -> { { series, atlas, sprite, atlas_off, sprite_off }, … }
     GET = VRFW.commands.VICTORYROADDELUXE_HOME_STADIUM_GET,           -- CMND_VICTORYROADDELUXE_HOME_STADIUM_GET (set) -> map
     SET = VRFW.commands.VICTORYROADDELUXE_HOME_STADIUM_SET,           -- CMND_VICTORYROADDELUXE_HOME_STADIUM_SET (set, map) -> ok
     ITEM_NUM = VRFW.commands.GET_ITEM_NUM,
@@ -29,7 +30,19 @@ do
     return done == true
   end
 
-  function H.owned()
+  -- the seasons with a stadium, in the order of their tabs
+  function H.seasons()
+    local list = VRFW.host.command(H.CMD.SEASONS)
+    if type(list) ~= "table" then
+      H.log("no seasons from the module's script")
+      return {}
+    end
+    return list
+  end
+
+  -- every stadium a team can have at home, in the game's order: { map, item, name, own, photo, photo_off, series }; one whose
+  -- condition is no ticket is left out
+  function H.stadiums()
     local out = {}
     local list = VRFW.host.command(H.CMD.LIST)
     if type(list) ~= "table" then
@@ -38,14 +51,11 @@ do
     end
     for _, st in ipairs(list) do
       local map, item = tonumber(st.map), tonumber(st.item)
-      local have = item == 0
-      if item ~= nil and item > 0 then
-        local n = VRFW.host.command(H.CMD.ITEM_NUM, item)
-        have = type(n) == "number" and n > 0
-      end
-      if map ~= nil and map ~= 0 and have then
+      if map ~= nil and map ~= 0 and item ~= nil and item >= 0 then
+        local held = item > 0 and VRFW.host.command(H.CMD.ITEM_NUM, item) or 0
         local name = VRFW.host.command(H.CMD.MAP_NAME, map)
-        out[#out + 1] = { map = map, name = (type(name) == "string") and name or "" }
+        out[#out + 1] = { map = map, item = item, name = type(name) == "string" and name or "", photo = st.photo, photo_off = st.photo_off,
+          own = item == 0 or type(held) == "number" and held > 0, series = st.series }
       end
     end
     return out

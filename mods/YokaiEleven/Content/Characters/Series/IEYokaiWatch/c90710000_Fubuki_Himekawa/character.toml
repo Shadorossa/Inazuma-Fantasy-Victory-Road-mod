@@ -1,0 +1,116 @@
+type = "VRFW.Character"
+
+# Fubuki Himekawa: forward, wind, on her own skeleton (the retail c000201 joints at the rest places of her source model), girls' group, wearing her own clothes (Kits/Fubuki_Own_Clothes; force_kit 1: no team kit replaces them).
+# Authored stats, inside the range of the 26 forward cards of this mod: kick in their lower half, technique, agility and luck in their upper half.
+[[add]]
+id = "Fubuki"
+template = "VR.Character.Luke_Triton"
+
+[add.base]
+name = {
+  all = "Fubuki Himekawa",
+}
+short = {
+  all = "Fubuki",
+}
+upper = {
+  all = "FUBUKI HIMEKAWA",
+}
+description = {
+  en = """
+A girl who dances like a snowstorm
+and aims for goal with icy wind shots.""",
+  es = """
+Una chica que baila como una ventisca
+y busca la portería con tiros de viento helado.""",
+  fr = """
+Une fille qui danse comme une tempête de neige
+et vise le but avec des tirs de vent glacé.""",
+  de = """
+Ein Mädchen, das wie ein Schneesturm tanzt
+und mit eisigen Windschüssen aufs Tor zielt.""",
+  it = """
+Una ragazza che danza come una bufera
+e punta alla porta con tiri di vento gelido.""",
+  pt = """
+Uma garota que dança como uma nevasca
+e procura o gol com chutes de vento gelado.""",
+  ja = """
+[吹雪/ふぶき]のように[舞/ま]う[少女/しょうじょ]。
+[冷/つめ]たい[風/かぜ]のシュートでゴールを[狙/ねら]う。""",
+  zh_hans = """
+如暴风雪般起舞的少女，
+用冰冷的风之射门瞄准球门。""",
+  zh_hant = """
+如暴風雪般起舞的少女，
+用冰冷的風之射門瞄準球門。""",
+}
+team = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"
+list_after = "YokaiEleven.Character.Ryusuke"
+
+[add.model]
+from = "c05029720"
+skeleton_path = "_face/90_FANTASY/c90710000/c90710000.objbin"
+body = "c90710000_body"
+clothes = "YokaiEleven.Kit.Fubuki_Own_Clothes"
+skin = "#FFE3C6"
+shoes = 0
+force_kit = 1
+
+# Her legs are longer than the c000201 ones the animations are made for (hip to ankle 0.45 against 0.37): bent knees
+# lifted her feet 3 cm off the ground. The hips go down by the measured difference (216 frames of c000201_p010-p050).
+[add.motion]
+pose_remap = { id = "fubuki", skeleton_joint = "c90710000_anchor", joint = [{ name = "c_c_1_0", translation_y = [[0.0, -0.02], [0.15, 0.115], [0.3, 0.268], [0.37, 0.333], [0.45, 0.431], [0.503, 0.495], [0.6, 0.592], [1.0, 0.99], [1.2, 1.2], [8.0, 8.0]] }] }
+
+[add.param]
+from = "VR.Character.Luke_Triton"
+element = "wind"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 300, control = 240, technique = 270, pressure = 165, physical = 150, intelligence = 220, agility = 205, stamina = 167, luck = 210, freedom = 137 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Eternal_Blizzard" = 1,
+  "VR.Technique.Tornado_Tunnel" = 20,
+  "VR.Technique.Polar_Pike" = 38,
+  "VR.Technique.Stargazer" = 60,
+}
+
+# Fubuki Himekawa: Blizzard — each goal of her team, her shot technique power +3 % (max 3)
+[add.passive]
+name = {
+  en = "Blizzard",
+  es = "Ventisca",
+  fr = "Blizzard",
+  de = "Schneesturm",
+  it = "Bufera",
+  pt = "Nevasca",
+  ja = "吹雪",
+  zh_hans = "暴风雪",
+  zh_hant = "暴風雪",
+}
+effects = { shot_power = "+3%", on = { event = "VR.Event.Goal", by = "team" }, stack = 3 }
+
+[[add.embed]]
+type = "VRFW.Passive"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.VRFW.CharacterTags]]
+tags = ["rookie", "striker"]
+
+# Her blue hair is the hair colour, her pale skin the face and body skin, and the green iris her iris (each the most
+# common colour of its zone, measured by the model build).
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#526584"
+face = "#FFE3C6"
+iris = "#73CBA5"
+skin = "#FFE3C6"
+# The painted zones of her head: skin and eyes on the face atlas, the hair on the head texture.
+zones = { face = "c90710000_face.png", hair = "c90710000_hair.png" }

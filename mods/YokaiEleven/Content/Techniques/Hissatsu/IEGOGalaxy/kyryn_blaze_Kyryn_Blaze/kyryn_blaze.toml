@@ -1,0 +1,57 @@
+type = "VRFW.Hissatsu"
+# Kyryn Totem: a new fire totem, Kyryn (Celestial) of Yo-kai Watch 4++ on its OWN Yo-kai Watch 4
+# skeleton (model a900040, Content/Techniques/Hypertechniques/Soul/wso_fantasy_a900040_Kyryn/Models, row Content/Characters/move_models.toml), moved by motion made for it.
+# It plays in the events of the Serow totem (wso000140, model a000140): the summon cut of ev83_00010
+# and its move's cut-in ev61_01360
+# (c0100, c0200 and c0400 its gallop; c0500 the leap over the rival),
+# framed for the event's own cameras, ball and players (owner 2026-12-23; folders
+# Content/Techniques/Hypertechniques/Soul/wso_fantasy_a900040_Kyryn/Event/ev83_00010, Content/Techniques/Hissatsu/IEGOGalaxy/kyryn_blaze_Kyryn_Blaze/Event/ev61_01360). The model was built by tools/InazumaFantasy/yw4/celestial_totems.py of the scratch
+# repo (outputs frozen: `_frozen_assets.tsv` beside the files (family `release_assets`)). Owner to confirm: element, the move and its names, offensive totem.
+
+[[add]]
+id = "Kyryn_Blaze"
+series = "YokaiEleven.Series.IEYokaiWatch"
+base = "VR.Technique.Serow_Cabriole"  # the Serow totem's move: the same cut-in, power and TP
+growth_type = "infinity_s"
+users = 1
+element = "fire"
+name = {
+  en = "Kyryn Blaze",
+  es = "Llama de Kyryn",
+  fr = "Flamme de Kyryn",
+  de = "Kyryn-Flamme",
+  it = "Fiamma di Kyryn",
+  pt = "Chama de Kyryn",
+  ja = "キリン・ブレイズ",
+  zh_hans = "麒麟烈焰",
+  zh_hant = "麒麟烈焰",
+}
+description = {
+  en = "Kyryn rises wrapped in flames\nand runs the rival down with its charge.",
+  es = "Kyryn se alza envuelto en llamas\ny arrolla al rival con su carga.",
+  fr = "Kyryn se dresse enveloppé de flammes\net renverse l'adversaire de sa charge.",
+  de = "Kyryn bäumt sich in Flammen auf\nund überrennt den Gegner mit seinem Ansturm.",
+  it = "Kyryn si erge avvolto dalle fiamme\ne travolge l'avversario con la sua carica.",
+  pt = "Kyryn ergue-se envolto em chamas\ne derruba o adversário com a sua investida.",
+  ja = "キリンが炎をまとって立ち上がり\n突進で相手をけちらす！",
+  zh_hans = "麒麟身披烈焰腾起，\n以冲锋将对手撞翻。",
+  zh_hant = "麒麟身披烈焰騰起，\n以衝鋒將對手撞翻。",
+}
+  # The whole cut-in with Kyryn's packs (`assigned`) and its own banner.
+[add.animation]
+from = "ev61_01360"
+id = "ev61_91360"
+telop = "kyryn_blaze"  # its own banner (Telops/kyryn_blaze.toml)
+assigned = ["a900040"]
+
+# The cut-in's totem is the performer's own Kyryn, whose packs the event ships; its cries are the Serow
+# totem's sounds (the game's sound groups name a sound set per totem model, and a900040 has none of its own).
+[[VRFW.HissatsuEventEnv]]
+event = "ev61_91360"
+tag_words = { set = { a900040 = "a900040" } }
+snd_tag_words = { set = { a900040 = "a000140" } }
+
+# The totem summon (ev83_00010_1): a900040 plays its own pack (Content/Techniques/Hypertechniques/Soul/wso_fantasy_a900040_Kyryn/Event/ev83_00010); its sounds as above.
+[[VRFW.HissatsuEventEnv]]
+event = "ev83_00010_1"
+snd_tag_words = { set = { a900040 = "a000140" } }

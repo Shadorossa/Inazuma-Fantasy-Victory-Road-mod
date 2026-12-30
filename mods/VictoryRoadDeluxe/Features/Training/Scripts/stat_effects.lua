@@ -1,5 +1,5 @@
 -- vrfw: memory_kb = 32768
--- What luck and Control do in a match: luck, a keeper's critical catch rate and a special move's critical chance (options.toml
+-- What luck and Control do in a match: luck, a special move's critical chance (options.toml
 -- [config.stat_effects]); Control, the chance that a special move succeeds ([config.fumble]).
 
 local Rules = require "lib/training_rules"
@@ -14,8 +14,8 @@ local unsigned = VRFW.ids.unsigned
 local LUCK_DELTA = "VictoryRoadDeluxe.Training.LuckDelta"
 -- the rival training's luck delta of a match actor (the rivals are trained in the training script's VM only)
 local RIVAL_LUCK_DELTA = "VictoryRoadDeluxe.Training.RivalLuckDelta"
--- the game global the keeper's critical catch roll starts from (criticalCatchPercentage, i32 percent; Features/Training/Code/training.toml)
-local CATCH_GLOBAL = "Shot.CriticalCatchPercent"
+-- a player's luck in the native online match manifest: only his owner's PC holds his training (docs/framework/online.md §3.5)
+local ONLINE_LUCK = "VictoryRoadDeluxe.luck"
 
 local SETTINGS = nil       -- the config values, read once (false when one is missing or out of range)
 local LUCK = {}            -- character handle -> luck, this match
@@ -26,9 +26,6 @@ local FUMBLE_LOGGED = {}   -- actor handle:move -> true once its fumble numbers 
 -- the config values: the script name, the config key and the lowest value it takes (the luck cap of the critical
 -- chance is [config.critical]'s, beside the chance's base, multiplier and overall cap)
 local SETTING_KEYS = {
-  { "catch_base", "stat_effects.critical_catch_base_percent", 1 },
-  { "catch_per_luck", "stat_effects.critical_catch_per_luck", 0 },
-  { "catch_cap", "stat_effects.critical_catch_cap_percent", 0 },
   { "crit_per_luck", "stat_effects.move_critical_per_luck", 0 },
   { "crit_luck_cap", "critical.luck_cap", 0 },
 }
@@ -64,10 +61,13 @@ local function card_luck(p)
   return Rules.card_luck(p.card, p.level, base)
 end
 
--- the luck of match actor `handle`: his card's luck at his level, his saved owner's committed training and his rival training
+-- the luck of match actor `handle`: his card's luck at his level, his saved owner's committed training and his rival training;
+-- the other PC's player in an online match: the luck his PC sent
 local function luck_of(handle)
   handle = unsigned(handle or 0)
   if handle == 0 then return 0 end
+  local sent = tonumber(VRFW.native_online.value(ONLINE_LUCK, handle))
+  if sent then return sent end
   local chara = actor_character(handle)
   if LUCK[chara] then return LUCK[chara] end
   local p, why = nil, "no character on the actor's match unit"
@@ -97,35 +97,11 @@ local function luck_of(handle)
   return value
 end
 
--- the critical catch rate in percent luck gives keeper `handle`, at most the configured cap
-local function catch_percent(s, handle)
-  return math.min(s.catch_cap, s.catch_base + luck_of(handle) * s.catch_per_luck)
-end
-
--- Writes the base percent of the game's critical catch roll.
-local function write_catch_base(s)
-  -- The global holds the value itself, so its own address is written (VRFW.game.global would read it as a pointer).
-  local at = VRFW.memory.global_addr(CATCH_GLOBAL)
-  if not at then
-    warn(CATCH_GLOBAL .. " is not resolved: the catch rate keeps the game's base")
-    return
-  end
-  if not VRFW.memory.write("i32", at, math.floor(s.catch_base + 0.5)) then warn(CATCH_GLOBAL .. " not written") end
-end
+VRFW.online_players.share(ONLINE_LUCK, function(actor) return tostring(luck_of(actor.handle)) end)
 
 VRFW.on("match:start", function()
   LUCK, LUCK_UNREAD, LEVEL_SHARE, FUMBLE_LOGGED = {}, {}, {}, {}
-  local s = settings()
-  if s then write_catch_base(s) end
   return nil
-end)
-
--- The keeper's catch rate multiplier: with no other multiplier his rate is the base plus his luck's share, at most the cap.
-VRFW.on("match:catch_check", function(ev)
-  local s = settings()
-  local a = ev.actor
-  if not s or not a or not a.handle then return nil end
-  return { catch_mult = catch_percent(s, a.handle) / s.catch_base }
 end)
 
 -- The critical stage of a special move's execution (docs/framework/rules.md section 3.7): the player's luck adds chance
@@ -212,6 +188,6 @@ if FUMBLE then
   end)
 end
 
--- the own stats of every card, read here at load (kept between starts by VRFW.character.stats) so that the first catch or
+-- the own stats of every card, read here at load (kept between starts by VRFW.character.stats) so that the first
 -- critical check of a match does not build them inside a frame
 Rules.warm()

@@ -211,6 +211,9 @@ function OnSetupLayer(a1, a2)
   elseif a1 == L_CARD_LARGE or a1 == L_CARD_SMALL then
     if a1 == L_CARD_LARGE then
       Board.card_set_up()
+    else
+      -- the small card never shows, as in retail; hidden in its own setup, since the base's may run before it
+      funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, a1, a2, false)
     end
     if card_type == 0 and a1 == L_CARD_SMALL or card_type == 1 and a1 == L_CARD_LARGE then
       return
@@ -243,7 +246,6 @@ function OnSetupLayer(a1, a2)
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, attach, false)
     end
     funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, a1, a2, @crc:chara02@, false)
-    funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, L_CARD_SMALL, 0, false)
     -- the plates and badge slots hung on the rows are open before the list makes its rows, so each row paints its
     -- plate in its own open (Board.open_row_layers)
     Board.open_row_layers()
@@ -331,6 +333,7 @@ end
 
 function OnBack(a1)
   Board.closing = true
+  VRFW.shout.release()
   if Board.header ~= nil then
     funcLuaCommand(VRFW.commands.CROSS_CALL, Board.header.top, Board.header.icon_call, true)
     Board.header = nil

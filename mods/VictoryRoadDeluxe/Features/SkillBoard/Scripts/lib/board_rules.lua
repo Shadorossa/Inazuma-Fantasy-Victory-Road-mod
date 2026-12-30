@@ -195,8 +195,12 @@ function M.follow_set(old, new, moves, learned)
 end
 
 -- The learn levels of the six move slots of a learn list ({ [slot] = level }, a slot without a move left out), read once
--- per card or board (M.learn_list); nil while the learn list cannot be read.
+-- per card or board (M.learn_list); nil while the learn list cannot be read. A card with a list of its own gives every
+-- player of it that list, so only the first one is read: the game is asked for a player's list again only when his card
+-- has none (his board's then).
 local function learn_list_levels(r, card, hdl)
+  local own = r.learn_levels[card]
+  if own ~= nil and next(own) ~= nil then return own end
   local list, key = M.learn_list(card, hdl)
   if list == nil then return nil end
   local known = r.learn_levels[key]
@@ -299,7 +303,7 @@ function M.set_moves(card, hdl)
   return out
 end
 
---- The set moves card `card` has learned by player level `level` that `learned` does not hold yet, and the six slots `moves` with each of them put on its own slot, as the game puts a set move on its board piece when the piece opens: a set move goes on its slot when the slot is open at `level`, empty, the move is on no other slot and it is allowed there (the Talent limit, its option row); a set move that cannot be placed is learned all the same, and a slot the player emptied after its move was learned stays empty. Answers the six slots and the newly learned set moves (an aura is never a set move); nil while the learn list cannot be read.
+--- The set moves card `card` has learned by player level `level` that `learned` does not hold yet, and the six slots `moves` with each of them put on its own slot, as the game puts a set move on its board piece when the piece opens: a set move goes on its slot when the slot is open at `level`, empty, the move is on no other slot and it is allowed there (the Talent limit, its option row); a set move that cannot be placed is learned all the same, and a slot the player emptied after its move was learned stays empty; a set move the skill table lacks (its mod is not installed) is not learned. Answers the six slots and the newly learned set moves (an aura is never a set move); nil while the learn list cannot be read.
 function M.learn_set_moves(card, level, moves, learned, hdl)
   local r = M.rules()
   if not r then return nil end
@@ -312,7 +316,7 @@ function M.learn_set_moves(card, level, moves, learned, hdl)
     local e = list[slot]
     local move = e and u32(e.move) or 0
     local need = M.slot_level(card, slot, hdl)
-    if move ~= 0 and VRFW.auras.type(move) == nil and need and level >= need and level >= (tonumber(e.level) or 0)
+    if move ~= 0 and M.exists(move) and VRFW.auras.type(move) == nil and need and level >= need and level >= (tonumber(e.level) or 0)
         and not M.knows(learned, move) and not M.knows(new, move) then
       new[#new + 1] = move
       if out[slot] == 0 and not M.knows(out, move) and not M.over_passive_limit(out, slot, move, limit)
@@ -343,12 +347,88 @@ function M.recruit_moves(card, level, hdl)
   for slot = 1, M.MOVE_SLOTS do
     local e = list[slot]
     local move = e and u32(e.move) or 0
-    if move ~= 0 and out[slot] == 0 and VRFW.auras.type(move) == nil and not M.knows(out, move)
+    if move ~= 0 and out[slot] == 0 and M.exists(move) and VRFW.auras.type(move) == nil and not M.knows(out, move)
         and not M.over_passive_limit(out, slot, move, limit) and not M.option_off_for(move) then
       out[slot] = move
     end
   end
   return out, learned
+end
+
+-- The game's own learn list of every card (no mod's change), its six move slots: read at the first player whose list in
+-- the game holds a move VRD's learn list does not give him, dropped again by M.forget_game_lists.
+local GAME_CARDS, GAME_CARD_COLUMNS = "character/chara_param", { "id" }
+for slot = 1, M.MOVE_SLOTS do GAME_CARD_COLUMNS[#GAME_CARD_COLUMNS + 1] = "skill_" .. slot end
+local GAME_LISTS = nil
+
+-- True when the game itself gives card `card` move `move` on one of its six move slots.
+local function game_gives(card, move)
+  if GAME_LISTS == nil then
+    GAME_LISTS = {}
+    local ok, rows = pcall(VRFW.table.game_rows, GAME_CARDS, GAME_CARD_COLUMNS)
+    if not ok or type(rows) ~= "table" then
+      warn(GAME_CARDS .. " not readable (" .. tostring(rows) .. "): a move the game gave a card counts as chosen")
+      rows = {}
+    end
+    for _, row in ipairs(rows) do GAME_LISTS[u32(row.id or 0)] = row end
+  end
+  local row = GAME_LISTS[u32(card)]
+  if row == nil then return false end
+  for slot = 1, M.MOVE_SLOTS do
+    if u32(row["skill_" .. slot] or 0) == move then return true end
+  end
+  return false
+end
+
+--- Drops the game's own learn lists (game_gives): they are needed only while the players of a save made without the mod
+--- are started.
+function M.forget_game_lists()
+  GAME_LISTS = nil
+end
+
+--- The start of a player of card `card` whose moves the game kept until now (a save made without the mod): `moves`, his
+--- recruit's six slots (M.recruit_moves), with the moves he was given in the game. `list` is the game's list of his six
+--- moves; one that is neither a set move of his nor a move the game gives his card was chosen by the player. With at
+--- least one, his list goes into the slots in its order (a move the game gave his card and VRD does not is left out,
+--- and one the board's rules refuse), and his recruit moves complete the free slots, each on its own when it is free.
+--- Answers the six slots and the chosen auras (for the Spirit and Mix rows), or nil when he chose none.
+function M.chosen_moves(card, hdl, moves, list)
+  local other = false
+  for i = 1, M.MOVE_SLOTS do
+    local move = u32(list[i] or 0)
+    other = other or (move ~= 0 and not M.knows(moves, move))
+  end
+  local set, own = other and M.set_moves(card, hdl) or nil, {}
+  if set == nil then return nil end
+  for _, move in pairs(set) do own[move] = true end
+  local wanted, auras, any = {}, {}, false
+  for i = 1, M.MOVE_SLOTS do
+    local move = u32(list[i] or 0)
+    if move ~= 0 and not own[move] and M.exists(move) and not game_gives(card, move) then
+      any = true
+      if VRFW.auras.type(move) ~= nil then auras[#auras + 1] = move else wanted[#wanted + 1] = move end
+    elseif own[move] and M.knows(moves, move) then
+      wanted[#wanted + 1] = move
+    end
+  end
+  if not any then return nil end
+  local out, limit = {}, M.passive_limit()
+  for slot = 1, M.MOVE_SLOTS do out[slot] = 0 end
+  local function put(move, slot)
+    if move == 0 or M.knows(out, move) then return end
+    if slot == nil or out[slot] ~= 0 then
+      slot = nil
+      for i = M.MOVE_SLOTS, 1, -1 do
+        if out[i] == 0 then slot = i end
+      end
+    end
+    if slot ~= nil and not M.over_passive_limit(out, slot, move, limit) and not M.option_off_for(move) then
+      out[slot] = move
+    end
+  end
+  for _, move in ipairs(wanted) do put(move) end
+  for slot = 1, M.MOVE_SLOTS do put(u32(moves[slot] or 0), slot) end
+  return out, auras
 end
 
 --- True when `move` is one of `known` (a list).
@@ -433,9 +513,9 @@ function M.club_moves(moves, learned)
 end
 
 --- True when a player may take a copy of a club move: `copy` = { copies = the club's copies (nil or below 0: not
---- counted, an unlimited move), others = the other players carrying it, own = the move is his own }; nil = not counted.
+--- counted, an unlimited move), others = the other players carrying it }; nil = not counted (his own move too).
 function M.free_copy(copy)
-  if copy == nil or copy.own then return true end
+  if copy == nil then return true end
   local copies = tonumber(copy.copies)
   if copies == nil or copies < 0 then return true end
   return (tonumber(copy.others) or 0) < copies
@@ -448,15 +528,21 @@ local AWAY = "away_"
 --- Cleans a player's entry: a move `exists` refuses (its mod is not installed) leaves his slots and his learned moves and
 --- waits in the entry's rows (AWAY); one that waits and exists again goes back to the learned moves, and to its slot while
 --- that slot is empty. When `club_back` is true (a player who left the club) every club move leaves his slots too. Answers
---- how many moves were put away, how many came back and whether anything changed.
+--- how many moves were put away, how many came back, whether anything changed and the list of the moves that did not wait
+--- in the entry before (the ones the user has not been told of).
 function M.clean_slots(entry, club_back, exists)
   entry.rows = entry.rows or {}
   local rows, learned, moves, away, back, changed = entry.rows, {}, {}, 0, 0, false
+  local new = {}
+  local function put_away(name, m)
+    if rows[name] ~= m then new[#new + 1] = m end
+    rows[name], away, changed = m, away + 1, true
+  end
   for _, m in ipairs(entry.learned) do
     if exists(m) then
       learned[#learned + 1] = m
     else
-      rows[string.format("%s%08X", AWAY, m)], away, changed = m, away + 1, true
+      put_away(string.format("%s%08X", AWAY, m), m)
     end
   end
   local slots = {}
@@ -474,7 +560,8 @@ function M.clean_slots(entry, club_back, exists)
   for i = 1, M.MOVE_SLOTS do
     local m = u32(entry.moves[i] or 0)
     if m ~= 0 and not exists(m) then
-      rows[AWAY .. i], m, away, changed = m, 0, away + 1, true
+      put_away(AWAY .. i, m)
+      m = 0
     elseif m == 0 and slots[i] and not M.knows(entry.moves, slots[i]) then
       m = slots[i]
     end
@@ -482,7 +569,7 @@ function M.clean_slots(entry, club_back, exists)
     moves[i] = m
   end
   entry.moves, entry.learned = moves, learned
-  return away, back, changed
+  return away, back, changed, new
 end
 
 --- True when a board slot of `board` (1..6 moves, 7 Spirit row, 8 Mix row; 0 or nil = empty) other than `slot` holds `move` (0 never counts).

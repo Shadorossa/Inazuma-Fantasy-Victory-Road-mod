@@ -1,0 +1,16 @@
+type = "VRFW.Animation"
+owner = "match"
+# The cut-in of Sidewinder Sea: a copy of the base's event (same motion, cameras and timing) with its own banner;
+# its effect object is swapped in sidewinder_sea.toml.
+
+[[add]]
+id = "sidewinder_sea"
+base = "VR.Technique.Sidewinder"
+game_id = "ev60_86165"
+telop = "sidewinder_sea"
+# The whole cut-in plays under water: the stadium is hidden.
+cuts = [
+  { cut = "c0010", whole = true, map_visible = false },
+  { cut = "c0020", whole = true, map_visible = false },
+  { cut = "c0030", whole = true, map_visible = false },
+]

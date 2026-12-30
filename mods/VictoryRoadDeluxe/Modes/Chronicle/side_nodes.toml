@@ -38,9 +38,8 @@ Pos = [-8.1, -13.9]
 RoadFrom = [-9.0, -13.0]  # the middle of the Brain - Otaku road
 Team = "VictoryRoadDeluxe.Team.Cro_IE1_Sallys"  # content/teams/10_ie1/0301_sallys_ie1.toml
 Difficulties = [1, 4]
-ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
 DropsFrom = "VR.Match.Street_Sallys"
-Scripts = false  # no per-game match scripts
+Scripts = false  # its own script: Matches/ie1_sallys
 Title = {
   en = "Match against Street Sally's!",
   es = "¡Partido contra las Street Sally's!",
@@ -53,9 +52,10 @@ Title = {
   zh_hant = "對決街頭莎莉斯！",
 }
 [VRFW.RouteNode.Cronica]
-Level = 12
+Level = 20  # the level of the original match
 OwnTeam = "VR.Team.Raimon_6"  # the Raimon line-up of the Brain match (the preceding node)
-OwnLevel = 11  # its retail level in that match
+OwnLevel = 20
+Quest = "VictoryRoadDeluxe.Quest.IE1_Sallys"
 
 [[VRFW.RouteNode]]
 Name = "ie2_forest"
@@ -178,17 +178,10 @@ Level = 32
 
 # Player spirits.
 [[VRFW.GameDrops]]
-Game = "vrfw_node_ie1_umbrella"
+Games = [
+  "vrfw_node_ie1_umbrella",
+  "vrfw_node_ie1_sallys",
+  "vrfw_node_ie2_forest",
+  "vrfw_node_galaxy_raimon",
+]
 SpiritChara = "0"  # the rival roster only (no extra players)
-
-[[VRFW.GameDrops]]
-Game = "vrfw_node_ie1_sallys"
-SpiritChara = "0"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_node_ie2_forest"
-SpiritChara = "0"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_node_galaxy_raimon"
-SpiritChara = "0"

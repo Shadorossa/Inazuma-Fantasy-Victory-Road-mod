@@ -7,6 +7,7 @@
 -- Spirit half again. A half names its aura as the game's command plates do (a keshin's «Lancelot»; a Mix-Max by its
 -- partner's nickname); an empty half shows its kind's aura type icon alone.
 local SPIRIT_ROW = {
+  ANCHOR = {"left", 0.2},   -- the row layer's align and scale (the retail list row's)
   -- The row's nodes (the retail list row soccer11_08_equip_list_item).
   BASE1 = ROW_NODE.BASE, BASE2 = @crc:_title_list_base01@,
   POS1 = @crc:_pos_list01@, POS2 = @crc:_pos_list02@,
@@ -34,7 +35,6 @@ local SPIRIT_ROW = {
   -- The pointer: a half's x span and the row's y span (row units, y up from the instance's origin).
   HIT_X = {{-283, -1}, {5, 287}}, HIT_Y = {-44, 36},
   POINTER_CLICKS = {@crc:CMD_VRFW_MOUSE_LEFT@, @crc:CMD_ENTER_CLICK@},
-  MENU_CTRL = @crc:MENU_CTRL@,
   -- The retail aura windows' portrait art by aura type (SwapLayerFaceIconTex), the Mix-Max art only for a character
   -- that has it.
   AURA_ART = {[0] = 8, 8, 12, 14},
@@ -320,7 +320,7 @@ end
 -- The half under the pointer (0 Spirit, 1 Mix), nil when it is not over a plate of row 0.
 local function pointer_half()
   local R = SPIRIT_ROW
-  local x, y = funcLuaMenuCommand(VRFW.commands.POINTER_POSITION)
+  local x, y = VRFW.screen_space.pointer(R.ANCHOR[1], R.ANCHOR[2])
   local gx, gy = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_ROW, 0)    -- the row's global x, y (y up)
   if type(x) ~= "number" or type(y) ~= "number" or type(gx) ~= "number" or type(gy) ~= "number" then
     return nil
@@ -356,7 +356,7 @@ function Board.spirit_row_pointer_pick()
   local R = SPIRIT_ROW
   local clicked = false
   for _, input in ipairs(R.POINTER_CLICKS) do
-    clicked = clicked or VRFW.input_news.down(input, R.MENU_CTRL)
+    clicked = clicked or VRFW.input_news.down(input)
   end
   if not clicked then
     return

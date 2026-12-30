@@ -1,0 +1,31 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "SDSeries"
+# Infinite Wall (A): the walls the ball breaks before one stops it, by the share of the keeper's full energy the shot takes: a wall per
+# quarter. The save is decided before; only its cut-in changes (docs/framework/rules.md, `energy_taken` and `swap_effect`).
+
+[[add]]
+id = "infinite_wall_ao_loses_1"
+on = "VR.Event.Save:move"
+[add.when]
+technique = "VictoryRoadDeluxe.Technique.Infinite_Wall_Ao"
+energy_taken = { min = 0.25, max = 0.5 }
+[add.do]
+swap_effect = { event = "ev63_86230", to = "ev63_86232", uses = 1, duration_s = 10 }
+
+[[add]]
+id = "infinite_wall_ao_loses_2"
+on = "VR.Event.Save:move"
+[add.when]
+technique = "VictoryRoadDeluxe.Technique.Infinite_Wall_Ao"
+energy_taken = { min = 0.5, max = 0.75 }
+[add.do]
+swap_effect = { event = "ev63_86230", to = "ev63_86233", uses = 1, duration_s = 10 }
+
+[[add]]
+id = "infinite_wall_ao_loses_3"
+on = "VR.Event.Save:move"
+[add.when]
+technique = "VictoryRoadDeluxe.Technique.Infinite_Wall_Ao"
+energy_taken = { min = 0.75 }
+[add.do]
+swap_effect = { event = "ev63_86230", to = "ev63_86234", uses = 1, duration_s = 10 }

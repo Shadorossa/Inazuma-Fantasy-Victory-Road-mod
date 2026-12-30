@@ -1,0 +1,35 @@
+type = "VRFW.Framework.Migration"
+# El Apocalipsis (whs90680) and Túnel matrix (who90410) moved from InazumaFantasy to VictoryRoadDeluxe's Inazuma Eleven
+# Origins series (owner 2026-12-23). Their numbers are pinned and stay, so who learnt them and who owns their manuals
+# keeps them; each manual's row of the Special Moves shop keeps how many were bought.
+number = 4701
+id = "VictoryRoadDeluxe.origins_techniques_from_inazuma_fantasy"
+description = "The Apocalypse and Matrix Tunnel move from InazumaFantasy to VictoryRoadDeluxe: their ids keep their numbers"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.the_apocalypse"
+new = "VictoryRoadDeluxe.the_apocalypse"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.matrix_tunnel"
+new = "VictoryRoadDeluxe.matrix_tunnel"
+
+# The model The Apocalypse's event loads.
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.ev60_90680_model"
+new = "VictoryRoadDeluxe.ev60_90680_model"
+
+# The purchase counters: the mod that adds the row changes too, so each needs its exact key.
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.row:VictoryRoadDeluxe.technique_shop/InazumaFantasy.the_apocalypse"
+new = "VictoryRoadDeluxe.row:VictoryRoadDeluxe.technique_shop/VictoryRoadDeluxe.the_apocalypse"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.row:VictoryRoadDeluxe.technique_shop/InazumaFantasy.matrix_tunnel"
+new = "VictoryRoadDeluxe.row:VictoryRoadDeluxe.technique_shop/VictoryRoadDeluxe.matrix_tunnel"

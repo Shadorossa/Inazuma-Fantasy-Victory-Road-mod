@@ -145,81 +145,50 @@ add = [
 
 [[VRFW.MenuPatch]]
 menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_pe_bar", object = "victoryroaddeluxe_points_pe_bar", count = 1, after = "soccer08_27_catch_bomb_recast_gauge", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_pe_shine", object = "victoryroaddeluxe_points_pe_shine", count = 1, after = "victoryroaddeluxe_points_pe_bar", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_pe_label", object = "victoryroaddeluxe_points_pe_label", count = 1, after = "victoryroaddeluxe_points_pe_shine", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_pe_sprint", object = "victoryroaddeluxe_points_pe_sprint", count = 1, after = "victoryroaddeluxe_points_pe_label", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_spirit_bar", object = "victoryroaddeluxe_points_spirit_bar", count = 1, after = "victoryroaddeluxe_points_pe_sprint", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_spirit_shine", object = "victoryroaddeluxe_points_spirit_shine", count = 1, after = "victoryroaddeluxe_points_spirit_bar", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_spirit_label", object = "victoryroaddeluxe_points_spirit_label", count = 1, after = "victoryroaddeluxe_points_spirit_shine", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_duel_user_bar", object = "victoryroaddeluxe_points_duel_user_bar", count = 1, after = "victoryroaddeluxe_points_spirit_label", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_duel_user_label", object = "victoryroaddeluxe_points_duel_user_label", count = 1, after = "victoryroaddeluxe_points_duel_user_bar", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_duel_rival_bar", object = "victoryroaddeluxe_points_duel_rival_bar", count = 1, after = "victoryroaddeluxe_points_duel_user_label", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-add_layer = { name = "victoryroaddeluxe_points_duel_rival_label", object = "victoryroaddeluxe_points_duel_rival_label", count = 1, after = "victoryroaddeluxe_points_duel_rival_bar", groups = [
-    { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-    { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
-] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_inplay_menu"
-resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"]
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_points_pe_bar", object = "victoryroaddeluxe_points_pe_bar", count = 1, after = "soccer08_27_catch_bomb_recast_gauge", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_pe_shine", object = "victoryroaddeluxe_points_pe_shine", count = 1, after = "victoryroaddeluxe_points_pe_bar", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_pe_label", object = "victoryroaddeluxe_points_pe_label", count = 1, after = "victoryroaddeluxe_points_pe_shine", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_pe_sprint", object = "victoryroaddeluxe_points_pe_sprint", count = 1, after = "victoryroaddeluxe_points_pe_label", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_spirit_bar", object = "victoryroaddeluxe_points_spirit_bar", count = 1, after = "victoryroaddeluxe_points_pe_sprint", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_spirit_shine", object = "victoryroaddeluxe_points_spirit_shine", count = 1, after = "victoryroaddeluxe_points_spirit_bar", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_spirit_label", object = "victoryroaddeluxe_points_spirit_label", count = 1, after = "victoryroaddeluxe_points_spirit_shine", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_duel_user_bar", object = "victoryroaddeluxe_points_duel_user_bar", count = 1, after = "victoryroaddeluxe_points_spirit_label", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_duel_user_label", object = "victoryroaddeluxe_points_duel_user_label", count = 1, after = "victoryroaddeluxe_points_duel_user_bar", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_duel_rival_bar", object = "victoryroaddeluxe_points_duel_rival_bar", count = 1, after = "victoryroaddeluxe_points_duel_user_label", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { add_layer = { name = "victoryroaddeluxe_points_duel_rival_label", object = "victoryroaddeluxe_points_duel_rival_label", count = 1, after = "victoryroaddeluxe_points_duel_rival_bar", groups = [
+      { group = "soccer_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+      { group = "soccer_battle_inplay_menu", flags = [0, 0, 0, 0, 1, 0] },
+  ] } },
+  { resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"] },
+]

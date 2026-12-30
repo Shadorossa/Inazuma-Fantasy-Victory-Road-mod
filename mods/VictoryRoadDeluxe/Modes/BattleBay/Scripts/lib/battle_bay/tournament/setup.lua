@@ -45,6 +45,13 @@ local CFG = {
   seed = tonumber(U.config("tournament.seed", 0)) or 0,
   rules = tostring(U.config("tournament.knockout_rules", "battle_bay_knockout")),
   final_rules = tostring(U.config("tournament.final_rules", "battle_bay_final")),
+  walkover_goals = floor(cfg_num("walkover_goals", T.walkover_goals, 1, 20)),
+  -- the level every team plays its matches at (Framework.LevelSync battle_bay_lv40 reads the same value)
+  level = VRFW.config("level_sync.level"),
+  -- a team's strength (opponents.lua): the mean stat total of the starters that is worth 0, and how much of it is worth
+  -- one point
+  squad_reference = cfg_num("squad_reference", 0, 0, 10000),
+  squad_points_per_strength = cfg_num("squad_points_per_strength", 0, 0, 10000),
   group_rules = tostring(U.config("tournament.group_rules", "free_match")),
   -- the stadium set the final is drawn from ("" = the Battle Bay's own stadium)
   final_stadiums = tostring(U.config("tournament.final_stadiums", "")),
@@ -91,6 +98,8 @@ if V.LEAGUE_ROWS < 4 or V.LEAGUE_ROWS > V.LEAGUE_ROWS_MAX then
   warn(string.format("[config.league] rows_per_page = %d out of 4..%d: 12 used", V.LEAGUE_ROWS, V.LEAGUE_ROWS_MAX))
   V.LEAGUE_ROWS = 12
 end
+
+T.walkover_goals = CFG.walkover_goals
 
 -- the format's number in the commands (0 knockout, 1 groups, 2 league) and back (-1 / unknown = nil)
 local function fmt_id(fmt)

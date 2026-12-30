@@ -7,8 +7,8 @@ read_order = "SDSeries"
 # (Content/Items/Shops/technique_shop.toml).
 
 # The white roses of Odin Sword (White Rose) (Hissatsu/odin_sword_white_rose.toml). The SD White Rose move (171123900)
-# is the SD Odin Sword (171123700) with the same meshes, textures and curves plus white roses: a wreath of roses and
-# leaves on the rim of the ground magic circle, petals strewn around it, petals rising round the kicker, a big rose that
+# is the SD Odin Sword (171123700) with the same meshes, textures and curves plus white roses: roses and leaves that
+# stand round the rim of the ground magic circle and face the camera, so they have depth from its low place, petals strewn around it, petals rising round the kicker, a big rose that
 # blooms on the ball and bursts at the shot, a blast of petals with the shot and petals streaming along the ball's
 # flight. ev60861070 holds those pieces alone (a frozen built asset beside this file, built from the SD move's own
 # sprites, particle modules and curves in the scratch repository, D:/agents/odinsword/build_roses.py, owner-approved
@@ -51,3 +51,19 @@ actor = "ev60861070"
 cuts = ["c0010"]
 clips = { c0010 = "c0100" }
 attach = { point = "point_eff", locator = "evp_eff01" }
+
+# Espada de Odín's own object in a copy of this move: the ball's light, the gem, the sword and the rings of the flight are
+# drawn after the roses (30), so a rose behind them never covers them.
+[add.effect.colors]
+over_the_roses = { draw_priority = 31, pieces = [
+  "_400_30_light1", "_410_34_ring2", "_420_35_ring4", "_480_59_light_white", "_430_47_line", "_440_48_line",
+  "_450_50_suji_white_01", "_460_51_suji_white_02", "_490_60_disc2", "_700_61_disc1", "_790_63_disc2",
+  "_470_55_light_01", "_470_56_light_02", "_600_60_shoot_impact1", "_610_60_shoot_impact12", "_620_60_shoot_impact3",
+  "_630_60_shoot_impact4", "_640_60_shoot_impact6", "_650_60_shoot_impact7", "_660_60_shoot_impact8",
+  "_670_60_shoot_impact9", "_500_60_ring", "_510_60_ring1", "_520_60_rune", "_890_74_sword_c_white",
+  "_900_75_sword_light", "_910_75_sword_light1", "_920_75_sword_light2", "_740_61_sword_top1", "_780_62_sword2",
+  "_810_65_sword_top", "_820_66_sword1", "_800_63_sword12", "_830_70_sword11", "_840_70_sword5", "_850_70_sword6",
+  "_860_70_sword7", "_870_70_sword8", "_880_70_sword9", "_710_61_ring", "_720_61_ring1", "_730_61_rune",
+  "_750_62_ring", "_760_62_ring1", "_770_62_rune", "_500_fakePar_01", "_500_fakePar_02", "_900_fakePar_03",
+  "_900_fakePar_04",
+] }

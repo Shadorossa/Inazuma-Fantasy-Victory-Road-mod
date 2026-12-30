@@ -1,0 +1,112 @@
+type = "VRFW.Character"
+
+# Yami Enma: forward, neutral (no element, like the retail spirit tokens), on the retail tall c000301 skeleton, wearing his own outfit (Content/Characters/Series/IEYokaiWatch/c90650000_Yami_Enma/Kits/yami_enma_outfit.toml; force_kit 1: no team kit replaces it).
+# Authored stats, inside the range of the 20 forward cards of this mod: kick and agility in their upper half, the rest in their lower half.
+# Yo-kai Watch 4 Ukiukipedia No. 153 (Yo-kai list)
+[[add]]
+id = "Yami_Enma"
+template = "VR.Character.Luke_Triton"
+
+[add.base]
+name = {
+  all = "Yami Enma",
+  ja = "闇エンマ",
+  zh_hans = "暗阎魔",
+  zh_hant = "暗閻魔",
+}
+upper = "YAMI ENMA"
+description = {
+  en = """
+The shadow side of Enma, the great king
+who rules the Yo-kai world.""",
+  es = """
+El lado oscuro de Enma, el gran rey
+que gobierna el mundo yo-kai.""",
+  fr = """
+La face sombre d'Enma, le grand roi
+qui règne sur le monde yo-kai.""",
+  de = """
+Die Schattenseite von Enma, dem großen
+König, der die Yo-kai-Welt regiert.""",
+  it = """
+Il lato oscuro di Enma, il grande re
+che governa il mondo yo-kai.""",
+  pt = """
+O lado sombrio de Enma, o grande rei
+que governa o mundo yo-kai.""",
+  ja = """
+[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]
+エンマの[闇/やみ]の[姿/すがた]。""",
+  zh_hans = """
+统治妖魔界的大王
+阎魔的暗之姿态。""",
+  zh_hant = """
+統治妖魔界的大王
+閻魔的暗之姿態。""",
+}
+team = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"
+list_after = "YokaiEleven.Character.Lord_Ananta"
+
+[add.model]
+from = "c05029720"
+body = "c90650000_body"
+clothes = "YokaiEleven.Kit.Yami_Enma_Outfit"
+skin = "#86827E"
+shoes = 0
+force_kit = 1
+
+[add.param]
+from = "VR.Character.Luke_Triton"
+element = "neutral"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 353, control = 262, technique = 237, pressure = 165, physical = 158, intelligence = 196, agility = 225, stamina = 207, luck = 135, freedom = 137 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Gungnir" = 1,
+  "VR.Technique.Dash_Storm" = 20,
+  "VR.Technique.God_Break" = 38,
+  "VR.Technique.Twister_Tornado" = 60,
+}
+
+# Yami Enma: Power of Darkness — while his team is trailing, his shot technique power +8 % and his Kick +4 %
+[add.passive]
+name = {
+  en = "Power of Darkness",
+  es = "Poder de las tinieblas",
+  fr = "Pouvoir des ténèbres",
+  de = "Macht der Finsternis",
+  it = "Potere delle tenebre",
+  pt = "Poder das trevas",
+  ja = "闇の力",
+  zh_hans = "黑暗之力",
+  zh_hant = "黑暗之力",
+}
+effects = { shot_power = "+8%", kick = "+4%", if = { score = "losing" } }
+
+[add.motion]
+menu_pose = "YokaiEleven.Pose.Yami_Enma"
+
+[[add.embed]]
+type = "VRFW.Passive"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.VRFW.CharacterTags]]
+tags = ["divine", "mystic"]
+
+# His white hair is the hair colour, his grey skin the face and body skin, and the red iris inside the blue ring his iris.
+# The black brows and lashes are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#DEE1E9"
+face = "#86827E"
+iris = "#FC615D"
+skin = "#86827E"
+# The painted zones of his head: the eyes on the face atlas (his skin is painted on the head texture too, so it keeps its colour), the white hair and the purple mane around his head on the head texture (never the smoke below it).
+zones = { face = "c90650000_face.png", hair = "c90650000_hair.png" }

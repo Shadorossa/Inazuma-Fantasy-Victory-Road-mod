@@ -222,6 +222,7 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
       Cmd(C.SET_TEXT, G.PLATE, G.N_GRADE, Spec().key_glyph, 0)
     end
     Cmd(C.TEXT_VIS, G.PLATE, G.N_GRADE, on, 0)
+    G.prHint = on
   end
 
   -- loader.log names the passive each row reads (CMND_GET_CHARA_TEAM_PASSIVE_INFO field 0) once per player and row set:
@@ -362,6 +363,10 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
   function G.passive_sub_page_dots()
     if Spec() ~= nil and Exists(G.PR) then
       G.passive_dots(G.prShown)
+      -- The card's rows can come after the page's refresh (a manager's): the glyph follows the dots then.
+      if G.prHint ~= (G.prShown and G.passive_paged()) and VRFW.paint.ready(G.PLATE, 0) then
+        G.passive_key_hint(G.prShown)
+      end
     end
   end
 
@@ -391,6 +396,9 @@ function VictoryRoadDeluxe.player_page_part_passives(E)
             VRFW.paint.again(G.PR, row)   -- another page: the passives page's refresh paints the row when it comes up
           end
           if row == G.passive_row_count() - 1 then
+            if VRFW.paint.ready(G.PLATE, 0) then
+              G.passive_key_hint(G.prShown)   -- the fill may change how many sub-pages the card has
+            end
             G.passive_rows_log()          -- the last row of a fill (another player, a changed passive)
           end
         end

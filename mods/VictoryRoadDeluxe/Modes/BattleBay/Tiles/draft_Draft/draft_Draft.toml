@@ -5,11 +5,30 @@ type = "VRFW.Team"
 description = "VictoryRoadDeluxe.battle_bay_draft_description"
 formation = "VictoryRoadDeluxe.Formation.Active_Team_Formation"
 kit = "VR.Kit.Simple"
-appears = [{ list = "bb_stadium", category = "main", season = "battle_bay_modes", sort_before = "bb_01_team_raimon", open = true, row = { copy = false, order = 0, stadium = "VR.Stadium.Original_Raimon_Junior_High", image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx", bgm = 0x6C1E6CDD, unlock_text = 1012830425, image_name = "ev_bb_s10g001_01" } }]
+appears = [
+  {
+    list = "bb_stadium",
+    category = "main",
+    season = "battle_bay_modes",
+    sort_before = "bb_01_team_raimon",
+    open = true,
+    row = {
+      copy = false,
+      order = 0,
+      stadium = "VR.Stadium.Original_Raimon_Junior_High",
+      image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx",
+      unlock_text = 1012830425,
+      image_name = "ev_bb_s10g001_01",
+    },
+  },
+]
 same_as = ["bb_01_team_raimon"]
 name_text = "VictoryRoadDeluxe.battle_bay_draft_name"
-tactics = ["VR.Technique.Bull_Horns", "VR.Technique.Mount_Fuji", "VR.Technique.Bond_Protocol"]
-skills = []
+tactics = [
+  "VR.Technique.Bull_Horns",
+  "VR.Technique.Mount_Fuji",
+  "VR.Technique.Bond_Protocol",
+]
 stadium = "VR.Stadium.Original_Raimon_Junior_High"
 stadium_image = "ev_chronicle_img/ev_bb_s10g001_01.g4tx"
 captain = "VR.Character.Mark_Evans@IE1"
@@ -123,3 +142,11 @@ moves = []
 [[VRFW.TeamLoadout]]
 id = "VictoryRoadDeluxe.battle_bay_draft.slot_15_random_moves"
 moves = []
+
+# Its crest is a sign for this row, not one to wear: «Change Emblem» does not list it (owner 2026-12-27).
+[[embed]]
+type = "VRFW.Item"
+
+[[embed.edit]]
+id = "VictoryRoadDeluxe.Crest.Draft"
+hidden = true

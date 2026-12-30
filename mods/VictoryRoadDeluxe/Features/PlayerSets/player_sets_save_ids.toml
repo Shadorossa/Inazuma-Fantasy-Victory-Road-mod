@@ -1,0 +1,22 @@
+type = "VRFW.Game.Code"
+
+# The player sets of version 1-4, kept until their migration into the team loadout store has run.
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.OldPlayerSetIds"
+file = "ss_player_sets.json"
+ids = [
+  { at = "players.*.param_id", space = "chara", form = "number" },
+  { at = "players.*.sets.*.moves.*", space = "skill", form = "number" },
+  { at = "players.*.sets.*.hiper", space = "skill", form = "number" },
+  { at = "players.*.sets.*.mix", space = "skill", form = "number" },
+  { at = "players.*.sets.*.passives.*", space = "skill", form = "number" },
+  { at = "players.*.sets.*.passive_cfg.*", space = "skill", form = "number" },
+  { at = "players.*.sets.*.passive_cfg_staff.*", space = "skill", form = "number" },
+  { at = "players.*.sets.*.equip.*", space = "item", form = "number" },
+  { at = "players.*.sets.*.sixsense", space = "item", form = "number" },
+  { at = "players.*.sets.*.kit", space = "item", form = "number" },
+  { at = "players.*.sets.*.learned", space = "skill", form = "hex_in_text" },
+  { at = "players.*.sets.*.powers", space = "skill", form = "hex_in_text" },
+  { at = "players.*.sets.*.away.moves.*", space = "skill", form = "number" },
+  { at = "players.*.sets.*.away.learned", space = "skill", form = "hex_in_text" },
+]

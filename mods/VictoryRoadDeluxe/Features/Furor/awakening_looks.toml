@@ -1,6 +1,4 @@
 type = "VRFW.Effect"
-read_order = "Furor"
-if_option = "furor"
 # Furor › the awakenings' own looks: recoloured copies of the game's awakening flames (ega0550a-0553a) and one
 # character effect trigger per look, like the game's awakening trigger 0x9627F4F7 with a body aura of another
 # colour; Transforms_awakening_looks.toml says which awakening shows which trigger.
@@ -176,9 +174,9 @@ ega_2 = { hue = 182.0, pieces = ["ega0553a_07", "ega0553a_08"] }
 id = "awakening_catalyst_fire"
 like = "VR.Effect.Awakening"
 effects = { "VR.Effect.Awakening_Lightning" = "awakening_catalyst_fire_0", "VR.Effect.Awakening_Flame" = "awakening_catalyst_fire_1", "VR.Effect.Awakening_Sparks" = "awakening_catalyst_fire_2", "VR.Effect.Awakening_Flicker" = "awakening_catalyst_fire_3" }
-body_auras = { "VR.Effect.Awakening_Lightning" = "0xD028E83B" }
+body_auras = { "VR.Effect.Awakening_Lightning" = "body_aura_red_orange_thin" }
 
-# «Catalizador elemental» (wap01004), fire: red body aura 0xD028E83B: the red-orange plate effAuraTex_06
+# «Catalizador elemental» (wap01004), fire: red body aura body_aura_red_orange_thin (Tables/body_auras.toml): the red-orange plate effAuraTex_06
 [[add]]
 id = "Awakening_Catalyst_Fire_0"
 base = "VR.Effect.Awakening_Lightning"
@@ -218,9 +216,9 @@ ega_2 = { hue = 12.0, pieces = ["ega0553a_07", "ega0553a_08"] }
 id = "awakening_catalyst_wind"
 like = "VR.Effect.Awakening"
 effects = { "VR.Effect.Awakening_Lightning" = "awakening_catalyst_wind_0", "VR.Effect.Awakening_Flame" = "awakening_catalyst_wind_1", "VR.Effect.Awakening_Sparks" = "awakening_catalyst_wind_2", "VR.Effect.Awakening_Flicker" = "awakening_catalyst_wind_3" }
-body_auras = { "VR.Effect.Awakening_Lightning" = "0x354DDA53" }
+body_auras = { "VR.Effect.Awakening_Lightning" = "body_aura_blue_thin" }
 
-# «Catalizador elemental» (wap01004), wind: blue body aura 0x354DDA53: the blue plate effAuraTex_07
+# «Catalizador elemental» (wap01004), wind: blue body aura body_aura_blue_thin (Tables/body_auras.toml): the blue plate effAuraTex_07
 [[add]]
 id = "Awakening_Catalyst_Wind_0"
 base = "VR.Effect.Awakening_Lightning"
@@ -340,3 +338,88 @@ base = "VR.Effect.Awakening_Flicker"
 ega = { hue = 33.0, pieces = ["ega0553a_01", "materials"], saturation = 1.0 }
 ega0553a_02 = { hue = 40.0 }
 ega_2 = { hue = 30.0, pieces = ["ega0553a_07", "ega0553a_08"] }
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_spirit_miximax"
+like = "VR.Effect.Awakening"
+effects = { "VR.Effect.Awakening_Lightning" = "awakening_spirit_miximax_0", "VR.Effect.Awakening_Flame" = "awakening_spirit_miximax_1", "VR.Effect.Awakening_Sparks" = "awakening_spirit_miximax_2", "VR.Effect.Awakening_Flicker" = "awakening_spirit_miximax_3" }
+body_auras = { "VR.Effect.Awakening_Lightning" = "body_aura_blue_thin" }
+
+# Spirit Miximax (wap09002): violet; body aura body_aura_blue_thin (Tables/body_auras.toml): the blue plate effAuraTex_07 (no violet plate in the game)
+[[add]]
+id = "Awakening_Spirit_Miximax_0"
+base = "VR.Effect.Awakening_Lightning"
+
+[add.colors]
+ega = { hue = 270.0, pieces = ["ega0550a_01", "materials"], saturation = 1.15 }
+ega0550a_02 = { hue = 255.0 }
+ega0550a_07 = { hue = 265.0 }
+ega0550a_12 = { hue = 278.0 }
+
+[[add]]
+id = "Awakening_Spirit_Miximax_1"
+base = "VR.Effect.Awakening_Flame"
+
+[add.colors]
+ega = { hue = 270.0, pieces = ["ega0551a_01", "materials"], saturation = 1.15 }
+ega0551a_02 = { hue = 255.0 }
+ega_2 = { hue = 265.0, pieces = ["ega0551a_07", "ega0551a_08"] }
+
+[[add]]
+id = "Awakening_Spirit_Miximax_2"
+base = "VR.Effect.Awakening_Sparks"
+
+[add.colors]
+effect = { hue = 260.0, pieces = ["ega0552a_01", "Effect_T1_01"], saturation = 1.15 }
+
+[[add]]
+id = "Awakening_Spirit_Miximax_3"
+base = "VR.Effect.Awakening_Flicker"
+
+[add.colors]
+ega = { hue = 270.0, pieces = ["ega0553a_01", "materials"], saturation = 1.15 }
+ega0553a_02 = { hue = 255.0 }
+ega_2 = { hue = 265.0, pieces = ["ega0553a_07", "ega0553a_08"] }
+
+[[VRFW.EffectCharacterTrigger]]
+id = "awakening_ampoule_enhancement"
+like = "VR.Effect.Awakening"
+effects = { "VR.Effect.Awakening_Lightning" = "awakening_ampoule_enhancement_0", "VR.Effect.Awakening_Flame" = "awakening_ampoule_enhancement_1", "VR.Effect.Awakening_Sparks" = "awakening_ampoule_enhancement_2", "VR.Effect.Awakening_Flicker" = "awakening_ampoule_enhancement_3" }
+body_auras = { "VR.Effect.Awakening_Lightning" = "0x7329466A" }
+
+# Ampoule Enhancement (wap09003): mint green; body aura 0x7329466A: the cyan plate effAuraTex_11 (the game's mint plate
+# effAuraTex_02 is a flat outline, not an aura)
+[[add]]
+id = "Awakening_Ampoule_Enhancement_0"
+base = "VR.Effect.Awakening_Lightning"
+
+[add.colors]
+ega = { hue = 158.0, pieces = ["ega0550a_01", "materials"], saturation = 1.1 }
+ega0550a_02 = { hue = 145.0 }
+ega0550a_07 = { hue = 154.0 }
+ega0550a_12 = { hue = 166.0 }
+
+[[add]]
+id = "Awakening_Ampoule_Enhancement_1"
+base = "VR.Effect.Awakening_Flame"
+
+[add.colors]
+ega = { hue = 158.0, pieces = ["ega0551a_01", "materials"], saturation = 1.1 }
+ega0551a_02 = { hue = 145.0 }
+ega_2 = { hue = 154.0, pieces = ["ega0551a_07", "ega0551a_08"] }
+
+[[add]]
+id = "Awakening_Ampoule_Enhancement_2"
+base = "VR.Effect.Awakening_Sparks"
+
+[add.colors]
+effect = { hue = 150.0, pieces = ["ega0552a_01", "Effect_T1_01"], saturation = 1.1 }
+
+[[add]]
+id = "Awakening_Ampoule_Enhancement_3"
+base = "VR.Effect.Awakening_Flicker"
+
+[add.colors]
+ega = { hue = 158.0, pieces = ["ega0553a_01", "materials"], saturation = 1.1 }
+ega0553a_02 = { hue = 145.0 }
+ega_2 = { hue = 154.0, pieces = ["ega0553a_07", "ega0553a_08"] }

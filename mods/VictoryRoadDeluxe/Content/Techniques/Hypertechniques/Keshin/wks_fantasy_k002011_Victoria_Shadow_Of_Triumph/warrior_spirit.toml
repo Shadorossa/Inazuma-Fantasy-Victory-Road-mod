@@ -16,8 +16,9 @@ charas = []
 
 # The game's default group sends k002011 to the packs of k002010; Keshin/Event/ev80_00020 ships the own packs of k002011
 # and of me000010 (the DF variant of Devoramentes, Keshin/Devoramentes/techniques.toml: Plasma Shadow's summon retargeted onto
-# me000010), whose tag word names its own packs and whose sounds are Plasma Shadow's.
+# me000010), whose tag word names its own packs and whose sounds are Plasma Shadow's; and those of Centaur (kx000010, Dragoon's sounds) and
+# Zha'vok (mx000010, Goliath's sounds).
 [[VRFW.HissatsuEventEnv]]
 event = "ev80_00020"
-tag_words = { set = { me000010 = "me000010" } }
-snd_tag_words = { set = { me000010 = "k000720" } }
+tag_words = { set = { me000010 = "me000010", kx000010 = "kx000010", mx000010 = "mx000010" } }
+snd_tag_words = { set = { me000010 = "k000720", kx000010 = "k000320", mx000010 = "k000160" } }

@@ -19,6 +19,7 @@ if VRFW.host ~= nil then
     GLYPH = VRFW.menu_keys.GLYPH_FUNC2,  -- the guide glyph the retail menus show with CMD_FUNC2
     LIST = VRFW.ids.crc32("team05_03_soccer_cpu_opponent_list"),
     MENU = VRFW.ids.crc32("soccer_vs_cpu_list_menu"),
+    PANEL = VRFW.ids.crc32("mainmenu90_34_cpu_team_formation"),   -- the team panel, whose locator holds the pitches
     CARD_ICON = VRFW.ids.crc32("team00_01_chara_card_for_soccer"),       -- the team panel's player icons, one instance per roster slot
     CARD_BLANK = VRFW.ids.crc32("team00_01_p1_chara_card_blank"),      -- the team panel's empty places, one instance per roster slot
     CARD_LEADER = VRFW.ids.crc32("team00_01_chara_card_for_leader"),          -- the coach card
@@ -26,7 +27,6 @@ if VRFW.host ~= nil then
     GUIDE_LINE = VRFW.ids.crc32("mainmenu90_05_content_guide_line01"),
     GUIDE_TEXT = VRFW.ids.crc32("_text_guide01"),
     TEAM_INFO = VRFW.team.TEAM_INFO,       -- (team, field) -> has, value
-    MEMBER_INFO = VRFW.commands.TEAM_MEMBER,       -- (team, member, field, game, class) -> has, value
     SAVED_TAB = VRFW.menu_keys.FREE_MATCH_TAB_BYTE, -- The screen keeps its tab in this temp byte.
     SE_OK = VRFW.ids.crc32("sy0000"),
     CLASS = VictoryRoadDeluxe.FreeMatchPachanga.CLASS_PARAM,   -- The parameter the class menu answers the chosen class in.
@@ -34,6 +34,7 @@ if VRFW.host ~= nil then
     ARM = VRFW.commands.VICTORYROADDELUXE_FREE_MATCH_PACHANGA_ARM,
     FIVE = VRFW.commands.VICTORYROADDELUXE_FREE_MATCH_PACHANGA_FIVE,
     TEAM_LEVEL = VRFW.commands.VRFW_TEAM_LEVEL,                 -- (team, row, difficulty, level): re-levels a team
+    ROW_LEVEL = VRFW.commands.VRFW_TEAM_ROW_LEVEL,              -- (game, difficulty) -> has, the level the class card shows
     TEAM_LEVEL_RESTORE = VRFW.commands.VRFW_TEAM_LEVEL_RESTORE, -- (team): its level offsets go back
     TEXT_MATCH = VRFW.ids.crc32("VictoryRoadDeluxe.FreeMatchModeMatch"),
     TEXT_PACHANGA = VRFW.ids.crc32("VictoryRoadDeluxe.FreeMatchModePachanga"),
@@ -49,6 +50,7 @@ if VRFW.host ~= nil then
   P.fives = {}           -- free match team -> its five-a-side team, false when it has none (read once per list open)
   P.five_view = false    -- true while the team panel draws on the 5-a-side pitch (a new list opens in the 11 view)
   P.wait = nil           -- {layer, phase}: the pitch whose "close" or "open" end the panel's change of view waits for
+  P.panel_open = false   -- true once the team panel of this list opened
   P.no_five = false      -- true once this menu refused the 5-a-side drawing (the panel keeps the 11 view)
   P.mode_cache = nil     -- "match" or "pachanga" (read once per list open)
   P.class_open = false   -- true while the class menu is over the list
@@ -116,6 +118,12 @@ if VRFW.host ~= nil then
     return five or nil
   end
 
+  -- The 5-a-side pitch opens with the list's first draw, before the team panel that holds it: without its locator the
+  -- field stood at the corner of the screen for some frames. It shows only from the panel's opening on.
+  local function show_five_with_panel()
+    funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, VRFW.formation.pitch("five"), 0, P.panel_open)
+  end
+
   -- Opens or closes one pitch layer of the panel when it is not already in that state.
   local function set_pitch_open(layer, open)
     local is_open = VRFW.host.layers.open(layer, 0) == true
@@ -123,6 +131,7 @@ if VRFW.host ~= nil then
       -- Logged: a free match that never leaves the loading screen shows whether the panel reopened a pitch after the request.
       log("team panel pitch", tostring(layer), open and "opened" or "closed", "mode", tostring(P.mode_cache), "five view", tostring(P.five_view))
       funcLuaMenuCommand(open and VRFW.commands.OPEN_LAYER or VRFW.commands.CLOSE_LAYER, layer, 0)
+      if open and layer == VRFW.formation.pitch("five") then show_five_with_panel() end
     end
   end
 
@@ -247,22 +256,6 @@ if VRFW.host ~= nil then
     log("mode", mode)
   end
 
-  -- the level the class card shows for `team` in `game` at class `class`: the retail average of its starting members
-  local function rival_level(team, game, class)
-    local has, count = VRFW.host.command(K.TEAM_INFO, team, 8)
-    if has ~= true or type(count) ~= "number" then return nil end
-    local sum, n = 0, 0
-    for i = 0, count - 1 do
-      local ok_slot, slot = VRFW.host.command(K.MEMBER_INFO, team, i, 7)
-      local ok_level, level = VRFW.host.command(K.MEMBER_INFO, team, i, 6, game, class)
-      if ok_slot == true and ok_level == true and type(slot) == "number" and slot < 20 and type(level) == "number" then
-        sum, n = sum + level, n + 1
-      end
-    end
-    if n == 0 then return nil end
-    return math.ceil(sum / n)
-  end
-
   local function story_of(game)
     local ok, row = funcLuaMenuCommand(VRFW.commands.LIST_FOCUS_DATA, 3)
     if not ok then row = 0 end
@@ -320,8 +313,8 @@ if VRFW.host ~= nil then
     -- (2026-12-04). It closes before the match starts and opens again when the start fails.
     local five_pitch = P.five_view and VRFW.formation.pitch("five") or nil
     if five_pitch ~= nil then set_pitch_open(five_pitch, false) end
-    local level = rival_level(team, game, class)
-    if level ~= nil then
+    local has_level, level = VRFW.host.command(K.ROW_LEVEL, game, class)
+    if has_level == true then
       local ok, why = VRFW.host.command(K.TEAM_LEVEL, five, row, difficulty, level)
       log("rival five", five, "of team", team, "game", game, "class", class, "level", level, tostring(ok), tostring(why))
       if ok == true then P.levelled[five] = true end
@@ -363,7 +356,7 @@ if VRFW.host ~= nil then
     for five in pairs(P.levelled) do VRFW.host.command(K.TEAM_LEVEL_RESTORE, five) end
     P.levelled = {}
     P.rows, P.won, P.mode_cache, P.class_open, P.panel, P.fives, P.five_view = {}, {}, nil, false, nil, {}, false
-    P.wait, P.no_five = nil, false
+    P.wait, P.no_five, P.panel_open = nil, false, false
   end})
 
   VRFW.host.on(STEM, "OnFunction", {id = "VictoryRoadDeluxe.free_match_pachanga.key", phase = "around",
@@ -377,6 +370,12 @@ if VRFW.host ~= nil then
   if type(VRFW.free_match) == "table" and type(VRFW.free_match.set_row_rule) == "function" then
     VRFW.free_match.set_row_rule(OWNER, function()
       return P.mode() == "pachanga" and P.cleared or nil
+    end)
+    -- a pachanga plays the declared row, so its prizes are that row's
+    VRFW.free_match.set_match_rule(OWNER, function()
+      if P.mode() ~= "pachanga" then return nil end
+      local game, difficulty = VRFW.host.command(VRFW.commands.VICTORYROADDELUXE_FREE_MATCH_PACHANGA_ROW)
+      return game or false, difficulty
     end)
   end
 
@@ -419,10 +418,13 @@ if VRFW.host ~= nil then
       end
     end})
 
-  -- A pitch the menu opens while the panel shows the other view closes again, so one pitch holds the cards.
+  -- A pitch the menu opens while the panel shows the other view closes again, so one pitch holds the cards;
+  -- the 5-a-side one shows once its panel is open.
   VRFW.host.on(STEM, "OnOpenLayer", {id = "VictoryRoadDeluxe.free_match_pachanga.pitch", phase = "after",
     fn = function(r, a1)
       local F = VRFW.formation
+      if a1 == K.PANEL then P.panel_open = true end
+      if P.five_view and (a1 == K.PANEL or a1 == F.pitch("five")) then show_five_with_panel() end
       if P.mode() == "pachanga" and a1 == F.pitch(P.five_view and "eleven" or "five") then
         set_pitch_open(a1, false)
       end

@@ -1,5 +1,4 @@
 type = "VRFW.Game.SpriteRedirect"
-read_order = "Chronicle"
 
 [[add]]
 id = "chronicle_deluxe_icon_class"
@@ -16,21 +15,14 @@ sprites = [
 # for the default (ja), zh_hans and zh_hant; `_frozen_assets.tsv` beside the files (family `chronicle`)).
 [[add.embed]]
 type = "VRFW.Image"
-
-[[add.embed.VRFW.ImageTexture]]
 atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
-id = "chronicle_deluxe_deluxe_battle"
-size = [1360, 304]
-lang = ""
 
-[[add.embed.VRFW.ImageTexture]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
-id = "chronicle_deluxe_deluxe_battle"
-size = [680, 152]
-lang = ["en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+VRFW.ImageTexture = [
+  { id = "chronicle_deluxe_deluxe_battle", size = [1360, 304], lang = "" },
+  { id = "chronicle_deluxe_deluxe_battle", size = [680, 152], lang = ["en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"] },
+]
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_deluxe_battle"
 texture = "chronicle_deluxe_deluxe_battle"
 x = 0
@@ -39,7 +31,6 @@ png = "chronicle_deluxe_deluxe_battle_default.png"
 lang = ""
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_deluxe_battle"
 texture = "chronicle_deluxe_deluxe_battle"
 x = 0
@@ -48,7 +39,6 @@ png = "chronicle_deluxe_deluxe_battle_en.png"
 lang = "en"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_deluxe_battle"
 texture = "chronicle_deluxe_deluxe_battle"
 x = 0
@@ -57,7 +47,6 @@ png = "chronicle_deluxe_deluxe_battle_es.png"
 lang = "es"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_deluxe_battle"
 texture = "chronicle_deluxe_deluxe_battle"
 x = 0
@@ -66,7 +55,6 @@ png = "chronicle_deluxe_deluxe_battle_fr.png"
 lang = "fr"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_deluxe_battle"
 texture = "chronicle_deluxe_deluxe_battle"
 x = 0
@@ -75,7 +63,6 @@ png = "chronicle_deluxe_deluxe_battle_de.png"
 lang = "de"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_deluxe_battle"
 texture = "chronicle_deluxe_deluxe_battle"
 x = 0
@@ -84,7 +71,6 @@ png = "chronicle_deluxe_deluxe_battle_it.png"
 lang = "it"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_deluxe_battle"
 texture = "chronicle_deluxe_deluxe_battle"
 x = 0
@@ -93,7 +79,6 @@ png = "chronicle_deluxe_deluxe_battle_pt.png"
 lang = "pt"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_deluxe_battle"
 texture = "chronicle_deluxe_deluxe_battle"
 x = 0
@@ -102,7 +87,6 @@ png = "chronicle_deluxe_deluxe_battle_zh_hans.png"
 lang = "zh_hans"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_deluxe_battle"
 texture = "chronicle_deluxe_deluxe_battle"
 x = 0
@@ -112,18 +96,12 @@ lang = "zh_hant"
 
 [[add.embed]]
 type = "VRFW.Image"
-
-[[add.embed.VRFW.ImageTexture]]
 atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
-id = "chronicle_deluxe_legendary_battle"
-size = [1024, 320]
-lang = ""
 
-[[add.embed.VRFW.ImageTexture]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
-id = "chronicle_deluxe_legendary_battle"
-size = [512, 160]
-lang = ["en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+VRFW.ImageTexture = [
+  { id = "chronicle_deluxe_legendary_battle", size = [1024, 320], lang = "" },
+  { id = "chronicle_deluxe_legendary_battle", size = [512, 160], lang = ["en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"] },
+]
 
 # gtxt_class28 of the default (Japanese) file, its plate on gtxt_class01's
 [[add.embed.VRFW.ImageRecipe]]
@@ -234,7 +212,6 @@ canvas = [512, 160]
 ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_zh_hant_src", at = [54, 10] }]
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_legendary_battle"
 texture = "chronicle_deluxe_legendary_battle"
 x = 0
@@ -243,7 +220,6 @@ recipe = "chronicle_deluxe_legendary_battle_default"
 lang = ""
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_legendary_battle"
 texture = "chronicle_deluxe_legendary_battle"
 x = 0
@@ -252,7 +228,6 @@ recipe = "chronicle_deluxe_legendary_battle_en"
 lang = "en"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_legendary_battle"
 texture = "chronicle_deluxe_legendary_battle"
 x = 0
@@ -261,7 +236,6 @@ recipe = "chronicle_deluxe_legendary_battle_es"
 lang = "es"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_legendary_battle"
 texture = "chronicle_deluxe_legendary_battle"
 x = 0
@@ -270,7 +244,6 @@ recipe = "chronicle_deluxe_legendary_battle_fr"
 lang = "fr"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_legendary_battle"
 texture = "chronicle_deluxe_legendary_battle"
 x = 0
@@ -279,7 +252,6 @@ recipe = "chronicle_deluxe_legendary_battle_de"
 lang = "de"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_legendary_battle"
 texture = "chronicle_deluxe_legendary_battle"
 x = 0
@@ -288,7 +260,6 @@ recipe = "chronicle_deluxe_legendary_battle_it"
 lang = "it"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_legendary_battle"
 texture = "chronicle_deluxe_legendary_battle"
 x = 0
@@ -297,7 +268,6 @@ recipe = "chronicle_deluxe_legendary_battle_pt"
 lang = "pt"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_legendary_battle"
 texture = "chronicle_deluxe_legendary_battle"
 x = 0
@@ -306,7 +276,6 @@ recipe = "chronicle_deluxe_legendary_battle_zh_hans"
 lang = "zh_hans"
 
 [[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
 id = "chronicle_deluxe_legendary_battle"
 texture = "chronicle_deluxe_legendary_battle"
 x = 0

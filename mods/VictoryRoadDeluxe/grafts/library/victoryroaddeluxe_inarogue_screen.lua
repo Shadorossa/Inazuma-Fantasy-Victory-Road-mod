@@ -69,6 +69,13 @@ end
 local function Text(key, ...)
   return VRFW.text_fold.fill_template(Kit.text(key[1]), ...)
 end
+--@section FormationName --- The name the game gives a formation.
+-- The name the game gives formation `id` ("" when it has none).
+local function FormationName(id)
+  local ok, text = Call(VRFW.commands.GET_SOCCER_FORMATION_INFO, 7, id)   -- 7: the text id of its name
+  local name = ok == true and text ~= nil and Call(VRFW.commands.TEXT_OF_ID, text)
+  return type(name) == "string" and name or ""
+end
 --@section UI --- A sprite of the screen's UI atlas (TEX_UI) on instance `idx` of `layer`.
 local function UI(layer, idx, sprite, x, y, w, h)
   Kit.textured_quad(layer, idx, CRC32(TEX_UI), CRC32(sprite), x, y, w, h)

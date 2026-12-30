@@ -1,0 +1,16 @@
+type = "VRFW.Game.Table"
+game_path = "gamedata/soccer/soccer_game_config"
+# Prizes the game puts on a Chronicle match that a Taisen Route gives now. The rules of Content/Match/Chronicle.toml add
+# to what a match gives, and `first_win_from = "rare_items"` brings its rare item battle's prize: taken out here, at its source.
+# REF_DIFFICULTY: a row per difficulty, `edit` changes the row at that place (2 = the third: rare_items, difficulty 3;
+# 3 = heroic, difficulty 4).
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/soccer_game_info"
+key_columns = ["id"]
+
+# The Backwater kit (row 2) and crest (row 3): only Backwater gives them, at ranks A and S of the Ares Legends route
+# (Chains/ares_legend.toml m11; owner 2026-12-27). The match still gives Lunar Prime Academy's own crest.
+[[VRFW.Game.TableKeyed.set]]
+key = "VR.Match.Lunar_Prime_Academy_The_Emperor_Of_Moonlight"
+cells = { REF_DIFFICULTY = { edit = { 2 = { first_clear_reward = 0 }, 3 = { first_clear_reward = 0 } } } }

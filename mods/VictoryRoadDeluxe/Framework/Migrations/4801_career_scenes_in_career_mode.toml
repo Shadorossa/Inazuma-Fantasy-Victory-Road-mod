@@ -1,0 +1,12 @@
+type = "VRFW.Framework.Migration"
+# The mod CareerScenes is part of Career Mode (owner 2026-12-24): its goal celebration keeps its number, so a player who
+# picked it keeps it. The scenes are in no save by id.
+number = 4801
+id = "VictoryRoadDeluxe.career_scenes_in_career_mode"
+description = "Career Scenes joins Career Mode: its goal celebration keeps its number"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "CareerScenes.siuuu"
+new = "VictoryRoadDeluxe.siuuu"

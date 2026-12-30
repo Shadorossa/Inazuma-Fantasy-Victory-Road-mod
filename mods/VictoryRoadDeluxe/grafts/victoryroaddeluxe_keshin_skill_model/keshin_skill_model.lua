@@ -12,8 +12,8 @@
 -- No bind pose on screen (owner 2026-12-06: a T-pose blink before the animation): the model view keeps a new model
 -- hidden until its scene object is live, its clip plays and one more step ran (VRFW.chara_model); each model is parked
 -- out of the camera ([model] park) before its build, so a frame the engine draws a just-loaded model in (before any
--- step can hide it) is out of sight, and it shows first at [model] reveal_scale (a dot) for one step, so the frame
--- that evaluates its first pose is not the frame it shows at full size.
+-- step can hide it) is out of sight, and it shows first at [model] reveal_scale (a dot) for `reveal_steps`
+-- steps, so the frame that evaluates its first pose is not the frame it shows at full size.
 -- The Keshin tab's armour (owner 2026-12-07, [model.armour]): Y (an input row, taken in OnFunction) shows the
 -- focused keshin's armour instead of the keshin and back: the armour its carrier wears for it, else its first one
 -- (CMND_VICTORYROADDELUXE_KESHIN_ARMOUR, scripts VM), its armoured variant card standing as a miximax player does; a
@@ -22,6 +22,8 @@
 -- con el personaje que estás viendo») a keshin shows first as the picked-for player wearing that keshin's armour, the
 -- armour a match puts on him for it (CMND_VRFW_FORM_MODEL(card, armour form, keshin): his own model with the armour's
 -- clothes; no armour for him: the player as he is, in the team's kit); Y shows the keshin alone and back.
+-- The Mix-Max and Mode change tabs: the move's own character, or its users already turned; L2 / R2 (the «Familia»
+-- section's input rows, free on these tabs) turn through them (skill_users.lua).
 -- Event-driven: the card fill (UpdateSkillDetailWindow) asks for the focused move's model (a cached one shows at once,
 -- another after [model] settle_seconds), a row draw records its move, a tab, filter or sort that leaves the list empty
 -- hides the model, the screen's Back frees them all; Step works only while a model settles, builds, loads its pack, is
@@ -33,11 +35,12 @@ VictoryRoadDeluxe.keshin_skill_model = VictoryRoadDeluxe.keshin_skill_model or {
 do
   local K = VictoryRoadDeluxe.keshin_skill_model
   local G = @MODEL@
+  local W = VictoryRoadDeluxe.skill_screen
   local OWNER = "VictoryRoadDeluxe.keshin_skill_model"   -- its name for VRFW.focus.show_kind
   local C = {
-    LIST = @crc:team05_03_ability_list@,
-    ROW = @crc:team08_02_ability_list_item@,
-    TAB_ITEM = @crc:cmn06_20_list_tab_item@,
+    LIST = W.list,
+    ROW = W.row,
+    TAB_ITEM = W.tab,
     OPEN = @crc:CMND_OPEN_LAYER@,
     BOUNDS = @crc:CMND_VRFW_MODEL_BOUNDS@,           -- (chara) -> found, lower x y z, upper x y z (metres)
     CLIP_BOUNDS = @crc:CMND_VRFW_MODEL_CLIP_BOUNDS@, -- (chara, pack, clip, low %, high %) -> found, lowest y, highest y,
@@ -51,18 +54,21 @@ do
     SCALE = @crc:CMND_SET_SCALE_OBJECT@,             -- (model handle, x, y, z)
     POS = @crc:CMND_SET_CHARA_MODEL_POS@,            -- (layer, instance, x, y, z, slot)
     HEIGHT = VRFW.commands.MODEL_HEIGHT,             -- (model handle) -> a built character's height in metres
-    FORM = @crc:CMND_VICTORYROADDELUXE_MODE_FORM@,   -- (character) -> the character of his mode form (0: none)
+    SE = @crc:CMND_SND_PLAY_SE@,
+    SE_PAGE = @crc:sy0027@,                          -- the retail detail page switch
     HOLDER = @crc:CMND_VICTORYROADDELUXE_SLOT_HOLDER@,  -- (move) -> the character of the player carrying it, his card handle
     ARMOUR = @crc:CMND_VICTORYROADDELUXE_KESHIN_ARMOUR@,  -- (keshin move) -> armour move, its variant card (0: none)
     FORM_MODEL = @crc:CMND_VRFW_FORM_MODEL@,         -- (card handle, form, keshin move) -> the form's model id (0: none)
     FORM_CLEAR = @crc:CMND_VRFW_FORM_CLEAR@,         -- () the form model pick dropped
     LOOK = @crc:CMND_VRFW_AWAKENING_LOOK@,           -- (awakening, element) -> the character effect trigger it shows (0: none)
-    LOOK_EFFECTS = @crc:CMND_VRFW_CHARA_TRIGGER_EFFECTS@,  -- (trigger) -> n, then effect, bone for each
+    LOOK_EFFECTS = @crc:CMND_VRFW_CHARA_TRIGGER_EFFECTS@,  -- (trigger) -> n, then each effect
+    MODEL_LOOK = @crc:CMND_VRFW_MODEL_LOOK@,         -- (model handle, trigger, group) -> worn (trigger 0: taken off)
+    AURA_TEXTURES = @crc:CMND_VRFW_AURA_TEXTURES@,   -- (1 / 0): the body aura textures loaded / given back
     LOAD_EFFECT = @crc:CMND_LOAD_EFFECT@,            -- (effect)
     UNLOAD_EFFECT = @crc:CMND_UNLOAD_EFFECT@,        -- (effect)
     EFFECT_LOADING = @crc:CMND_IS_LOADING_EFFECT@,   -- (kind, effect) -> true while it loads
-    EFFECT_SCALE = @crc:CMND_EFF_SET_SCALE@,         -- effect (handle, x, y, z)
   }
+  local USERS = VictoryRoadDeluxe.skill_users
   local INFO = VictoryRoadDeluxe.skill_info
   -- aura move -> the highest point (metres) its model's box is framed to ([model] fit)
   local FIT_TOP = {}
@@ -100,6 +106,8 @@ do
     end
     return pick.chara
   end
+  --- The card handle of the player the skill board's picker picks for, 0 on the «Habilidades» screen.
+  K.picked_for = picked_for
 
   -- The [model.kinds] entry whose retail aura-type test holds for move `move`, or nil.
   local function kind_of(move)
@@ -151,34 +159,43 @@ do
     return type(chara) == "number" and chara or 0
   end
 
+  -- The player who carries move `move` on a kind that shows its holder, and his card handle: the one the skill board's
+  -- picker picks for, else the one whose Spirit or Mix slot carries it, else (kind.fallback "captain") the active team's
+  -- captain or first player.
+  local function carrier_of(kind, move)
+    local hdl = picked_for()
+    if hdl ~= 0 then
+      return chara_of_card(hdl), hdl
+    end
+    local chara, card = VRFW.host.command(C.HOLDER, move)
+    if (type(chara) ~= "number" or chara == 0) and kind.fallback == "captain" then
+      card = captain()
+      chara = card ~= 0 and chara_of_card(card) or 0
+    end
+    return chara, card
+  end
+
   -- The character move `move` of kind `kind` shows and the card handle of that player (0 when not known), or nil: by
-  -- kind.shows, "own" (the default) the aura's character, "form" the mode form of that character (the game's mode
-  -- change pairs), "holder" the player the skill board's picker picks for, else the player whose Spirit or Mix slot
-  -- carries the move, else (kind.fallback "captain") the active team's captain or first player.
+  -- kind.shows, "own" (the default) the aura's character, "users" that character or a user of the move already turned
+  -- (skill_users.lua: the one L2 / R2 chose), "holder" its carrier, or the chosen user already turned when the move is
+  -- for a list of players (Spirit Miximax).
   local function chara_of(kind, move)
     local chara, hdl = nil, 0
-    if kind.shows == "holder" and picked_for() ~= 0 then
-      hdl = picked_for()
-      chara = chara_of_card(hdl)
-    elseif kind.shows == "holder" then
-      chara, hdl = VRFW.host.command(C.HOLDER, move)
-      if (type(chara) ~= "number" or chara == 0) and kind.fallback == "captain" then
-        hdl = captain()
-        chara = hdl ~= 0 and chara_of_card(hdl) or 0
+    if kind.shows == "holder" then
+      chara = USERS.shown(move, nil)
+      if chara == nil then
+        chara, hdl = carrier_of(kind, move)
       end
     else
       chara = INFO.get(move, INFO.FIELD.chara)
+      if kind.shows == "users" then
+        chara = USERS.shown(move, chara)
+      end
     end
     if type(chara) ~= "number" or chara == 0 then
       return nil
     end
     hdl = type(hdl) == "number" and hdl or 0
-    if kind.shows == "form" then
-      chara = VRFW.host.command(C.FORM, chara)
-      if type(chara) ~= "number" or chara == 0 then
-        return nil
-      end
-    end
     return chara, hdl
   end
 
@@ -201,12 +218,16 @@ do
 
   -- The kit player card `hdl` wears on a kind with `kit = "team"`, as the player page dresses him: the active team's
   -- uniform, the keeper shirt for a keeper, the captain's band; his default clothes without a team kit. `hdl` goes
-  -- with it, so his worn outfit or card look wins (VRFW.chara_model show_chara).
+  -- with it, so his worn outfit or card look wins (VRFW.chara_model show_chara). A player of a move's list (no card) wears
+  -- the plain uniform.
   local function kit_of(kind, hdl)
-    if kind.kit ~= "team" or hdl == 0 then
+    if kind.kit ~= "team" then
       return nil
     end
     local uniform = team_uniform()
+    if hdl == 0 then
+      return uniform ~= 0 and { uniform = uniform, flags = 0 } or nil
+    end
     if uniform == 0 then
       return { uniform = 0, flags = 0, hdl = hdl }
     end
@@ -423,7 +444,7 @@ do
   for i, name in ipairs(G.layers) do
     K.slots[i] = { layer = VRFW.crc32(name), model = nil, want = nil, used = 0 }
   end
-  --- The focused move's model: { key, slot, wait = settle steps left, placed, reveal } or nil.
+  --- The focused move's model: { key, slot, wait = settle steps left, placed, reveal = dot steps left } or nil.
   K.focused = nil
   --- The neighbours' models to preload (wants, nearest first), and the keys of the window (focused + neighbours).
   K.queue, K.window = {}, {}
@@ -503,21 +524,13 @@ do
       look = kind.look == true and look_of(move, hdl) or nil }, kind
   end
 
-  --- The look on the shown model ([model.look]; owner 2026-12-06, option B1: the awakening's coloured flames, no body
-  --- layer): { trigger, slot, effects = { { effect, bone } }, waiting = true while its effects load, playing = handles }
-  --- or nil. Only the focused model wears it; K.loaded holds the effects loaded (only the focused look's stay).
+  --- The look on the shown model ([model.look]): { trigger, slot, effects = the trigger's effects, waiting = true
+  --- while they load, handle = the model wearing it } or nil. Only the focused model wears it; K.loaded holds the
+  --- effects loaded (only the focused look's stay).
   K.look = nil
   K.loaded = {}
 
-  local function effect_command(cmd, ...)
-    local ok, a, b = pcall(funcLuaEffectCommand, cmd, ...)
-    if ok then
-      return a, b
-    end
-    return nil
-  end
-
-  -- The effects and bones of trigger `trigger` (CMND_VRFW_CHARA_TRIGGER_EFFECTS), read once per trigger.
+  -- The effects of trigger `trigger` (CMND_VRFW_CHARA_TRIGGER_EFFECTS), read once per trigger.
   local look_effects = {}
   local function effects_of(trigger)
     local known = look_effects[trigger]
@@ -525,11 +538,10 @@ do
       return known
     end
     local r = table.pack(VRFW.host.command(C.LOOK_EFFECTS, trigger))
-    local list, n = {}, tonumber(r[1]) or 0
-    for i = 1, n do
-      local effect, bone = r[2 * i], r[2 * i + 1]
-      if type(effect) == "number" and effect ~= 0 then
-        list[#list + 1] = { effect = VRFW.ids.unsigned(effect), bone = VRFW.ids.unsigned(tonumber(bone) or 0) }
+    local list = {}
+    for i = 1, tonumber(r[1]) or 0 do
+      if type(r[i + 1]) == "number" then
+        list[#list + 1] = VRFW.ids.unsigned(r[i + 1])
       end
     end
     look_effects[trigger] = list
@@ -537,19 +549,17 @@ do
     return list
   end
 
-  -- Stops the effects of the shown look (before its model hides, is reused or goes).
+  -- Takes the shown look off its model (before the model hides, is reused or goes).
   local function look_stop()
     local L = K.look
     K.look = nil
-    if L == nil then
-      return
-    end
-    for _, h in ipairs(L.playing) do
-      effect_command(VRFW.commands.EFFECT_STOP, h)
+    if L ~= nil and L.handle ~= nil then
+      VRFW.host.command(C.MODEL_LOOK, L.handle, 0)
     end
   end
 
-  -- Unloads the loaded effects `keep` does not name (nil: all of them); called only after look_stop.
+  -- Unloads the loaded effects `keep` does not name (nil: all of them and the body aura textures); called only after
+  -- look_stop.
   local function look_unload(keep)
     for effect in pairs(K.loaded) do
       if keep == nil or not keep[effect] then
@@ -557,10 +567,13 @@ do
         K.loaded[effect] = nil
       end
     end
+    if keep == nil then
+      VRFW.host.command(C.AURA_TEXTURES, 0)
+    end
   end
 
-  -- Starts the look of the focused model `f` once it shows at full size: its effects loaded (the previous look's
-  -- unloaded), then played and hung on the model (step_look).
+  -- Starts the look of the focused model `f` once it shows at full size: its effects and the body aura textures loaded
+  -- (the previous look's effects unloaded), then worn (step_look).
   local function look_start(f)
     look_stop()
     local trigger = f.want.look
@@ -568,57 +581,38 @@ do
       return
     end
     local effects, keep = effects_of(trigger), {}
-    for _, e in ipairs(effects) do
-      keep[e.effect] = true
+    for _, effect in ipairs(effects) do
+      keep[effect] = true
     end
     look_unload(keep)
+    VRFW.host.command(C.AURA_TEXTURES, 1)
     for effect in pairs(keep) do
       if not K.loaded[effect] then
         pcall(funcLuaCommand, C.LOAD_EFFECT, effect)
         K.loaded[effect] = true
       end
     end
-    K.look = { trigger = trigger, slot = f.slot, effects = effects, waiting = #effects > 0, playing = {} }
+    K.look = { trigger = trigger, slot = f.slot, effects = effects, waiting = true }
   end
 
-  -- Plays the look's effects on its model once they are loaded: each hung on its bone of the model's scene object.
-  -- The crc of effect section `name` ([model.look] sections), 0 for "" (none).
-  local LOOP = G.look.sections
-  local function section(name)
-    return name ~= "" and VRFW.crc32(name) or 0
-  end
-
+  -- The model wears the look once its effects are loaded: the game's own trigger component plays them and the body aura,
+  -- placed, turned and sized as on a match player (CMND_VRFW_MODEL_LOOK).
   local function step_look()
     local L = K.look
     if L == nil or not L.waiting then
       return
     end
-    for _, e in ipairs(L.effects) do
-      local ok, loading = pcall(funcLuaCommand, C.EFFECT_LOADING, G.look.loading_kind, e.effect)
+    for _, effect in ipairs(L.effects) do
+      local ok, loading = pcall(funcLuaCommand, C.EFFECT_LOADING, G.look.loading_kind, effect)
       if ok and loading == true then
         return
       end
     end
     L.waiting = false
     local handle = funcLuaMenuCommand(VRFW.commands.MODEL_HANDLE, L.slot.layer, 0, 0)
-    local found, object = VRFW.host.command(VRFW.commands.MODEL_OBJECT, type(handle) == "number" and handle or 0)
-    if found ~= true or type(object) ~= "number" then
-      return log("look: no scene object", string.format("%08X", L.trigger))
-    end
-    local scale = G.look.scale_with_model and (L.slot.scale or 1) or 1
-    for _, e in ipairs(L.effects) do
-      local h = effect_command(VRFW.commands.EFFECT_PLAY, e.effect, 0, 0, 0)
-      if type(h) == "number" and h ~= 0 then
-        L.playing[#L.playing + 1] = h
-        effect_command(VRFW.commands.EFFECT_ATTACH, h, object, e.bone ~= 0 and e.bone or VRFW.crc32(G.look.root_bone))
-        effect_command(C.EFFECT_SCALE, h, scale, scale, scale)
-        effect_command(VRFW.commands.EFFECT_SECTIONS, h, section(LOOP.first), section(LOOP.loop),
-          section(LOOP.last), LOOP.mode)
-      else
-        log("look: not played", string.format("%08X", e.effect))
-      end
-    end
-    log("look shown", string.format("%08X", L.trigger), #L.playing, "of", #L.effects)
+    local worn = type(handle) == "number" and VRFW.host.command(C.MODEL_LOOK, handle, L.trigger, G.look.group) == true
+    L.handle = worn and handle or nil
+    log(worn and "look shown" or "look: not worn", string.format("%08X", L.trigger), #L.effects, "effect(s)")
   end
 
   -- The cache slot holding or building the model `key`, or nil.
@@ -692,10 +686,17 @@ do
     end
   end
 
+  -- Tells the screen what is focused, a model or a row (VRFW.focus.show_kind), where the model viewer shares its key.
+  local function show_kind(kind)
+    if W.viewer then
+      VRFW.focus.show_kind(OWNER, kind)
+    end
+  end
+
   --- Drops the model: nothing is shown and nothing preloads (the cache keeps its models).
   function K.drop()
     conceal()
-    VRFW.focus.show_kind(OWNER, nil)
+    show_kind(nil)
     K.queue, K.window = {}, {}
   end
 
@@ -716,8 +717,31 @@ do
     a.on = not a.on
     K.focus(a.move, K.aim(a.move))
     if type(UpdateButtonGuide) == "function" then
-      pcall(UpdateButtonGuide)
+      pcall(UpdateButtonGuide, true)
     end
+  end
+
+  --- L2 / R2 on a move with users (`dir` -1 / 1): the next model of the move (skill_users.lua: the aura's own
+  --- character, then every user already turned), or the one of entry `at` (a click on his face); false when it has no
+  --- other, or while the model viewer is open.
+  function K.turn_user(dir, at)
+    local viewer = VictoryRoadDeluxe.model_viewer
+    local move = K.armour ~= nil and K.armour.move or 0
+    if move == 0 or (viewer ~= nil and viewer.open ~= nil) then
+      return false
+    end
+    local turned
+    if at ~= nil then
+      turned = USERS.select(move, at)
+    else
+      turned = USERS.turn(move, dir)
+    end
+    if not turned then
+      return false
+    end
+    VRFW.host.command(C.SE, C.SE_PAGE)
+    K.focus(move, K.aim(move))
+    return true
   end
 
   --- Frees every model (the screen goes).
@@ -737,8 +761,9 @@ do
     end
   end
 
-  -- The moves of the rows just above and below the row of move `move` (by the rows' screen y), nearest first.
-  local function neighbours_of(move)
+  --- The other drawn rows of the list by their distance to the row of move `move`, nearest first: { d = its screen y
+  --- less the row's, move }; empty when no row shows `move`.
+  function K.rows_around(move)
     local at, ys = nil, {}
     for instance, row_move in pairs(K.rows) do
       local _, y = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, C.ROW, instance)
@@ -753,14 +778,35 @@ do
     if at == nil then
       return {}
     end
-    local above, below
+    local around = {}
     for instance, y in pairs(ys) do
-      local d = y - at
-      if d ~= 0 and math.abs(d) <= G.neighbour_reach then
-        if d < 0 and (above == nil or d > above.d) then
-          above = { d = d, move = K.rows[instance] }
-        elseif d > 0 and (below == nil or d < below.d) then
-          below = { d = d, move = K.rows[instance] }
+      if y ~= at then
+        around[#around + 1] = { d = y - at, move = K.rows[instance] }
+      end
+    end
+    table.sort(around, function(a, b)
+      local da, db = math.abs(a.d), math.abs(b.d)
+      if da ~= db then
+        return da < db
+      end
+      return a.d > b.d
+    end)
+    return around
+  end
+
+  -- The moves of the rows just above and below the row of move `move`, the one below first.
+  -- A screen whose rows are not «Habilidades»' gives them itself (W.neighbours).
+  local function neighbours_of(move)
+    if W.neighbours ~= nil then
+      return W.neighbours()
+    end
+    local above, below
+    for _, row in ipairs(K.rows_around(move)) do
+      if math.abs(row.d) <= G.neighbour_reach then
+        if row.d < 0 then
+          above = above or row
+        else
+          below = below or row
         end
       end
     end
@@ -784,13 +830,20 @@ do
     if K.armour == nil or K.armour.move ~= id then
       local tab = id ~= 0 and kind_of(move) or nil
       K.armour = tab ~= nil and tab == ARMOUR_KIND and view_of(id) or { move = id }
+      local who = 0
+      if tab ~= nil and tab.shows == "holder" then
+        who = carrier_of(tab, move)
+      elseif picked_for() ~= 0 then
+        who = chara_of_card(picked_for())
+      end
+      USERS.focus(move, type(who) == "number" and who or 0)
     end
     local armour = K.armour.chara ~= nil and K.armour or nil
     if id ~= 0 and not VictoryRoadDeluxe.skill_card.retail(id) then
       want, kind = want_of(move, armour ~= nil and armour.on and armour or nil)
       kind = kind ~= nil and armour ~= nil and armour.on and ARMOUR_KIND or kind
     end
-    VRFW.focus.show_kind(OWNER, want ~= nil and "model" or nil)
+    show_kind(want ~= nil and "model" or nil)
     return want, kind
   end
   K.aim = aim
@@ -843,7 +896,7 @@ do
       settle = VRFW.key_repeat.wait_seconds(G.settle_seconds)
       settle:start()
     end
-    K.focused = { key = want.key, want = want, slot = slot, settle = settle, placed = false, reveal = false }
+    K.focused = { key = want.key, want = want, slot = slot, settle = settle, placed = false, reveal = nil }
     if slot ~= nil then
       log("cached", want.key, slot.model.ready and "ready" or "building")
     end
@@ -929,8 +982,8 @@ do
   end
 
   -- The focused model: its build once the focus rested and no other model loads, then, once it is ready (built shown,
-  -- or cached hidden), shown and placed as a dot, full size the step after (a cached model's first frame on screen is
-  -- the dot too, not its last place). A strict kind's model waits hidden until it plays its loop and its box is ready
+  -- or cached hidden), shown and placed as a dot, full size `reveal_steps` steps later (a cached model's first
+  -- frame on screen is the dot too, not its last place). A strict kind's model waits hidden until it plays its loop and its box is ready
   -- (shows_loop), then fades in over [model] fade_seconds after its full-size place.
   local function step_focused(f)
     if f.settle ~= nil and not f.settle:over() then
@@ -949,8 +1002,10 @@ do
       return
     end
     local model = f.slot.model
-    if f.reveal then
-      f.reveal = false
+    if f.reveal and f.reveal > 1 then
+      f.reveal = f.reveal - 1
+    elseif f.reveal then
+      f.reveal = nil
       place(f.slot, f.want, 1)
       look_start(f)
     elseif f.fade ~= nil then
@@ -978,7 +1033,7 @@ do
         f.fade = f.want.strict and 0 or nil
         place(f.slot, f.want, G.reveal_scale)
         model.reveal()
-        f.reveal = true
+        f.reveal = G.reveal_steps
       else
         log("not built", f.key)
       end
@@ -1081,6 +1136,9 @@ do
         end
         return
       end
+      if (id == USERS.PREV or id == USERS.NEXT) and K.turn_user(id == USERS.PREV and -1 or 1) then
+        return
+      end
       if game_function ~= nil then
         return game_function(id, ...)
       end
@@ -1105,7 +1163,21 @@ do
         end,
       })
     end
-    VRFW.footer_prompts.attach(stem, "UpdateButtonGuide")
+    -- «Usuario» with both keys while L2 / R2 turn through more than one model
+    if W.turns_users then
+      VRFW.footer_prompts.add({
+        name = "VictoryRoadDeluxe.AuraUserTurn",
+        menu = stem,
+        text = VRFW.crc32("VictoryRoadDeluxe.AuraUserTurn"),
+        icon = VRFW.crc32("VictoryRoadDeluxe.AuraUserKeys"),
+        order = ARMOUR.order,
+        mouse = false,
+        when = function()
+          return K.focused ~= nil and K.armour ~= nil and USERS.turns(K.armour.move)
+        end,
+      })
+    end
+    VRFW.footer_prompts.attach(stem, "UpdateButtonGuide", W.guides)
   end
 
   -- frame-calls: steps the models only while K.busy() (a settle count, a build, a pack load, a reveal, a preload, a
@@ -1118,7 +1190,7 @@ do
           log("step failed:", tostring(err))
           look_stop()
           K.focused, K.queue = nil, {}
-          VRFW.focus.show_kind(OWNER, nil)
+          show_kind(nil)
         end
       end
       if game_step ~= nil then

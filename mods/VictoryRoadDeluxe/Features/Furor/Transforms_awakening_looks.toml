@@ -1,9 +1,9 @@
 type = "VRFW.Transform"
 read_order = "Furor"
-if_option = "furor"
+switch = "furor"
 # Furor › the look of each awakening: the trigger it shows in place of the game's one awakening look
-# (awakening_looks.toml). Elemental Catalyst takes its player's element colour; the Chronicle awakenings
-# (wap09002 / wap09003) and any awakening not listed keep the game's look.
+# (awakening_looks.toml). Elemental Catalyst takes its player's element colour; any awakening not listed keeps the
+# game's look.
 
 [[aura_look]]
 aura = "VR.Awakening.Burning_Overdrive"
@@ -24,3 +24,11 @@ trigger = "awakening_instant_burst"
 [[aura_look]]
 aura = "VR.Awakening.Elemental_Catalyst"
 by_element = { fire = "awakening_catalyst_fire", wind = "awakening_catalyst_wind", forest = "awakening_catalyst_forest", mountain = "awakening_catalyst_mountain" }
+
+[[aura_look]]
+aura = "VR.Awakening.Spirit_Miximax"
+trigger = "awakening_spirit_miximax"
+
+[[aura_look]]
+aura = "VR.Awakening.Ampoule_Enhancement"
+trigger = "awakening_ampoule_enhancement"

@@ -190,6 +190,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_champion_open(v)
   VictoryRoadDeluxe.battle_bay_tournament_state.champ = { t = 0, team = v.champion }
   VictoryRoadDeluxe.battle_bay_tournament_state.champ_done = true
   pcall(VictoryRoadDeluxe.battle_bay_tournament_tree_hide, "the champion screen")
+  pcall(VictoryRoadDeluxe.battle_bay_tournament_groups_hide)
   VictoryRoadDeluxe.battle_bay_tournament_begin()
   -- Shows the crest.
   local i = VRFW.bracket.take(VictoryRoadDeluxe.battle_bay_tournament_state, L.row_l, VictoryRoadDeluxe.battle_bay_tournament.ROW_CHAMP)
@@ -240,10 +241,13 @@ function VictoryRoadDeluxe.battle_bay_tournament_draw(page, animate)
     VictoryRoadDeluxe.battle_bay_tournament_log("view unavailable", tostring(v))
     return false
   end
+  VRFW.team.plays_sets(v.team_sets)
   -- A finished tournament opens on its champion first (once per overlay opening).
   VictoryRoadDeluxe.battle_bay_tournament_state.champ = nil
   if (v.champion or 0) ~= 0 and (v.outcome or "") ~= "" and not VictoryRoadDeluxe.battle_bay_tournament_state.champ_done and (page == nil or page < 0) then
-    return VictoryRoadDeluxe.battle_bay_tournament_champion_open(v)
+    local shown = VictoryRoadDeluxe.battle_bay_tournament_champion_open(v)
+    pcall(VictoryRoadDeluxe.battle_bay_tournament_host.guide, true)
+    return shown
   end
   VictoryRoadDeluxe.battle_bay_tournament_state.view, VictoryRoadDeluxe.battle_bay_tournament_state.page = v, v.page
   VictoryRoadDeluxe.battle_bay_tournament_state.hub_zones = nil
@@ -294,6 +298,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_draw(page, animate)
     title = title .. "  ·  " .. tail
   end
   pcall(VictoryRoadDeluxe.battle_bay_tournament_host.title, title)
+  pcall(VictoryRoadDeluxe.battle_bay_tournament_host.guide, true)
   return true
 end
 
@@ -333,7 +338,6 @@ function VictoryRoadDeluxe.battle_bay_tournament_open(page)
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.VISIBLE, VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, 0, false)
   VictoryRoadDeluxe.battle_bay_tournament_focus_anchor()
   VictoryRoadDeluxe.battle_bay_tournament_state.focus_watch = 0
-  pcall(VictoryRoadDeluxe.battle_bay_tournament_host.guide, true)
   if not VictoryRoadDeluxe.battle_bay_tournament_draw(page) then
     VictoryRoadDeluxe.battle_bay_tournament_close()
     return false
@@ -471,7 +475,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_turn(d)
 end
 
 -- The rounds that have a name, counted from the final (VictoryRoadDeluxe.battle_bay_tournament_round_<n> texts).
-local NAMED_ROUNDS = 3
+local NAMED_ROUNDS = 6
 
 -- Shows the next match's round on Discord: a knockout round by its name, else the matchday.
 local function ShowRoundOnDiscord()
@@ -489,16 +493,69 @@ local function ShowRoundOnDiscord()
   end
 end
 
--- Starts the next match.
-function VictoryRoadDeluxe.battle_bay_tournament_play_next()
-  ShowRoundOnDiscord()
-  -- Write the tournament's match into the campaign block (CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PREPARE).
-  local prep = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.PREPARE)
-  if type(prep) ~= "table" or not prep.ok then
-    VictoryRoadDeluxe.battle_bay_tournament_log("next match: not prepared", type(prep) == "table" and "refused" or "busy")
+-- The player's next match simulated (the League hub's «Simulate», a walkover): the screen a played match opens on shows it.
+-- Answers whether it was.
+function VictoryRoadDeluxe.battle_bay_tournament_sim_next()
+  local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  local r = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.SIM)
+  if type(r) ~= "table" or not r.ok then
+    VictoryRoadDeluxe.battle_bay_tournament_log("match not simulated:", type(r) == "table" and tostring(r.why) or "no answer")
     funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0003@)
-    return
+    return false
   end
+  funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0000@)
+  VictoryRoadDeluxe.battle_bay_tournament_log("match simulated:", r.gf, r.ga, r.event)
+  S.hub, S.hub_focus = nil, nil
+  VictoryRoadDeluxe.battle_bay_tournament_groups_hide()
+  if not VictoryRoadDeluxe.battle_bay_tournament_draw(-1) then
+    VictoryRoadDeluxe.battle_bay_tournament_close()
+  end
+  return true
+end
+
+-- What the player is told about a match PREPARE refused, by its `why`.
+local REFUSED_TEXT = { lineup = "lineup_missing", walkover = "walkover" }
+
+-- A match PREPARE refused: the player is told why, and the match of a rival that is no team of the game now is recorded.
+-- Answers whether its results show now.
+local function refused(prep)
+  local why = type(prep) == "table" and prep.why or nil
+  VictoryRoadDeluxe.battle_bay_tournament_log("next match: not prepared:", type(prep) == "table" and tostring(why) or "busy")
+  if REFUSED_TEXT[why] == nil then
+    funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0003@)
+    return false
+  end
+  VictoryRoadDeluxe.battle_bay_tournament_window(VictoryRoadDeluxe.battle_bay_tournament_id(REFUSED_TEXT[why]))
+  return why == "walkover" and VictoryRoadDeluxe.battle_bay_tournament_sim_next()
+end
+
+-- Enter on the next match: `play_next` in the menu's coroutine, once however often Enter comes while it runs.
+function VictoryRoadDeluxe.battle_bay_tournament_play_start()
+  if not VictoryRoadDeluxe.battle_bay_tournament_state.playing then
+    VictoryRoadDeluxe.battle_bay_tournament_state.co = coroutine.create(VictoryRoadDeluxe.battle_bay_tournament_play_next)
+  end
+end
+
+-- Gives the lent match back: the game did not take it.
+local function not_started()
+  VictoryRoadDeluxe.battle_bay_tournament_state.lent = nil
+  VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.UNLOAD)
+  VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, "")
+  VictoryRoadDeluxe.battle_bay_play_run_sets("a run's match not started")
+end
+
+-- Starts the player's next match, or with `watched` (a row of the view's `watch`) that match of other teams to watch.
+-- Answers true when no match starts and its results show instead (a walkover).
+local function start_match(watched)
+  -- Write the tournament's match into the campaign block (CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PREPARE).
+  local place = watched and { watched.group, watched.index } or {}
+  local prep = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.PREPARE, table.unpack(place))
+  if type(prep) ~= "table" or not prep.ok then
+    return refused(prep)
+  end
+  VictoryRoadDeluxe.battle_bay_tournament_state.lent = true
+  ShowRoundOnDiscord()
+  VictoryRoadDeluxe.battle_bay_play_run_sets("a run's match")
   VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, prep.rules or "")
   -- the run's settings for this match (graft victoryroaddeluxe_battle_bay_draft, run_match.lua; none for an older run)
   VictoryRoadDeluxe.battle_bay_run_match(prep.settings)
@@ -507,9 +564,9 @@ function VictoryRoadDeluxe.battle_bay_tournament_play_next()
   local ret = funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_run_match_ids.NEXT_MATCH)
   VictoryRoadDeluxe.battle_bay_tournament_log("next match requested", tostring(ret), prep.rules or "")
   if not ret then
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.UNLOAD)
-  end
-  if ret then
+    not_started()
+  else
+    VictoryRoadDeluxe.battle_bay_tournament_state.lent = nil
     -- The host's mark for the way back.
     pcall(VictoryRoadDeluxe.battle_bay_tournament_host.before_match)
     if type(BrightFadeAllMenu) == "function" then
@@ -521,6 +578,73 @@ function VictoryRoadDeluxe.battle_bay_tournament_play_next()
     end
     funcLuaCommand(@crc:CMND_CLOSE_MENU_OBJECT@, @crc:soccer_top_menu@)
   end
+end
+
+-- `start_match`, one at a time (the League hub's Play and Enter on a page may both ask).
+function VictoryRoadDeluxe.battle_bay_tournament_play_next(watched)
+  local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  if S.playing then
+    return false
+  end
+  S.playing = true
+  local ok, answer = pcall(start_match, watched)
+  S.playing = false
+  if not ok then
+    if S.lent then
+      not_started()
+    end
+    error(answer, 0)
+  end
+  return answer
+end
+
+-- The open matches of other teams the shown view lists (scripts: view_model.lua V.watchable).
+local function watch_list()
+  local v = VictoryRoadDeluxe.battle_bay_tournament_state.view
+  return v and v.watch or {}
+end
+
+-- Whether «Watch a match» works on the shown page: not over the champion screen, nor inside the League hub, whose
+-- dashboard has its own prompt and action.
+function VictoryRoadDeluxe.battle_bay_tournament_can_watch()
+  local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  return not S.hub and not S.champ and #watch_list() > 0
+end
+
+-- The footer prompt of «Watch a match».
+function VictoryRoadDeluxe.battle_bay_tournament_watch_prompt()
+  return { text = VictoryRoadDeluxe.battle_bay_tournament_id("hub_watch"), icon = VictoryRoadDeluxe.battle_bay_tournament_id("key_watch"),
+    command = @crc:CMD_FUNC1@, offset = 0 }
+end
+
+-- The window that lists the open matches of the round, in a coroutine. Answers the picked one; nil on Back or when the
+-- round has none.
+function VictoryRoadDeluxe.battle_bay_tournament_watch_pick()
+  local list, rows = watch_list(), {}
+  for i, match in ipairs(list) do
+    rows[i] = { label = tostring(VRFW.team.name(match.a)) .. " - " .. tostring(VRFW.team.name(match.b)) }
+  end
+  if #rows == 0 then
+    return nil
+  end
+  funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0003@)
+  local pick = VRFW.list_panel.show({ frame = "message", title = VictoryRoadDeluxe.battle_bay_tournament_text("watch_title"), rows = rows,
+    focus = 1, marked = 0, buttons = { VictoryRoadDeluxe.battle_bay_tournament_id("hub_watch"), VRFW.menu_keys.TEXT_BACK } })
+  return pick ~= nil and list[pick] or nil
+end
+
+-- «Watch a match» on a page outside the League hub: the list and the picked match, in the menu's coroutine.
+function VictoryRoadDeluxe.battle_bay_tournament_watch_start()
+  local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  if S.co ~= nil or S.playing or VRFW.bracket.busy() or not VictoryRoadDeluxe.battle_bay_tournament_can_watch() then
+    return
+  end
+  S.co = coroutine.create(function()
+    local match = VictoryRoadDeluxe.battle_bay_tournament_watch_pick()
+    if match ~= nil then
+      VictoryRoadDeluxe.battle_bay_tournament_play_next(match)
+    end
+  end)
 end
 
 function VictoryRoadDeluxe.battle_bay_tournament_on_enter()
@@ -581,7 +705,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_on_enter()
     return
   end
   if (v.next or 0) ~= 0 then
-    VictoryRoadDeluxe.battle_bay_tournament_state.co = coroutine.create(VictoryRoadDeluxe.battle_bay_tournament_play_next)
+    VictoryRoadDeluxe.battle_bay_tournament_play_start()
     return
   end
   VictoryRoadDeluxe.battle_bay_tournament_close()

@@ -1,0 +1,36 @@
+type = "VRFW.Animation"
+owner = "match"
+# The opening of Tumbling March: its 3DS scene (Inazuma Eleven GO Galaxy) on the game's players, then the shots of the game event
+# after its first one.
+
+[[add]]
+id = "tumbling_march"
+base = "VictoryRoadDeluxe.tactic_charge"
+game_id = "ev65_80920"
+telop = "wht90090"
+blank = true
+seats = 5
+opponents = 1
+sound_cue = "ev65_80920_me"
+voices = [{ cue = "1_03_TACTICS" }]
+cuts = [
+  { glb = "clips/tumbling_march_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+  { glb = "clips/tumbling_march_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+[[VRFW.AnimationPose]]
+event = "tumbling_march"
+cut = "c0020"
+actor = "s01"
+contacts = [
+  { bone = "l_foot_1_0", pin = "ball", frames = [195, 203], offset = [0.213, 0.0214, 0.2032], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "tumbling_march"
+cut = "c0020"
+actor = "s06"
+contacts = [
+  { bone = "r_foot_1_0", pin = "ball", frames = [17, 57], offset = [0.2312, 0.0045, -0.0257], blend = 4 },
+  { bone = "r_foot_1_0", pin = "ball", frames = [79, 89], offset = [-0.0599, 0.0017, -0.0353], blend = 4 },
+]

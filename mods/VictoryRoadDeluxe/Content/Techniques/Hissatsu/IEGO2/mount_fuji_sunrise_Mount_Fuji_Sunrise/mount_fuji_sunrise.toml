@@ -1,0 +1,75 @@
+type = "VRFW.Hissatsu"
+read_order = "CrossSeries"
+
+# Mount Fuji Sunrise (Inazuma Eleven Cross, New Year update of 2026-12-28, ev60_91009, フジヤマサンライズなオレ): the shot of the
+# New Year Zanark. Cross's event is I Am the Almighty's (ev60_02340) with its smoke in another ramp and its own Mount
+# Fuji, sunrise, clouds and trees, so the cut-in is a copy of the base's (the .animations.toml), its effect object is
+# recoloured here and the rest are own effect objects (Effects/, frozen; scratch side F:/IEVR/Agents/Scratch/cxny/fx).
+# Mountain and no shot chain, as in Cross; numbers and growth are the base's.
+[[add]]
+id = "Mount_Fuji_Sunrise"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.I_Am_The_Almighty"
+growth_type = "plus_x"
+order = 44
+manual = true
+shoot_chain = false
+element = "mountain"
+event = "VictoryRoadDeluxe.Technique.Mount_Fuji_Sunrise"
+name = {
+  en = "Mount Fuji Sunrise",
+  es = "Amanecer del monte Fuji",
+  fr = "Aurore du mont Fuji",
+  de = "Fuji-Sonnenaufgang",
+  it = "Alba del Monte Fuji",
+  pt = "Aurora do Monte Fuji",
+  ja = "フジヤマサンライズなオレ",
+  zh_hans = "富士山日出的我",
+  zh_hant = "富士山日出的我",
+}
+description = {
+  en = "The first sun of the year rises behind Mount Fuji\nand its king strikes the ball with all its might.",
+  es = "El primer sol del año sale tras el monte Fuji\ny su rey golpea el balón con todo su poder.",
+  fr = "Le premier soleil de l'année se lève sur le mont Fuji\net son roi frappe le ballon de toute sa puissance.",
+  de = "Hinter dem Fuji geht die erste Sonne des Jahres auf\nund ihr König schießt mit aller Macht.",
+  it = "Il primo sole dell'anno sorge dietro il Monte Fuji\ne il suo re calcia con tutta la sua potenza.",
+  pt = "O primeiro sol do ano nasce atrás do Monte Fuji\ne o seu rei remata com todo o poder.",
+  ja = "富士の山から昇る初日の出！\n最強のオレが　すべての力で撃ち抜く。",
+  zh_hans = "新年的第一轮太阳从富士山后升起，\n最强的我用尽全力射门！",
+  zh_hant = "新年的第一輪太陽從富士山後升起，\n最強的我用盡全力射門！",
+}
+
+# the base's object with only its smoke, in Cross's ramp (Effects/textures/whs0089_ef_43.png)
+[add.effect]
+object = "ev60023400"
+
+# Cross switches off every other node of the object (its lightning, its dark ball, its whirls and its sky): the smoke of the last cut stays
+[add.effect.colors]
+meshes = { hide = true }
+smoke = { hide = false, pieces = ["_201__16a0_smoke_a4_new", "_281__16z1_smoke_a3_new", "_284__16z4_smoke_a2_new", "_285__16z5_smoke_a3_new"] }
+
+# one object per cut, the busiest cut in two, so each stays in the effect budget
+[[add.event_effect]]
+event = "mount_fuji_sunrise"
+object = "Effects/ev60951801/ev60951801.objbin"
+cuts = ["c0010"]
+
+[[add.event_effect]]
+event = "mount_fuji_sunrise"
+object = "Effects/ev60951802/ev60951802.objbin"
+cuts = ["c0020"]
+
+[[add.event_effect]]
+event = "mount_fuji_sunrise"
+object = "Effects/ev60951805/ev60951805.objbin"
+cuts = ["c0020"]
+
+[[add.event_effect]]
+event = "mount_fuji_sunrise"
+object = "Effects/ev60951803/ev60951803.objbin"
+cuts = ["c0030"]
+
+[[add.event_effect]]
+event = "mount_fuji_sunrise"
+object = "Effects/ev60951804/ev60951804.objbin"
+cuts = ["c0040"]

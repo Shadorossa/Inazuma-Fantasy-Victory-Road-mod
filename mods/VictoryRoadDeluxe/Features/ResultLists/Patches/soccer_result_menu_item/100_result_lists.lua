@@ -111,15 +111,11 @@ if VRFW.host ~= nil then
     M(C.SET_LAYER_VISIBLE, PAGE, instance, true)
   end
 
-  -- The item's category for the panel's grey zone: this mod's text of the category, else the game's category name.
+  -- The item's category for the panel's grey zone: the game's category name, else this mod's text of the category.
   local function category_text(item)
     local category = tonumber(G(C.GET_ITEM_PARAM, item, 2))
     if category == nil then
       return ""
-    end
-    local text = VRFW.host.text(CATEGORY_TEXT_PREFIX .. math.floor(category))
-    if text ~= "" then
-      return text
     end
     if type(MENU_DEF) == "table" and type(MENU_DEF.GetItemCategoryTextAndTexture) == "function" then
       local text_id = MENU_DEF.GetItemCategoryTextAndTexture(category)
@@ -128,7 +124,7 @@ if VRFW.host ~= nil then
         return G(C.TEXT_GET, text_id) or ""
       end
     end
-    return ""
+    return VRFW.host.text(CATEGORY_TEXT_PREFIX .. math.floor(category))
   end
 
   local function show_category(item)

@@ -4,14 +4,13 @@ local DK = {
   RL_CHARA = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_CHARA@,             -- (param) -> tier, cost, inPool, stat, card, element, position (1 GK)
   BANK_COUNT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_BANK_COUNT@,      -- () -> count, capacity, slot, budget, rosterLimit (nil = DK.MAX)
   BANK_GET = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_BANK_GET@,
-  PICK_STATE = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_PICK_STATE@,      -- (uid) -> picked, starter cost (fragments applied)
+  BANK_COST = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_BANK_COST@,       -- (uid) -> what he costs in a starting team
   TEAM_RESET = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_TEAM_RESET@,      -- () -> budget
   TEAM_SET = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_TEAM_SET@,          -- (slot, uid) -> code, spent, budget
-  TEAM_INFO = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_TEAM_INFO@,        -- () -> starters, bench, managers, coach, spent, budget, form, ready
   TEAM_COMMIT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_TEAM_COMMIT@,    -- (seed) -> code, seed
   SET_SLOT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_SET_SLOT@,      -- (slot, uid, hdl) -> code
   GET_BYTE = @crc:CMND_GET_GLOBAL_BYTE_FLAG@, SET_BYTE = @crc:CMND_SET_GLOBAL_BYTE_FLAG@,
-  F_DOCK = @crc:EVT_IR_LAYER@,
+  F_DOCK = @crc:VictoryRoadDeluxe.InaRogue.layer@,
   R_START = 1, R_RUN = 2, R_MATCH = 3,
   R_PLAYED = 23,
   R_EDIT = 4,
@@ -25,7 +24,6 @@ local DK = {
   TT = {
     SAVED = {@crc:inarogue_ir_team_saved@},
     FIX = {@crc:inarogue_ir_team_fix@},
-    ASK_OPEN = {@crc:inarogue_ir_team_ask_open@},
   },
   AVATAR = 4096,
   MAX = 1000,                  -- most bank players created for the run start (the save holds ~5,300)
@@ -173,7 +171,7 @@ local function DK_BankMap()
   for i = 0, n - 1 do
     local ok, uid, param = Call(DK.BANK_GET, i, 0)
     if ok == true and type(param) == "number" then
-      local _, cost = Call(DK.PICK_STATE, uid)
+      local cost = Call(DK.BANK_COST, uid)
       local e = {uid = Int(uid), param = param, cost = Int(cost)}
       m[param] = e
       table.insert(list, e)
@@ -550,7 +548,6 @@ function DK.quick_start()
     DK.open(DK.R_START)
     return false
   end
-  local _ = DK.TT.ASK_OPEN
   return DK.start_run(t, vs)
 end
 

@@ -335,6 +335,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   VictoryRoadDeluxe.player_page_part_own_passive_traits(E)
 
+  VictoryRoadDeluxe.player_page_part_zoom_tag(E)
+
   VictoryRoadDeluxe.player_page_part_host_chart(E)
 
   VictoryRoadDeluxe.player_page_part_empty_equipment(E)
@@ -375,8 +377,12 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
   end
 
-  local function Description(on)
-    on = on and not G.in_office() and not G.model_zoomed()   -- over the transfer office: its own description only; none while zoomed
+  -- Over the transfer office: its own description only; while zoomed its tag stands for it (the piece zoom_tag).
+  function G.description(on)
+    on = on and not G.in_office() and not G.description_out()
+    if on then
+      G.description_home()
+    end
     Cmd(VRFW.commands.NODE_VISIBLE, G.PLATE, G.N_EXPLAIN, on, 0)
     Cmd(C.TEXT_VIS, G.PLATE, G.N_EXPLAIN, on, 0)
     if Opened(G.BAND, 0) == true then
@@ -460,7 +466,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- The hide runs once per batch of opens, not once per open (owner log 2026-12-09: ~700 commands a frame from
   -- SetVisibleStatusBaseChildLayerAll and the move badges' follow under it, one sweep per opened layer). The engine
   -- delivers the opens from one queue (CMenuController task phase 2: every menu's Step, whose layer machine queues the
-  -- setup / open messages, then the queue drain 0x54F720 -> OnSetupLayer / OnOpenLayer, opens queued by an open
+  -- setup / open messages, then the queue drain 0x54FD60 -> OnSetupLayer / OnOpenLayer, opens queued by an open
   -- included); phase 4 runs every menu's PostStep, before anything draws. So an open inside the wait only marks the
   -- sweep due (G.unfilledDue), and G.unfilled_flush runs it first thing in PostStep, before any PostStep code; a page
   -- change, the page's open end refill and the page's close run it first too, so the order hide-then-show is kept.
@@ -673,7 +679,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return nil
   end
   -- Handles the host menu closing.
-  G.HOST_LAYERS = {G.BAND, G.SLANT, G.TAG, G.BAR, G.EXTRA, G.GRAPH, G.NUM}
+  G.HOST_LAYERS = {G.BAND, G.SLANT, G.TAG, G.BAR, G.EXTRA, G.GRAPH, G.NUM,
+    VRFW.name_ids.victoryroaddeluxe_page_zoom_tag, VRFW.name_ids.victoryroaddeluxe_page_zoom_tag_text}
   for _, l in ipairs(G.OPC_LAYERS) do
     G.HOST_LAYERS[#G.HOST_LAYERS + 1] = l
   end
@@ -843,6 +850,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           end
         end
         G.try("zoom_view")
+        G.try("zoom_tag_step")
       end
       return table.unpack(r, 1, r.n)
     end
@@ -918,7 +926,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     pcall(HidePoly)
     if G.ptype ~= nil then
-      pcall(Description, G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_DESCRIPTION_TYPE)
+      pcall(G.description, G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_DESCRIPTION_TYPE)
     end
   end
   G.FRAME_HOOK = "PostStep"
@@ -1051,6 +1059,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         BarsVisible(false)
         G.movesOn = true                    -- next page: the slot nodes back to retail
         pcall(G.type_tag_hide)
+        pcall(G.zoom_tag_reset)
         for _, l in ipairs({G.BAND, G.SLANT, G.TAG}) do
           if Opened(l, 0) == true then
             Cmd(C.VIS, l, 0, false)

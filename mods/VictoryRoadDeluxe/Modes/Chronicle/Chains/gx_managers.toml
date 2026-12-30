@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "gx_managers"` in chain_gx_managers_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "gx_managers"
@@ -23,7 +21,6 @@ title = {
 }
 board = { layout = "hex", cols = 9, rows = 4 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -167,8 +164,6 @@ drops = {
   "VR.Technique.Dough_Ray_Me" = 15,  # «Dough Ray Me» (drop of a team not on the board)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "c02"
 kind = "chest"
@@ -183,7 +178,7 @@ kind = "chest"
 at = [9, 3]
 links = ["m07"]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Critical_Strike" },  # the original chest's «Lance crítico»
 ]
 
 [[add.tile]]

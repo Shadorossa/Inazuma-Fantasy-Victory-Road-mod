@@ -1,7 +1,7 @@
 -- The pachangas' people of the South Cirrus school (Modes/SouthCirrus) ([[VRFW.Menu.ScenePeopleSource]] people of
--- Modes/SouthCirrus/Menus/school_pachangas.toml): one player NPC per scout pachanga (Modes/SouthCirrus/ScoutPachangas.toml,
--- every one from the start), asked by setting_top_menu before the school's map loads; each stands on the walk map the
--- scout_pachangas builder gave it. The pachangas are Scripts/friendly_zones.lua's.
+-- Modes/SouthCirrus/Menus/school_pachangas.toml): one player NPC per scout pachanga (Modes/SouthCirrus/pachangas.toml,
+-- every one from the start), asked by setting_top_menu before the school's map loads; each stands on the walk map its
+-- table says. The pachangas are Scripts/friendly_zones.lua's.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 
 if VRFW.host ~= nil and VictoryRoadDeluxe.FriendlySchool == nil then

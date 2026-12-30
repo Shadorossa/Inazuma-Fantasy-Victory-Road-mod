@@ -1,38 +1,67 @@
 type = "VRFW.Animation"
-read_order = "Spirit"
 owner = "match"
-# The cut-ins of the four Devoramentes techniques (techniques.toml beside this file): copies of the cut-ins of four dark keshin
-# techniques (owner-approved preview 2026-11-23) whose keshin is Devoramentes. The keshin of a keshin cut-in is the
-# performer's own (an <ASSIGN> actor); `assigned` lists me000010 with the base's keshin, so me000010 takes that keshin's
-# packs as its template and plays its motion on its own skeleton, joint by name (docs/internal/types/anim.md `assigned`).
+# The cut-ins of the four Devoramentes techniques (techniques.toml beside this file), of his own (owner 2026-12-22): each shot is a glb
+# with his motion, the players', the ball's and the camera (Animations/<technique>/). `base` gives the backdrop, the effects of the
+# slot each shot names and the voices; sounds.toml has the sound cut to the shots, effects.toml the effects moved to another shot.
 
-# The FW technique (devoramentes_abyss): the cut-in of Dark Reaver (whs01930), the keshin k000540.
+# FW, Devouring Abyss: the ball is drawn up into the abyss, he comes out of it, swallows the ball between his claws and spits it at the goal.
 [[add]]
 id = "devoramentes_abyss"
 base = "VR.Technique.Dark_Reaver"
 telop = "devoramentes_abyss"
 assigned = ["me000010", "k000540"]
+sound_cue = "VictoryRoadDeluxe_devoramentes_abyss_me"
+cuts = [
+  { glb = "./Animations/abyss/c0100.glb", action = "c0100", slot = "c0400", effects = true, hide = ["ev60019300", "ev60019301"] },
+  { glb = "./Animations/abyss/c0200.glb", action = "c0200", slot = "c0200", effects = true },
+  { glb = "./Animations/abyss/c0201.glb", action = "c0201", slot = "c0400", effects = true, hide = ["ev60019300", "ev60019301"] },
+  { glb = "./Animations/abyss/c0400.glb", action = "c0400", slot = "c0400", effects = true, hide = ["ev60019301"] },
+  { glb = "./Animations/abyss/c0500.glb", action = "c0500", slot = "c0500", effects = true, hide = ["ev60019301"] },
+]
 
-# The MF technique (devoramentes_tendrils): the cut-in of Black Briars (who00890), the keshin k000150.
+# MF, Mindeater Tendrils: he climbs out of the pool behind the player, gathers the dark and throws it; the tendrils lift the rival off the ball.
 [[add]]
 id = "devoramentes_tendrils"
 base = "VR.Technique.Black_Briars"
 telop = "devoramentes_tendrils"
 assigned = ["me000010", "k000150"]
+cuts = [
+  { glb = "./Animations/tendrils/c0100.glb", action = "c0100", slot = "c0100", effects = true },
+  { glb = "./Animations/tendrils/c0200.glb", action = "c0200", slot = "c0200", effects = true },
+  { glb = "./Animations/tendrils/c0300.glb", action = "c0300", slot = "c0300", effects = true },
+  { glb = "./Animations/tendrils/c0400.glb", action = "c0400", slot = "c0400", effects = true },
+]
 
-# The DF technique (devoramentes_eclipse): the cut-in of Dark Space (whd00960), the keshin k000200.
+# DF, Devouring Eclipse: his claws open like curtains on the dark, where he shuts one of them on the rival.
 [[add]]
 id = "devoramentes_eclipse"
 base = "VR.Technique.Dark_Space"
 telop = "devoramentes_eclipse"
 assigned = ["me000010", "k000200"]
+sound_cue = "VictoryRoadDeluxe_devoramentes_eclipse_me"
+cuts = [
+  { glb = "./Animations/eclipse/c0100.glb", action = "c0100", slot = "c0100", effects = true },
+  { glb = "./Animations/eclipse/c0200.glb", action = "c0200", slot = "c0200", effects = true },
+  { glb = "./Animations/eclipse/c0300.glb", action = "c0300", slot = "c0200", effects = true, hide = ["ev62009600"] },
+  { glb = "./Animations/eclipse/c0400.glb", action = "c0400", slot = "c0400", effects = true },
+  { glb = "./Animations/eclipse/c0500.glb", action = "c0500", slot = "c0500", effects = true },
+  { glb = "./Animations/eclipse/c0600.glb", action = "c0600", slot = "c0600", effects = true },
+]
 
-# The GK technique (devoramentes_jaws): the cut-ins of Inferno Fist (whk00950), the keshin k000260; save and miss.
+# GK, Jaws of Darkness: the keeper's arms are jaws and Devoramentes' claws do as they do; save and miss.
 [[add]]
 id = "devoramentes_jaws"
 base = "VR.Technique.Inferno_Fist"
 telop = "devoramentes_jaws"
 assigned = ["me000010", "k000260"]
+sound_cue = "VictoryRoadDeluxe_devoramentes_jaws_me"
+cuts = [
+  { glb = "./Animations/jaws/c0100.glb", action = "c0100", slot = "c0100", effects = true },
+  { glb = "./Animations/jaws/c0200.glb", action = "c0200", slot = "c0300", effects = true },
+  { glb = "./Animations/jaws/c0300.glb", action = "c0300", slot = "c0300", effects = true },
+  { glb = "./Animations/jaws/c0400.glb", action = "c0400", slot = "c0300", effects = true, hide = ["ev63009500"] },
+  { glb = "./Animations/jaws/c0500.glb", action = "c0500", slot = "c0300", effects = true },
+]
 
 [[add]]
 id = "devoramentes_jaws_fail"
@@ -40,3 +69,11 @@ base = "VR.Technique.Inferno_Fist"
 base_event = "fail"
 telop = "devoramentes_jaws"
 assigned = ["me000010", "k000260"]
+sound_cue = "VictoryRoadDeluxe_devoramentes_jaws_fail_me"
+cuts = [
+  { glb = "./Animations/jaws/c0100.glb", action = "c0100", slot = "c0100", effects = true },
+  { glb = "./Animations/jaws/c0200.glb", action = "c0200", slot = "c0300", effects = true },
+  { glb = "./Animations/jaws/c0300.glb", action = "c0300", slot = "c0300", effects = true },
+  { glb = "./Animations/jaws/c0400f.glb", action = "c0400", slot = "c0300", effects = true, hide = ["ev63009500"] },
+  { glb = "./Animations/jaws/c0502.glb", action = "c0502", slot = "c0502", effects = true },
+]

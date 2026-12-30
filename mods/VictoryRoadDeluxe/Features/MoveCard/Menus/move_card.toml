@@ -64,14 +64,8 @@ menus = ["ability_list_menu"]
 # badge, padlock and blank icon dummies).
 [[VRFW.MenuPatch]]
 menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_move_card_dots", object = "victoryroaddeluxe_move_card_dots", count = 8, align = [0, 0], scale = 1, after = "team00_40_change_page_guide", groups = [{ group = "common", after = "team00_40_change_page_guide" }] }
-resources = ["#/menu/00_soccer/soccer11/soccer11_05/<LG>/soccer11_05.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_move_card_plate", object = "victoryroaddeluxe_move_card_plate", count = 13, align = [0, 0], scale = 1, after = "victoryroaddeluxe_move_card_dots", groups = [{ group = "common", after = "victoryroaddeluxe_move_card_dots" }] }
-resources = ["#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx", "#/menu/200_icon/15_icon_common/icon_common.g4tx", "#/menu/102_team/team02/victoryroaddeluxe_move_card_badges/victoryroaddeluxe_move_card_badges.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_move_card_ypage", object = "victoryroaddeluxe_move_card_ypage", count = 1, align = [0, 0], scale = 1, after = "victoryroaddeluxe_move_card_dots", groups = [{ group = "common", after = "victoryroaddeluxe_move_card_dots" }] }
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_move_card_dots", object = "victoryroaddeluxe_move_card_dots", count = 8, align = [0, 0], scale = 1, after = "team00_40_change_page_guide", groups = [{ group = "common", after = "team00_40_change_page_guide" }] }, resources = ["#/menu/00_soccer/soccer11/soccer11_05/<LG>/soccer11_05.g4tx"] },
+  { add_layer = { name = "victoryroaddeluxe_move_card_plate", object = "victoryroaddeluxe_move_card_plate", count = 13, align = [0, 0], scale = 1, after = "victoryroaddeluxe_move_card_dots", groups = [{ group = "common", after = "victoryroaddeluxe_move_card_dots" }] }, resources = ["#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx", "#/menu/200_icon/15_icon_common/icon_common.g4tx", "#/menu/102_team/team02/victoryroaddeluxe_move_card_badges/victoryroaddeluxe_move_card_badges.g4tx"] },
+  { add_layer = { name = "victoryroaddeluxe_move_card_ypage", object = "victoryroaddeluxe_move_card_ypage", count = 1, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_move_card_dots", groups = [{ group = "common", after = "victoryroaddeluxe_move_card_dots" }] } },
+]

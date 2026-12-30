@@ -1,0 +1,43 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Dance On Air Fire (Inazuma Eleven SD, スカイウォーク（火）, SD move 171203200): Pasos aéreos (who00810) with the SD move's element,
+# fire. The SD plays the normal move's effect and changes only the element and the banner; here the cut-in takes the
+# element's colours too: steps of flame. Its numbers (power, TP, recast, growth) are its base's. Nobody learns it: it is sold in
+# the Special Moves shop (Content/Items/Shops/technique_shop.toml).
+
+[[add]]
+id = "Dance_On_Air_Fire"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Dance_On_Air"
+growth_type = "plus_y"
+manual = true
+element = "fire"
+name = {
+  en = "Dance on Air",
+  es = "Pasos aéreos",
+  fr = "Danse de l'air",
+  de = "Himmelstanz",
+  it = "Guizzi Aerei",
+  pt = "Trilha Celeste",
+  ja = "スカイウォーク",
+  zh_hans = "空中行者",
+  zh_hant = "空中行者",
+}
+description = {
+  en = "Run through the air on steps of flame\nand leave your rival behind.",
+  es = "Corre por el aire sobre pasos de fuego\ny deja atrás a tu rival.",
+  fr = "Cours dans les airs sur des pas de feu\net laisse ton rival derrière toi.",
+  de = "Lauf auf Flammenschritten durch die Luft\nund lass deinen Gegner stehen.",
+  it = "Corri nell'aria su passi di fuoco\ne lasciati alle spalle il rivale.",
+  pt = "Corre pelo ar com passos de fogo\ne deixa o rival para trás.",
+  ja = "炎の足場をふんで空をかけ、\n相手を置きざりにする！",
+  zh_hans = "踏着火焰在空中奔跑，\n将对手甩在身后。",
+  zh_hant = "踏著火焰在空中奔跑，\n將對手甩在身後。",
+}
+
+[add.effect]
+telop = "dance_on_air_fire"
+
+[add.effect.colors]
+all = { gradient = [[0.0, 0.75, 0.08, 0.0], [0.55, 1.0, 0.42, 0.04], [1.0, 1.0, 0.93, 0.5]] }
+kick = { pieces = ["Kick_01", "Kick_02", "Kick_03", "Kick_04", "Kick_05"], turn = 0.0 }  # already flames

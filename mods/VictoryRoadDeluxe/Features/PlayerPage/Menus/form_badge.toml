@@ -20,11 +20,10 @@ priority = 307
 # screen_layers; docs/framework/paint.md section 5).
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_form_badge", object = "victoryroaddeluxe_page_form_badge", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_type_icon", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_type_icon" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_form_key_glyph", object = "victoryroaddeluxe_page_form_key_glyph", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_form_badge", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_form_badge" }] }
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_page_form_badge", object = "victoryroaddeluxe_page_form_badge", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_type_icon", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_type_icon" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_form_key_glyph", object = "victoryroaddeluxe_page_form_key_glyph", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_form_badge", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_form_badge" }] } },
+]
 
 # The attach rows on the page object (trace name, _pos_base01, layer, instance): the tiles and plate, then the key glyph.
 [[VRFW.MenuObjectSet]]

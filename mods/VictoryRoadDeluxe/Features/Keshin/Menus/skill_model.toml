@@ -32,14 +32,10 @@ add = [
 # ability_list_menu_on_bluebg never shows it).
 [[VRFW.MenuPatch]]
 menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_keshin_skill_model", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
-
-# The model cache's other layers (graft TOML [model] layers; owner 2026-12-06: «Sí, precarga»): the same model layer,
-# each holding one preloaded model (the focused move's neighbours), opened by the graft on first use like the first.
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_keshin_skill_model_2", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_keshin_skill_model_3", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_keshin_skill_model", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] } },
+  # The model cache's other layers (graft TOML [model] layers; owner 2026-12-06: «Sí, precarga»): the same model layer,
+  # each holding one preloaded model (the focused move's neighbours), opened by the graft on first use like the first.
+  { add_layer = { name = "victoryroaddeluxe_keshin_skill_model_2", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_keshin_skill_model_3", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] } },
+]

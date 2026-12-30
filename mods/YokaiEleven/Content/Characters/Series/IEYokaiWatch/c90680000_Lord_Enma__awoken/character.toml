@@ -1,0 +1,127 @@
+type = "VRFW.Character"
+
+# Enma Awoken: forward, neutral (no element, like the retail spirit tokens), on the retail tall c000301 skeleton, wearing his own outfit (Content/Characters/Series/IEYokaiWatch/c90680000_Lord_Enma__awoken/Kits/enma_awoken_outfit.toml; force_kit 1: no team kit replaces it).
+# Authored stats, inside the range of the 22 forward cards of this mod: kick and agility in their upper half, the rest in their lower half.
+# Yo-kai Watch 4 Ukiukipedia No. 153 (Yo-kai list)
+[[add]]
+id = "Enma_Awoken"
+template = "VR.Character.Luke_Triton"
+
+[add.base]
+name = {
+  en = "Enma Awoken",
+  es = "Enma Despertado",
+  fr = "Enma Éveillé",
+  de = "Erwachter Enma",
+  it = "Enma Risvegliato",
+  pt = "Enma Desperto",
+  ja = "覚醒エンマ",
+  zh_hans = "觉醒阎魔",
+  zh_hant = "覺醒閻魔",
+}
+upper = {
+  en = "ENMA AWOKEN",
+  es = "ENMA DESPERTADO",
+  fr = "ENMA ÉVEILLÉ",
+  de = "ERWACHTER ENMA",
+  it = "ENMA RISVEGLIATO",
+  pt = "ENMA DESPERTO",
+  ja = "KAKUSEI ENMA",
+  zh_hans = "觉醒阎魔",
+  zh_hant = "覺醒閻魔",
+}
+description = {
+  en = """
+Enma, the great king who rules the
+Yo-kai world, in his awakened form.""",
+  es = """
+Enma, el gran rey que gobierna el mundo
+yo-kai, en su forma despertada.""",
+  fr = """
+Enma, le grand roi qui règne sur le monde
+yo-kai, sous sa forme éveillée.""",
+  de = """
+Enma, der große König der Yo-kai-Welt,
+in seiner erwachten Gestalt.""",
+  it = """
+Enma, il grande re che governa il mondo
+yo-kai, nella sua forma risvegliata.""",
+  pt = """
+Enma, o grande rei que governa o mundo
+yo-kai, na sua forma despertada.""",
+  ja = """
+[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]
+エンマが[覚醒/かくせい]した[姿/すがた]。""",
+  zh_hans = """
+统治妖魔界的大王
+阎魔觉醒后的姿态。""",
+  zh_hant = """
+統治妖魔界的大王
+閻魔覺醒後的姿態。""",
+}
+team = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"
+list_after = "YokaiEleven.Character.Enma"
+
+[add.model]
+from = "c05029720"
+body = "c90680000_body"
+clothes = "YokaiEleven.Kit.Enma_Awoken_Outfit"
+skin = "#C57168"
+shoes = 0
+force_kit = 1
+
+[add.param]
+from = "VR.Character.Luke_Triton"
+element = "neutral"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 354, control = 230, technique = 261, pressure = 185, physical = 188, intelligence = 210, agility = 216, stamina = 203, luck = 124, freedom = 137 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.The_Typhoon" = 1,
+  "VR.Technique.Tornado_Tunnel" = 20,
+  "VR.Technique.Majestic_Radiance" = 38,
+  "VR.Technique.God_Alone_Knows" = 60,
+}
+
+# Enma Awoken: The King Awakens — each goal of his team, all his technique power +4 % (max 3)
+[add.passive]
+name = {
+  en = "The King Awakens",
+  es = "Despertar del rey",
+  fr = "Éveil du roi",
+  de = "Erwachen des Königs",
+  it = "Risveglio del re",
+  pt = "Despertar do rei",
+  ja = "王の覚醒",
+  zh_hans = "王之觉醒",
+  zh_hant = "王之覺醒",
+}
+effects = { technique_power = "+4%", on = { event = "VR.Event.Goal", by = "team" }, stack = 3 }
+
+[add.motion]
+menu_pose = "YokaiEleven.Pose.Enma_Awoken"
+
+[[add.embed]]
+type = "VRFW.Passive"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.VRFW.CharacterTags]]
+tags = ["divine", "mystic"]
+
+# His white hair is the hair colour, his red skin the face and body skin, and the orange iris his iris.
+# The dark brows and lashes are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#DBD8D8"
+face = "#C57168"
+iris = "#C86E42"
+skin = "#C57168"
+# The painted zones of his head: the eyes on the face atlas (his skin is painted on the head texture too, so it keeps its colour), the white hair and the grey mane on the head texture (never the blue smoke).
+zones = { face = "c90680000_face.png", hair = "c90680000_hair.png" }

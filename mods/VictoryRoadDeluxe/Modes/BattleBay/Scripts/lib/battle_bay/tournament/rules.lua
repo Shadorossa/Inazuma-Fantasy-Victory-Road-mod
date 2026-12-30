@@ -15,6 +15,11 @@ T.FORMAT_OF = { [0] = "knockout", [1] = "groups", [2] = "league" }
 T.LEAGUE = { MIN = 4, MAX = 36, STEP = 2 }
 T.MIN_SIZE, T.MAX_SIZE, T.MIN_GROUPS_SIZE = 4, 64, 8
 
+-- What a walkover needs to know, given by the parts that can tell it: whether a team is no team of the game now (its mod
+-- was removed; opponents.lua) and the goals of a walkover (setup.lua).
+T.team_gone = function() return false end
+T.walkover_goals = 3
+
 -- The start values of the options panel when the part's options name none.
 T.DEFAULTS = {
   fmt = "knockout",
@@ -80,7 +85,12 @@ T.league_schedule = Run.league_schedule
 
 -- The Tournament's match model: VRFW's strength model (`model` = VRFW.competition.model) between entrants a and b, its
 -- draws from the run's generator; the winner as an entrant (0 = drawn).
+-- A side whose team is no team of the game now loses by the walkover score (both gone: played as any match).
 function T.simulate(run, model, r, a, b, ko)
+  local gone_a, gone_b = T.team_gone(run.teams[a]), T.team_gone(run.teams[b])
+  if gone_a ~= gone_b then
+    return gone_a and 0 or T.walkover_goals, gone_b and 0 or T.walkover_goals, 0, 0, false, gone_a and b or a
+  end
   local own = (a == run.player and 1) or (b == run.player and 2) or nil
   local ga, gb, pa, pb, et, side = Competition.simulate(model, function()
     return unit(r)
@@ -111,6 +121,8 @@ T.match = Run.match
 T.table = Run.table
 T.pending = Run.pending
 T.opponent = Run.opponent
+T.open_matches = Run.open_matches
+T.record_open = Run.record_open
 
 function T.record(run, model, mk, gf, ga, pf, pa, et, outcome)
   return Run.record(run, rules(model, mk), gf, ga, pf, pa, et, outcome)

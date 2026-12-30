@@ -1,0 +1,28 @@
+type = "VRFW.Animation"
+owner = "match"
+# The opening of Optical Fibre: its 3DS scene (Inazuma Eleven GO Galaxy) on the game's players, then the shots of the game event
+# after its first one.
+
+[[add]]
+id = "optical_fibre"
+base = "VictoryRoadDeluxe.tactic_charge"
+game_id = "ev65_80921"
+telop = "wht90100"
+blank = true
+seats = 8
+sound_cue = "ev65_80921_me"
+voices = [{ cue = "1_03_TACTICS" }]
+cuts = [
+  { glb = "clips/optical_fibre_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02", s07 = "s02", s08 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+  { glb = "clips/optical_fibre_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+  { glb = "clips/optical_fibre_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+[[VRFW.AnimationPose]]
+event = "optical_fibre"
+cut = "c0010"
+actor = "s05"
+contacts = [
+  { bone = "l_foot_1_0", pin = "ball", frames = [0, 5], offset = [0.0161, 0.0486, -0.1999], blend = 4 },
+  { bone = "r_foot_1_0", pin = "ball", frames = [70, 79], offset = [-0.0765, -0.0073, -0.2875], blend = 4 },
+]

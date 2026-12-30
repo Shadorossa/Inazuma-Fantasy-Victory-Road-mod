@@ -314,41 +314,50 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
       return parts
     end
 
-    -- The shown page's texts drawn on the icon layer (the stat page, the set page's title).
-    function G.item_card_text_items(rect)
-      local FX, out = IC.effect, {}
-      local width = rect[3] - rect[1] - 2 * (IC.set_icons.margin or 0)
-      if G.icStatPage ~= nil and G.icPage == G.icStatPage then
-        local sc, groups = FX.stat_scale, {}
-        for _, p in ipairs(G.icStats or {}) do
-          local pieces = {}
-          if p.icon ~= nil then
-            pieces[#pieces + 1] = {sprite = p.icon}
-          end
-          pieces[#pieces + 1] = {text = p.name}
-          pieces[#pieces + 1] = {text = (p.value > 0 and "+" or "-") .. tostring(math.abs(p.value)),
-            tag = p.value > 0 and IC.plus_colour or IC.minus_colour}
-          groups[#groups + 1] = pieces
+    -- The room a line of texts has in `rect`.
+    local function TextRoom(rect)
+      return rect[3] - rect[1] - 2 * IC.set_icons.margin
+    end
+
+    -- The stat changes of the item, centred on one line and shrunk to fit.
+    function G.item_card_stat_items(rect)
+      local FX, out, groups = IC.effect, {}, {}
+      local width, sc = TextRoom(rect), IC.effect.stat_scale
+      for _, p in ipairs(G.icStats or {}) do
+        local pieces = {}
+        if p.icon ~= nil then
+          pieces[#pieces + 1] = {sprite = p.icon}
         end
-        local function Total(scale)
-          local t = 0
-          for _, g in ipairs(groups) do
-            t = t + PiecesWidth(g, "ink", scale)
-          end
-          return t + math.max(0, #groups - 1) * FX.stat_gap
-        end
-        local total = Total(sc)
-        if total > width and total > 0 then
-          sc = sc * width / total
-          total = Total(sc)
-        end
-        local x = rect[1] + ((rect[3] - rect[1]) - total) / 2
+        pieces[#pieces + 1] = {text = p.name}
+        pieces[#pieces + 1] = {text = (p.value > 0 and "+" or "-") .. tostring(math.abs(p.value)),
+          tag = p.value > 0 and IC.plus_colour or IC.minus_colour}
+        groups[#groups + 1] = pieces
+      end
+      local function Total(scale)
+        local t = 0
         for _, g in ipairs(groups) do
-          DrawPieces(out, g, x, rect[2] + FX.stat_row, "", "ink", sc)
-          x = x + PiecesWidth(g, "ink", sc) + FX.stat_gap
+          t = t + PiecesWidth(g, "ink", scale)
         end
-      elseif G.icSetPage ~= nil and G.icPage == G.icSetPage and type(G.icSetTitle) == "string" then
-        local sc = FX.title_scale
+        return t + math.max(0, #groups - 1) * FX.stat_gap
+      end
+      local total = Total(sc)
+      if total > width and total > 0 then
+        sc = sc * width / total
+        total = Total(sc)
+      end
+      local x = rect[1] + ((rect[3] - rect[1]) - total) / 2
+      for _, g in ipairs(groups) do
+        DrawPieces(out, g, x, rect[2] + FX.stat_row, "", "ink", sc)
+        x = x + PiecesWidth(g, "ink", sc) + FX.stat_gap
+      end
+      return out
+    end
+
+    -- The set's title, centred and shrunk to fit.
+    function G.item_card_title_items(rect)
+      local FX, out = IC.effect, {}
+      if type(G.icSetTitle) == "string" then
+        local width, sc = TextRoom(rect), FX.title_scale
         local w = EffWidth(G.icSetTitle, "ink") * sc
         if w > width and w > 0 then
           sc = sc * width / w
@@ -357,6 +366,13 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
         DrawPieces(out, {{text = G.icSetTitle}}, rect[1] + ((rect[3] - rect[1]) - w) / 2, rect[2] + FX.title_y, "", "ink", sc)
       end
       return out
+    end
+
+    -- The line over a section of a stacked card.
+    function G.item_card_line_items(section)
+      local sp, size, rect = Spr(IC.effect.sprites.sep), IC.stack.line, section.rect
+      return {{kind = "sprite", x = (rect[1] + rect[3] - size[1]) / 2, y = section.line - size[2] / 2,
+        value = {sp[1], sp[2], size[1], size[2]}}}
     end
 
     -- Adds a page to the card; answers its number.
@@ -402,6 +418,33 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
       end
     end
 
+    G.icTall = {}                                          -- card layer -> true while its body is the tall one
+    -- The game's body of a stacked card, tall for sections that need it: its picture is swapped for the tall one and the
+    -- layer goes up with its top (the card's slide-in motion holds the base node's own place), while the bottom edge and
+    -- the item's balloon stay where the game draws them.
+    function G.item_card_body()
+      local S, L = IC.stack, IC.layer
+      if S == nil or not Exists(L) or Opened(L, 0) ~= true then
+        return
+      end
+      local _, tall = G.item_card_sections()
+      tall = tall and #G.icPages > 0
+      if tall == (G.icTall[L] == true) then
+        return
+      end
+      for _, body in ipairs(S.bodies) do
+        if body.layer == L then
+          local up = tall and S.extra or 0
+          Cmd(VRFW.commands.SET_SPRITE, L, tall and IC.effect.atlas or body.atlas, tall and body.tall or body.sprite,
+            body.sprite, 0, 0)
+          Cmd(C.NODE_SCALE, L, 0, S.body_mesh, body.size[1], body.size[2] + up)
+          Cmd(C.POS, L, 0, up, 0, 0)
+          Cmd(C.NODE_POS, L, 0, S.balloon, 1, S.balloon_y - up)
+          G.icTall[L] = tall
+        end
+      end
+    end
+
     -- Lays the card's nodes out on its rect (hosts that relayout the game's card); pending until its layer is open.
     -- The layout is the same on every page (the rect has one height), and the game never moves these nodes
     -- (equip_menu_inc only shows the card and sets its icons), so it is sent once per layer instance: G.icLaidOut
@@ -413,6 +456,7 @@ function VictoryRoadDeluxe.player_page_part_item_card_effect(E)
       if not Exists(L) or Opened(L, i) ~= true then
         G.itemCardPending = true
         G.icLaidOut = nil
+        G.icTall[L] = nil
         return
       end
       G.itemCardPending = false

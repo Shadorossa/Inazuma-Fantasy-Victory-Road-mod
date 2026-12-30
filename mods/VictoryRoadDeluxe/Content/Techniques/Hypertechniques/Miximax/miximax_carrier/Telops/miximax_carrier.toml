@@ -1,6 +1,6 @@
 type = "VRFW.Telop"
-read_order = "Spirit"
 
+# Drawn in the look of the game's own banners, one picture per language.
 [[add]]
 id = "aura_mixi_cr_mx"
 from = "aura_mixi_c04000100"
@@ -9,8 +9,70 @@ image = {
   es = "es/miximax_carrier.png",
   fr = "fr/miximax_carrier.png",
   de = "de/miximax_carrier.png",
-  it = "es/miximax_carrier.png",
+  it = "it/miximax_carrier.png",
   pt = "pt/miximax_carrier.png",
+  ja = "ja/miximax_carrier.png",
   zh_hans = "zh_hans/miximax_carrier.png",
   zh_hant = "zh_hant/miximax_carrier.png",
 }
+
+# A pair a player made: the name of the partner under the word of each language, drawn when the match loads
+# (docs/internal/types/telop.md «Partner names»). The picture above is the banner without a name.
+[add.partner_name]
+replaces = "aura_mixi_*"
+events = ["ev82_00010", "ev82_00020"]
+label = {
+  en = "labels/en.png",
+  es = "labels/es.png",
+  fr = "labels/fr.png",
+  de = "labels/de.png",
+  it = "labels/it.png",
+  pt = "labels/pt.png",
+  ja = "labels/ja.png",
+  zh_hans = "labels/zh_hans.png",
+  zh_hant = "labels/zh_hant.png",
+}
+
+[[add.partner_name.font]]
+languages = ["en", "es", "fr", "de", "it", "pt"]
+file = "fonts/telops_hq.ttf"
+word_space = 0.21
+centre = [864, 226]
+size = [1190, 194]
+
+[[add.partner_name.font]]
+languages = ["ja"]
+file = "fonts/reggae_one.ttf"
+packed = true
+centre = [864, 226]
+size = [1190, 196]
+
+# the bold Chinese fonts of Windows may not be shipped; msyh.ttf is the one Proton has
+[[add.partner_name.font]]
+languages = ["zh_hans"]
+windows = ["msyhbd.ttc", "msyh.ttc", "msyh.ttf"]
+packed = true
+centre = [864, 226]
+size = [1190, 196]
+
+[[add.partner_name.font]]
+languages = ["zh_hant"]
+windows = ["msjhbd.ttc", "msjh.ttc", "msyh.ttf"]
+packed = true
+centre = [864, 226]
+size = [1190, 196]
+
+# the colours of the game's miximax banners, read from them
+[add.partner_name.finish]
+bevel = 6.8
+border = 10
+shadow = [9, 8, 0.62]
+glow = [8, 0.5]
+band = [
+  "#ffa00a", "#ffad0e", "#ffc012", "#ffd214", "#ffef18", "#ffff1e", "#ffff22", "#ffff28", "#ffff2e", "#ffff35",
+  "#ffff66", "#ffffa6", "#ffffc6", "#ffdad4", "#ffc3dc", "#ffcbe4", "#ffd9e7", "#ffe2ea", "#ffeef1", "#fff8f9",
+]
+core = [
+  "#ff5707", "#ff5707", "#fe5e08", "#fe6a0a", "#fe7a0c", "#fe8b0f", "#fea111", "#ffb814", "#ffd418", "#ffe61b",
+  "#ffeb36", "#ffc659", "#fd9c66", "#fb716c", "#fa636d", "#fb6470", "#fd6e75", "#fd7275", "#fe7678", "#fe7678",
+]

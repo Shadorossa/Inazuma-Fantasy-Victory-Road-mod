@@ -1,0 +1,46 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Perfect Penguin Halloween (Inazuma Eleven SD, パーフェクトペンギン[ハロウィン], SD move 171127203): Pingüino perfecto (whs02880):
+# the penguins fly in the SD move's Halloween night.
+# Its numbers (power, TP, recast, growth) are its base's; its element is the SD move's (forest) and its series
+# (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop
+# (Content/Items/Shops/technique_shop.toml).
+
+# The effect object ev60862880 is the base's ev60028800 with the SD move's meshes, pictures and curves: a frozen built asset
+# beside this file, listed in `_frozen_assets.tsv` (family `perfect_penguin_halloween`).
+[[add]]
+id = "Perfect_Penguin_Halloween"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Perfect_Penguin"
+growth_type = "infinity_s"
+manual = true
+element = "forest"
+event = "VictoryRoadDeluxe.Technique.Perfect_Penguin_Halloween"
+name = {
+  en = "Perfect Penguin (Halloween)",
+  es = "Pingüino perfecto (Halloween)",
+  fr = "Manchot suprême (Halloween)",
+  de = "Perfekter Pinguin (Halloween)",
+  it = "Pinguino Supremo (Halloween)",
+  pt = "Pinguim Supremo (Halloween)",
+  ja = "パーフェクトペンギン[ハロウィン]",
+  zh_hans = "完美企鹅（万圣节）",
+  zh_hant = "完美企鵝（萬聖節）",
+}
+description = {
+  en = "Call the perfect penguins on Halloween night\nand send them flying at the goal.",
+  es = "Llama a los pingüinos perfectos en la noche de Halloween\ny lánzalos contra la portería.",
+  fr = "Appelle les manchots suprêmes la nuit d'Halloween\net lance-les vers le but.",
+  de = "Ruf die perfekten Pinguine in der Halloween-Nacht\nund lass sie auf das Tor zufliegen.",
+  it = "Chiama i pinguini supremi nella notte di Halloween\ne lanciali verso la porta.",
+  pt = "Chama os pinguins supremos na noite de Halloween\ne lança-os contra a baliza.",
+  ja = "ハロウィンの夜に完ぺきなペンギンを呼び、\nゴールへ向けて解きはなつ！",
+  zh_hans = "在万圣节之夜召唤完美企鹅，\n让它们飞向球门。",
+  zh_hant = "在萬聖節之夜召喚完美企鵝，\n讓牠們飛向球門。",
+}
+
+# The event loads it in place of the base's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60028800"]
+set = ["ev60028800", "common/effect/event/ev60/ev60862880/ev60862880.objbin"]

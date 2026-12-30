@@ -1,0 +1,20 @@
+type = "VRFW.Game.TableEdit"
+# Bermuda Wave (Inazuma Eleven GO Galaxy, tactic 16): a new special tactic,
+# a copy of Bounce and Trounce (wht30420: passes nobody cuts, linked by its pass formation) that slows the rivals
+# caught in the triangle instead of rewarding focus wins.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90080"
+from = "wht30420"
+
+[add.cells]
+key = "wht90080"
+name_text = 0x2FE11677  # wht90080_name_text (texts.toml)
+desc_text = 0xDF3D969D  # wht90080_desc_text
+event_start = "ev65_80916"  # bermuda_wave.animations.toml
+REF_EFFECT = { set = [
+  { effect = 0xF4AD85F3, add_status = 0xCCA98071 },  # passes are not intercepted, with the base's pass formation
+  { effect = 0x337EC457, add_status = 10 },  # movement speed of the rivals -10 %
+] }

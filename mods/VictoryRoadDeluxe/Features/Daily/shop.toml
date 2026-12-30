@@ -1,0 +1,180 @@
+type = "VRFW.DailyBoard"
+
+# The shop of the Daily screen: one item of each slot, by `order`, up to the four of daily.toml; a slot with nothing the
+# player can buy leaves its place to the next. Only items a player can want more than one of: nothing that is bought
+# once and kept for good (outfits, kits, crests, plates, balls). The prices are the ones of the Market
+# (Content/Items/Shops); the shop takes the `discount` of daily.toml off them.
+
+[[slot]]
+id = "experience"
+board = "daily"
+order = 10
+name = {
+  en = "Experience",
+  es = "Experiencia",
+  fr = "Expérience",
+  de = "Erfahrung",
+  it = "Esperienza",
+  pt = "Experiência",
+  ja = "経験値",
+  zh_hans = "经验值",
+  zh_hant = "經驗值",
+}
+text = {
+  en = "Gives a player experience.",
+  es = "Da experiencia a un jugador.",
+  fr = "Donne de l'expérience à un joueur.",
+  de = "Gibt einem Spieler Erfahrung.",
+  it = "Dà esperienza a un giocatore.",
+  pt = "Dá experiência a um jogador.",
+  ja = "選手に経験値を与える。",
+  zh_hans = "给予球员经验值。",
+  zh_hant = "給予球員經驗值。",
+}
+stock = [
+  { price = 15, items = ["VR.Item.Small_EXP_Orb"] },
+  { price = 65, items = ["VR.Item.Medium_EXP_Orb"] },
+  { price = 120, items = ["VR.Item.Large_EXP_Orb"] },
+]
+
+[[slot]]
+id = "upgrade"
+board = "daily"
+order = 20
+name = {
+  en = "Upgrade",
+  es = "Mejora",
+  fr = "Amélioration",
+  de = "Verbesserung",
+  it = "Potenziamento",
+  pt = "Melhoria",
+  ja = "強化",
+  zh_hans = "强化",
+  zh_hant = "強化",
+}
+text = {
+  en = "Makes your players stronger.",
+  es = "Hace más fuertes a tus jugadores.",
+  fr = "Rend tes joueurs plus forts.",
+  de = "Macht deine Spieler stärker.",
+  it = "Rende più forti i tuoi giocatori.",
+  pt = "Deixa os seus jogadores mais fortes.",
+  ja = "選手を強くできる。",
+  zh_hans = "可以强化球员。",
+  zh_hant = "可以強化球員。",
+}
+stock = [{ price = 9, items = ["VR.Item.New_Possibilities"] }]
+
+[[slot]]
+id = "gear"
+board = "daily"
+order = 30
+name = {
+  en = "Gear",
+  es = "Equipo",
+  fr = "Équipement",
+  de = "Ausrüstung",
+  it = "Equipaggiamento",
+  pt = "Equipamento",
+  ja = "装備",
+  zh_hans = "装备",
+  zh_hant = "裝備",
+}
+text = {
+  en = "Raises the stats of the player who wears it.",
+  es = "Sube las estadísticas del jugador que lo lleva.",
+  fr = "Augmente les statistiques du joueur qui le porte.",
+  de = "Erhöht die Werte des Spielers, der es trägt.",
+  it = "Aumenta le statistiche del giocatore che lo indossa.",
+  pt = "Aumenta as estatísticas do jogador que o usa.",
+  ja = "装備した選手の能力値が上がる。",
+  zh_hans = "提升装备球员的能力值。",
+  zh_hant = "提升裝備球員的能力值。",
+}
+stock = [
+  { price = 3, items = [
+      "VR.Equipment.South_Cirrus_Baseball_Gloves",
+  ] },
+  { price = 4, items = [
+      "VR.Equipment.Champon_Shop_Apron",
+  ] },
+  { price = 5, items = [
+      "VR.Equipment.Noodle_Shop_Hood", "VR.Equipment.Back_Alley_Shades", "VR.Equipment.Ramen_Shop_Apron",
+  ] },
+  { price = 6, items = [
+      "VR.Equipment.Genesis_Bangle", "VR.Equipment.Phantasm_Watch", "VR.Equipment.Solaria_Zeus_Bangle",
+  ] },
+  { price = 8, items = [
+      "VR.Equipment.Grandpas_Gloves", "VR.Equipment.Evans_Headband",
+  ] },
+  { price = 9, items = [
+      "VR.Equipment.Omega_Bangle",
+  ] },
+  { price = 11, items = [
+      "VR.Equipment.Judes_Goggles",
+  ] },
+  { price = 13, items = [
+      "VR.Equipment.Ray_Of_Hope_Bracelet", "VR.Equipment.Champions_Scarf", "VR.Equipment.Judes_Mantle",
+  ] },
+]
+
+[[slot]]
+id = "accessory"
+board = "daily"
+order = 40
+name = {
+  en = "Accessory",
+  es = "Accesorio",
+  fr = "Accessoire",
+  de = "Accessoire",
+  it = "Accessorio",
+  pt = "Acessório",
+  ja = "アクセサリー",
+  zh_hans = "饰品",
+  zh_hant = "飾品",
+}
+text = {
+  en = "Raises the stats of the player who wears it.",
+  es = "Sube las estadísticas del jugador que lo lleva.",
+  fr = "Augmente les statistiques du joueur qui le porte.",
+  de = "Erhöht die Werte des Spielers, der es trägt.",
+  it = "Aumenta le statistiche del giocatore che lo indossa.",
+  pt = "Aumenta as estatísticas do jogador que o usa.",
+  ja = "装備した選手の能力値が上がる。",
+  zh_hans = "提升装备球员的能力值。",
+  zh_hant = "提升裝備球員的能力值。",
+}
+stock = [
+  { price = 3, items = [
+      "VR.Equipment.Kraken_Pendant", "VR.Equipment.Castella_Pendant", "VR.Equipment.Rice_Ball_Accessory",
+      "VR.Equipment.Castella_Cushion", "VR.Equipment.Grandmas_Talisman",
+  ] },
+  { price = 4, items = [
+      "VR.Equipment.Goal_Saver", "VR.Equipment.Training_Tire_Pendant", "VR.Equipment.Penguin_Charm",
+      "VR.Equipment.Castella_Earrings", "VR.Equipment.Kraken_Plushie", "VR.Equipment.Shopping_Sticker",
+  ] },
+  { price = 5, items = [
+      "VR.Equipment.Seagull_Charm",
+  ] },
+  { price = 6, items = [
+      "VR.Equipment.Promise_Pendant", "VR.Equipment.Keraunos_Necklace", "VR.Equipment.Dragon_Sticker",
+      "VR.Equipment.Dragon_Keychain",
+  ] },
+  { price = 8, items = [
+      "VR.Equipment.Wonderbot_Keychain", "VR.Equipment.Ambrosia_Replica", "VR.Equipment.Caravan_Keychain",
+      "VR.Equipment.Penguin_Snow_Dome",
+  ] },
+  { price = 9, items = [
+      "VR.Equipment.Chrono_Stone_Necklace", "VR.Equipment.Deluxe_Oden_Charm",
+  ] },
+  { price = 10, items = [
+      "VR.Equipment.Professor_Layton_Accessory",
+  ] },
+  { price = 11, items = [
+      "VR.Equipment.Alius_Crystal",
+  ] },
+  { price = 13, items = [
+      "VR.Equipment.The_Crybaby_Rivals_Tear", "VR.Equipment.Evans_Talisman", "VR.Equipment.Charged_Cloud_Charm",
+      "VR.Equipment.Bunnys_Keychain",
+  ] },
+]

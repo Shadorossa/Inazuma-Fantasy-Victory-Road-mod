@@ -11,9 +11,14 @@ type = "VRFW.Game.Code"
 key = "VictoryRoadDeluxe.battle_bay_tournament.armed"
 fallback = 0
 
-# The running run's player team (0 = none): the Draft keeps its drafted squad for such a run.
+# The player team of the running Tournament and of the running League (0 = none), whichever mode is selected: the Draft
+# keeps a drafted squad and the Personal Teams tiles their template for such a run (lib/battle_bay/state_keys.lua).
 [[VRFW.State]]
 key = "VictoryRoadDeluxe.battle_bay_tournament.player_team"
+fallback = 0
+
+[[VRFW.State]]
+key = "VictoryRoadDeluxe.battle_bay_league.player_team"
 fallback = 0
 
 # ------------------------------------------------------------------------------------------------ the venue of a run's match
@@ -36,126 +41,104 @@ write = "[args[2] + MatchStartRequest.Stadium]"
 
 # ------------------------------------------------------------------------------------------------ commands
 
-# -> the run's state for the screens: armed / configured / pending / active / ended, the format, the offered sizes, the next match, the Campaign path of a running run
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_INFO"
-handler = "VictoryRoadDeluxe.BattleBayTournamentInfo"
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_"
+handlers = "VictoryRoadDeluxe"
 needs = ["battle_bay_session", "BattleBaySession"]
+list = [
+  # -> the run's state for the screens: armed / configured / pending / active / ended, the format, the offered sizes, the next match, the Campaign path of a running run
+  "BATTLE_BAY_TOURNAMENT_INFO",
 
-# (format 0 knockout / 1 groups / 2 league, none = the selected mode) -> true while that mode has a running run: the
-# Modes hub's Tournament card (0) and League card (2) ask Continue / New game over their own mode's run
-# (Modes/game_modes.toml, direct row choice); no binding needed, the hub's VM asks it
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_RUNNING"
-handler = "VictoryRoadDeluxe.BattleBayTournamentRunning"
+  # (format 0 knockout / 1 groups / 2 league, none = the selected mode) -> true while that mode has a running run: the
+  # Modes hub's Tournament card (0) and League card (2) ask Continue / New game over their own mode's run
+  # (Modes/game_modes.toml, direct row choice); no binding needed, the hub's VM asks it
+  { name = "BATTLE_BAY_TOURNAMENT_RUNNING", needs = [] },
 
-# (format 0 knockout / 1 groups / 2 league) -> true: the mode the other commands work on, the Tournament or the League,
-# each with its own saved run (battle_bay_tournament.json, battle_bay_league.json per save slot)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SELECT"
-handler = "VictoryRoadDeluxe.BattleBayTournamentSelect"
+  # (format 0 knockout / 1 groups / 2 league) -> true: the mode the other commands work on, the Tournament or the League,
+  # each with its own saved run (battle_bay_tournament.json, battle_bay_league.json per save slot)
+  { name = "BATTLE_BAY_TOURNAMENT_SELECT", needs = [] },
 
-# (format 0 knockout / 1 groups / 2 league / -1 the default, teams, options confirmed, filter, home and away, no national sides, pick order) -> ok, why: the next start of the Campaign grid draws the run
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_ARM"
-handler = "VictoryRoadDeluxe.BattleBayTournamentArm"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # (format 0 knockout / 1 groups / 2 league / -1 the default, teams, options confirmed, filter, home and away, no national sides, pick order) -> ok, why: the next start of the Campaign grid draws the run
+  "BATTLE_BAY_TOURNAMENT_ARM",
 
-# -> true: no run is armed
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_DISARM"
-handler = "VictoryRoadDeluxe.BattleBayTournamentDisarm"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # -> true: no run is armed
+  "BATTLE_BAY_TOURNAMENT_DISARM",
 
-# (the rule engine's eight state values) -> { event, show, rules }: the top menu sync after a match (the result recorded, the Campaign's fields back)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SYNC"
-handler = "VictoryRoadDeluxe.BattleBayTournamentSync"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # (the rule engine's eight state values) -> { event, show, rules, page }: the top menu sync after a match (the result recorded, the Campaign's fields back); page = the view page to show (nil = the first)
+  "BATTLE_BAY_TOURNAMENT_SYNC",
 
-# (format, -1 = the selected mode) -> { text, rival } or false: the next-match line of the run in progress (badge and Modes hub cards)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_NEXT_LINE"
-handler = "VictoryRoadDeluxe.BattleBayTournamentNextLine"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # (format, -1 = the selected mode) -> { text, rival } or false: the next-match line of the run in progress (badge and Modes hub cards)
+  "BATTLE_BAY_TOURNAMENT_NEXT_LINE",
 
-# (page, -1 = the first) -> the view the screens draw (bracket, tables, results, League hub)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_VIEW"
-handler = "VictoryRoadDeluxe.BattleBayTournamentView"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # (page, -1 = the first) -> the view the screens draw (bracket, tables, results, League hub)
+  "BATTLE_BAY_TOURNAMENT_VIEW",
 
-# (question, index) -> handled, value: the Campaign path of a running run (the loading screen's match count and rivals)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_CAMPAIGN_INFO"
-handler = "VictoryRoadDeluxe.BattleBayTournamentCampaignInfo"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # (question, index) -> handled, value: the Campaign path of a running run (the loading screen's match count and rivals)
+  "BATTLE_BAY_TOURNAMENT_CAMPAIGN_INFO",
 
-# -> true: the running run ends, the Campaign's fields come back
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_ABANDON"
-handler = "VictoryRoadDeluxe.BattleBayTournamentAbandon"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # -> true: an ended run (champion / out) shown once is put aside
+  "BATTLE_BAY_TOURNAMENT_CLOSE",
 
-# -> true: an ended run (champion / out) shown once is put aside
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_CLOSE"
-handler = "VictoryRoadDeluxe.BattleBayTournamentClose"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # -> { event = "step" | "over" | "none" }: after an elimination, the next remaining round simulated and saved
+  "BATTLE_BAY_TOURNAMENT_STEP",
 
-# -> { event = "step" | "over" | "none" }: after an elimination, the next remaining round simulated and saved
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_STEP"
-handler = "VictoryRoadDeluxe.BattleBayTournamentStep"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # -> { ok, why, event, gf, ga }: the player's next match simulated and saved: the League hub's «Simulate», and in any mode
+  # the match of a rival that is no team of the game now (its mod was removed), a walkover
+  "BATTLE_BAY_TOURNAMENT_SIM",
 
-# -> { ok, why, event, gf, ga }: the League hub's «Simulate»: the player's next league match simulated and saved
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SIM"
-handler = "VictoryRoadDeluxe.BattleBayTournamentSim"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # (difficulty 1-16[, settings text of the grid]) -> { ok, waiting }: the drawn run starts at that difficulty and keeps the
+  # settings for its matches (battle_bay_run_settings.lua)
+  "BATTLE_BAY_TOURNAMENT_START",
 
-# (difficulty 1-16[, settings text of the grid]) -> { ok, waiting }: the drawn run starts at that difficulty and keeps the
-# settings for its matches (battle_bay_run_settings.lua)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_START"
-handler = "VictoryRoadDeluxe.BattleBayTournamentStart"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # ([group, index]) -> { ok, why, rules, settings }: the run's next match written into the Campaign's fields (lent), its venue
+  # requested; with `index`, an open match of two other teams instead, to be watched (the view's `watch`: group 0 = the
+  # knockout round; docs/framework/watched-match.md);
+  # settings = the grid settings text the run keeps (nil for a run started without them); why = "lineup" (the player's team has
+  # no 11 starters, or is no team of the game now) or "walkover" (the rival is no team of the game now: ..._SIM records it)
+  {
+    name = "BATTLE_BAY_TOURNAMENT_PREPARE",
+    needs = [
+      "battle_bay_session",
+      "BattleBaySession",
+      "battle_bay_enjoy_table",
+      "BattleBayEnjoyTable",
+      "BattleBayEnjoyRow",
+      "MemberRow",
+    ],
+  },
 
-# -> { ok, rules, settings }: the run's next match written into the Campaign's fields (lent), its venue requested; settings =
-# the grid settings text the run keeps (nil for a run started without them)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PREPARE"
-handler = "VictoryRoadDeluxe.BattleBayTournamentPrepare"
-needs = ["battle_bay_session", "BattleBaySession", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "MemberRow"]
+  # -> true: the Campaign's fields back without a match
+  "BATTLE_BAY_TOURNAMENT_UNLOAD",
 
-# -> true: the Campaign's fields back without a match
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_UNLOAD"
-handler = "VictoryRoadDeluxe.BattleBayTournamentUnload"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # -> true when a lost group or league match leaves the player in the run, or the match was one of other teams (the game over telop is skipped)
+  "BATTLE_BAY_TOURNAMENT_STILL_IN",
 
-# -> true when a lost group or league match leaves the player in the run (the game over telop is skipped)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_STILL_IN"
-handler = "VictoryRoadDeluxe.BattleBayTournamentStillIn"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # (operation, format, team, player) -> { ok, why, on, n, max, teams }: the teams picked by hand on the grid
+  "BATTLE_BAY_TOURNAMENT_PICK",
 
-# (operation, format, team, player) -> { ok, why, on, n, max, teams }: the teams picked by hand on the grid
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PICK"
-handler = "VictoryRoadDeluxe.BattleBayTournamentPick"
-needs = ["battle_bay_session", "BattleBaySession"]
+  # -> { ok, why, kind ("copy" / "own" / "draft"), team, formation, level, emblem, kit, coach, tactics, stadium, members =
+  # { { slot, card } ... } }: the League team for the League hub's team page
+  {
+    name = "BATTLE_BAY_LEAGUE_SQUAD",
+    needs = [
+      "battle_bay_session",
+      "BattleBaySession",
+      "battle_bay_enjoy_table",
+      "BattleBayEnjoyTable",
+      "BattleBayEnjoyRow",
+      "TeamRecord",
+      "MemberRow",
+    ],
+  },
 
-# -> { ok, why, kind ("copy" / "own" / "draft"), team, formation, level, emblem, kit, coach, tactics, stadium, members =
-# { { slot, card } ... } }: the League team for the League hub's team page
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_LEAGUE_SQUAD"
-handler = "VictoryRoadDeluxe.BattleBayLeagueSquad"
-needs = ["battle_bay_session", "BattleBaySession", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
-
-# (formation, "position:card,..." of the team dock's positions 0-18) -> { ok, why, changed }: the League team plays that order
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_LEAGUE_SQUAD_SET"
-handler = "VictoryRoadDeluxe.BattleBayLeagueSquadSet"
-needs = ["battle_bay_session", "BattleBaySession", "TeamRecord", "MemberRow"]
+  # (formation, "position:card,..." of the team dock's positions 0-18) -> { ok, why, changed }: the League team plays that order
+  {
+    name = "BATTLE_BAY_LEAGUE_SQUAD_SET",
+    needs = [
+      "battle_bay_session",
+      "BattleBaySession",
+      "TeamRecord",
+      "MemberRow",
+    ],
+  },
+]

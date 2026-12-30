@@ -1,0 +1,53 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Sidewinder Sea (Inazuma Eleven SD, サイドワインダー[海], SD move 171125400): Cascabel (whs01650):
+# the snake is a sea serpent under water, among the SD move's reef and fish (the stadium is hidden).
+# Its numbers (power, TP, recast, growth) are its base's; its element is the SD move's (mountain) and its series
+# (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop
+# (Content/Items/Shops/technique_shop.toml).
+
+# The effect object ev60861650 is the base's ev60016500 with the SD move's meshes, pictures and curves: a frozen built asset
+# beside this file, listed in `_frozen_assets.tsv` (family `sidewinder_sea`).
+[[add]]
+id = "Sidewinder_Sea"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Sidewinder"
+growth_type = "infinity_s"
+manual = true
+element = "mountain"
+event = "VictoryRoadDeluxe.Technique.Sidewinder_Sea"
+name = {
+  en = "Sidewinder (Sea)",
+  es = "Cascabel (Mar)",
+  fr = "Serpent à sonnette (Mer)",
+  de = "Seitenwinder (Meer)",
+  it = "Serpente a Sonagli (Mare)",
+  pt = "Bote da Víbora (Mar)",
+  ja = "サイドワインダー[海]",
+  zh_hans = "响尾蛇飞弹（海）",
+  zh_hant = "響尾蛇飛彈（海）",
+}
+description = {
+  en = "A sea serpent coils around the ball\nand strikes at the goal from the deep.",
+  es = "Una serpiente marina se enrosca en el balón\ny ataca la portería desde las profundidades.",
+  fr = "Un serpent de mer s'enroule autour du ballon\net frappe le but depuis les abysses.",
+  de = "Eine Seeschlange windet sich um den Ball\nund stößt aus der Tiefe auf das Tor zu.",
+  it = "Un serpente marino si avvolge attorno al pallone\ne attacca la porta dagli abissi.",
+  pt = "Uma serpente marinha enrola-se na bola\ne ataca a baliza das profundezas.",
+  ja = "ボールに巻きついた海ヘビが、\n深海からゴールへおそいかかる！",
+  zh_hans = "海蛇缠绕足球，\n从深海直扑球门。",
+  zh_hant = "海蛇纏繞足球，\n從深海直撲球門。",
+}
+
+# The event loads it in place of the base's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60016500"]
+set = ["ev60016500", "common/effect/event/ev60/ev60861650/ev60861650.objbin"]
+
+# The snake wears the sea serpent's skin (the pictures of Effects/textures, by their texture's name).
+[add.effect]
+object = "chr/_waza/ev60_01650/ev60_01650.objbin"
+
+[add.effect.colors]
+all = { turn = 0.0 }  # no other change of colour: the pictures are the skin

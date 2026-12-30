@@ -1,5 +1,4 @@
 type = "VRFW.Animation"
-read_order = "SDSeries"
 owner = "match"
 # The cut-ins of Ouke no Tate (Halloween): copies of Escudo lunar's two events (the save, and the miss its fail_event
 # plays; same motion, cameras and timing) with its own banner; their effect object is swapped in
@@ -17,3 +16,18 @@ base = "VR.Technique.Lunar_Eclipse"
 base_event = "fail"
 game_id = "ev63_86147"
 telop = "ouke_no_tate_halloween"
+
+# The base motion has no face in these cuts (eyes 3 = determined; mouth 0 = serious, 1 = smile, 3 = shout).
+[[VRFW.AnimationFace]]
+event = "ouke_no_tate_halloween"
+cut = "c0010"
+actor = "s00"
+eyes = 3
+mouth = 0
+
+[[VRFW.AnimationFace]]
+event = "ouke_no_tate_halloween_fail"
+cut = "c0010"
+actor = "s00"
+eyes = 3
+mouth = 0

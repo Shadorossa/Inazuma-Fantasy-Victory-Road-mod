@@ -1,0 +1,42 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Flying Fish Forest (Inazuma Eleven SD, フライングフィッシュ（林）, SD move 171124900): Peces voladores (whs01640) with the SD move's element,
+# forest. The SD plays the normal move's effect and changes only the element and the banner; here the cut-in takes the
+# element's colours too: an emerald sea. Its numbers (power, TP, recast, growth) are its base's. Nobody learns it: it is sold in
+# the Special Moves shop (Content/Items/Shops/technique_shop.toml).
+
+[[add]]
+id = "Flying_Fish_Forest"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Flying_Fish"
+growth_type = "infinity_a"
+manual = true
+element = "forest"
+name = {
+  en = "Flying Fish",
+  es = "Peces voladores",
+  fr = "Poissons volants",
+  de = "Flugfisch-Finale",
+  it = "Pesci Volanti",
+  pt = "Peixe Voador",
+  ja = "フライングフィッシュ",
+  zh_hans = "飞鱼迅射",
+  zh_hant = "飛魚躍動",
+}
+description = {
+  en = "Ride an emerald wave and head the ball home\nwith a school of flying fish.",
+  es = "Cabalga una ola esmeralda y remata de cabeza\ncon un banco de peces voladores.",
+  fr = "Chevauche une vague émeraude et reprends de la tête\navec un banc de poissons volants.",
+  de = "Reite eine smaragdgrüne Welle und köpfe den Ball\nmit einem Schwarm fliegender Fische.",
+  it = "Cavalca un'onda smeraldo e colpisci di testa\ncon un banco di pesci volanti.",
+  pt = "Cavalga uma onda esmeralda e cabeceia\ncom um cardume de peixes-voadores.",
+  ja = "エメラルドの波に乗り、\nトビウオの群れとヘディングを決める！",
+  zh_hans = "乘着翡翠色的波浪，\n与飞鱼群一同头球破门。",
+  zh_hant = "乘著翡翠色的波浪，\n與飛魚群一同頭球破門。",
+}
+
+[add.effect]
+telop = "flying_fish_forest"
+
+[add.effect.colors]
+all = { turn = -58.0 }

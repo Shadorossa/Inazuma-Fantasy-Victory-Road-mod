@@ -99,6 +99,7 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.battle_bay_run_match_ids = {
   MATCH = 763414364,
   CAMPAIGN_MATCH = 1403725075,
+  LOCAL_SIDES = "coop", -- a run's rule of local sides (VRFW.side_select.use_rule): people in the player's team only
   COMMENTATOR = 4223057703 --[[the match's commentator param (retail SetSelectCommentatorId)]],
   NEXT_MATCH = 2227512519 --[[the Campaign next match request (bb_stadium_top_menu)]],
 }
@@ -117,6 +118,7 @@ end
 
 -- The next match of the run whose settings text is `text` (a Tournament or League run).
 function VictoryRoadDeluxe.battle_bay_run_match(text)
+  VRFW.side_select.use_rule(VictoryRoadDeluxe.battle_bay_run_match_ids.LOCAL_SIDES)
   if type(text) ~= "string" then
     return false
   end
@@ -125,6 +127,7 @@ end
 
 -- The Campaign's next match (nothing when another mode borrows its fields or the Campaign keeps no settings).
 function VictoryRoadDeluxe.battle_bay_run_match_campaign()
+  VRFW.side_select.use_rule(VictoryRoadDeluxe.battle_bay_run_match_ids.LOCAL_SIDES)
   return VictoryRoadDeluxe.battle_bay_run_match_apply(VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_run_match_ids.CAMPAIGN_MATCH))
 end
 -- ===== EVT victoryroaddeluxe_battle_bay_draft run match END =====
@@ -309,15 +312,6 @@ function VictoryRoadDeluxe.battle_bay_run_settings_move_focus(from, to)
   end
 end
 
--- The grid's tiles and the top bar button take clicks or not.
-function VictoryRoadDeluxe.battle_bay_run_settings_clicks(on)
-  local S = VictoryRoadDeluxe.battle_bay_run_settings
-  for i = 0, (funcLuaMenuCommand(1175615627, S.GRID) or 0) - 1 do
-    funcLuaMenuCommand(855005857 --[[click zone]], S.GRID, i, on)
-  end
-  funcLuaMenuCommand(855005857 --[[click zone]], S.BUTTON, 0, on)
-end
-
 -- Whether the window may open now: no Draft, squad viewer, run start or open window.
 function VictoryRoadDeluxe.battle_bay_run_settings_free()
   local S = VictoryRoadDeluxe.battle_bay_run_settings
@@ -336,7 +330,7 @@ function VictoryRoadDeluxe.battle_bay_run_settings_open()
   funcLuaMenuCommand(2152386330, S.ROWS)
   funcLuaMenuCommand(629267548, S.BLACKBG)
   VictoryRoadDeluxe.battle_bay_run_settings_move_focus(S.GRID, S.ROWS)
-  VictoryRoadDeluxe.battle_bay_run_settings_clicks(false)
+  VictoryRoadDeluxe.battle_bay_local_sides_grid_clicks(false)
   pcall(UpdateButtonGuide, S.MENU, S.GUIDE, false)
   VictoryRoadDeluxe.battle_bay_run_settings_log("settings window opened")
   return true
@@ -356,7 +350,7 @@ function VictoryRoadDeluxe.battle_bay_run_settings_close()
   local cur = VRFW.focus.get(S.GRID) or 0
   funcLuaMenuCommand(1778826357, S.GRID, cur, true)
   funcLuaMenuCommand(381797568, S.GRID, S.CURSOR, cur, funcLuaMenuCommand(1175615627, S.GRID) or 0)
-  VictoryRoadDeluxe.battle_bay_run_settings_clicks(true)
+  VictoryRoadDeluxe.battle_bay_local_sides_grid_clicks(true)
   funcLuaCommand(1917805374, S.CLOSE_SOUND)
   pcall(UpdateButtonGuide, S.MENU, S.GUIDE, false)
   VictoryRoadDeluxe.battle_bay_run_settings_log("settings window closed")
@@ -558,9 +552,10 @@ function VictoryRoadDeluxe.battle_bay_run_settings_draw_button(i)
   funcLuaMenuCommand(1774843228, S.BUTTON, i, S.CURSOR, false)
 end
 
--- Shows or hides the top bar button (hidden while the Draft or the squad viewer is up).
+-- Shows or hides the top bar button and the local sides button beside it (hidden while the Draft or the squad viewer is up).
 function VictoryRoadDeluxe.battle_bay_run_settings_button(on)
   funcLuaMenuCommand(711242136, VictoryRoadDeluxe.battle_bay_run_settings.BUTTON, 0, on)
+  VictoryRoadDeluxe.battle_bay_local_sides_button(on)
 end
 
 -- The key guide shows no «Ajustes» (owner 2026-12-09: the Campaign, Tournament and League team pick keeps the game's
@@ -694,7 +689,9 @@ VictoryRoadDeluxe.battle_bay_draft = {
   SLOT_INFO = 3620962832,
   CANDS = 181741808,
   PICK = 3792743916,
-  ABANDON = 784464990,
+  CAPTAINS = 249142705,
+  CAPTAIN_PICK = 2381274659,
+  LEAVE = 1858378021, -- the draft waits in the save slot
   DECIDE = 3622163878,
   FORMATIONS = 540209611,
   SET_FORMATION = 3302115360,
@@ -717,7 +714,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
                4074949471, 4211334321,
                1262779231, 66400840,
                2413676297, 2313398190,
-               429081730},
+               429081730, 2490974442},
   FRAME = 1324325467,
   M_FIELD = 832482535 --[[_formation_field_s01: the frame's pitch]],
   FRAME_NODES = {2654143900, 2278526192,
@@ -763,6 +760,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
              1343488901, 1198450632, 2815608092, 1054577830,
              2942116298, 3364549413, 960763094, 775876763,
              2508362790, 2197319787, 338392935, 55677738},
+  M_CAPTAIN = {2815608092, 1054577830}, -- large and small
   M_STAFF = {3098974311, 566217181, 3330617040, 1603043178,
              3203992661, 670064111, 897168128, 2893079226,
              570644301, 3137996535, 430313174},
@@ -792,6 +790,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
                   1230584782, 1046350680,
                   2807519970},
   TXT_PICK_TACTIC = 899237907,
+  TXT_PICK_CAPTAIN = 2370211172,
   TXT_TACTICS_LATER = 3393285291,
   TXT_SIDE_KEYS = 3146662382,
   TXT_KIT_OWN = 4172759279,
@@ -846,6 +845,8 @@ VictoryRoadDeluxe.battle_bay_draft = {
   -- state
   -- mode: nil (closed), "formation", "pitch", "cands" (a player pack), "tactics" (a special tactic pack), "start", "quit"
   mode = nil, tile = -1, sel = 0, csel = 0, k = -1, tslot = -1, shown = nil, formation = 0, nextTactic = false,
+  -- captain: the open player pack is the captain's; nextCaptain: it opens at the next step on the pitch
+  captain = false, nextCaptain = false,
   slots = {}, cands = {}, pos = {}, where = {}, ready = {}, slotArgs = {}, opened = false, used = false, bypass = false,
   refresh = nil, reapply = nil, probe = nil, quitCo = nil,
   named = {},
@@ -1102,6 +1103,8 @@ function VictoryRoadDeluxe.battle_bay_draft_show_guide()
     end
     VictoryRoadDeluxe.battle_bay_draft_guide(string.format("Draft %d/%d   ", VictoryRoadDeluxe.battle_bay_draft_filled(), #B.slots)
       .. auto .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SIDE_KEYS))
+  elseif B.mode == "cands" and B.captain then
+    VictoryRoadDeluxe.battle_bay_draft_guide(head .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PICK_CAPTAIN))
   elseif B.mode == "cands" then
     local rec = B.slots[B.k + 1]
     VictoryRoadDeluxe.battle_bay_draft_guide(head .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_POS[rec and rec.pos or 0]) .. ": " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PLAYER))
@@ -1131,7 +1134,7 @@ function VictoryRoadDeluxe.battle_bay_draft_load_slots()
       return false
     end
     -- role: the place's label text ids, left and right of the pitch's centre ([config.draft.roles]; 0 = none)
-    local rec = {slot = q[2], pos = q[3], x = q[4], y = q[5], param = q[6], ph = q[7], role = {q[8] or 0, q[9] or 0}}
+    local rec = {slot = q[2], pos = q[3], x = q[4], y = q[5], param = q[6], ph = q[7], role = {q[8] or 0, q[9] or 0}, captain = q[10] == true}
     rec.field = rec.pos ~= 0 and rec.slot >= 0 and rec.slot <= 10
     rec.staff = rec.pos == B.POS_COACH or rec.pos == B.POS_MANAGER
     B.slots[k + 1] = rec
@@ -1167,7 +1170,7 @@ VictoryRoadDeluxe.battle_bay_draft_layout = {
   SAME_SPOT_METRES = 1,
   -- Layout of this screen's pitch as drawn (screen pixels, y down).
   CX = 1150, TOP = 134, BOTTOM = 878, TOP_HALF = 307, BOTTOM_HALF = 417,
-  -- Defaults used when config.toml [draft.pitch] gives no answer.
+  -- Used when options.toml [config.draft.pitch] gives no answer.
   CARD_SCALE = 1.05, CARD_WIDTH = 106.6, CARD_HEIGHT = 96, CARD_GAP = 8, EDGE_MARGIN = 6, SAME_ROW_DISTANCE = 30,
   SYMMETRY_TOLERANCE = 40,
   ROUNDS = 200,
@@ -1176,7 +1179,7 @@ VictoryRoadDeluxe.battle_bay_draft_layout = {
   BOX_L = 1150 - 417, BOX_R = 1150 + 417, BOX_T = 134, BOX_B = 878,
 }
 
--- the tunables of config.toml [draft.pitch], once per menu
+-- the tunables of options.toml [config.draft.pitch], once per menu
 function VictoryRoadDeluxe.battle_bay_draft_pitch_look()
   local L, B = VictoryRoadDeluxe.battle_bay_draft_layout, VictoryRoadDeluxe.battle_bay_draft
   if L.asked then
@@ -1564,6 +1567,8 @@ function VictoryRoadDeluxe.battle_bay_draft_draw_slot(k)
   end
   if rec.param ~= 0 then
     VictoryRoadDeluxe.battle_bay_draft_filled_card(layer, i, rec.param, rec.pos)
+    local small = VictoryRoadDeluxe.battle_bay_draft_size(layer, i)
+    funcLuaMenuCommand(3405944500, layer, B.M_CAPTAIN[small], rec.captain == true, i)
   else
     local kind = 0
     if rec.field and B.formation ~= 0 then
@@ -1830,6 +1835,7 @@ function VictoryRoadDeluxe.battle_bay_draft_close_layers()
   end
   pcall(VictoryRoadDeluxe.battle_bay_draft_pack_end)
   B.cands = {}
+  B.captain, B.nextCaptain = false, false
   B.mode = nil
   B.reapply = nil
   B.probe = nil
@@ -1957,8 +1963,13 @@ function VictoryRoadDeluxe.battle_bay_draft_start(tile)
   end
   B.tile = tile
   B.used = true
-  if phase >= 2 and VictoryRoadDeluxe.battle_bay_draft_free() then
-    -- Decides the tile automatically in a free match with a complete draft.
+  if phase == 2 and VictoryRoadDeluxe.battle_bay_draft_loadout_read() and VictoryRoadDeluxe.battle_bay_draft_tactic_next() ~= nil then
+    -- a draft left between its players and its tactics
+    VictoryRoadDeluxe.battle_bay_draft_begin(tile, false, false)
+    return
+  end
+  if phase == 2 and VictoryRoadDeluxe.battle_bay_draft_free() then
+    -- Decides the tile automatically in a free match with a complete draft (a run's squad, phase 3, is not one).
     B.autoDecide = true
     B.refresh = 1
     return
@@ -1994,7 +2005,7 @@ function VictoryRoadDeluxe.battle_bay_draft_begin(tile, fresh, filtered)
   end
   if not VictoryRoadDeluxe.battle_bay_draft_load_slots() then
     VictoryRoadDeluxe.battle_bay_draft_log("no slots from the loader")
-    funcLuaCommand(B.ABANDON)
+    funcLuaCommand(B.LEAVE)
     return
   end
   B.refresh = nil
@@ -2012,6 +2023,8 @@ function VictoryRoadDeluxe.battle_bay_draft_begin(tile, fresh, filtered)
   VictoryRoadDeluxe.battle_bay_draft_mouse_open()
   VictoryRoadDeluxe.battle_bay_draft_log("screen", #B.slots, "slots, formation", B.formation)
   B.quitTo = nil
+  -- the players of a resumed draft are all picked: the next tactic pack opens
+  B.nextTactic = not fresh and VictoryRoadDeluxe.battle_bay_draft_filled() >= #B.slots and VictoryRoadDeluxe.battle_bay_draft_tactic_next() ~= nil
   if not (fresh and VictoryRoadDeluxe.battle_bay_draft_formation_open("start")) then
     VictoryRoadDeluxe.battle_bay_draft_formation_render()
   end
@@ -2068,6 +2081,49 @@ function VictoryRoadDeluxe.battle_bay_draft_next_empty(from)
   return from
 end
 
+-- The cards of a pack in a command's answer `r`, three values each from place `first` on: card, position class, team.
+function VictoryRoadDeluxe.battle_bay_draft_read_cands(r, first, count)
+  local cards = {}
+  for i = 0, count - 1 do
+    cards[i + 1] = {param = r[first + 3 * i], pos = r[first + 1 + 3 * i], team = r[first + 2 + 3 * i]}
+  end
+  return cards
+end
+
+-- Opens the captain's pack when the draft waits for its captain; whether it did.
+function VictoryRoadDeluxe.battle_bay_draft_captain_open()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  if VictoryRoadDeluxe.battle_bay_draft_filled() > 0 then
+    return false
+  end
+  local r = table.pack(VRFW.host.command(B.CAPTAINS))
+  if r[1] ~= true then
+    return false
+  end
+  B.captain, B.k = true, B.sel
+  B.cands = VictoryRoadDeluxe.battle_bay_draft_read_cands(r, 3, r[2] or 0)
+  B.mode, B.csel = "cands", 0
+  VictoryRoadDeluxe.battle_bay_draft_pack_start()
+  return true
+end
+
+-- Takes the focused card of the open player pack -> ok, whether it was the last one, its card; the captain's pack says
+-- the place he plays on (B.k).
+function VictoryRoadDeluxe.battle_bay_draft_take()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  if B.captain then
+    local ok, place, param = funcLuaCommand(B.CAPTAIN_PICK, B.csel)
+    if ok ~= true then
+      return false
+    end
+    B.captain, B.k = false, place
+    B.slots[place + 1].captain = true
+    return true, false, param
+  end
+  local ok, done, _, param = funcLuaCommand(B.PICK, B.k, B.csel)
+  return ok, done, param
+end
+
 -- Handles Enter.
 function VictoryRoadDeluxe.battle_bay_draft_decide()
   local B = VictoryRoadDeluxe.battle_bay_draft
@@ -2088,6 +2144,8 @@ function VictoryRoadDeluxe.battle_bay_draft_decide()
         VictoryRoadDeluxe.battle_bay_draft_tactics_unavailable(slot)
       end
       B.mode = "start"
+    elseif VictoryRoadDeluxe.battle_bay_draft_captain_open() then
+      B.nextCaptain = false
     elseif B.slots[B.sel + 1].param == 0 then
       local r = table.pack(funcLuaCommand(B.CANDS, B.sel))
       if r[1] ~= true then
@@ -2095,10 +2153,7 @@ function VictoryRoadDeluxe.battle_bay_draft_decide()
         return
       end
       B.k = r[2]
-      B.cands = {}
-      for i = 0, (r[5] or 0) - 1 do
-        B.cands[i + 1] = {param = r[6 + 3 * i], pos = r[7 + 3 * i], team = r[8 + 3 * i]}
-      end
+      B.cands = VictoryRoadDeluxe.battle_bay_draft_read_cands(r, 6, r[5] or 0)
       B.mode = "cands"
       B.csel = 0
       VictoryRoadDeluxe.battle_bay_draft_pack_start()
@@ -2115,10 +2170,10 @@ function VictoryRoadDeluxe.battle_bay_draft_decide()
       VictoryRoadDeluxe.battle_bay_draft_tactic_decide()
       return
     end
-    local ok, done, slot, param = funcLuaCommand(B.PICK, B.k, B.csel)
+    local ok, done, param = VictoryRoadDeluxe.battle_bay_draft_take()
     if ok ~= true then
       VictoryRoadDeluxe.battle_bay_draft_log("pick refused", B.k, B.csel)
-      VictoryRoadDeluxe.battle_bay_draft_exit(true)
+      VictoryRoadDeluxe.battle_bay_draft_exit()
       VictoryRoadDeluxe.battle_bay_draft_guide(VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_ERROR))
       return
     end
@@ -2165,7 +2220,7 @@ function VictoryRoadDeluxe.battle_bay_draft_back()
     local what = B.TXT_PICK_TACTIC
     if B.mode == "cands" then
       local rec = B.slots[B.k + 1]
-      what = B.TXT_POS[rec and rec.pos or 0]
+      what = B.captain and B.TXT_PICK_CAPTAIN or B.TXT_POS[rec and rec.pos or 0]
     end
     VictoryRoadDeluxe.battle_bay_draft_guide(VictoryRoadDeluxe.battle_bay_draft_text(what) .. ": " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PICK_ONE))
     VictoryRoadDeluxe.battle_bay_draft_log("pick open: back refused", B.mode, B.k, B.tslot)
@@ -2220,8 +2275,8 @@ function VictoryRoadDeluxe.battle_bay_draft_quit_step()
     return
   end
   if yes == true then
-    VictoryRoadDeluxe.battle_bay_draft_log("abandoned with", VictoryRoadDeluxe.battle_bay_draft_filled(), "picks")
-    VictoryRoadDeluxe.battle_bay_draft_exit(true)
+    VictoryRoadDeluxe.battle_bay_draft_log("left with", VictoryRoadDeluxe.battle_bay_draft_filled(), "picks")
+    VictoryRoadDeluxe.battle_bay_draft_exit()
     return
   end
   B.mode = B.quitTo or "pitch"
@@ -2292,7 +2347,7 @@ function VictoryRoadDeluxe.battle_bay_draft_auto_fill()
     local q = table.pack(funcLuaCommand(B.SLOT_INFO, k))
     local rec = B.slots[k + 1]
     if q[1] == true and type(q[6]) == "number" and q[6] ~= rec.param then
-      rec.param = q[6]
+      rec.param, rec.captain = q[6], q[10] == true
       VictoryRoadDeluxe.battle_bay_draft_draw_slot(k)
     end
   end
@@ -2303,12 +2358,9 @@ function VictoryRoadDeluxe.battle_bay_draft_auto_fill()
   end
 end
 
--- Leaves the Draft screen.
-function VictoryRoadDeluxe.battle_bay_draft_exit(abandon)
-  local B = VictoryRoadDeluxe.battle_bay_draft
-  if abandon then
-    funcLuaCommand(B.ABANDON)
-  end
+-- Leaves the Draft screen; the draft waits in the save slot.
+function VictoryRoadDeluxe.battle_bay_draft_exit()
+  funcLuaCommand(VictoryRoadDeluxe.battle_bay_draft.LEAVE)
   VictoryRoadDeluxe.battle_bay_draft_close_layers()
   VictoryRoadDeluxe.battle_bay_draft_grid_back()
   VictoryRoadDeluxe.battle_bay_draft_panel_back()
@@ -2609,8 +2661,9 @@ function VictoryRoadDeluxe.battle_bay_draft_formation_strip(show)
     return
   end
   local h = 1080 - F.STRIP_TOP
-  VictoryRoadDeluxe.battle_bay_draft_formation_quad(F.I_BAND, 960, F.STRIP_TOP + h / 2, 1920, h, F.SPR_BAND)
-  VictoryRoadDeluxe.battle_bay_draft_formation_quad(F.I_EDGE, 960, F.STRIP_TOP, 1920, 4, F.SPR_EDGE)
+  local w = VRFW.screen_space.cover()   -- the strip goes from edge to edge of the screen
+  VictoryRoadDeluxe.battle_bay_draft_formation_quad(F.I_BAND, 960, F.STRIP_TOP + h / 2, w, h, F.SPR_BAND)
+  VictoryRoadDeluxe.battle_bay_draft_formation_quad(F.I_EDGE, 960, F.STRIP_TOP, w, 4, F.SPR_EDGE)
   local first = VictoryRoadDeluxe.battle_bay_draft_formation_first()
   local framed = false
   for j = 0, F.VISIBLE - 1 do
@@ -2790,6 +2843,7 @@ function VictoryRoadDeluxe.battle_bay_draft_formation_confirm()
   VictoryRoadDeluxe.battle_bay_draft_load_slots()
   funcLuaCommand(1917805374, 4235359837 --[[decide]])
   B.sel = VictoryRoadDeluxe.battle_bay_draft_next_empty(0)
+  B.nextCaptain = F.from == "start" -- the draft's first pack is the captain's
   VictoryRoadDeluxe.battle_bay_draft_formation_close()
   VictoryRoadDeluxe.battle_bay_draft_log("formation", id)
 end
@@ -2834,13 +2888,16 @@ end
 VRFW.pointer = VRFW.pointer or {}
 --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst, point), position, at, poll, reset and use_stick.
 VRFW.pointer.new = VRFW.pointer.new or function()
-  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
-    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local P = {zones = {}, shift = 0, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
+    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false,
+    taken = false, up_at = nil, RELEASE_MS = 150}
+  local MOVED, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
   local LEFT, CLICK = 749879980, 1651523701
   local W_UP, W_DOWN = 2649361876, 1098743808
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  -- the game keeps one menu controller on at a time: a pointer command is asked on each
+  local POINTER_CTRLS = {CTRLS[1], CTRLS[2], 3526778166}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
   local function News()
@@ -2861,10 +2918,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   local function In(cmd, ctrl)
     local news = VRFW.input_news
     if news ~= nil then
-      return news.down(cmd, ctrl or CTRL) == true
+      return news.down(cmd, ctrl or POINTER_CTRLS) == true
     end
-    local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
-    return ok and r == true
+    for _, c in ipairs(ctrl and {ctrl} or POINTER_CTRLS) do
+      if Ask(CHECK, c, cmd) == true then return true end
+    end
+    return false
   end
   local function Edge(cmd, ctrl)
     local key = ctrl and (tostring(ctrl) .. ":" .. tostring(cmd)) or cmd
@@ -2873,31 +2932,51 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     P.prev[key] = now
     return now and not was
   end
+  -- True while a left press the pointer answered (a zone's click) is down, and for RELEASE_MS after its release: the game
+  -- reports Accept (OnEnter / OnDecideFocus) again when the button goes up, and that one belongs to the same click.
+  local function Taken()
+    if not P.taken then return false end
+    if In(LEFT) then
+      P.up_at = nil
+      return true
+    end
+    local now = tonumber(Ask(VRFW.commands.VRFW_CLOCK_MS)) or 0
+    P.up_at = P.up_at or now
+    if now - P.up_at > P.RELEASE_MS then
+      P.taken, P.up_at = false, nil
+    end
+    return P.taken
+  end
   --- Starts a new list of pointer zones for this frame.
   function P.begin()
-    P.zones = {}
+    P.zones, P.shift = {}, 0
+  end
+  --- The zones added after it, until the next P.begin, sit on layers of this anchor and rate (VRFW.screen_space.shift);
+  --- without it they sit on centred layers.
+  function P.anchor(anchor, rate)
+    P.shift = VRFW.screen_space.shift(anchor, rate)
   end
   --- Adds a zone by top-left corner and size; `id` is what P.at answers, `edge` as in P.poll.
   function P.rect(x, y, w, h, id, edge)
+    x = x + P.shift
     P.zones[#P.zones + 1] = {x, y, x + w, y + h, id = id, edge = edge}
   end
   --- Adds a zone by centre and half sizes; `id` and `edge` as in P.rect.
   function P.box(cx, cy, hw, hh, id, edge)
-    P.zones[#P.zones + 1] = {cx - hw, cy - hh, cx + hw, cy + hh, id = id, edge = edge}
+    P.rect(cx - hw, cy - hh, 2 * hw, 2 * hh, id, edge)
   end
   --- Adds a zone that follows instance idx of a layer, with half sizes hw and hh.
   function P.inst(layer, idx, hw, hh, id, edge)
-    P.zones[#P.zones + 1] = {layer = layer, idx = idx, hw = hw, hh = hh, id = id, edge = edge}
+    P.zones[#P.zones + 1] = {layer = layer, idx = idx, shift = P.shift, hw = hw, hh = hh, id = id, edge = edge}
   end
   --- Adds a point zone (a node of a board drawn in perspective): the pointer takes the nearest point within `r` px.
   function P.point(cx, cy, r, id, edge)
+    cx = cx + P.shift
     P.zones[#P.zones + 1] = {cx - r, cy - r, cx + r, cy + r, cx = cx, cy = cy, r = r, id = id, edge = edge}
   end
-  --- The pointer position: x, y, or nil when it is not available.
+  --- The pointer position in the design px of centred layers: x, y, or nil when it is not available.
   function P.position()
-    local x, y = M(POS)
-    if type(x) == "number" and type(y) == "number" then return x, y end
-    return nil
+    return VRFW.screen_space.pointer()
   end
   -- The point zone nearest to (x, y) within its radius, or nil.
   local function NearestPoint(x, y)
@@ -2921,7 +3000,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       local z = P.zones[i]
       if z.layer ~= nil then
         local gx, gy = M(GPOS, z.layer, z.idx)
-        if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx) <= z.hw and math.abs(-y - gy) <= z.hh then
+        if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx - z.shift) <= z.hw and math.abs(-y - gy) <= z.hh then
           return z
         end
       elseif z.r == nil and x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then   -- point zones: NearestPoint
@@ -2941,9 +3020,10 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     P.stick = {speed = speed, dead = dead, margin = margin or 0, from = from, moving = false}
   end
   -- (Enter / A with the pointer resting on empty space is a key Accept on the current selection)
-  --- True when this press belongs to the pointer: a left click, or a click over a zone while the pointer is on.
+  --- True when this press belongs to the pointer: a left click (its release too, when it hit a zone), or a click over a
+  --- zone while the pointer is on.
   function P.owns()
-    return In(LEFT) or (P.on and In(CLICK) and P.at() ~= nil)
+    return In(LEFT) or Taken() or (P.on and In(CLICK) and P.at() ~= nil)
   end
   --- Clears the hovered zone.
   function P.forget()
@@ -2968,6 +3048,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       P.stick.moving = false
     end
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
+    P.taken, P.up_at = In(LEFT), nil      -- a button still down from the screen before: its release is no Accept here
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
     end
@@ -3064,6 +3145,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       P.on = false
     end
     local left, click = Edge(LEFT), Edge(CLICK)
+    local taken = Taken()                 -- read every news frame, so the release is timed from the frame it came
     if left then
       P.on, ev.left = true, true
     end
@@ -3075,12 +3157,13 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       ev.hover = id
     end
     if left then
+      P.taken, P.up_at = z ~= nil, nil
       if z ~= nil then
         ev.click = id
       else
         ev.miss = true                 -- a mouse click on empty space: nothing
       end
-    elseif click and P.on then
+    elseif click and P.on and not taken then
       if z ~= nil then
         ev.click = id
       else
@@ -3717,6 +3800,9 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_start()
   local rec = B.slots[B.k + 1]
   local title = rec ~= nil and VictoryRoadDeluxe.battle_bay_draft_round_title(B.TXT_PICK_POS[rec.pos or 0],
     VictoryRoadDeluxe.battle_bay_draft_filled() + 1, #B.slots) or ""
+  if B.captain then
+    title = VictoryRoadDeluxe.battle_bay_draft_round_title(B.TXT_PICK_CAPTAIN, 1, #B.slots)
+  end
   VictoryRoadDeluxe.battle_bay_draft_pack_open("player", cards, title)
 end
 
@@ -4013,6 +4099,16 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_end()
   end
 end
 
+-- Whether nothing but the best card's glow moves in the pick phase: every face is up and the last shine has passed.
+local function pack_settled(pk)
+  for k = 1, pk.n do
+    if pk.cards[k].state ~= "face" then
+      return false
+    end
+  end
+  return pk.f >= pk.done + pk.shine
+end
+
 -- one frame of the pack (Step)
 function VictoryRoadDeluxe.battle_bay_draft_pack_step()
   local B = VictoryRoadDeluxe.battle_bay_draft
@@ -4029,7 +4125,12 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_step()
     end
   elseif pk.phase == "pick" then
     pk.f = pk.f + 1
-    VictoryRoadDeluxe.battle_bay_draft_pack_render(true) -- the best card's glow and holo keep breathing
+    if pk.sel ~= B.csel or not pack_settled(pk) then
+      pk.sel = B.csel
+      VictoryRoadDeluxe.battle_bay_draft_pack_render(true)
+    elseif pk.cards[pk.best or 0] ~= nil then
+      render_card(pk, pk.cards[pk.best], true) -- only the best card's glow and holo keep breathing
+    end
   elseif pk.phase == "outro" then
     pk.of = pk.of + 1
     if pk.of >= pk.olen then
@@ -4649,9 +4750,16 @@ function VictoryRoadDeluxe.battle_bay_draft_tactic_decide()
   VictoryRoadDeluxe.battle_bay_draft_show_guide()
 end
 
--- Step: the next tactic pack opens once the last one's card has landed.
+-- Step: the captain's pack opens after the first formation, the next tactic pack once the last one's card has landed.
 function VictoryRoadDeluxe.battle_bay_draft_side_step()
   local B = VictoryRoadDeluxe.battle_bay_draft
+  if B.nextCaptain and B.pk == nil and B.mode == "pitch" and B.quitCo == nil and B.autoCo == nil then
+    B.nextCaptain = false
+    if VictoryRoadDeluxe.battle_bay_draft_captain_open() then
+      VictoryRoadDeluxe.battle_bay_draft_cursor()
+      VictoryRoadDeluxe.battle_bay_draft_show_guide()
+    end
+  end
   if B.nextTactic and B.pk == nil and B.mode == "pitch" and B.quitCo == nil and B.autoCo == nil then
     B.nextTactic = false
     local slot = VictoryRoadDeluxe.battle_bay_draft_tactic_next()
@@ -4809,7 +4917,7 @@ do
         local okr, err = pcall(VictoryRoadDeluxe.battle_bay_draft_start, a2)
         if not okr then
           VictoryRoadDeluxe.battle_bay_draft_log("start error", tostring(err))
-          pcall(VictoryRoadDeluxe.battle_bay_draft_exit, true)
+          pcall(VictoryRoadDeluxe.battle_bay_draft_exit)
         end
         return
       end
@@ -4862,8 +4970,8 @@ do
       return 1
     end
     if a1 == VictoryRoadDeluxe.battle_bay_draft.GRID and VictoryRoadDeluxe.battle_bay_draft.mode == nil then
-      -- Abandons the draft when leaving the grid.
-      VRFW.host.command(VictoryRoadDeluxe.battle_bay_draft.ABANDON)
+      -- A draft not played yet waits in the save slot.
+      VRFW.host.command(VictoryRoadDeluxe.battle_bay_draft.LEAVE)
     end
     return back(a1, a2, ...)
   end })
@@ -4903,10 +5011,14 @@ do
         B.side = a2 ~= false
       end
     end
+    local ok, phase = false, nil
+    if a1 == VictoryRoadDeluxe.battle_bay_draft_team() and (a2 ~= false or free) then
+      -- asked before the panel is drawn: the draft that waits in the save slot is on the rows then
+      ok, phase = VictoryRoadDeluxe.battle_bay_draft_info()
+    end
     local r = table.pack(formation(a1, a2, ...))
     if a1 == VictoryRoadDeluxe.battle_bay_draft_team() and (a2 ~= false or free) then
       pcall(function()
-        local ok, phase = VictoryRoadDeluxe.battle_bay_draft_info()
         if not (ok and phase >= 2) then
           VictoryRoadDeluxe.battle_bay_draft_layer_visible((a2 ~= false) and B.LEFT or B.RIGHT, 11, false)
         end
@@ -5157,7 +5269,7 @@ function VictoryRoadDeluxe.battle_bay_draft_filters_step()
   if not ok then
     VictoryRoadDeluxe.battle_bay_draft_log("filter panel error", tostring(err))
     B.filterCo = nil
-    pcall(VictoryRoadDeluxe.battle_bay_draft_exit, true)
+    pcall(VictoryRoadDeluxe.battle_bay_draft_exit)
   elseif coroutine.status(B.filterCo) == "dead" then
     B.filterCo = nil
   end
@@ -5192,7 +5304,8 @@ VictoryRoadDeluxe.battle_bay_roster = {
   -- Picker layers hidden while the viewer is up (restored as they were), besides the Draft's grid, locks and panel.
   PICKER_HIDE = {2708277675, 2813867952 --[[vs01_44_..._backbelt]],
                  2785921709 --[[vs01_45_..._backbelt]],
-                 2313398190 --[[the settings button (run_settings.lua)]]},
+                 2313398190 --[[the settings button (run_settings.lua)]],
+                 2490974442 --[[the local sides button (local_sides.lua)]]},
   -- the menu camera of the character models
   CAM = 1752770328, CAM_GET = 1877348924, CAM_SET = 284729675, CAM_AGAIN = {30, 90},
   CAM_POS = VRFW.commands.CAMERA_EYE,
@@ -6060,7 +6173,7 @@ end
 
 function VictoryRoadDeluxe.battle_bay_roster_pointed()
   local R = VictoryRoadDeluxe.battle_bay_roster
-  local mx, my = funcLuaMenuCommand(VRFW.commands.POINTER_POSITION)
+  local mx, my = VRFW.screen_space.pointer()
   if type(mx) ~= "number" or type(my) ~= "number" then
     return nil
   end
@@ -6077,7 +6190,7 @@ end
 
 function VictoryRoadDeluxe.battle_bay_roster_mouse()
   local R = VictoryRoadDeluxe.battle_bay_roster
-  local click = VRFW.input_news.down(R.CLICK, 1332654303)
+  local click = VRFW.input_news.down(R.CLICK)
   local edge = click and not R.prev_click
   R.prev_click = click
   if not edge or R.state ~= "view" then
@@ -6106,7 +6219,7 @@ end
 function VictoryRoadDeluxe.battle_bay_roster_step()
   local R = VictoryRoadDeluxe.battle_bay_roster
   R.frame = R.frame + 1
-  if R.ylock and not VRFW.input_news.down(R.K_KEY, 1332654303) then
+  if R.ylock and not VRFW.input_news.down(R.K_KEY) then
     R.ylock = false
   end
   if R.cam_again ~= nil then
@@ -6355,6 +6468,277 @@ do
   end })
 end
 -- ===== EVT victoryroaddeluxe_battle_bay_draft roster END =====
+
+-- ===== EVT victoryroaddeluxe_battle_bay_draft local sides BEGIN =====
+-- The «Multi local» button of the Campaign grid and the free match grid, right of «Ajustes», and its key (RS / B): both
+-- open the framework's local multiplayer side screen (VRFW.side_select, docs/framework/local-multiplayer-sides.md) over
+-- the grid. The free match takes people on both sides, a run only in the player's team. The button shows and hides with
+-- the settings button (run_settings.lua, roster.lua, the free match's FREE_HIDE of screen.lua) and is away while the
+-- custom team pick is up, whose accept is the same key (graft victoryroaddeluxe_battle_bay_tournament, grid.lua).
+--- Wraps global `name` once for `owner` with `parts`: `before` and `after` run in a pcall with the same arguments, `around(previous, ...)` makes the call; answers true, or false, why.
+local function Wrap(owner, name, parts)
+  return VRFW.host.wrap_parts(name, owner, parts)
+end
+VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
+VictoryRoadDeluxe.battle_bay_local_sides = {
+  BUTTON = 2490974442,
+  FN_OPEN = 4085719372 --[[RS / B on the grid (Menus/battle_bay_local_sides.toml)]],
+  MENU = 786045682,
+  GRID = 106197494,
+  SETTINGS_BUTTON = 2313398190,
+  SETTINGS_WINDOW = 2039103112, -- the free match's
+  CURSOR = 3313461902, FOCUS_ANIME = 2734777837, FOCUS_STYLE = 973515837,
+  PRIORITY = 845, -- the retail settings button's
+  SE_REFUSED = 2086672038,
+  RULE_FREE = "versus", -- the free match's rule of sides (VRFW's options.toml [config.local_multiplayer.rules])
+  LABEL_TEXT = "VictoryRoadDeluxe.battle_bay_local_sides",
+  KEY_TEXT = "<CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH>",
+  LABELS = { 931545948, 3705682548 },
+  KEYS = { 35543929, 2547086891 },
+  PLACE_FRAMES = 30, -- frames after its opening the button follows the settings button into place
+  PICK_QUIET_FRAMES = 10, -- frames after a custom team pick the key opens nothing: its press was the pick's accept
+  on = true, -- the settings button is shown (battle_bay_run_settings_button)
+  picking = false, -- the custom team pick is up
+  place = 0, quiet = 0,
+  teams = {}, -- the team each panel names: [true] = the player's (left), [false] = the rival's (right)
+  co = nil, -- the open screen's coroutine
+}
+
+function VictoryRoadDeluxe.battle_bay_local_sides_log(...)
+  VictoryRoadDeluxe.battle_bay_logger(VictoryRoadDeluxe.battle_bay_local_sides, "VictoryRoadDeluxe.battle_bay_local_sides")(...)
+end
+
+-- Shows or hides the button with the settings button (`on`).
+function VictoryRoadDeluxe.battle_bay_local_sides_button(on)
+  local M = VictoryRoadDeluxe.battle_bay_local_sides
+  M.on = on
+  funcLuaMenuCommand(711242136, M.BUTTON, 0, on and not M.picking)
+end
+
+-- Whether people can play together on this PC (options.toml [config.battle_bay_local_sides] available). While they
+-- cannot, the button is greyed and both it and its key only give the refused sound.
+function VictoryRoadDeluxe.battle_bay_local_sides_available()
+  return VRFW.host.config("VictoryRoadDeluxe", "battle_bay_local_sides.available", "boolean")
+end
+
+-- The button's scale and distance from the settings button under the header in use: BasicQOL's compact one or the game's.
+function VictoryRoadDeluxe.battle_bay_local_sides_place()
+  if VRFW.host.config_optional("BasicQOL", "header_shift.dy", "number") ~= nil then
+    return VRFW.host.config("VictoryRoadDeluxe", "battle_bay_local_sides.compact_scale", "number"),
+      VRFW.host.config("VictoryRoadDeluxe", "battle_bay_local_sides.compact_dx", "number")
+  end
+  return VRFW.host.config("VictoryRoadDeluxe", "battle_bay_local_sides.retail_scale", "number"),
+    VRFW.host.config("VictoryRoadDeluxe", "battle_bay_local_sides.retail_dx", "number")
+end
+
+-- The grid's tiles and the two top bar buttons take clicks or not.
+function VictoryRoadDeluxe.battle_bay_local_sides_grid_clicks(on)
+  local M = VictoryRoadDeluxe.battle_bay_local_sides
+  for i = 0, (funcLuaMenuCommand(1175615627, M.GRID) or 0) - 1 do
+    funcLuaMenuCommand(855005857 --[[click zone]], M.GRID, i, on)
+  end
+  for _, button in ipairs({ M.SETTINGS_BUTTON, M.BUTTON }) do
+    funcLuaMenuCommand(855005857 --[[click zone]], button, 0, on)
+  end
+end
+
+-- Whether nothing is up over the grid: the settings, the Draft; on the Campaign grid the squad viewer and a run start too.
+function VictoryRoadDeluxe.battle_bay_local_sides_free()
+  if VictoryRoadDeluxe.battle_bay_draft_free() then
+    return VictoryRoadDeluxe.battle_bay_draft.mode == nil
+      and VRFW.host.layers.open(VictoryRoadDeluxe.battle_bay_local_sides.SETTINGS_WINDOW, 0) ~= true
+  end
+  local hold = VictoryRoadDeluxe.battle_bay_run_settings.hold
+  return VictoryRoadDeluxe.battle_bay_run_settings_free() and (hold == nil or hold:over())
+end
+
+-- The button's texts, priority and look as the settings button's.
+function VictoryRoadDeluxe.battle_bay_local_sides_draw(i)
+  local M = VictoryRoadDeluxe.battle_bay_local_sides
+  funcLuaMenuCommand(1491630496, M.BUTTON, i, M.PRIORITY, true)
+  local scale = VictoryRoadDeluxe.battle_bay_local_sides_place()
+  funcLuaMenuCommand(3778714801, M.BUTTON, scale, scale, 1, i)
+  local label = VRFW.host.text(M.LABEL_TEXT)
+  if not VictoryRoadDeluxe.battle_bay_local_sides_available() then
+    label = "[CGRAYOUT04]" .. label .. "[C]"
+  end
+  for _, node in ipairs(M.LABELS) do
+    funcLuaMenuCommand(1083631230, M.BUTTON, node, label, i)
+  end
+  for _, node in ipairs(M.KEYS) do
+    funcLuaMenuCommand(1083631230, M.BUTTON, node, M.KEY_TEXT, i)
+  end
+  funcLuaMenuCommand(3781155141, M.BUTTON, i, M.FOCUS_ANIME, 2, M.FOCUS_STYLE)
+  funcLuaMenuCommand(1774843228, M.BUTTON, i, M.CURSOR, false)
+  M.place = M.PLACE_FRAMES
+end
+
+-- Puts the two buttons, as a pair, in the middle of the header: the settings button half their distance left of its own
+-- place, which is the header's middle, the other one that distance right of it. An attached layer moves in its joint's px,
+-- which the header scales. The header and the copy are both centred, so the engine keeps the pair in the middle of a wider
+-- screen (docs/framework/screen-space.md).
+function VictoryRoadDeluxe.battle_bay_local_sides_follow()
+  local M = VictoryRoadDeluxe.battle_bay_local_sides
+  local scale, dx = VictoryRoadDeluxe.battle_bay_local_sides_place()
+  funcLuaMenuCommand(1389957207, M.SETTINGS_BUTTON, -dx / 2 / scale, 0, 0, 0)
+  local x, y = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, M.SETTINGS_BUTTON, 0)
+  if type(x) == "number" and type(y) == "number" then
+    funcLuaMenuCommand(1389957207, M.BUTTON, x + dx, y, 0, 0)
+  end
+end
+
+-- The grid names its rule of sides, whose own choice the screen shows and the next match uses. Asked on each decision
+-- (no match starts without one) and when the screen opens, never at OnInit: the menu loads the Campaign's and the free
+-- match's script together, and only the one in use gets the decisions and the keys.
+function VictoryRoadDeluxe.battle_bay_local_sides_name_rule()
+  VRFW.side_select.use_rule(VictoryRoadDeluxe.battle_bay_draft_free() and VictoryRoadDeluxe.battle_bay_local_sides.RULE_FREE
+    or VictoryRoadDeluxe.battle_bay_run_match_ids.LOCAL_SIDES)
+end
+
+-- The name and crest of the team a panel names, as the side screen takes them; nil while the panel names none.
+function VictoryRoadDeluxe.battle_bay_local_sides_team(left)
+  local team = VictoryRoadDeluxe.battle_bay_local_sides.teams[left]
+  if type(team) ~= "number" or team == 0 then
+    return nil
+  end
+  if VictoryRoadDeluxe.battle_bay_active_team_draws_tile(team) then
+    local d = VictoryRoadDeluxe.battle_bay_active_team_tile(team)
+    if d ~= nil and d.name ~= "" then
+      return { name = d.name, emblem = d.emblem }
+    end
+  end
+  local look = VRFW.team.look(team)
+  if look ~= nil then
+    return look
+  end
+  local has, crest = VRFW.host.command(VRFW.team.TEAM_INFO, team, 6 --[[the crest]], 0)
+  return { name = VRFW.team.name(team), emblem = has and crest or nil }
+end
+
+-- The open screen: the grid and the settings button take no click meanwhile.
+function VictoryRoadDeluxe.battle_bay_local_sides_show()
+  VictoryRoadDeluxe.battle_bay_local_sides_name_rule()
+  local M = VictoryRoadDeluxe.battle_bay_local_sides
+  VictoryRoadDeluxe.battle_bay_local_sides_grid_clicks(false)
+  local ok, kept = pcall(VRFW.side_select.open, M.MENU, { yours = VictoryRoadDeluxe.battle_bay_local_sides_team(true),
+    rival = VictoryRoadDeluxe.battle_bay_local_sides_team(false) })
+  VictoryRoadDeluxe.battle_bay_local_sides_grid_clicks(true)
+  if not ok then
+    error(kept, 0)
+  end
+  if kept == nil then
+    funcLuaCommand(1917805374, M.SE_REFUSED)
+  end
+  VictoryRoadDeluxe.battle_bay_local_sides_log("side screen closed (" .. tostring(kept) .. ")")
+end
+
+-- Runs the open screen's coroutine one step.
+function VictoryRoadDeluxe.battle_bay_local_sides_resume()
+  local M = VictoryRoadDeluxe.battle_bay_local_sides
+  local ok, err = coroutine.resume(M.co)
+  if not ok then
+    VictoryRoadDeluxe.battle_bay_local_sides_log("screen error", tostring(err))
+  end
+  if not ok or coroutine.status(M.co) == "dead" then
+    M.co = nil
+  end
+end
+
+-- Opens the side screen: not over the settings, the Draft, the squad viewer, a run start or its hold, the custom pick or
+-- another window.
+function VictoryRoadDeluxe.battle_bay_local_sides_open()
+  local M = VictoryRoadDeluxe.battle_bay_local_sides
+  if M.co ~= nil or M.picking or M.quiet > 0 or not M.on or not VictoryRoadDeluxe.battle_bay_local_sides_free()
+    or VRFW.menu.busy() then
+    return
+  end
+  if not VictoryRoadDeluxe.battle_bay_local_sides_available() then
+    funcLuaCommand(1917805374, M.SE_REFUSED)
+    return
+  end
+  M.co = coroutine.create(VictoryRoadDeluxe.battle_bay_local_sides_show)
+  VictoryRoadDeluxe.battle_bay_local_sides_resume()
+end
+
+-- Follows the custom team pick: the button leaves while it is up, the key rests a moment after it.
+function VictoryRoadDeluxe.battle_bay_local_sides_pick_step()
+  local M, grid = VictoryRoadDeluxe.battle_bay_local_sides, VictoryRoadDeluxe.battle_bay_tournament_grid
+  local picking = type(grid) == "table" and grid.pick ~= nil
+  if picking ~= M.picking then
+    M.picking = picking
+    M.quiet = M.PICK_QUIET_FRAMES
+    VictoryRoadDeluxe.battle_bay_local_sides_button(M.on)
+  elseif M.quiet > 0 then
+    M.quiet = M.quiet - 1
+  end
+end
+
+do
+  local OWNER = "VictoryRoadDeluxe.battle_bay_draft_local_sides"
+
+  -- The free match's settings window takes the clicks of the grid and of its own button; this one's go with them.
+  if VictoryRoadDeluxe.battle_bay_draft_free() then
+    local function button_clicks(on)
+      return { after = function()
+        funcLuaMenuCommand(855005857 --[[click zone]], VictoryRoadDeluxe.battle_bay_local_sides.BUTTON, 0, on)
+      end }
+    end
+    Wrap(OWNER, "OpenSoccerGameOptionList", button_clicks(false))
+    Wrap(OWNER, "CloseSoccerGameOptionList", button_clicks(true))
+  end
+
+  -- A click on the button opens the screen; nothing is decided on the grid while it is up.
+  Wrap(OWNER, "OnDecideFocus", { around = function(decide, a1, a2, ...)
+    local M = VictoryRoadDeluxe.battle_bay_local_sides
+    if M.co ~= nil then
+      return
+    end
+    if a1 == M.BUTTON then
+      VictoryRoadDeluxe.battle_bay_local_sides_open()
+      return
+    end
+    VictoryRoadDeluxe.battle_bay_local_sides_name_rule()
+    return decide(a1, a2, ...)
+  end })
+
+  -- The panels name the teams the side screen shows.
+  Wrap(OWNER, "UpdateTeamNameText", { after = function(a1, a2)
+    VictoryRoadDeluxe.battle_bay_local_sides.teams[a2 and true or false] = a1
+  end })
+
+  Wrap(OWNER, "OnFunction", { around = function(fn, a1, a2, ...)
+    local M = VictoryRoadDeluxe.battle_bay_local_sides
+    if M.co ~= nil then
+      return 1
+    end
+    if a1 == M.FN_OPEN then
+      VictoryRoadDeluxe.battle_bay_local_sides_open()
+      return 1
+    end
+    return fn(a1, a2, ...)
+  end })
+
+  Wrap(OWNER, "OnOpenLayer", { after = function(a1, a2)
+    if a1 == VictoryRoadDeluxe.battle_bay_local_sides.BUTTON then
+      VictoryRoadDeluxe.battle_bay_local_sides_draw(a2 or 0)
+    end
+  end })
+
+  -- frame-calls: the button's place for PLACE_FRAMES frames after its opening, the screen's coroutine while it is up;
+  -- idle frames only compare the custom pick's state
+  Wrap(OWNER, "Step", { after = function()
+    local M = VictoryRoadDeluxe.battle_bay_local_sides
+    VictoryRoadDeluxe.battle_bay_local_sides_pick_step()
+    if M.place > 0 then
+      M.place = M.place - 1
+      VictoryRoadDeluxe.battle_bay_local_sides_follow()
+    end
+    if M.co ~= nil then
+      VictoryRoadDeluxe.battle_bay_local_sides_resume()
+    end
+  end })
+end
+-- ===== EVT victoryroaddeluxe_battle_bay_draft local sides END =====
 
 -- ===== EVT victoryroaddeluxe_battle_bay_draft card BEGIN =====
 -- The Modes hub's Draft card on the Campaign grid: the top menu (graft victoryroaddeluxe_battle_bay_daily_challenge) sets

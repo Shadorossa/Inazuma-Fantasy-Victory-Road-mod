@@ -523,6 +523,10 @@ function Hud.Looks(side, ratio, phase, full, trend)
   -- the nearest fill step; every fill-type piece is its one sprite cut to that step and drawn at the cut's own width in
   -- the trough's box (never stretched; the width comes with the cut, Hud.Clip)
   local step = Hud.FillStep(share)
+  -- a phase that still runs shows at least one step, however little is left (it stands still outside open play)
+  if phase and share > 0 then
+    step = math.max(step, 1)
+  end
   local base, glow, stripes = off, off, off
   if step >= 1 then
     local clip, height = step / VictoryRoadDeluxe.Furor.hud.STEPS, sizes.box[2]
@@ -869,7 +873,7 @@ function Hud.Step()
 end
 
 -- Runs every frame of the match HUD.
--- frame-calls: a quiet frame returns on the kept layer version, the dirty flag the gauge feed (and the technique menu, the glyph's layer) sets and the busy flag a full step leaves (an ease, stripes, a Max pulse with its sparks, a start share blink, a fill, a placing, the glyph moving); only those run the full step (read, looks, slots). A drawn glow's alpha pulse is the only per-frame work left between them (Hud.PulseOnly: the frame clock and one CMND_SET_PRIM_ALPHA a side, sent only on a change): its prim lookup is the CMenuCreatePrimitiveComponent getter 0xAE7B0 (no unique pattern), so VRFW.layer_pulse cannot take it; with no fill and no gauge nothing runs
+-- frame-calls: a quiet frame returns on the kept layer version, the dirty flag the gauge feed (and the technique menu, the glyph's layer) sets and the busy flag a full step leaves (an ease, stripes, a Max pulse with its sparks, a start share blink, a fill, a placing, the glyph moving); only those run the full step (read, looks, slots). A drawn glow's alpha pulse is the only per-frame work left between them (Hud.PulseOnly: the frame clock and one CMND_SET_PRIM_ALPHA a side, sent only on a change): its prim lookup is the CMenuCreatePrimitiveComponent getter 0xAE890 (no unique pattern), so VRFW.layer_pulse cannot take it; with no fill and no gauge nothing runs
 @HUD_FRAME@
 VRFW.hud_frame.on(function() Hud.Step() end)
 -- The glyph's layer opens with the scoreboard.

@@ -1,6 +1,6 @@
 type = "VRFW.Rule.Behaviour"
 read_order = "Furor"
-if_option = "furor"
+switch = "furor"
 
 # ---------------------------------------------------------------- level 1 (half gauge): special moves a little stronger
 
@@ -65,6 +65,7 @@ on = "VR.Event.Possession"
 do = { signal = "VictoryRoadDeluxe.furor_gauge.start" }
 [add.when]
 team = "rival"
+rival_driver = "cpu"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
 not_flag = "VictoryRoadDeluxe.furor_cpu_driven"
 score = "trailing"
@@ -77,6 +78,7 @@ on = "VR.Event.Possession"
 do = { signal = "VictoryRoadDeluxe.furor_gauge.start" }
 [add.when]
 team = "rival"
+rival_driver = "cpu"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
 not_flag = "VictoryRoadDeluxe.furor_cpu_driven"
 score = "level"
@@ -89,6 +91,7 @@ on = "VR.Event.Possession"
 do = { signal = "VictoryRoadDeluxe.furor_gauge.start" }
 [add.when]
 team = "rival"
+rival_driver = "cpu"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
 not_flag = "VictoryRoadDeluxe.furor_cpu_driven"
 score = "leading"

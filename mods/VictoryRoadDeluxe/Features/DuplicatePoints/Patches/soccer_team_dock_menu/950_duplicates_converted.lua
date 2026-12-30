@@ -8,7 +8,7 @@
 if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and VRFW.save ~= nil and VRFW.save.open() ~= nil then
   local C = {
     IN_STORY = VRFW.commands.IN_STORY,
-    DUE = VRFW.commands.VICTORYROADDELUXE_DUPLICATE_POINTS,       -- (after, upto) -> what the released copies pay
+    DUE = VRFW.commands.VICTORYROADDELUXE_DUPLICATE_POINTS,       -- (after, upto) -> what a page of the released copies pays
     PAID = VRFW.commands.VICTORYROADDELUXE_DUPLICATE_POINTS_PAID, -- (through) -> the paid number
     ITEM_PARAM = VRFW.commands.GET_ITEM_PARAM,         -- (item, field) -> the item's field
     ITEM_NAME_FIELD = 0,                                -- GET_ITEM_PARAM field: the item's own name
@@ -81,6 +81,23 @@ if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and V
     return filled(C.TEXT, due.count, list)
   end
 
+  -- What every released copy numbered after `after` (up to `upto` when above 0) pays: { through, count, points }, its
+  -- pages added up; nil when a page is not answered.
+  local function due_of(after, upto)
+    local sum = { through = after, count = 0, points = {} }
+    repeat
+      local page = VRFW.host.command(C.DUE, sum.through, upto)
+      if type(page) ~= "table" then
+        return nil
+      end
+      sum.through, sum.count = page.through, sum.count + page.count
+      for currency, n in pairs(page.points) do
+        sum.points[currency] = (sum.points[currency] or 0) + n
+      end
+    until not page.more
+    return sum
+  end
+
   -- Pays each currency the released copies after its own mark; answers the lowest mark (every currency paid up to it),
   -- or nil when a payment must wait.
   local function pay(key, currencies)
@@ -88,8 +105,8 @@ if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and V
     for _, currency in ipairs(currencies) do
       local mark = key .. ".paid." .. currency
       local after = saved.get(mark, 0)
-      local due = VRFW.host.command(C.DUE, after, 0)
-      if type(due) ~= "table" then return nil end
+      local due = due_of(after, 0)
+      if due == nil then return nil end
       if due.through > after then
         local n = due.points[currency] or 0
         if n > 0 and not VRFW.recruit.give(VRFW.crc32(currency), n) then
@@ -125,8 +142,8 @@ if VRFW.host ~= nil and VRFW.pending_notice ~= nil and VRFW.recruit ~= nil and V
     if upto <= shown then
       return 0
     end
-    local due = VRFW.host.command(C.DUE, shown, upto)
-    if type(due) ~= "table" or due.count == 0 then
+    local due = due_of(shown, upto)
+    if due == nil or due.count == 0 then
       return 0
     end
     local text = notice_text(due, currencies)

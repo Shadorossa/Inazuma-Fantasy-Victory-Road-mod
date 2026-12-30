@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+
+# Yasha Enma: forward, neutral (no element, like the retail spirit tokens), on the retail tall c000301 skeleton, wearing his own outfit (Content/Characters/Series/IEYokaiWatch/c90660000_Yasha_Enma/Kits/yasha_enma_outfit.toml; force_kit 1: no team kit replaces it).
+# Authored stats, inside the range of the 20 forward cards of this mod: kick and agility in their upper half, the rest in their lower half.
+# Yo-kai Watch 4 Ukiukipedia No. 153 (Yo-kai list)
+[[add]]
+id = "Yasha_Enma"
+template = "VR.Character.Luke_Triton"
+
+[add.base]
+name = {
+  all = "Yasha Enma",
+  ja = "夜叉エンマ",
+  zh_hans = "夜叉阎魔",
+  zh_hant = "夜叉閻魔",
+}
+upper = "YASHA ENMA"
+description = {
+  en = """
+Enma, the great king who rules the
+Yo-kai world, in his fierce Yasha form.""",
+  es = """
+Enma, el gran rey que gobierna el mundo
+yo-kai, en su feroz forma Yasha.""",
+  fr = """
+Enma, le grand roi qui règne sur le monde
+yo-kai, sous sa féroce forme Yasha.""",
+  de = """
+Enma, der große König der Yo-kai-Welt,
+in seiner wilden Yasha-Gestalt.""",
+  it = """
+Enma, il grande re che governa il mondo
+yo-kai, nella sua feroce forma Yasha.""",
+  pt = """
+Enma, o grande rei que governa o mundo
+yo-kai, na sua feroz forma Yasha.""",
+  ja = """
+[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]
+エンマの[夜叉/やしゃ]の[姿/すがた]。""",
+  zh_hans = """
+统治妖魔界的大王
+阎魔的夜叉之姿。""",
+  zh_hant = """
+統治妖魔界的大王
+閻魔的夜叉之姿。""",
+}
+team = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"
+list_after = "YokaiEleven.Character.Yami_Enma"
+
+# The green flame over his right eye is a piece of the head model (Yo-kai Watch 4 mesh `w00180000_20`), never painted on the face atlas.
+[add.model]
+from = "c05029720"
+body = "c90660000_body"
+clothes = "YokaiEleven.Kit.Yasha_Enma_Outfit"
+skin = "#E68AAA"
+shoes = 0
+force_kit = 1
+
+[add.param]
+from = "VR.Character.Luke_Triton"
+element = "neutral"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 346, control = 230, technique = 239, pressure = 164, physical = 183, intelligence = 218, agility = 178, stamina = 207, luck = 162, freedom = 137 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Hellfire" = 1,
+  "VR.Technique.Ghoulish_Glare" = 20,
+  "VR.Technique.Volcanic_Rock" = 38,
+  "VR.Technique.Volcanic_Lightning" = 60,
+}
+
+# Yasha Enma: Yasha's Wrath — in the last third of each half, the power of his fire techniques +8 %
+[add.passive]
+name = {
+  en = "Yasha's Wrath",
+  es = "Ira del Yasha",
+  fr = "Colère du Yasha",
+  de = "Zorn des Yasha",
+  it = "Ira dello Yasha",
+  pt = "Ira do Yasha",
+  ja = "夜叉の怒り",
+  zh_hans = "夜叉之怒",
+  zh_hant = "夜叉之怒",
+}
+effects = { technique_power = "+8%", if = { technique = { element = "fire" }, third = "last" } }
+
+[add.motion]
+menu_pose = "YokaiEleven.Pose.Yasha_Enma"
+
+[[add.embed]]
+type = "VRFW.Passive"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.VRFW.CharacterTags]]
+tags = ["divine", "beast"]
+
+# His dark blue hair is the hair colour, his pink skin the face and body skin, and the blue iris his iris.
+# The dark brows and lashes are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#394689"
+face = "#E68AAA"
+iris = "#428AD3"
+skin = "#E68AAA"
+# The painted zones of his head: the eyes on the face atlas (his skin is painted on the head texture too, so it keeps its colour), the whole dark blue mane on the head texture (never his blue flames).
+zones = { face = "c90660000_face.png", hair = "c90660000_hair.png" }

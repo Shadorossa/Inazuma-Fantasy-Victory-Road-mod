@@ -11,59 +11,27 @@ joint = "_text_explain01"
 translate = [-929.0, -542.0, 0.0]
 scale = [900.0, 117.0, 1.0]
 
-[[VRFW.MenuLayout]]  # band 64 tall (top 163 kept; width 1052)
+[[VRFW.MenuLayout]]
 file = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm"
 from = "common/menu/102_team/team11/team11_01/team11_01.g4pkm"
-joint = "_status_chr_plate01"
-scale = [1052.0, 64.0, 1.0]
+joints = [
+  { joint = "_status_chr_plate01", scale = [1052.0, 64.0, 1.0] },  # band 64 tall (top 163 kept; width 1052)
+  { joint = "_icon_chr_status_base01", scale = [0.01, 0.01, 1.0] },  # portrait frame
+  # description box 961..1909 from y 800 (bottom of the PERFIL page)
+  { joint = "_flavor_plate01", translate = [-474.0, -240.0, 0.0], scale = [948.0, 140.0, 1.0] },
+]
 
-[[VRFW.MenuLayout]]  # portrait frame
-file = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm"
-from = "common/menu/102_team/team11/team11_01/team11_01.g4pkm"
-joint = "_icon_chr_status_base01"
-scale = [0.01, 0.01, 1.0]
-
-[[VRFW.MenuLayout]]  # description box 961..1909 from y 800 (bottom of the PERFIL page)
-file = "common/menu/102_team/team11/victoryroaddeluxe_team11_01pp/victoryroaddeluxe_team11_01pp.g4pkm"
-from = "common/menu/102_team/team11/team11_01/team11_01.g4pkm"
-joint = "_flavor_plate01"
-translate = [-474.0, -240.0, 0.0]
-scale = [948.0, 140.0, 1.0]
-
-[[VRFW.MenuLayout]]  # ATRIBUTOS chart centred on the page (x 1435; retail 1150)
+[[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_parameter02"
-translate = [77.0, -206.0, 0.0]
-
-[[VRFW.MenuLayout]]  # the same, rpg plate type
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_parameter02_rpg"
-translate = [77.0, -190.0, 0.0]
-
-[[VRFW.MenuLayout]]  # passive 1: its icon tile centred at (1172, 880), in the band
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_passive01"
-translate = [137.0, -340.0, 0.0]
-
-[[VRFW.MenuLayout]]  # passive 2: its icon tile centred at (1312, 880), in the band
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_passive02"
-translate = [277.0, -340.0, 0.0]
-
-[[VRFW.MenuLayout]]  # passive 3: its icon tile centred at (1452, 880), in the band
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_passive03"
-translate = [417.0, -340.0, 0.0]
-
-[[VRFW.MenuLayout]]  # passive 4: its icon tile centred at (1592, 880), in the band
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_passive04"
-translate = [557.0, -340.0, 0.0]
-
-[[VRFW.MenuLayout]]  # passive 5: its icon tile centred at (1732, 880), in the band
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_passive05"
-translate = [697.0, -340.0, 0.0]
+joints = [
+  { joint = "_atc_parameter02", translate = [77.0, -206.0, 0.0] },  # ATRIBUTOS chart centred on the page (x 1435; retail 1150)
+  { joint = "_atc_parameter02_rpg", translate = [77.0, -190.0, 0.0] },  # the same, rpg plate type
+  { joint = "_atc_passive01", translate = [137.0, -340.0, 0.0] },  # passive 1: its icon tile centred at (1172, 880), in the band
+  { joint = "_atc_passive02", translate = [277.0, -340.0, 0.0] },  # passive 2: its icon tile centred at (1312, 880), in the band
+  { joint = "_atc_passive03", translate = [417.0, -340.0, 0.0] },  # passive 3: its icon tile centred at (1452, 880), in the band
+  { joint = "_atc_passive04", translate = [557.0, -340.0, 0.0] },  # passive 4: its icon tile centred at (1592, 880), in the band
+  { joint = "_atc_passive05", translate = [697.0, -340.0, 0.0] },  # passive 5: its icon tile centred at (1732, 880), in the band
+]
 
 [[VRFW.MenuLayout]]  # the passives page's sub-page key glyph, right of the sub-page dots (text set by the Lua)
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_soccer11_04pp/victoryroaddeluxe_soccer11_04pp.g4pkm"
@@ -79,312 +47,80 @@ joint = "_personal_plate01"
 translate = [-450.0, -145.0, 0.0]
 scale = [935.0, 250.0, 1.0]
 
-[[VRFW.MenuLayout]]  # equipment item 1 centred at (1200, 760)
+[[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_item01"
-translate = [-158.0, -220.0, 0.0]
+joints = [
+  { joint = "_atc_item01", translate = [-158.0, -220.0, 0.0] },  # equipment item 1 centred at (1200, 760)
+  { joint = "_atc_item02", translate = [312.0, -220.0, 0.0] },  # equipment item 2 centred at (1670, 760)
+  { joint = "_atc_item03", translate = [-158.0, -310.0, 0.0] },  # equipment item 3 centred at (1200, 850)
+  { joint = "_atc_item04", translate = [312.0, -310.0, 0.0] },  # equipment item 4 centred at (1670, 850)
+  { joint = "_page01_off", translate = [-37.0, -375.0, 0.0] },  # page dot 1 at x 1321
+  { joint = "_page01_on", translate = [-37.0, -375.0, 0.0] },  # page dot 1 at x 1321
+  { joint = "_page02_off", translate = [-9.0, -375.0, 0.0] },  # page dot 2 at x 1349
+  { joint = "_page01_on_rpg", translate = [-9.0, -375.0, 0.0] },  # page dot 2 at x 1349
+  { joint = "_page03_off", translate = [19.0, -375.0, 0.0] },  # page dot 3 at x 1377
+  { joint = "_page02_on", translate = [19.0, -375.0, 0.0] },  # page dot 3 at x 1377
+  { joint = "_page04_off", translate = [47.0, -375.0, 0.0] },  # page dot 4 at x 1405
+  { joint = "_page03_on", translate = [47.0, -375.0, 0.0] },  # page dot 4 at x 1405
+  { joint = "_page02_on_rpg", translate = [75.0, -375.0, 0.0] },  # page dot 5 at x 1433
+  { joint = "_page04_on", translate = [75.0, -375.0, 0.0] },  # page dot 5 at x 1433
+  { joint = "_gtxt_parameters01_rpg", translate = [103.0, -375.0, 0.0] },  # page dot 6 at x 1461
+  { joint = "_gtxt_parameters02_rpg", translate = [103.0, -375.0, 0.0] },  # page dot 6 at x 1461
+  { joint = "_text_btn_l01", translate = [-77.0, -367.0, 0.0] },  # Q glyph left of the dots
+  { joint = "_text_btn_r01", translate = [195.0, -367.0, 0.0] },  # E glyph right of the dots
+  # «Confirmación de supertécnica» guide, right of the E on the dots row
+  { joint = "_atc_sp_guide01", translate = [550.0, -385.0, 0.0], scale = [0.8, 0.8, 1.0] },
+]
 
-[[VRFW.MenuLayout]]  # equipment item 2 centred at (1670, 760)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_item02"
-translate = [312.0, -220.0, 0.0]
-
-[[VRFW.MenuLayout]]  # equipment item 3 centred at (1200, 850)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_item03"
-translate = [-158.0, -310.0, 0.0]
-
-[[VRFW.MenuLayout]]  # equipment item 4 centred at (1670, 850)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_item04"
-translate = [312.0, -310.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 1 at x 1321
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page01_off"
-translate = [-37.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 1 at x 1321
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page01_on"
-translate = [-37.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 2 at x 1349
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page02_off"
-translate = [-9.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 2 at x 1349
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page01_on_rpg"
-translate = [-9.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 3 at x 1377
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page03_off"
-translate = [19.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 3 at x 1377
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page02_on"
-translate = [19.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 4 at x 1405
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page04_off"
-translate = [47.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 4 at x 1405
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page03_on"
-translate = [47.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 5 at x 1433
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page02_on_rpg"
-translate = [75.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 5 at x 1433
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_page04_on"
-translate = [75.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 6 at x 1461
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_gtxt_parameters01_rpg"
-translate = [103.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # page dot 6 at x 1461
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_gtxt_parameters02_rpg"
-translate = [103.0, -375.0, 0.0]
-
-[[VRFW.MenuLayout]]  # Q glyph left of the dots
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_text_btn_l01"
-translate = [-77.0, -367.0, 0.0]
-
-[[VRFW.MenuLayout]]  # E glyph right of the dots
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_text_btn_r01"
-translate = [195.0, -367.0, 0.0]
-
-[[VRFW.MenuLayout]]  # «Confirmación de supertécnica» guide, right of the E on the dots row
-file = "common/menu/00_soccer/soccer11/cr_soccer11_05/cr_soccer11_05.g4pkm"
-joint = "_atc_sp_guide01"
-translate = [550.0, -385.0, 0.0]
-scale = [0.8, 0.8, 1.0]
-
-[[VRFW.MenuLayout]]  # radar backdrop (octagon)
+[[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_parameter_base01"
-scale = [0.01, 0.01, 1.0]
+joints = [
+  { joint = "_parameter_base01", scale = [0.01, 0.01, 1.0] },  # radar backdrop (octagon)
+  { joint = "_pos_gtxt01", translate = [-442.0, 6.0, 0.0] },  # group 1 -> column 0 row 0: anchor = the column's left edge, the row's centre (screen 993, 740)
+  # group 1 -> column 0 row 0: the name, left of the gauge (28 right of the column edge: the stat icon before it, player_page_layout.toml [chart_numbers.rows])
+  { joint = "_gtxt_parameter01", translate = [27.9, 12.75, 0.0], scale = [112.2, 23.8, 1.0] },
+  { joint = "_atc_num01", translate = [342.0, -13.0, 0.0] },  # group 1 -> column 0 row 0: the value, right of the gauge
+  { joint = "_icon_position01_01", translate = [378.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 1 -> column 0 row 0: position pill, right of the value
+  { joint = "_pos_gtxt02", translate = [-442.0, -39.0, 0.0] },  # group 2 -> column 0 row 1: anchor = the column's left edge, the row's centre (screen 993, 785)
+  { joint = "_gtxt_parameter02", translate = [9.2, 12.75, 0.0], scale = [112.2, 23.8, 1.0] },  # group 2 -> column 0 row 1: the name, left of the gauge
+  { joint = "_atc_num02", translate = [342.0, -13.0, 0.0] },  # group 2 -> column 0 row 1: the value, right of the gauge
+  { joint = "_icon_position02_01", translate = [378.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 2 -> column 0 row 1: position pill, right of the value
+  { joint = "_icon_position02_02", translate = [413.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 2 -> column 0 row 1: second position pill
+  # group 3 -> column 0 row 3: anchor = the column's left edge, the row's centre (screen 993, 875)
+  { joint = "_pos_gtxt03", translate = [-442.0, -129.0, 0.0] },
+  { joint = "_gtxt_parameter03", translate = [35.55, 12.75, 0.0], scale = [112.2, 23.8, 1.0] },  # group 3 -> column 0 row 3: the name, left of the gauge
+  { joint = "_atc_num03", translate = [342.0, -13.0, 0.0] },  # group 3 -> column 0 row 3: the value, right of the gauge
+  { joint = "_icon_position03_01", translate = [378.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 3 -> column 0 row 3: position pill, right of the value
+  { joint = "_icon_position03_02", translate = [413.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 3 -> column 0 row 3: second position pill
+  { joint = "_pos_gtxt04", translate = [10.0, -39.0, 0.0] },  # group 4 -> column 1 row 1: anchor = the column's left edge, the row's centre (screen 1445, 785)
+  { joint = "_gtxt_parameter04", translate = [17.7, 12.75, 0.0], scale = [112.2, 23.8, 1.0] },  # group 4 -> column 1 row 1: the name, left of the gauge
+  { joint = "_atc_num04", translate = [342.0, -13.0, 0.0] },  # group 4 -> column 1 row 1: the value, right of the gauge
+  { joint = "_icon_position04_01", translate = [378.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 4 -> column 1 row 1: position pill, right of the value
+  { joint = "_pos_gtxt05", translate = [10.0, -84.0, 0.0] },  # group 5 -> column 1 row 2: anchor = the column's left edge, the row's centre (screen 1445, 830)
+  { joint = "_gtxt_parameter05", translate = [35.55, 12.75, 0.0], scale = [112.2, 23.8, 1.0] },  # group 5 -> column 1 row 2: the name, left of the gauge
+  { joint = "_atc_num05", translate = [342.0, -13.0, 0.0] },  # group 5 -> column 1 row 2: the value, right of the gauge
+  { joint = "_icon_position05_01", translate = [378.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 5 -> column 1 row 2: position pill, right of the value
+  { joint = "_icon_position05_02", translate = [413.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 5 -> column 1 row 2: second position pill
+  { joint = "_pos_gtxt06", translate = [10.0, 6.0, 0.0] },  # group 6 -> column 1 row 0: anchor = the column's left edge, the row's centre (screen 1445, 740)
+  { joint = "_gtxt_parameter06", translate = [40.65, 12.75, 0.0], scale = [112.2, 23.8, 1.0] },  # group 6 -> column 1 row 0: the name, left of the gauge
+  { joint = "_atc_num06", translate = [342.0, -13.0, 0.0] },  # group 6 -> column 1 row 0: the value, right of the gauge
+  { joint = "_icon_position06_01", translate = [378.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 6 -> column 1 row 0: position pill, right of the value
+  { joint = "_icon_position06_02", translate = [413.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 6 -> column 1 row 0: second position pill
+  { joint = "_pos_gtxt07", translate = [-442.0, -84.0, 0.0] },  # group 7 -> column 0 row 2: anchor = the column's left edge, the row's centre (screen 993, 830)
+  { joint = "_gtxt_parameter07", translate = [44.05, 12.75, 0.0], scale = [112.2, 23.8, 1.0] },  # group 7 -> column 0 row 2: the name, left of the gauge
+  { joint = "_atc_num07", translate = [342.0, -13.0, 0.0] },  # group 7 -> column 0 row 2: the value, right of the gauge
+  { joint = "_icon_position07_01", translate = [378.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 7 -> column 0 row 2: position pill, right of the value
+  { joint = "_icon_position07_02", translate = [413.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 7 -> column 0 row 2: second position pill
+]
 
-[[VRFW.MenuLayout]]  # group 1 -> column 0 row 0: anchor = the column's left edge, the row's centre (screen 993, 740)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_pos_gtxt01"
-translate = [-442.0, 6.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 1 -> column 0 row 0: the name, left of the gauge (28 right of the column edge: the stat icon before it, player_page_layout.toml [chart_numbers.rows])
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_gtxt_parameter01"
-translate = [27.9, 12.75, 0.0]
-scale = [112.2, 23.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 1 -> column 0 row 0: the value, right of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_atc_num01"
-translate = [342.0, -13.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 1 -> column 0 row 0: position pill, right of the value
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position01_01"
-translate = [378.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: anchor = the column's left edge, the row's centre (screen 993, 785)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_pos_gtxt02"
-translate = [-442.0, -39.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: the name, left of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_gtxt_parameter02"
-translate = [9.2, 12.75, 0.0]
-scale = [112.2, 23.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: the value, right of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_atc_num02"
-translate = [342.0, -13.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: position pill, right of the value
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position02_01"
-translate = [378.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 2 -> column 0 row 1: second position pill
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position02_02"
-translate = [413.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: anchor = the column's left edge, the row's centre (screen 993, 875)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_pos_gtxt03"
-translate = [-442.0, -129.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: the name, left of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_gtxt_parameter03"
-translate = [35.55, 12.75, 0.0]
-scale = [112.2, 23.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: the value, right of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_atc_num03"
-translate = [342.0, -13.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: position pill, right of the value
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position03_01"
-translate = [378.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 3 -> column 0 row 3: second position pill
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position03_02"
-translate = [413.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 4 -> column 1 row 1: anchor = the column's left edge, the row's centre (screen 1445, 785)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_pos_gtxt04"
-translate = [10.0, -39.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 4 -> column 1 row 1: the name, left of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_gtxt_parameter04"
-translate = [17.7, 12.75, 0.0]
-scale = [112.2, 23.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 4 -> column 1 row 1: the value, right of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_atc_num04"
-translate = [342.0, -13.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 4 -> column 1 row 1: position pill, right of the value
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position04_01"
-translate = [378.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: anchor = the column's left edge, the row's centre (screen 1445, 830)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_pos_gtxt05"
-translate = [10.0, -84.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: the name, left of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_gtxt_parameter05"
-translate = [35.55, 12.75, 0.0]
-scale = [112.2, 23.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: the value, right of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_atc_num05"
-translate = [342.0, -13.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: position pill, right of the value
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position05_01"
-translate = [378.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 5 -> column 1 row 2: second position pill
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position05_02"
-translate = [413.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: anchor = the column's left edge, the row's centre (screen 1445, 740)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_pos_gtxt06"
-translate = [10.0, 6.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: the name, left of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_gtxt_parameter06"
-translate = [40.65, 12.75, 0.0]
-scale = [112.2, 23.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: the value, right of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_atc_num06"
-translate = [342.0, -13.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: position pill, right of the value
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position06_01"
-translate = [378.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 6 -> column 1 row 0: second position pill
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position06_02"
-translate = [413.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: anchor = the column's left edge, the row's centre (screen 993, 830)
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_pos_gtxt07"
-translate = [-442.0, -84.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: the name, left of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_gtxt_parameter07"
-translate = [44.05, 12.75, 0.0]
-scale = [112.2, 23.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: the value, right of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_atc_num07"
-translate = [342.0, -13.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: position pill, right of the value
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position07_01"
-translate = [378.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 7 -> column 0 row 2: second position pill
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9/cr_soccer11_06_9.g4pkm"
-joint = "_icon_position07_02"
-translate = [413.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 8 -> column 1 row 3: anchor = the column's left edge, the row's centre (screen 1445, 875)
+[[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9x/cr_soccer11_06_9x.g4pkm"
-joint = "_pos_gtxt07"
-translate = [10.0, -129.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 8 -> column 1 row 3: the name, left of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9x/cr_soccer11_06_9x.g4pkm"
-joint = "_gtxt_parameter07"
-translate = [54.533, 12.75, 0.0]
-scale = [112.2, 23.8, 1.0]
-
-[[VRFW.MenuLayout]]  # group 8 -> column 1 row 3: the value, right of the gauge
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9x/cr_soccer11_06_9x.g4pkm"
-joint = "_atc_num07"
-translate = [342.0, -13.0, 0.0]
-
-[[VRFW.MenuLayout]]  # group 8 -> column 1 row 3: position pill, right of the value
-file = "common/menu/00_soccer/soccer11/cr_soccer11_06_9x/cr_soccer11_06_9x.g4pkm"
-joint = "_icon_position07_01"
-translate = [378.0, 8.9, 0.0]
-scale = [32.0, 17.8, 1.0]
+joints = [
+  { joint = "_pos_gtxt07", translate = [10.0, -129.0, 0.0] },  # group 8 -> column 1 row 3: anchor = the column's left edge, the row's centre (screen 1445, 875)
+  { joint = "_gtxt_parameter07", translate = [54.533, 12.75, 0.0], scale = [112.2, 23.8, 1.0] },  # group 8 -> column 1 row 3: the name, left of the gauge
+  { joint = "_atc_num07", translate = [342.0, -13.0, 0.0] },  # group 8 -> column 1 row 3: the value, right of the gauge
+  { joint = "_icon_position07_01", translate = [378.0, 8.9, 0.0], scale = [32.0, 17.8, 1.0] },  # group 8 -> column 1 row 3: position pill, right of the value
+]
 
 # The page object drawn BEFORE the 3D pass (m_drawType 1, like the transfer office's backgrounds), so the model shows over it;
 # only in personal_plate_menu. Its attach rows hang the archetype box, the type tag, its icons and the band copy at the
@@ -516,50 +252,24 @@ priority = 303
 
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu"
-layer = "team11_01_personal_plate"
-object = "victoryroaddeluxe_team11_01_personal_plate"
-
-# The two model layers stay outside the screen's open (flags [0, 0, 0, 0, 1, 0]) and the graft
-# victoryroaddeluxe_player_model opens them by hand: only one of them may be open, it opens once the plate has shown for a
-# few frames and its close frees the model. The graft closes it on the screen's close path (the page's close and
-# FinalizeMenu run its release). The other layers below are in the screen's layer group with the default flags: the
-# screen opens and closes them, and the player page block hides each instance at its setup until it first draws it
-# (player_page.lua, its host table's screen_layers; docs/framework/paint.md section 5).
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_model", object = "victoryroaddeluxe_page_model", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team11_01_personal_plate", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "team11_01_personal_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_model_capture", object = "victoryroaddeluxe_page_model_capture", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_model", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_model" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_band", object = "victoryroaddeluxe_page_band", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_model", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_model" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_stat_bar", object = "victoryroaddeluxe_page_stat_bar", count = 16, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_band", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_band" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_dots", object = "victoryroaddeluxe_page_dots", count = 4, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_stat_bar", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_stat_bar" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_slant", object = "victoryroaddeluxe_page_slant", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_dots", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_dots" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_archetype", object = "victoryroaddeluxe_page_archetype", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_slant", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_slant" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_type_tag", object = "victoryroaddeluxe_page_type_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_archetype", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_archetype" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_type_icon", object = "victoryroaddeluxe_page_type_icon", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_type_tag", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_type_tag" }] }
+changes = [
+  { layer = "team11_01_personal_plate", object = "victoryroaddeluxe_team11_01_personal_plate" },
+  # The two model layers stay outside the screen's open (flags [0, 0, 0, 0, 1, 0]) and the graft
+  # victoryroaddeluxe_player_model opens them by hand: only one of them may be open, it opens once the plate has shown for a
+  # few frames and its close frees the model. The graft closes it on the screen's close path (the page's close and
+  # FinalizeMenu run its release). The other layers below are in the screen's layer group with the default flags: the
+  # screen opens and closes them, and the player page block hides each instance at its setup until it first draws it
+  # (player_page.lua, its host table's screen_layers; docs/framework/paint.md section 5).
+  { add_layer = { name = "victoryroaddeluxe_page_model", object = "victoryroaddeluxe_page_model", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team11_01_personal_plate", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "team11_01_personal_plate" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_model_capture", object = "victoryroaddeluxe_page_model_capture", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_model", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_model" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_band", object = "victoryroaddeluxe_page_band", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_model", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_model" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_stat_bar", object = "victoryroaddeluxe_page_stat_bar", count = 16, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_band", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_band" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_dots", object = "victoryroaddeluxe_page_dots", count = 4, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_stat_bar", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_stat_bar" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_slant", object = "victoryroaddeluxe_page_slant", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_dots", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_dots" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_archetype", object = "victoryroaddeluxe_page_archetype", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_slant", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_slant" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_type_tag", object = "victoryroaddeluxe_page_type_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_archetype", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_archetype" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_type_icon", object = "victoryroaddeluxe_page_type_icon", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_type_tag", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_type_tag" }] } },
+]
 
 # The attach rows of the eight ATRIBUTOS gauges on the radar base copy.
 [[VRFW.MenuObjectSet]]

@@ -1,0 +1,44 @@
+# The screens drawn as «Habilidades» (skill_screen.lua), one table each: the blocks of this graft that every screen shares
+# read their layers and joints here. A text of a key in `names` is a layer or joint name (its CRC-32 in the scripts).
+#   list / row / tab   the list, its row and its tab plate layers
+#   bar                the tab bar layer, whose strip [layout.strip] draws bigger
+#   parts              the layers of the left block and the root joint of each. `moves`: a layer placed by the screen (one
+#                      instance), moved with the block; a layer whose instances the list or the tab bar places at its
+#                      locators only takes the scale; `strip`: the tab icons, [layout.strip] scale times bigger; `badges`:
+#                      the move rows, scaled through VRFW.move_badges.set_list_row_scale (their badge slots ride them)
+#   viewer             the model viewer shares its key with what is focused (VRFW.focus.show_kind)
+#   turns_users        L2 / R2 turn the players who can use the move shown (the shop keeps the keys to change shop)
+#   guides             the button guide layers that take the prompts of the graft (absent: the framework's own)
+#   option             the mod option that switches the screen's look on (absent: always)
+names = ["list", "row", "tab", "bar", "layer", "node", "guides"]
+
+[ability_list]
+list = "team05_03_ability_list"
+row = "team08_02_ability_list_item"
+tab = "cmn06_20_list_tab_item"
+bar = "cmn06_01_list_tab_attach"
+viewer = true
+turns_users = true
+parts = [
+  { layer = "cmn06_01_list_tab_attach", node = "cmn06_01_output", moves = true },
+  { layer = "team05_03_ability_list", node = "team05_03_output", moves = true },
+  { layer = "cmn06_20_list_tab_item", node = "cmn06_20_output", strip = true },
+  { layer = "team08_02_ability_list_item", node = "team08_02_output", badges = true },
+  { layer = "cmn05_01_cursor", node = "cmn05_01_output" },
+  { layer = "cmn01_40_list_base_empty", node = "cmn01_40_output" },
+]
+
+[shop]
+list = "shop01_01_list_base"
+row = "shop01_02_list_item"
+tab = "cmn06_20_list_tab_item"
+bar = "cmn06_01_list_tab_attach"
+guides = ["mainmenu01_06_base_button_guide", "shopmenu01_06_base_button_guide"]
+option = "VictoryRoadDeluxe.shop_3d"
+parts = [
+  { layer = "cmn06_01_list_tab_attach", node = "cmn06_01_output", moves = true },
+  { layer = "shop01_01_list_base", node = "shop01_01_output", moves = true },
+  { layer = "cmn06_20_list_tab_item", node = "cmn06_20_output", strip = true },
+  { layer = "shop01_02_list_item", node = "shop01_02_output" },
+  { layer = "cmn05_01_cursor", node = "cmn05_01_output" },
+]

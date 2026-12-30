@@ -1,0 +1,39 @@
+type = "VRFW.DailyBoard"
+
+# The Daily screen («Diario», docs/framework/daily-board.md), opened from its card on the main menu
+# (daily_card.toml): six missions a day for a skin token, three of them for the players of one element, position and team,
+# and a shop of four items for Passion Points. The missions are in missions.toml, the shop's items in shop.toml.
+
+# A day's points are 2 x 15 + 2 x 20 + 2 x 30 = 130 of the 100 needed: any one mission can be left out, so also the one
+# of a team the club has nobody of.
+[[add]]
+id = "daily"
+goal = 100
+prize = "VictoryRoadDeluxe.Currency.Card_Skin_Token"
+prize_count = 1
+tiers = [
+  { tier = "element", count = 1 },
+  { tier = "position", count = 1 },
+  { tier = "team", count = 1 },
+  { tier = "easy", count = 1 },
+  { tier = "medium", count = 1 },
+  { tier = "hard", count = 1 },
+]
+owned_players = 3
+currency = "VR.Currency.Passion_Points"
+# percent off the Market's prices (shop.toml)
+discount = 30
+offers = 4
+salt = "VictoryRoadDeluxe.daily"
+draw_version = 1
+title = {
+  en = "Daily",
+  es = "Diario",
+  fr = "Quotidien",
+  de = "Täglich",
+  it = "Quotidiano",
+  pt = "Diário",
+  ja = "デイリー",
+  zh_hans = "每日",
+  zh_hant = "每日",
+}

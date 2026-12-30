@@ -6,7 +6,6 @@
   "Step",
   "OnFunction",
   "ActivateAuraSkill",
-  "VRFW_save_slots_on_sub_window",
   "VictoryRoadDeluxe_skill_board_menu_screen",
   "VictoryRoadDeluxe_modes_hub_menu_screen",
   "VictoryRoadDeluxe_inarogue_menu_screen"
@@ -19,14 +18,6 @@
   "forbid": [
    "OnCloseLayer"
   ],
-  "ambiguous": []
- },
- "ability_list_menu_on_bluebg": {
-  "script": "ability_list_menu_on_bluebg_5.00.29.00",
-  "require": [
-   "SendSkillIdToLua"
-  ],
-  "forbid": [],
   "ambiguous": []
  },
  "activity_telop_menu": {
@@ -288,7 +279,7 @@
  "soccer_menu": {
   "script": "soccer_menu_0.03.81",
   "require": [
-   "ChangeTensionMeterLeftTopToRightBottom",
+   "CalcTeamHdpOneGaugeRate",
    "InitializeGlobalValues",
    "OnCloseLayer"
   ],
@@ -358,11 +349,13 @@
   "ambiguous": []
  },
  "title_menu_2": {
-  "script": "title_menu_2_7.02.54.00",
+  "script": "title_menu_2_7.03.10.00",
   "require": [
-   "SetupVroadTournamentInfoBalloon"
+   "BackToTitleTop"
   ],
-  "forbid": [],
+  "forbid": [
+   "SetupFullGameBuyBtn_Coroutine"
+  ],
   "ambiguous": []
  },
  "use_victory_box_menu": {
@@ -398,7 +391,7 @@
   "ambiguous": []
  },
  "title_main": {
-  "script": "title_main_2.00.16",
+  "script": "title_main_7.03.12",
   "require": [
    "SwitchCaseTitleCheckChangeLanguage"
   ],
@@ -422,7 +415,7 @@
   "ambiguous": []
  },
  "vs_route_town_command_select_menu": {
-  "script": "vs_route_town_command_select_menu_7.00.04.00",
+  "script": "vs_route_town_command_select_menu_7.03.05.00",
   "require": [
    "SwapBannerCapture"
   ],
@@ -433,14 +426,6 @@
   "script": "vs_route_town_menu_6.00.32.00",
   "require": [
    "GetRouteTextureInfo"
-  ],
-  "forbid": [],
-  "ambiguous": []
- },
- "vrfw_save_slot_menu": {
-  "script": "vrfw_save_slot_menu",
-  "require": [
-   "VRFW_save_slots_on_sub_window"
   ],
   "forbid": [],
   "ambiguous": []

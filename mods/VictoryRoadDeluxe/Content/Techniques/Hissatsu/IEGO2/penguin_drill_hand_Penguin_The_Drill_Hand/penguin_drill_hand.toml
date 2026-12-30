@@ -1,12 +1,13 @@
 type = "VRFW.Hissatsu"
 # Penguin the Drill Hand: Penguin the Hand (whk01120) with the drill penguins of Penguin Volley (whs02870). Its numbers
-# (power, TP, recast, growth) and element are its base's. Its cut-ins (Animations/penguin_drill_hand.toml) are copies of
+# (power, TP, recast, growth) are its base's; the element is the SD move's, forest. Its cut-ins (Animations/penguin_drill_hand.toml) are copies of
 # the base's success and fail events whose penguins are the drill penguins (Effects/penguin_drill_hand.toml). Nobody
 # learns it: it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
 
 [[add]]
 id = "Penguin_Drill_Hand"
 base = "VR.Technique.Penguin_The_Hand"
+element = "forest"
 growth_type = "plus_z"
 manual = true
 event = "VictoryRoadDeluxe.Technique.Penguin_Drill_Hand"
@@ -38,8 +39,9 @@ description = {
 # (`_frozen_assets.tsv` beside the files (family `penguin_drill_hand`)):
 # - drill_penguins/: the penguins' motion in every cut: Penguin the Hand's choreography, a dive roll, the penguins
 #   growing into drills that spin about their long axis (the drill tip out of the head);
-# - ev63811200/: the hand's effect object ev63011200 with a steady purple jet behind each penguin and its white flash
-#   lowered;
+# - ev63811200/: the hand's effect object ev63011200 with the pieces of the Inazuma Eleven SD move: white trails behind the
+#   penguins as they dive, the ball's gold aura, the violet light and the drills that hold it; ev63811210/: the same for
+#   the fail event, where the drills break off and the ball goes on;
 # - the penguins' model is the drill penguin of Penguin Volley (Models/ev63_81120, Characters/MoveModels/move_models.toml).
 effect_objects = [{ folder = "Effects/drill_penguins", game_path = "event/ev63/ev63_81120/ev63_81120_drill" }]
 
@@ -48,9 +50,17 @@ effect_objects = [{ folder = "Effects/drill_penguins", game_path = "event/ev63/e
 # ---- ev63_81121 (fail)
 # The event loads the hand's effect object as its own copy.
 [[add.event_command]]
+event = "VictoryRoadDeluxe.penguin_drill_hand"
 command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
 args = ["ev63011200"]
 set = ["ev63011200", "common/effect/event/ev63/ev63811200/ev63811200.objbin"]
+
+# In the fail event the drills break off and the ball goes on.
+[[add.event_command]]
+event = "VictoryRoadDeluxe.penguin_drill_hand_fail"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63011200"]
+set = ["ev63011200", "common/effect/event/ev63/ev63811210/ev63811210.objbin"]
 
 # The penguin prop is the drill penguin model.
 # The penguin prop is the drill penguin model.

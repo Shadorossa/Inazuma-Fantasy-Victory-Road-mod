@@ -34,7 +34,6 @@ do
     FILTER_MENU = @crc:item_filter_menu@,
     SORT_WINDOW = @crc:sub_window@,
     TOUCH_NODE = @crc:_touch_list01@,
-    MENU_CTRL = @crc:MENU_CTRL@,
     ENTER = @crc:CMD_ENTER@,
     CLICK = @crc:CMD_ENTER_CLICK@,
     -- Presses that must be released before the list accepts a choice.
@@ -201,7 +200,7 @@ do
 
   -- True while menu input `key` is on (asked only in a frame with input news).
   local function KeyDown(key)
-    return VRFW.input_news.down(key, UI.MENU_CTRL)
+    return VRFW.input_news.down(key)
   end
 
   -- The filter menu, the sort window or the game keyboard (a name search typed over the list) is open. The keyboard's

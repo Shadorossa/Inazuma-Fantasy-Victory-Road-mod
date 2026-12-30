@@ -52,6 +52,10 @@ UntilFirstClear = true
 Difficulties = [4]
 [[VRFW.MatchChallenge.Require]]
 Every = { Element = "earth" }
+[VRFW.MatchChallenge.Auras]  # IE1 to GO1 chains, both teams: no armour, miximax or totem, also after the win
+Allowed = ["keshin", "bond", "awakening", "own_mode_change", "created_mode_change"]
+AlwaysRefused = ["armour", "miximax", "totem"]
+Label = "chronicle_deluxe_chain_auras_first_label"
 
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.OnlyWood"
@@ -61,6 +65,10 @@ UntilFirstClear = true
 Difficulties = [4]
 [[VRFW.MatchChallenge.Require]]
 Every = { Element = "wood" }
+[VRFW.MatchChallenge.Auras]  # IE1 to GO1 chains, both teams: no armour, miximax or totem, also after the win
+Allowed = ["keshin", "bond", "awakening", "own_mode_change", "created_mode_change"]
+AlwaysRefused = ["armour", "miximax", "totem"]
+Label = "chronicle_deluxe_chain_auras_first_label"
 
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.OnlyWind"
@@ -70,6 +78,10 @@ UntilFirstClear = true
 Difficulties = [4]
 [[VRFW.MatchChallenge.Require]]
 Every = { Element = "wind" }
+[VRFW.MatchChallenge.Auras]  # IE1 to GO1 chains, both teams: no armour, miximax or totem, also after the win
+Allowed = ["keshin", "bond", "awakening", "own_mode_change", "created_mode_change"]
+AlwaysRefused = ["armour", "miximax", "totem"]
+Label = "chronicle_deluxe_chain_auras_first_label"
 
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.OnlyFire"
@@ -79,140 +91,57 @@ UntilFirstClear = true
 Difficulties = [4]
 [[VRFW.MatchChallenge.Require]]
 Every = { Element = "fire" }
+[VRFW.MatchChallenge.Auras]  # IE1 to GO1 chains, both teams: no armour, miximax or totem, also after the win
+Allowed = ["keshin", "bond", "awakening", "own_mode_change", "created_mode_change"]
+AlwaysRefused = ["armour", "miximax", "totem"]
+Label = "chronicle_deluxe_chain_auras_first_label"
 
 # the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
-[[VRFW.GameRival]]
-Game = "vrfw_chain_match_ie1_sonny_02"
-Difficulties = [1]
-OwnTeam = "VictoryRoadDeluxe.Team.Ct_Wk_The_Mountains"
-OwnLevel = 45
+[[rivals]]
+game = "vrfw_chain_match_ie1_sonny_02"
+own_team = "VictoryRoadDeluxe.Team.Ct_Wk_The_Mountains"
+own_level = 45
 
 # the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
-[[VRFW.GameRival]]
-Game = "vrfw_chain_match_ie1_sonny_07"
-Difficulties = [1]
-OwnTeam = "VictoryRoadDeluxe.Team.Ct_Wk_The_Woods"
-OwnLevel = 72
+[[rivals]]
+game = "vrfw_chain_match_ie1_sonny_07"
+own_team = "VictoryRoadDeluxe.Team.Ct_Wk_The_Woods"
+own_level = 72
 
 # the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
-[[VRFW.GameRival]]
-Game = "vrfw_chain_match_ie1_sonny_11"
-Difficulties = [1]
-OwnTeam = "VictoryRoadDeluxe.Team.Ct_Wk_The_Windies"
-OwnLevel = 40
+[[rivals]]
+game = "vrfw_chain_match_ie1_sonny_11"
+own_team = "VictoryRoadDeluxe.Team.Ct_Wk_The_Windies"
+own_level = 40
 
 # the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
-[[VRFW.GameRival]]
-Game = "vrfw_chain_match_ie1_sonny_16"
-Difficulties = [1]
-OwnTeam = "VictoryRoadDeluxe.Team.Ct_Wk_The_Fires"
-OwnLevel = 65
+[[rivals]]
+game = "vrfw_chain_match_ie1_sonny_16"
+own_team = "VictoryRoadDeluxe.Team.Ct_Wk_The_Fires"
+own_level = 65
 
 # no in-match drops in this chain's matches (the rewards are the end-of-match win prizes above)
 [[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_01"
+Games = [
+  "vrfw_chain_match_ie1_sonny_01",
+  "vrfw_chain_match_ie1_sonny_02",
+  "vrfw_chain_match_ie1_sonny_03",
+  "vrfw_chain_match_ie1_sonny_04",
+  "vrfw_chain_match_ie1_sonny_05",
+  "vrfw_chain_match_ie1_sonny_06",
+  "vrfw_chain_match_ie1_sonny_07",
+  "vrfw_chain_match_ie1_sonny_08",
+  "vrfw_chain_match_ie1_sonny_09",
+  "vrfw_chain_match_ie1_sonny_10",
+  "vrfw_chain_match_ie1_sonny_11",
+  "vrfw_chain_match_ie1_sonny_12",
+  "vrfw_chain_match_ie1_sonny_13",
+  "vrfw_chain_match_ie1_sonny_14",
+  "vrfw_chain_match_ie1_sonny_15",
+  "vrfw_chain_match_ie1_sonny_16",
+  "vrfw_chain_match_ie1_sonny_17",
+  "vrfw_chain_match_ie1_sonny_18",
+]
 ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_02"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_03"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_04"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_05"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_06"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_07"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_08"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_09"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_10"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_11"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_12"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_13"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_14"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_15"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_16"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_17"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_chain_match_ie1_sonny_18"
-ItemDrop = "VictoryRoadDeluxe.no_item_drops"
-SpiritDrop = "0xE523407A"
-SpiritDrop2 = "0xE523407A"
+SpiritDrop = "VR.SpiritDrop.None"
+SpiritDrop2 = "VR.SpiritDrop.None"

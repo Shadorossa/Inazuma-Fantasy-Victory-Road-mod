@@ -156,7 +156,7 @@ local function ball_point()
   return nil
 end
 
-local function chance_roll() return VRFW.random.float() end
+local function chance_roll() return VRFW.random.float("pressing") end
 
 local function dist(ax, az, bx, bz)
   local dx, dz = ax - bx, az - bz

@@ -1,0 +1,44 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Bouncing Bomb Forest (Inazuma Eleven SD, バウンドフレイム（林）, SD move 171124800): Bomba saltarina (whs01510) with the SD move's element,
+# forest. The SD plays the normal move's effect and changes only the element and the banner; here the cut-in takes the
+# element's colours too: green flames. Its numbers (power, TP, recast, growth) are its base's. Nobody learns it: it is sold in
+# the Special Moves shop (Content/Items/Shops/technique_shop.toml).
+
+[[add]]
+id = "Bouncing_Bomb_Forest"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Bouncing_Bomb"
+growth_type = "infinity_a"
+manual = true
+element = "forest"
+name = {
+  en = "Bouncing Bomb",
+  es = "Bomba saltarina",
+  fr = "Flamme rebondissante",
+  de = "Magma-Bögen",
+  it = "Bomba Ballerina",
+  pt = "Bomba Saltitante",
+  ja = "バウンドフレイム",
+  zh_hans = "弹跃飞炎",
+  zh_hant = "彈跳火焰",
+}
+description = {
+  en = "Wrap the ball in green flames and let it\nbounce its way to the goal.",
+  es = "Envuelve el balón en llamas verdes\ny haz que llegue botando a la portería.",
+  fr = "Enveloppe le ballon de flammes vertes\net fais-le rebondir jusqu'au but.",
+  de = "Hülle den Ball in grüne Flammen\nund lass ihn bis zum Tor springen.",
+  it = "Avvolgi il pallone in fiamme verdi\ne fallo rimbalzare fino alla porta.",
+  pt = "Envolve a bola em chamas verdes\ne faz com que salte até à baliza.",
+  ja = "緑の炎をまとったボールを、\n大きくはずませてゴールへ放つ！",
+  zh_hans = "让足球裹上绿色火焰，\n弹跳着冲向球门。",
+  zh_hant = "讓足球裹上綠色火焰，\n彈跳著衝向球門。",
+}
+
+[add.effect]
+telop = "bouncing_bomb_forest"
+
+[add.effect.colors]
+all = { turn = 88.0 }
+ground = { color = [0.15, 1.8, 0.1], pieces = ["MA__02_black*", "MA__03_light*", "MA_c00_ball_wave_*"] }  # the glow on the ground where the ball bounces
+soil = { pieces = ["whs0009_ef_04", "whs0009_ef_32"], turn = 0.0 }  # the earth stays brown

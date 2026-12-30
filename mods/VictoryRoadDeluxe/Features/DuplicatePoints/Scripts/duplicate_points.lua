@@ -59,16 +59,20 @@ VRFW.on("save:before", function()
 end)
 
 --- CMND_VICTORYROADDELUXE_DUPLICATE_POINTS (after, upto) -> what the released copies numbered after `after` (up to `upto`
---- when above 0) pay: { through, count, points = { [currency] = n }, rows = { { param, level, rarity_key, points } } };
+--- when above 0) pay, one page of [config.duplicate_points] page copies per call: { through, more (ask again after
+--- `through`), count, points = { [currency] = n }, rows = { { param, level, rarity_key, points } } };
 --- nil when the conversion is off or the release answers nothing.
 function DP.Due(after, upto)
   if TABLE == nil then return nil end
-  local lines, why = VRFW.duplicate_release.released()
+  after, upto = tonumber(after) or 0, tonumber(upto) or 0
+  local lines, why = VRFW.duplicate_release.released(after, TABLE.page)
   if lines == nil then
     warn("the released copies are not readable: " .. tostring(why))
     return nil
   end
-  return Points.due(TABLE, lines, tonumber(after) or 0, tonumber(upto) or 0)
+  local due = Points.due(TABLE, lines, after, upto)
+  due.more = #lines >= TABLE.page and (upto <= 0 or due.through < upto) and due.through > after
+  return due
 end
 
 --- CMND_VICTORYROADDELUXE_DUPLICATE_POINTS_PAID (through) -> the release forgets the paid copies up to `through` at the next

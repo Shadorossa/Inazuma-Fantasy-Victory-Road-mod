@@ -11,6 +11,7 @@ local info = Shared.info
 local warn = Shared.warn
 local team_rows = Shared.team_rows
 local levels = Shared.levels
+local CFG = Shared.CFG
 local story_set = Shared.story_set
 local name_text = Shared.name_text
 local save = Shared.save
@@ -22,6 +23,9 @@ local final_stadium = Shared.final_stadium
 
 -- the rival of the player's match k (team hash, 0 = not known yet)
 function Tn.rival_of(run, k)
+  if run.watch then
+    return k == 1 and run.watch.rival or 0
+  end
   local n = 0
   local p = run.player
   local function walk(m)
@@ -129,6 +133,28 @@ local function add_strips(v)
   return v
 end
 
+-- What the player's team shows in place of its team row's name and crest (VRFW.team.plays_sets); nil = nothing: a tile
+-- the team set it plays, the Draft team the name its run started with (the one its matches show).
+local function player_look(run)
+  local team = run.player_team
+  if team == Tiles.draft_team() then
+    local asked, name = pcall(VRFW.call_script, "VictoryRoadDeluxe.BattleBayDraftRunName", Shared.kind_of(run.fmt))
+    if not asked then
+      warn("the Draft team's name not asked: " .. tostring(name))
+    elseif type(name) == "string" and name ~= "" then
+      return { { team, -1, name } }
+    end
+    return nil
+  end
+  local asked, set = pcall(VRFW.call_script, "VictoryRoadDeluxe.BattleBayTileSet", team)
+  if not asked then
+    warn("the player's team set not asked: " .. tostring(set))
+  elseif type(set) == "number" and set >= 0 then
+    return { { team, set } }
+  end
+  return nil
+end
+
 -- What the overlay draws (the graft resolves names / emblems from the team hashes and texts from text keys).
 function VictoryRoadDeluxe.BattleBayTournamentView(page)
   local run = load()
@@ -137,6 +163,7 @@ function VictoryRoadDeluxe.BattleBayTournamentView(page)
   end
   local v = V.build(run, U.int(page, -1))
   if type(v) == "table" then
+    v.team_sets = player_look(run)
     pcall(add_strips, v)
     -- the tree page's final stadium (the bracket screen, VRFW_Bracket, draws it from the view)
     if v.kind == "tree" then
@@ -146,7 +173,7 @@ function VictoryRoadDeluxe.BattleBayTournamentView(page)
       end
     end
     if v.kind == "squad" and (v.team or 0) ~= 0 and Tn.roster then
-      pcall(LS.ensure, run.fmt == "league" and run.lineup or nil)
+      Tn.put_team(run)
       local ok, rows = pcall(Tn.roster, v.team)
       local st = card_stats()
       for _, m in ipairs(ok and type(rows) == "table" and rows or {}) do
@@ -160,10 +187,7 @@ function VictoryRoadDeluxe.BattleBayTournamentView(page)
       end)
     end
     if (v.kind == "hub" or v.kind == "squad") and (v.team or 0) ~= 0 then
-      local ok, lv = pcall(function()
-        return levels()[VRFW.ids.unsigned(v.team)]
-      end)
-      v.level = ok and lv or false
+      v.level = CFG.level
     end
   end
   return v
@@ -224,14 +248,11 @@ function VictoryRoadDeluxe.BattleBayLeagueSquad()
   elseif Tiles.all()[team] then
     kind = "own"
   end
-  pcall(LS.ensure, run.lineup)
+  Tn.put_team(run)
   local members, why = LS.members(team)
   if not members then
     return { ok = false, why = tostring(why) }
   end
-  local okl, lv = pcall(function()
-    return levels()[team]
-  end)
   local okr, rec = pcall(LS.record, team)
   rec = okr and type(rec) == "table" and rec or {}
   local row = Grid.enjoy_row(team)
@@ -239,7 +260,7 @@ function VictoryRoadDeluxe.BattleBayLeagueSquad()
   local emblem = (rec.emblem or 0) ~= 0 and rec.emblem or emblems()[team] or 0
   info(string.format("league squad of %s: coach %s, kit %s, emblem %s, %d tactic(s), stadium %s", VRFW.ids.hex_text(team),
     VRFW.ids.hex_text(rec.coach or 0), VRFW.ids.hex_text(rec.kit or 0), VRFW.ids.hex_text(emblem), #team_tactics(team), VRFW.ids.hex_text(stadium)))
-  return { ok = true, kind = kind, team = team, formation = LS.formation(team), level = okl and lv or 1,
+  return { ok = true, kind = kind, team = team, formation = LS.formation(team), level = CFG.level,
     emblem = emblem, kit = rec.kit or 0, coach = rec.coach or 0, tactics = team_tactics(team), synergies = {},
     stadium = stadium, members = members }
 end
@@ -293,11 +314,12 @@ do
     pcall(exclusion_set)
     pcall(story_set)
     pcall(emblems)
+    pcall(card_stats)
     local clubs_ok, clubs_why = pcall(league_sets)
     if not clubs_ok then
       warn("club families and national sides not read at load: " .. tostring(clubs_why))
     end
-    info(string.format("team sets (levels, names, exclusions, story teams, emblems, club families) read at load in %d ms",
+    info(string.format("team sets (levels, names, exclusions, story teams, emblems, club families, card stats) read at load in %d ms",
       VRFW.now_ms() - t0))
   end
 end

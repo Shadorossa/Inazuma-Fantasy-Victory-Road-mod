@@ -30,37 +30,27 @@ text = {
   zh_hant = "魂獸輪盤",
 }
 
-# The «Supertécnica» box's title on the Mode change tab (graft TOML [card.single_page] kinds `title`): the change
-# partner's moves (owner 2026-12-06: «el set de supertécnicas que le da cada jugador»).
+# The «Supertécnica» box's title on the Mode change tab (graft TOML [card.single_page] kinds `title`): the moves of the
+# player shown (owner 2026-12-28: «Mode change moveset»).
 [[add]]
 id = "VictoryRoadDeluxe.ModeChangeMovesTitle"
 text = {
-  en = "Change Mode Special Moves",
-  es = "Supertécnicas del modo cambio",
-  fr = "Techniques spéciales du mode changement",
-  de = "Spezialtechniken im Wechselmodus",
-  it = "Tecniche speciali della modalità cambio",
-  pt = "Técnicas Especiais do modo troca",
-  ja = "モードチェンジ必殺技",
-  zh_hans = "模式切换必杀技",
-  zh_hant = "模式切換必殺技",
+  en = "Mode Change Moveset",
+  es = "Técnicas del modo cambio",
+  fr = "Techniques du mode changement",
+  de = "Techniken im Wechselmodus",
+  it = "Tecniche della modalità cambio",
+  pt = "Técnicas do modo troca",
+  ja = "モードチェンジの技セット",
+  zh_hans = "模式切换招式组",
+  zh_hant = "模式切換招式組",
 }
 
 # The logo of a level rectangle under the plain move card when the move's growth type has no evolution mark (graft TOML
 # [levels] `label`; owner 2026-12-07). {1} = the level.
 [[add]]
 id = "VictoryRoadDeluxe.MoveLevelRow"
-text = {
-  en = "Level {1}",
-  es = "Nivel {1}",
-  fr = "Niveau {1}",
-  de = "Level {1}",
-  it = "Livello {1}",
-  pt = "Nível {1}",
-  ja = "レベル{1}",
-  zh_hans = "等级{1}",
-  zh_hant = "等級{1}",
-}
+text = "VRFW.Common.Level"
 
 # The picture's place of a move without a preview picture in the move panel (graft TOML [panel.image.empty]; owner
 # 2026-12-07: «el espacio en el medio que ponga "sin imagen"»).
@@ -76,4 +66,61 @@ text = {
   ja = "画像なし",
   zh_hans = "无图像",
   zh_hant = "無圖像",
+}
+
+# The «Technique banner» panel under the level row (graft TOML [panel.telop]).
+[[add]]
+id = "VictoryRoadDeluxe.TechniqueBannerTitle"
+text = {
+  en = "Technique banner",
+  es = "Rótulo de la supertécnica",
+  fr = "Bannière de la technique",
+  de = "Technik-Banner",
+  it = "Titolo della tecnica",
+  pt = "Letreiro da técnica",
+  ja = "必殺技テロップ",
+  zh_hans = "必杀技字幕",
+  zh_hant = "必殺技字幕",
+}
+
+[[add]]
+id = "VictoryRoadDeluxe.TechniqueBannerSource"
+text = {
+  en = "{1} · {2}",
+  es = "{1} · {2}",
+  fr = "{1} · {2}",
+  de = "{1} · {2}",
+  it = "{1} · {2}",
+  pt = "{1} · {2}",
+  ja = "{1} · {2}",
+  zh_hans = "{1} · {2}",
+  zh_hant = "{1} · {2}",
+}
+
+[[add]]
+id = "VictoryRoadDeluxe.TechniqueBannerGame"
+text = {
+  en = "Game",
+  es = "Juego",
+  fr = "Jeu",
+  de = "Spiel",
+  it = "Gioco",
+  pt = "Jogo",
+  ja = "ゲーム",
+  zh_hans = "游戏",
+  zh_hant = "遊戲",
+}
+
+[[add]]
+id = "VictoryRoadDeluxe.TechniqueBannerOff"
+text = {
+  en = "Banners are switched off in the options",
+  es = "Los rótulos están desactivados en las opciones",
+  fr = "Les bannières sont désactivées dans les options",
+  de = "Banner sind in den Optionen ausgeschaltet",
+  it = "I titoli sono disattivati nelle opzioni",
+  pt = "Os letreiros estão desativados nas opções",
+  ja = "オプションでテロップがオフになっています",
+  zh_hans = "字幕已在选项中关闭",
+  zh_hant = "字幕已在選項中關閉",
 }

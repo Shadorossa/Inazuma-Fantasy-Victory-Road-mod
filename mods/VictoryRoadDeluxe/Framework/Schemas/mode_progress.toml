@@ -1,0 +1,21 @@
+type = "VRFW.Framework.DeclSchema"
+
+[[add]]
+id = "VictoryRoadDeluxe.ModeProgress"
+kind_folder = "Features/ModeProgress"
+label = {
+  en = "Progress of the modes' own games",
+  es = "Progreso de las partidas de los modos",
+}
+doc = {
+  en = "The story flags, Chronicle steps and help pages that the own game of a game mode gets on top of a finished story.",
+  es = "Las banderas de historia, pasos de Crónica y páginas de ayuda que recibe la partida propia de un modo de juego además de la historia terminada.",
+}
+
+[add.entry.File]
+file_root = true
+story_extra_flags = { type = "ints" }
+chronicle_flags = { type = "ints" }
+chronicle_byte_flags = { type = "lists" }
+chronicle_status = { type = "lists" }
+help_pages = { type = "ids" }

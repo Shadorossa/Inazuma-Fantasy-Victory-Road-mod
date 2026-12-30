@@ -13,7 +13,7 @@ switch = "rival_difficulty"  # acts while «Rival difficulty» is not «Original
 id = "dml_rival_charge_foul"
 online_policy = "off"
 on = "VR.Event.Foul_Chance:charge"
-when = { team = "rival", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
+when = { team = "rival", rival_driver = "cpu", option = { "VictoryRoadDeluxe.rival_difficulty" = 5 } }
 do = { foul_mult = "${config.destin_must_lose.fouls.rival_dash_foul_scale}" }
 
 # ------------------------------------------------------------------------------------------------ when the rival starts its furor phase
@@ -63,6 +63,7 @@ do = { signal = "VictoryRoadDeluxe.furor_gauge.start", log = "destin must lose f
 team = "rival"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
 zone = { z = ["${config.destin_must_lose.furor.attack_from_z}", 60.0], frame = "team" }
+rival_driver = "cpu"
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
 
 # Its shoot zone starts (state 16) with its carrier while its gauge is full: the shot comes now. A gauge that fills
@@ -86,6 +87,7 @@ online_policy = "off"
 on = "VR.Event.State_Enter:shot_zone"
 [add.when]
 flag = ["VictoryRoadDeluxe.furor_gauge.rival.full", "VictoryRoadDeluxe.dml_rival_carrier"]
+rival_driver = "cpu"
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
 [add.do]
 signal = "VictoryRoadDeluxe.furor_gauge.start_rival"
@@ -98,6 +100,7 @@ on = "VR.Event.Signal:VictoryRoadDeluxe.furor_gauge.full"
 [add.when]
 team = "rival"
 flag = ["VictoryRoadDeluxe.dml_zone_running", "VictoryRoadDeluxe.dml_rival_carrier"]
+rival_driver = "cpu"
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
 [add.do]
 signal = "VictoryRoadDeluxe.furor_gauge.start_rival"
@@ -114,6 +117,7 @@ flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
 score = "trailing"
 half = { min = "${config.destin_must_lose.furor.comeback_from_half}" }
 half_fraction_from = "${config.destin_must_lose.furor.comeback_half_fraction}"
+rival_driver = "cpu"
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
 [add.do]
 signal = "VictoryRoadDeluxe.furor_gauge.start"
@@ -129,6 +133,7 @@ team = "rival"
 score = "trailing"
 half = { min = "${config.destin_must_lose.furor.comeback_from_half}" }
 half_fraction_from = "${config.destin_must_lose.furor.comeback_half_fraction}"
+rival_driver = "cpu"
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
 [add.do]
 signal = "VictoryRoadDeluxe.furor_gauge.start"
@@ -144,6 +149,7 @@ on = "VR.Event.Possession"
 team = "user"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
 zone = { z = ["${config.destin_must_lose.furor.defend_from_z}", 60.0], frame = "team" }
+rival_driver = "cpu"
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
 [add.do]
 signal = "VictoryRoadDeluxe.furor_gauge.start_rival"
@@ -160,6 +166,7 @@ team = "rival"
 flag = "VictoryRoadDeluxe.furor_gauge.rival.full"
 half = { max = "${config.destin_must_lose.furor.no_waste_half_max}" }
 half_fraction_from = "${config.destin_must_lose.furor.no_waste_half_fraction}"
+rival_driver = "cpu"
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
 
 # The gauge fills in the last part of a half: used at once.
@@ -171,6 +178,7 @@ on = "VR.Event.Signal:VictoryRoadDeluxe.furor_gauge.full"
 team = "rival"
 half = { max = "${config.destin_must_lose.furor.no_waste_half_max}" }
 half_fraction_from = "${config.destin_must_lose.furor.no_waste_half_fraction}"
+rival_driver = "cpu"
 option = { "VictoryRoadDeluxe.rival_difficulty" = 5 }
 [add.do]
 signal = "VictoryRoadDeluxe.furor_gauge.start"

@@ -13,6 +13,8 @@ VictoryRoadDeluxe.battle_bay_tournament = VictoryRoadDeluxe.battle_bay_tournamen
   CAMPAIGN = 1267047957,
   SUB_WINDOW = 968210065,
   TRIES = 90,
+  CLOSE_STEPS = 300, -- the Steps a closing sub window may take
+  SETTLE_STEPS = 6,  -- the Steps between its end and the next window
 }
 -- The logger is created on first use.
 function VictoryRoadDeluxe.battle_bay_tournament_logger()
@@ -134,21 +136,20 @@ end
 
 -- Sub window open size argument per row count.
 VictoryRoadDeluxe.battle_bay_tournament_choose_size = { [1] = 5, [2] = 5, [3] = 1, [4] = 2, [5] = 6, [6] = 3 }
+-- Waits, in a coroutine, until the sub window is fully gone (else the closing one reads as a cancel); answers whether it is
+-- gone and the Steps waited.
+function VictoryRoadDeluxe.battle_bay_tournament_window_gone()
+  local T = VictoryRoadDeluxe.battle_bay_tournament
+  return VRFW.menu.wait_closed(T.SUB_WINDOW, T.CLOSE_STEPS, T.SETTLE_STEPS)
+end
+
 -- Retail sub window list of text ids, in a coroutine
 function VictoryRoadDeluxe.battle_bay_tournament_choose(ids, cursor, keep, x, texts)
   local enabled = {}
   for i = 1, #ids do
     enabled[i] = 1
   end
-  -- Wait for the previous window to close and the new one to open, else the closing one reads as a cancel.
-  local g = 0
-  while funcLuaMenuCommand(2231168902, VictoryRoadDeluxe.battle_bay_tournament.SUB_WINDOW) == true and g < 300 do
-    g = g + 1
-    coroutine.yield()
-  end
-  for _ = 1, 6 do
-    coroutine.yield()
-  end
+  local _, g = VictoryRoadDeluxe.battle_bay_tournament_window_gone()
   VRFW.param.clear(2336025989)
   VRFW.param.set(2336025989, #ids)
   VRFW.param.clear(3321099423)

@@ -1,0 +1,71 @@
+# What the item shops add to the look of «Habilidades» (shop_screen.lua; layers: Keshin/Menus/shop_3d.toml). Places are px
+# of a 1920 x 1080 menu, y down.
+
+# The lowest screen y the card's stack reaches while the strip stands under it.
+card_bottom = 885
+
+# The item categories of the kits (the shop's own numbers).
+kit_categories = [80, 140]
+
+# A row of the list (px of its layout) and the list's part of the screen, for what other pieces lay over a row
+# (VRFW.shop_row): the layout of Keshin/Menus/shop_3d.toml at [layout] scale.
+[row]
+left = -98
+width = 970
+height = 72
+scale = 0.66
+top = 195
+bottom = 995
+
+# The strip under the card's stack: how many of the focused item the player owns, how many are equipped and what it costs.
+# `place` = its middle, `under_card` = the same under a card the game places itself (a plain
+# move, a pair of boots); on the aura kinds passing a test of `aside_tests` (their panels reach down to the button guide) it
+# stands at `aside`, under the model, and the stack keeps [card] bottom. The cells share the width, each one line: its
+# label, `label_gap` px, its number (the heights: the layout of Keshin/Menus/shop_3d.toml); a second price has no label
+# and `more_price` of a cell's width. A digit is `digit` px wide, a letter of a label `letter` px until the game measures
+# it; a price's token icon is `icon` px, `icon_gap` px left of the number.
+[strip]
+plate = "victoryroaddeluxe_shop_plate"
+cell = "victoryroaddeluxe_shop_value"
+size = [600, 56]
+place = [1565, 942]
+under_card = [1412, 942]
+aside = [931, 942]
+aside_tests = [{ test = "IsAuraSkillMixiMax" }, { test = "IsAuraSkillModeChange" }, { test = "IsAuraSkillAwakeningPower" }]
+owned = "VictoryRoadDeluxe.ShopOwned"
+equipped = "VictoryRoadDeluxe.ShopEquipped"
+price = "VictoryRoadDeluxe.ShopPrice"
+style = "fs_22_w_cc_2d0_001"
+digit = 18
+letter = 11
+label_gap = 12
+more_price = 0.6
+icon = 40
+icon_gap = 6
+most_prices = 2
+
+# A focused ball turns there in 3D, as on the screen «Change ball»: `place` = its middle and its width, `picture` = the
+# side of its flat icon, which stands in while the model loads (the icon leaves a margin round its ball), `shadow` = the
+# middle and the size of its shadow, `wait` = the frames the focus rests on a ball before its model is built.
+[ball]
+layer = "victoryroaddeluxe_ball_model"
+place = [818, 540, 340]
+picture = 436
+wait = 8
+[ball.shadow]
+layer = "victoryroaddeluxe_shop_ball_shadow"
+atlas = "#/menu/220_img/team_ball_ui/team_ball_ui.g4tx"
+sprite = "team_ball_ui_shadow"
+place = [818, 729]
+size = [323, 81]
+
+# The tokens the player holds: the places of the eight token plates, from the screen's top right corner to the left, then
+# down, and the parts of their old title, hidden; the shop's big drawing behind the card, hidden.
+[tokens]
+layer = "shop01_03_token_list"
+nodes = ["_token01", "_token02", "_token03", "_token04", "_token05", "_token06", "_token07", "_token08"]
+places = [[1740, 130], [1527, 130], [1314, 130], [1101, 130], [888, 130], [780, 188], [780, 246], [780, 304]]
+hide = ["_token_line01", "_gtxt_token01"]
+[tokens.background]
+layer = "shop01_00_background"
+hide = ["_bg_icon_shop01"]

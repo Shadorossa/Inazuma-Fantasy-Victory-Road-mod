@@ -5,6 +5,8 @@
 -- after. The choice belongs to the player and the move (store.lua), travels with his card
 -- builds (PlayerSets, the build's `powers`) and in team files (levels.lua of_card; a rival made from one plays it,
 -- sync.lua rival_power), and is ignored, never dropped, while the move is below the last grade.
+-- In a match of the game's own online each PC sends the powers its players chose and the other PC plays them with those
+-- (docs/framework/online.md §3.5); the recast stays the owner's PC's, the one that decides when the move is used.
 -- Its recast is the one of the moves with that tension cost (recast.lua, owner 2026-12-17).
 -- Without a choice the move keeps the game's power, cost and recast.
 -- The power window shows under each choice the game's tension squares it costs: one per tenth of the team's tension bar
@@ -60,7 +62,7 @@ function M.chosen(hdl, skill)
 end
 
 --- Power `n` as it plays for character `hdl` (a saved player or a match copy) at the last grade, grown as the game grows
---- a move's table power (the function the game's `Technique.Power` asks, v7.2.1 0xE4ED30): a straight line by his level
+--- a move's table power (the function the game's `Technique.Power` asks, v7.3.1 0xE4C080): a straight line by his level
 --- from `n` at level 1, then the grade's share, and the fraction dropped.
 function M.grown(hdl, n)
   local record = Records.record(u32(tonumber(hdl) or 0))
@@ -129,17 +131,69 @@ function M.set_card(hdl, text)
   return changed
 end
 
--- the choice that plays for the event's actor and move, nil when none (no choice, or the move below its last grade)
-local function playing(ev)
-  local hdl = ev and ev.actor and ev.actor.handle
-  if not hdl then return nil end
-  if not Records.saved_owner(hdl) then
-    local n = Sync.rival_power(hdl, u32(tonumber(ev.skill) or 0))
-    return n and is_choice(n) and n or nil
+-- the manifest value of a player: "MOVE=N;MOVE=N" (hex moves), "" when he chose none
+local ONLINE_POWERS = "VictoryRoadDeluxe.technique_powers"
+-- the chosen powers of this PC's players' moves seen in their match slots: [character handle] = { [move] = power }. A move
+-- a miximax passed him stays after the form ends: he may form again.
+local seen = {}
+
+-- notes the power that plays for move `skill` of character `chara`; whether it was not known yet
+local function note_seen(chara, skill)
+  local n, last = M.chosen(chara, skill)
+  if n == 0 or not last then return false end
+  local mine = seen[chara] or {}
+  seen[chara] = mine
+  local new = mine[skill] ~= n
+  mine[skill] = n
+  return new
+end
+
+local share_again = VRFW.online_players.share(ONLINE_POWERS, function(actor)
+  local unit = VRFW.players.unit_of(actor.address) or 0
+  local slot = 0
+  local skill = Records.is_address(unit) and Records.unit_move(unit, slot)
+  while skill do
+    if skill ~= 0 then note_seen(actor.chara, skill) end
+    slot = slot + 1
+    skill = Records.unit_move(unit, slot)
   end
-  local n, last = M.chosen(hdl, ev.skill)
-  if n == 0 or not last then return nil end
-  return n
+  local out = {}
+  for move, n in pairs(seen[actor.chara] or {}) do out[#out + 1] = string.format("%08X=%d", move, n) end
+  table.sort(out)
+  return table.concat(out, ";")
+end)
+
+--- A match installs a move in a unit: one with a chosen power the other PC does not know yet (a miximax passed it) is sent.
+function M.on_install(ev)
+  if not VRFW.online_players.side() then return end
+  local unit = ev.args[1] or 0
+  if not Records.is_address(unit) then return end
+  local skill = Records.unit_move(unit, bit32.band(ev.args[2] or 0, 0xFF))
+  if skill and skill ~= 0 and note_seen(Records.unit_chara(unit), skill) then share_again() end
+end
+
+--- A match starts or ends: no player's powers are known.
+function M.forget_match() seen = {} end
+
+-- the choice that plays for the event's actor and move and the character he plays, nil when none (no choice, or the move
+-- below its last grade)
+local function playing(ev)
+  local handle = ev and ev.actor and ev.actor.handle
+  if not handle then return nil end
+  local skill, chara = u32(tonumber(ev.skill) or 0), Records.actor_chara(handle)
+  if chara == 0 then return nil end
+  local n
+  local sent = VRFW.native_online.value(ONLINE_POWERS, handle)
+  if sent then
+    n = tonumber(sent:match(string.format("%08X=(%%d+)", skill)))
+  elseif Records.saved_owner(chara) then
+    local chosen, last = M.chosen(chara, skill)
+    n = last and chosen or nil
+  else
+    n = Sync.rival_power(chara, skill)
+  end
+  if not n or not is_choice(n) then return nil end
+  return n, chara
 end
 
 --- The tension squares of each choice, in choice order: "1;1;2;…", "" when the game's tension bar cannot be read.
@@ -157,9 +211,9 @@ end
 
 --- `match:move_power`: the chosen power, grown, is the move's technique power (the stats and the other rules come after).
 function M.on_power(ev)
-  local n = playing(ev)
+  local n, chara = playing(ev)
   if not n then return nil end
-  return { power_base = M.grown(ev.actor.handle, n) }
+  return { power_base = M.grown(chara, n) }
 end
 
 --- `match:tension_pay:skill`: the chosen power is the tension the move costs (a price quote answers the same).

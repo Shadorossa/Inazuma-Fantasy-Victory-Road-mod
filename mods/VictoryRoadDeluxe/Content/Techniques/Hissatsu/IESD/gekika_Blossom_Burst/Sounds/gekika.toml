@@ -1,0 +1,15 @@
+type = "VRFW.Sound"
+read_order = "SDSeries"
+# Blossom Burst: its move sound effect follows the shots of Animations/gekika/gekika.toml (431 frames): the wind of
+# Whirlwind Force from the spin (frame 62) through the leap, Photon Crash's strike on the ground (248), then the wind
+# again as the petals pass the rival (328).
+
+[[add]]
+kind = "sfx"
+id = "ev61_86031_me"
+from = "ev62_00500_1_me"
+mix = [
+  { at = 62, from = 105, to = 291 },
+  { cue = "ev62_00290_me", at = 248, from = 70, to = 150 },
+  { at = 328, from = 230, to = 331 },
+]

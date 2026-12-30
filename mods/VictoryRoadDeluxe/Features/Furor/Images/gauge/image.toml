@@ -1,192 +1,77 @@
 type = "VRFW.Image"
-read_order = "Furor"
-if_option = "furor"
 # The Furor gauges (furor_hud.lua, gauge_art.toml). The trough box 816 x 112 holds the fill, glow and stripes too; each
 # fill-type piece is ONE sprite, the whole fill, cut at run time to the gauge's level from the crest side
 # (VRFW.sprite_clip, docs/framework/sprite-clip.md). Pictures made by research/tools/InazumaStrikers/
 # furor_owner_textures_build.py (scratch repo).
 
+VRFW.ImageRecipe = [
+  { id = "furor_gauge_cost", png = "furor_gauge/furor_gauge.png", ops = [
+    { op = "saturate", factor = 0.0 },
+    { op = "affine", mul = [1.25, 1.25, 1.25], add = [0.0, 0.0, 0.0] },
+  ] },
+]
+
 [[VRFW.ImageTexture]]
 atlas = "#/menu/02_btl/furor_gauge/furor_gauge.g4tx"
 png = "furor_gauge/furor_gauge.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_max"
-size = [896, 176]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_trough"
-y = 184
-size = [816, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_spark"
-y = 544
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_base"
-x = 28
-y = 304
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_glow"
-x = 28
-y = 424
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_max"
-x = 1024
-size = [896, 176]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_trough"
-x = 1024
-y = 184
-size = [816, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_spark"
-x = 1024
-y = 544
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_base"
-x = 1024
-y = 304
-size = [783, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_glow"
-x = 1024
-y = 424
-size = [783, 112]
+sprites = [
+  { id = "furor_gauge_l_max", size = [896, 176] },
+  { id = "furor_gauge_l_trough", y = 184, size = [816, 112] },
+  { id = "furor_gauge_l_spark", y = 544, size = [64, 64] },
+  { id = "furor_gauge_l_base", x = 28, y = 304, size = [788, 112] },
+  { id = "furor_gauge_l_glow", x = 28, y = 424, size = [788, 112] },
+  { id = "furor_gauge_r_max", x = 1024, size = [896, 176] },
+  { id = "furor_gauge_r_trough", x = 1024, y = 184, size = [816, 112] },
+  { id = "furor_gauge_r_spark", x = 1024, y = 544, size = [64, 64] },
+  { id = "furor_gauge_r_base", x = 1024, y = 304, size = [783, 112] },
+  { id = "furor_gauge_r_glow", x = 1024, y = 424, size = [783, 112] },
+]
 
 [[VRFW.ImageTexture]]
 atlas = "#/menu/02_btl/furor_gauge_up/furor_gauge_up.g4tx"
 png = "furor_gauge_up/furor_gauge_up.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_up1"
-x = 28
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_up2"
-x = 28
-y = 120
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_up1"
-x = 1024
-size = [783, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_up2"
-x = 1024
-y = 120
-size = [783, 112]
+sprites = [
+  { id = "furor_gauge_l_up1", x = 28, size = [788, 112] },
+  { id = "furor_gauge_l_up2", x = 28, y = 120, size = [788, 112] },
+  { id = "furor_gauge_r_up1", x = 1024, size = [783, 112] },
+  { id = "furor_gauge_r_up2", x = 1024, y = 120, size = [783, 112] },
+]
 
 [[VRFW.ImageTexture]]
 atlas = "#/menu/02_btl/furor_gauge_up2/furor_gauge_up2.g4tx"
 png = "furor_gauge_up2/furor_gauge_up2.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_up3"
-x = 28
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_up4"
-x = 28
-y = 120
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_up3"
-x = 1024
-size = [783, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_up4"
-x = 1024
-y = 120
-size = [783, 112]
+sprites = [
+  { id = "furor_gauge_l_up3", x = 28, size = [788, 112] },
+  { id = "furor_gauge_l_up4", x = 28, y = 120, size = [788, 112] },
+  { id = "furor_gauge_r_up3", x = 1024, size = [783, 112] },
+  { id = "furor_gauge_r_up4", x = 1024, y = 120, size = [783, 112] },
+]
 
 [[VRFW.ImageTexture]]
 atlas = "#/menu/02_btl/furor_gauge_down/furor_gauge_down.g4tx"
 png = "furor_gauge_down/furor_gauge_down.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_down1"
-x = 28
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_down2"
-x = 28
-y = 120
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_down1"
-x = 1024
-size = [783, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_down2"
-x = 1024
-y = 120
-size = [783, 112]
+sprites = [
+  { id = "furor_gauge_l_down1", x = 28, size = [788, 112] },
+  { id = "furor_gauge_l_down2", x = 28, y = 120, size = [788, 112] },
+  { id = "furor_gauge_r_down1", x = 1024, size = [783, 112] },
+  { id = "furor_gauge_r_down2", x = 1024, y = 120, size = [783, 112] },
+]
 
 [[VRFW.ImageTexture]]
 atlas = "#/menu/02_btl/furor_gauge_down2/furor_gauge_down2.g4tx"
 png = "furor_gauge_down2/furor_gauge_down2.png"
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_down3"
-x = 28
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_down4"
-x = 28
-y = 120
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_down3"
-x = 1024
-size = [783, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_down4"
-x = 1024
-y = 120
-size = [783, 112]
-
-[[VRFW.ImageRecipe]]
-id = "furor_gauge_cost"
-png = "furor_gauge/furor_gauge.png"
-ops = [{ op = "saturate", factor = 0.0 }, { op = "affine", mul = [1.25, 1.25, 1.25], add = [0.0, 0.0, 0.0] }]
+sprites = [
+  { id = "furor_gauge_l_down3", x = 28, size = [788, 112] },
+  { id = "furor_gauge_l_down4", x = 28, y = 120, size = [788, 112] },
+  { id = "furor_gauge_r_down3", x = 1024, size = [783, 112] },
+  { id = "furor_gauge_r_down4", x = 1024, y = 120, size = [783, 112] },
+]
 
 [[VRFW.ImageTexture]]
 id = "furor_gauge_cost"  # a texture made from a recipe has no PNG stem to name it
 atlas = "#/menu/02_btl/furor_gauge_cost/furor_gauge_cost.g4tx"
 recipe = "furor_gauge_cost"
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_l_base"
-x = 28
-y = 304
-size = [788, 112]
-
-[[VRFW.ImageTexture.sprites]]
-id = "furor_gauge_r_base"
-x = 1024
-y = 304
-size = [783, 112]
+sprites = [
+  { id = "furor_gauge_l_base", x = 28, y = 304, size = [788, 112] },
+  { id = "furor_gauge_r_base", x = 1024, y = 304, size = [783, 112] },
+]

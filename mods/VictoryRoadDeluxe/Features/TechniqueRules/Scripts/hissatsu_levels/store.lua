@@ -4,6 +4,7 @@
 local S = require("hissatsu_levels/settings")
 local Grades = require("hissatsu_levels/grades")
 local GradeTable = require("hissatsu_levels/grade_table")
+local ChangedMoves = require("lib/changed_set_moves")
 
 local info, _, err = VRFW.logger("VictoryRoadDeluxe.hissatsu_levels")
 local u32 = VRFW.ids.unsigned
@@ -11,8 +12,10 @@ local u32 = VRFW.ids.unsigned
 local M = {}
 
 local FILE = "skill_uses.json"
--- version 3 keys the players by card id (docs/framework/card-id.md)
-local FILE_VERSION = 3
+-- version 3 keys the players by card id (docs/framework/card-id.md); in version 4 the entries of a set move that gave way
+-- to another one (VictoryRoadDeluxe.ChangedSetMove) are the new move's
+local FILE_VERSION = 4
+local CARDS_VERSION = 3
 local ROWS_VERSION = 1
 local HANDLES_VERSION = 2
 local USES_MAX = 4294967295
@@ -45,8 +48,9 @@ end
 -- Version 1 kept one { player handle, move, uses, grade } row per entry; version 2 was the keyed map by player handle;
 -- version 3 keys the players by card id. Aura moves have no grade; a player whose handle the slot no longer knows is
 -- kept in `orphans`, never dropped.
-local function upgrade(j, slot)
+local function keyed_by_card(j, slot)
   local from = tonumber(j.version)
+  if from == CARDS_VERSION then return j end
   if from ~= ROWS_VERSION and from ~= HANDLES_VERSION then return nil, "version " .. tostring(j.version) .. " is unknown" end
   local club, why = Keys.club()
   if not club then
@@ -78,6 +82,50 @@ local function upgrade(j, slot)
   info(string.format("slot %s: %s version %d -> %d: %d player(s) keyed by card id (%d entries), %d kept as orphans, %d aura move entries dropped",
     tostring(slot), FILE, from, FILE_VERSION, moved, n, lost, auras))
   return { version = FILE_VERSION, count = n, players = players, orphans = orphans }
+end
+
+-- Gives the entries of the set moves that gave way to others to the new moves, uses, grade and chosen power together: of the
+-- two entries the one with the higher grade, then more uses. nil while a card's learn list cannot be read.
+local function take_changed_moves(players)
+  local moved = 0
+  for id, entries in pairs(players) do
+    local held = {}
+    for move in pairs(type(entries) == "table" and entries or {}) do
+      if ChangedMoves.is_before(tonumber(move, 16) or 0) then held[#held + 1] = move end
+    end
+    if #held > 0 then
+      local card = tonumber(tostring(id):match("^(%x+):") or "", 16)
+      local changed = card and ChangedMoves.of(card)
+      if card and changed == nil then return nil end
+      for _, move in ipairs(changed and held or {}) do
+        local now = changed[tonumber(move, 16)]
+        if now then
+          local old, new = entries[move], entries[key(now)]
+          local function uses(e) return tonumber(e[1]) or 0 end
+          local function grade(e) return tonumber(e[2]) or 0 end
+          if type(new) ~= "table" or grade(old) > grade(new) or grade(old) == grade(new) and uses(old) > uses(new) then
+            entries[key(now)] = old
+          end
+          entries[move] = nil
+          moved = moved + 1
+        end
+      end
+    end
+  end
+  return moved
+end
+
+local function upgrade(j, slot)
+  local doc, why = keyed_by_card(j, slot)
+  if not doc then return nil, why end
+  local players = type(doc.players) == "table" and doc.players or {}
+  local moved = take_changed_moves(players)
+  if not moved then
+    info(string.format("slot %s: %s waits for the learn lists", tostring(slot), FILE))
+    return nil, "waiting"
+  end
+  info(string.format("slot %s: %s: %d entr(y/ies) of a set move that changed go to the new one", tostring(slot), FILE, moved))
+  return { version = FILE_VERSION, count = doc.count, players = players, orphans = doc.orphans }
 end
 
 local DOC = VRFW.save.doc.new(FILE, { version = FILE_VERSION, stage = true, card_keys = true, log = "special move levels",
@@ -315,12 +363,13 @@ function M.on_save()
   M.commit(store, "game save")
 end
 
--- a joining card may take the handle a released card held: the handles' card ids are read again
-VRFW.on("chara:joined:post", function()
-  store.ids = {}
-  if parked then parked.ids = {} end
-  -- the native grade table is keyed by handle: filled again by the handles now
-  GradeTable.fill(store.slot ~= 0 and not untouched(store.slot) and store or nil)
+-- a joining card may take the handle a released card held: what is kept by that handle is the released card's
+VRFW.on("chara:joined:post", function(ev)
+  local hdl = VRFW.memory.read("u32", ev.args[1])   -- the call's out argument: the new handle, 0 when the game added nobody
+  if hdl == nil or hdl == 0 then return nil end
+  store.ids[hdl] = nil
+  if parked then parked.ids[hdl] = nil end
+  GradeTable.joined(hdl)
   return nil
 end)
 

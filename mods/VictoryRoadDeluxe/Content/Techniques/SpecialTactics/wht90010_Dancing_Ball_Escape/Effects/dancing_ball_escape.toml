@@ -1,0 +1,17 @@
+type = "VRFW.Effect"
+# The pass lines of Bounce and Trounce in the red and violet of the tactic's banner.
+
+[[VRFW.EffectRecolor]]
+object = "ev65301100"
+copy = "ev65860100"
+
+[VRFW.EffectRecolor.colors]
+all = { hue = 345.0 }
+trail = { hue = 275.0, pieces = ["*_Locus*"] }
+
+[[VRFW.EffectEventEffect]]
+event = "ev65_86010"
+object = "ev65860100"
+cut = "c0010"
+clips = { c0010 = "c0010" }
+attach = { point = "point_eff", locator = "evp_eff01" }

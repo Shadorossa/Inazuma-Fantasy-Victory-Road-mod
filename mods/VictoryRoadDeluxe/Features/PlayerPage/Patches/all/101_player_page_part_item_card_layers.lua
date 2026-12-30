@@ -148,12 +148,14 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
     end
     G.item_card_icon_slot = IconSlot
 
-    -- The pager's layers: the page dots and, on the item-only screens, the page guide pill.
-    G.EQ_DOTS = VRFW.name_ids.victoryroaddeluxe_item_card_dots
-    table.insert(G.HOST_LAYERS, G.EQ_DOTS)
-    G.EQ_YPAGE = VRFW.name_ids.victoryroaddeluxe_item_card_page_guide
-    if IC.pager ~= nil and IC.pager.style == "ycycle" then
-      table.insert(G.HOST_LAYERS, G.EQ_YPAGE)
+    -- The layers of a paged card: the page dots and, on the received item lists, the page guide pill.
+    if IC.pager ~= nil then
+      G.EQ_DOTS = VRFW.name_ids.victoryroaddeluxe_item_card_dots
+      table.insert(G.HOST_LAYERS, G.EQ_DOTS)
+      G.EQ_YPAGE = VRFW.name_ids.victoryroaddeluxe_item_card_page_guide
+      if IC.pager.style == "ycycle" then
+        table.insert(G.HOST_LAYERS, G.EQ_YPAGE)
+      end
     end
     PlayerPageWrap("OnSetupLayer", function(orig)
       return function(a1, a2, ...)
@@ -163,8 +165,14 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
           G.icReady[ReadyKey(a1, a2 or 0)] = nil   -- a new instance (a group opened again): its meshes set up again
           G.icLook[ReadyKey(a1, a2 or 0)] = nil
         end
-        if a1 == IC.layer and (a2 or 0) == 0 then
-          G.icLaidOut = nil                         -- the card's nodes are back at the objbin's places (G.item_card)
+        if (a2 or 0) == 0 then
+          if IC.stack ~= nil and IC.layers_set[a1] then
+            Cmd(C.POS, a1, 0, 0, 0, 0)              -- the layer keeps a tall card's place when it opens again
+          end
+          G.icTall[a1] = nil                        -- the card's nodes are back at the objbin's places (G.item_card)
+          if a1 == IC.layer then
+            G.icLaidOut = nil
+          end
         end
         return table.unpack(r, 1, r.n)
       end
@@ -172,6 +180,9 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
 
     -- Shows the pager for `n` pages (hidden below two); false while its layers load.
     function G.item_card_pager(n)
+      if IC.pager == nil then
+        return true
+      end
       if G.icPager == nil and type(VRFW.pager) == "table" and type(VRFW.pager.new) == "function" then
         G.icPager = VRFW.pager.new({layer = G.EQ_DOTS, name = "item card", style = IC.pager.style, guide = G.EQ_YPAGE,
           prio = G.icPrioBase ~= nil and G.icPrioBase + 6 or nil})
@@ -196,10 +207,9 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
       return placed
     end
 
-    -- The set page's slot icons and pieces, left to right and centred, from icon instance `used` on.
-    local function SetIcons(used, done)
+    -- The set's slot icons and pieces in `rect`, left to right and centred, from icon instance `used` on.
+    local function SetIcons(used, done, rect)
       local S = IC.set_icons
-      local rect = G.item_card_rect()
       local groups, width = {}, 0
       for slot = 1, #S.slot_sprites do
         local pieces = G.icSet.rows[slot]
@@ -212,10 +222,8 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
       local room = (rect[3] - rect[1]) - 2 * S.margin
       local f = width > 0 and math.min(1, room / width) or 1
       local x = rect[1] + ((rect[3] - rect[1]) - width * f) / 2
-      local P = IC.paged
-      local cy = rect[2] + (S.row_cy or ((P.first_row + (P.first_row + (P.max_rows - 1) * P.row_pitch)) / 2))
-      local top = cy - S.size * f / 2
-      local limit = S.page_instances or S.instances
+      local top = rect[2] + S.row_cy - S.size * f / 2
+      local limit = S.page_instances
       for _, grp in ipairs(groups) do
         if used < limit then
           done = IconSlot(used, x, top, "slot", grp.slot, G.icSet.worn[grp.slot] == true, f) and done
@@ -235,36 +243,43 @@ function VictoryRoadDeluxe.player_page_part_item_card_layers(E)
       return used, done
     end
 
-    -- Draws the shown page's icons (texts, the effect chips, the set grid) and the pager; false while a layer loads.
+    -- Draws the card's sections (texts, the effect chips, the set grid) and the pager; false while a layer loads.
     function G.item_card_page_icons()
       if G.hostShut then
         return true                            -- the host menu closes: nothing of ours opens again
       end
-      local L, S = G.EQ_ICON, IC.set_icons
+      G.item_card_body()
+      local L, limit = G.EQ_ICON, IC.set_icons.page_instances
       if not Exists(L) then
         return true
       end
-      local limit = S.page_instances or S.instances
       local used, done = 0, true
       local shown = G.item_card_on() and #G.icPages > 0 and Exists(IC.layer) and Cmd(C.IS_VIS, IC.layer, 0) == true
-      local function Draw(items)
-        for _, it in ipairs(items or {}) do
+      local function Draw(make, rect)
+        local ok, items = pcall(make, rect)
+        for _, it in ipairs(ok and items or {}) do
           if used < limit then
             done = IconSlot(used, it.x, it.y, it.kind, it.value) and done
             used = used + 1
           end
         end
       end
-      if shown and (IC.text_on_icons or G.icStatPage ~= nil) then
-        local okT, items = pcall(G.item_card_text_items, G.item_card_rect())
-        Draw(okT and items or nil)
-      end
-      if shown and G.icEffect ~= nil and G.icEffectPage ~= nil and G.icPage == G.icEffectPage then
-        local okI, items = pcall(G.item_card_effect_items, G.item_card_rect())
-        Draw(okI and items or nil)
-      end
-      if shown and G.icSetPage ~= nil and G.icPage == G.icSetPage and type(G.icSet) == "table" then
-        used, done = SetIcons(used, done)
+      for _, section in ipairs(shown and G.item_card_sections() or {}) do
+        if section.line ~= nil then
+          Draw(G.item_card_line_items, section)
+        end
+        if section.kind == "stats" then
+          Draw(G.item_card_stat_items, section.rect)
+        elseif section.kind == "effect" and G.icEffect ~= nil then
+          Draw(G.item_card_effect_items, section.rect)
+        elseif section.kind == "set" then
+          if IC.text_on_icons then
+            Draw(G.item_card_title_items, section.rect)
+          end
+          if type(G.icSet) == "table" then
+            used, done = SetIcons(used, done, section.rect)
+          end
+        end
       end
       for k = used, limit - 1 do
         if Opened(L, k) == true then

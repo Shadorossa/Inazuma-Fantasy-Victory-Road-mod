@@ -1,0 +1,505 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of Inazuma town (type VictoryRoadDeluxe.InazumaTown, Modes/InazumaTown; docs/mods/victoryroaddeluxe-inazuma-town.md): its
+# places and the ways between them, the caravan's stops, the clothes, the neighbours with their errands and gifts, the street
+# teams, the matches and the players of the stories, the chapters, the contacts with their challenges, the levels of the town, the treasures and the rules. The ground of each place is a VictoryRoadDeluxe.TownGround.
+
+[[add]]
+label = {
+  en = "Inazuma town",
+  es = "Ciudad Inazuma",
+}
+doc = {
+  en = "The town the player walks in 2D: places, ways, neighbours, errands and clothes.",
+  es = "La ciudad que el jugador recorre en 2D: lugares, caminos, vecinos, encargos y ropa.",
+}
+id = "VictoryRoadDeluxe.InazumaTown"
+version = 1
+kind_folder = "Modes/InazumaTown"
+
+[add.entry.InazumaTown]
+label = {
+  en = "Place",
+  es = "Lugar",
+}
+doc = {
+  en = "one place of the town: its name, its pictures and its song; its ground is the VictoryRoadDeluxe.TownGround of the same name",
+  es = "un lugar de la ciudad: su nombre, sus dibujos y su canción",
+}
+unique = "id"
+name = { type = "text", required = true, doc = "its name" }
+picture = { type = "string", required = true, doc = "the atlas with its sprites <atlas>_ground and <atlas>_prop_<n>" }
+music = { type = "string", required = true, doc = "its song: the id of a VRFW.Sound music record (Modes/InazumaTown/Sounds); it goes on through a way to a place with the same one" }
+start = { type = "numbers", max_items = 2, doc = "[x, z] where a new player begins; only one place has it" }
+opens = { type = "int", default = 0, min = 0, doc = "how many things the player has done in the stories when it opens (the rows of Story/guide.story)" }
+scene = { type = "bool", default = false, doc = "only the stories play in it: no list names it" }
+
+[add.entry.InazumaTown.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _), saved with the player: never rename a published one"
+
+[add.entry.Exit]
+label = {
+  en = "Way",
+  es = "Camino",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Exit"
+doc = {
+  en = "one way out of a place: whoever steps into its area arrives at another place",
+  es = "una salida de un lugar: quien pisa su zona llega a otro lugar",
+}
+from = { type = "string", required = true, doc = "the place it is in" }
+to = { type = "string", required = true, doc = "the place it leads to" }
+area = { type = "numbers", required = true, max_items = 4, doc = "[left, back, right, front]" }
+at = { type = "numbers", required = true, max_items = 2, doc = "[x, z] of the other place where the player arrives" }
+facing = { type = "string", required = true, values = ["up", "down", "left", "right"], doc = "where he looks as he arrives" }
+
+[add.entry.Stop]
+label = {
+  en = "Caravan stop",
+  es = "Parada de la caravana",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Stop"
+doc = {
+  en = "one stop of the Inazuma Caravan: from each one the player goes to any other",
+  es = "una parada de la Caravana Inazuma: desde cada una se va a cualquier otra",
+}
+place = { type = "string", required = true, doc = "the place it is in, named once" }
+order = { type = "int", required = true, doc = "its place in the list" }
+at = { type = "numbers", required = true, max_items = 2, doc = "[x, z] of the stop, where the player also arrives" }
+
+[add.entry.Outfit]
+label = {
+  en = "Outfit",
+  es = "Ropa",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Outfit"
+doc = {
+  en = "one set of clothes of the player: the sprites victoryroaddeluxe_town_clothes_<id>_<cell>",
+  es = "una ropa del jugador",
+}
+order = { type = "int", required = true, doc = "its place in the list" }
+name = { type = "text", required = true, doc = "its name" }
+start = { type = "bool", default = false, doc = "the player has it from the start; the first one of these, by order, is what a new player wears" }
+
+[add.entry.Outfit.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _), saved with the player: never rename a published one"
+
+[add.entry.Neighbour]
+label = {
+  en = "Neighbour",
+  es = "Vecino",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Neighbour"
+doc = {
+  en = "one neighbour: the sprites victoryroaddeluxe_town_people_<id>_<cell> and his portrait <id>_face",
+  es = "un vecino: quién es, dónde está y qué ropa le gusta",
+}
+character = { type = "string", required = true, doc = "the character of the game he is, for his name" }
+place = { type = "string", required = true, doc = "the place he is in" }
+at = { type = "numbers", required = true, max_items = 2, doc = "[x, z]" }
+facing = { type = "string", required = true, values = ["up", "down", "left", "right"], doc = "where he looks" }
+likes = { type = "strings", doc = "the outfits he likes: a greeting in one of them gives more friendship" }
+hello = { type = "text", required = true, doc = "what he says when he has nothing to ask" }
+
+[add.entry.Neighbour.id]
+type = "name"
+required = true
+doc = "his id (a-z 0-9 _), saved with the player: never rename a published one"
+
+[add.entry.Saying]
+label = {
+  en = "Passer-by's line",
+  es = "Frase de un transeúnte",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Saying"
+doc = {
+  en = "one line the passers-by say",
+  es = "una frase de los transeúntes",
+}
+text = { type = "text", required = true, doc = "the line" }
+
+[add.entry.Saying.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _), named by the passers-by who say it"
+
+[add.entry.Passer]
+label = {
+  en = "Passer-by",
+  es = "Transeúnte",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Passer"
+doc = {
+  en = "one more person of a place, who says his line or plays for a street team (Rival): the sprites <the place's picture>_passer_<look>_<cell>",
+  es = "una persona más de un lugar, que dice su frase o juega con un equipo callejero",
+}
+place = { type = "string", required = true, doc = "the place he is in" }
+at = { type = "numbers", required = true, max_items = 2, doc = "[x, z]" }
+height = { type = "number", doc = "his height where nobody walks (behind a counter); elsewhere the ground gives it" }
+facing = { type = "string", required = true, values = ["up", "down", "left", "right"], doc = "where he looks" }
+look = { type = "int", required = true, min = 1, doc = "his row of the place's sheet of people" }
+kind = { type = "string", required = true, doc = "who he is: the text victoryroaddeluxe_town_who_<kind> is his name" }
+says = { type = "string", required = true, doc = "his line, a [[VictoryRoadDeluxe.InazumaTown.Saying]]" }
+strolls = { type = "bool", default = false, doc = "he strolls to the sides: his row also has the cells 28 to 31 and 10 of the run" }
+
+[add.entry.Passer.id]
+type = "name"
+required = true
+doc = "his id (a-z 0-9 _), named by the street teams"
+
+[add.entry.Errand]
+label = {
+  en = "Errand",
+  es = "Encargo",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Errand"
+doc = {
+  en = "one errand: take something to a neighbour (`to`), find something (`place`, `at`) or do something in matches (`on`, `count` and the filters of an achievement, docs/framework/achievements.md). Each is asked once, by order; after them all, one with `on` a day",
+  es = "un encargo: llevar algo a un vecino, buscar algo en un lugar o hacer algo en los partidos",
+}
+neighbour = { type = "string", required = true, doc = "who asks" }
+order = { type = "int", required = true, doc = "its place among his errands" }
+to = { type = "string", doc = "the neighbour to talk to" }
+place = { type = "string", doc = "the place to search" }
+at = { type = "numbers", max_items = 2, doc = "[x, z] of what to find" }
+on = { type = "string", doc = "the counted trigger: an event key (VR.Event.Goal ...)" }
+side = { type = "string", doc = "user (default for triggers with an actor), rival or any: whose actor counts" }
+count = { type = "int", min = 1, doc = "how many times it must count (default 1)" }
+outcome = { type = "string", doc = "match results only: win, draw or loss" }
+ask = { type = "text", required = true, doc = "what he asks. {1} = the neighbour or the place it leads to, or the count; {2} = that neighbour's place" }
+said = { type = "text", doc = "with `to`: what that neighbour answers" }
+thanks = { type = "text", doc = "what he says when it is done (default: the mode's own thanks)" }
+
+[add.entry.Errand.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _), saved with the player: never rename a published one"
+
+[add.entry.Gift]
+label = {
+  en = "Gift",
+  es = "Regalo",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Gift"
+doc = {
+  en = "what a neighbour gives, once, when his friendship reaches a level: an outfit or items",
+  es = "lo que regala un vecino al llegar a un nivel de amistad",
+}
+neighbour = { type = "string", required = true, doc = "who gives it" }
+level = { type = "int", required = true, min = 1, doc = "the friendship level" }
+outfit = { type = "string", doc = "an outfit" }
+item = { type = "string", ref = "item", doc = "instead of an outfit: an item" }
+count = { type = "int", min = 1, default = 1, doc = "how many of the item" }
+
+[add.entry.Chapter]
+label = {
+  en = "Chapter",
+  es = "Capítulo",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Chapter"
+doc = {
+  en = "one big match of the stories; once won, its captain waits in the town for another one a day. It opens street teams and contacts",
+  es = "un partido grande de las historias; después su capitán espera la revancha en la ciudad",
+}
+order = { type = "int", required = true, doc = "its place among the chapters" }
+captain = { type = "string", required = true, doc = "the character who waits, for his name" }
+portrait = { type = "string", required = true, doc = "his portrait: the sprite victoryroaddeluxe_town_portraits_<portrait> of the atlas victoryroaddeluxe_town_portraits_<its first three letters>" }
+sheet = { type = "string", required = true, values = ["ie1", "ie2", "ie3"], doc = "the sheet with his sprites: victoryroaddeluxe_town_captains_<sheet>_<id>_<cell>" }
+place = { type = "string", required = true, doc = "the place he waits in" }
+at = { type = "numbers", required = true, max_items = 2, doc = "[x, z]" }
+facing = { type = "string", required = true, values = ["up", "down", "left", "right"], doc = "where he looks" }
+match = { type = "string", required = true, doc = "the match row it is played as: its stadium, its song" }
+team = { type = "string", required = true, doc = "his team" }
+after_game = { type = "int", min = 1, max = 3, doc = "a match the stories do not tell: the game whose story is told before its captain waits" }
+over = { type = "int", default = 0, doc = "the levels of his team over the player's team" }
+
+[add.entry.Chapter.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _), saved with the player: never rename a published one"
+
+[add.entry.Rival]
+label = {
+  en = "Street team",
+  es = "Equipo callejero",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Rival"
+doc = {
+  en = "one street team and the passer-by who plays for it: 5 against 5. Its team, its level, its stadium and its song are those of the [[VictoryRoadDeluxe.Friendly]] of the same id (Features/FriendlyZones/Zones.toml)",
+  es = "un equipo callejero y el transeúnte que juega con él: 5 contra 5",
+}
+passer = { type = "string", required = true, doc = "the passer-by; one with several teams plays them one after another, lowest level first" }
+after = { type = "string", doc = "the chapter that brings it" }
+pitch = { type = "string", doc = "the stadium, in place of its zone's" }
+
+[add.entry.Rival.id]
+type = "name"
+required = true
+doc = "the id of its Friendly, saved with the player"
+
+[add.entry.StoryGame]
+label = {
+  en = "Game of the stories",
+  es = "Juego de las historias",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.StoryGame"
+doc = {
+  en = "one Inazuma Eleven of the stories: the levels its rivals had and the title card its story begins with",
+  es = "un Inazuma Eleven de las historias: los niveles de sus rivales y su pantalla de título",
+}
+game = { type = "int", required = true, min = 1, max = 3, doc = "the Inazuma Eleven" }
+levels = { type = "ints", required = true, max_items = 2, doc = "the levels of the weakest and of the strongest rival of its story: what the levels of its match chains are measured by" }
+picture = { type = "string", required = true, doc = "the sprite of victoryroaddeluxe_town_titles its story begins with" }
+music = { type = "string", required = true, doc = "the song of that card" }
+
+[add.entry.StoryMatch]
+label = {
+  en = "Match of a story",
+  es = "Partido de una historia",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.StoryMatch"
+doc = {
+  en = "against whom a match of the stories is played: a street team (`street`) or a team of the game (`team`, `match`)",
+  es = "contra quién se juega un partido de las historias",
+}
+game = { type = "int", required = true, min = 1, max = 3, doc = "the Inazuma Eleven it is of" }
+moment = { type = "int", required = true, min = 0, doc = "when: the number that counts the moments of its story" }
+record = { type = "int", required = true, min = 0, doc = "the match the script asks for" }
+street = { type = "string", doc = "the [[VictoryRoadDeluxe.Friendly]] it is played as, 5 against 5" }
+team = { type = "string", doc = "instead: the team, 11 against 11" }
+match = { type = "string", doc = "with `team`: the match row it is played as: its stadium, its song" }
+chapter = { type = "string", doc = "the chapter that winning it wins" }
+lost = { type = "bool", default = false, doc = "the story goes on when it is lost" }
+
+[add.entry.Join]
+label = {
+  en = "Player of a story",
+  es = "Fichaje de una historia",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Join"
+doc = {
+  en = "one player who joins the club at a moment of the stories; the ones of moment 0 of the first game are there from the start",
+  es = "un jugador que entra en el club en un momento de las historias",
+}
+game = { type = "int", required = true, min = 1, max = 3, doc = "the Inazuma Eleven" }
+moment = { type = "int", required = true, min = 0, doc = "when: the number that counts the moments of its story" }
+character = { type = "string", required = true, doc = "the character" }
+
+[add.entry.Shout]
+label = {
+  en = "Rival's line",
+  es = "Frase de un rival",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Shout"
+doc = {
+  en = "one line of the rivals or the captains; each match picks one of its kind",
+  es = "una frase de los rivales o de los capitanes",
+}
+when = { type = "string", required = true, values = ["rival_ask", "rival_beaten", "rival_win", "rival_loss", "captain_ask", "captain_win", "captain_loss"], doc = "when it is said (win and loss = the player's)" }
+text = { type = "text", required = true, doc = "the line; {1} = the team" }
+
+[add.entry.Shout.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _)"
+
+[add.entry.Contact]
+label = {
+  en = "Contact",
+  es = "Contacto",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Contact"
+doc = {
+  en = "one tile of a contacts board: a character with a challenge, an item, or a gate that a chapter or a street team opens",
+  es = "una casilla del mapa de contactos: un jugador, un objeto o una puerta",
+}
+board = { type = "string", required = true, values = ["ie2", "ie3"], doc = "its board: the sprite victoryroaddeluxe_town_contacts_board_<board>" }
+at = { type = "numbers", required = true, max_items = 2, doc = "[x, y] of its middle in the board's 960 x 720 map" }
+start = { type = "bool", default = false, doc = "reached from the start" }
+to = { type = "strings", doc = "the contacts beside it; each way is written once and leads both ways" }
+character = { type = "string", doc = "who he is, with `portrait`, `cost`, `challenge` and `count`" }
+portrait = { type = "string", doc = "his portrait: the sprite victoryroaddeluxe_town_portraits_<portrait> of the atlas victoryroaddeluxe_town_portraits_<its first three letters>" }
+cost = { type = "int", min = 0, doc = "the Friendship Points a character or an item costs" }
+challenge = { type = "string", doc = "what he asks for once the player met him: a [[VictoryRoadDeluxe.InazumaTown.Challenge]]" }
+count = { type = "int", min = 1, doc = "how many times" }
+item = { type = "string", ref = "item", doc = "instead of a character: an item, with `amount` and `cost`" }
+amount = { type = "int", min = 1, doc = "how many of the item" }
+chapter = { type = "string", doc = "instead: a gate that winning this chapter opens" }
+rival = { type = "string", doc = "instead: a gate that beating this street team opens" }
+
+[add.entry.Contact.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _), saved with the player: never rename a published one"
+
+[add.entry.Treasure]
+label = {
+  en = "Treasure",
+  es = "Tesoro",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Treasure"
+doc = {
+  en = "Friendship Points hidden in a place, found once; a glint shows them from near",
+  es = "Puntos de amistad escondidos en un lugar",
+}
+place = { type = "string", required = true, doc = "the place it is in" }
+at = { type = "numbers", required = true, max_items = 2, doc = "[x, z]" }
+points = { type = "int", required = true, min = 1, doc = "the Friendship Points" }
+
+[add.entry.Treasure.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _), saved with the player: never rename a published one"
+
+[add.entry.Challenge]
+label = {
+  en = "Challenge",
+  es = "Desafío",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Challenge"
+doc = {
+  en = "one thing a contact asks the player for: how often is the contact's `count`",
+  es = "algo que un contacto pide al jugador",
+}
+on = { type = "string", required = true, values = ["win", "goal", "errand", "talk"], doc = "what counts: a match of the town won, a goal of the player's team in one, an errand done, a neighbour's first talk of a day" }
+by = { type = "int", min = 1, doc = "with win: by this many goals or more" }
+conceded = { type = "int", min = 0, doc = "with win: with this many goals against or fewer" }
+daily = { type = "bool", default = false, doc = "with win: against the team of the day" }
+text = { type = "text", required = true, doc = "what he asks; {1} = how many times" }
+
+[add.entry.Challenge.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _), named by the contacts"
+
+[add.entry.CityLevel]
+label = {
+  en = "Friendship of the town",
+  es = "Amistad de la ciudad",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.CityLevel"
+doc = {
+  en = "one level of how the whole town sees the player, reached with every Friendship Point he ever got, and all that it gives",
+  es = "un nivel de amistad de toda la ciudad con el jugador",
+}
+needs = { type = "int", required = true, min = 0, doc = "the points it needs; the first level needs 0" }
+name = { type = "text", required = true, doc = "its name" }
+gives = { type = "text", doc = "what it gives that the one before does not" }
+points = { type = "number", default = 1, doc = "every gain of Friendship Points times this" }
+speed = { type = "number", default = 1, doc = "the player's run times this" }
+glint = { type = "number", default = 1, doc = "how far a treasure is seen, times this" }
+challenges = { type = "int", default = 0, min = 0, doc = "how many challenges more he follows at a time" }
+
+[add.entry.CityLevel.id]
+type = "name"
+required = true
+doc = "its id (a-z 0-9 _)"
+
+[add.entry.Prize]
+label = {
+  en = "Record prize",
+  es = "Premio por récord",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Prize"
+doc = {
+  en = "what the player gets, once, when one of his records reaches a number",
+  es = "lo que se gana al llegar un récord a un número",
+}
+on = { type = "string", required = true, values = ["rivals", "chapters", "contacts", "friends", "treasures", "city"], doc = "the record: street teams beaten, chapters won, contacts opened, challenges of contacts done, treasures found, the level of the town's friendship" }
+count = { type = "int", required = true, min = 1, doc = "the number, once per record" }
+item = { type = "string", required = true, ref = "item", doc = "the item" }
+amount = { type = "int", min = 1, default = 1, doc = "how many of it" }
+
+[add.entry.Chain]
+label = {
+  en = "Match chain",
+  es = "Cadena de partidos",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Chain"
+doc = {
+  en = "one board of matches of Inazuma Eleven 1, 2 or 3 and its host in the town",
+  es = "un tablero de partidos de Inazuma Eleven 1, 2 o 3 y su anfitrión en la ciudad",
+}
+game = { type = "int", required = true, min = 1, max = 3, doc = "the Inazuma Eleven it is of" }
+order = { type = "int", required = true, min = 0, doc = "its place among the chains" }
+title = { type = "text", required = true, doc = "its name" }
+unit = { type = "int", required = true, min = 1, doc = "the host: a person of its game" }
+place = { type = "string", required = true, doc = "the place he stands in" }
+at = { type = "numbers", required = true, max_items = 2, doc = "[x, z]" }
+facing = { type = "string", required = true, values = ["up", "down", "left", "right"], doc = "where he looks" }
+script = { type = "int", required = true, min = 1, doc = "the script of its game that has his lines" }
+hello = { type = "string", required = true, doc = "his line before the board" }
+done = { type = "string", required = true, doc = "his line after a match won" }
+after = { type = "int", min = 0, doc = "the moment of its story from which he is there; without it, once that story is told" }
+
+[add.entry.Chain.id]
+type = "name"
+required = true
+doc = "the name, saved with the player"
+
+[add.entry.ChainTile]
+label = {
+  en = "Tile of a match chain",
+  es = "Casilla de una cadena de partidos",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.ChainTile"
+doc = {
+  en = "one tile of a board: the start, a match or a chest",
+  es = "una casilla de un tablero: la salida, un partido o un cofre",
+}
+chain = { type = "string", required = true, doc = "its chain" }
+n = { type = "int", required = true, min = 0, doc = "its number in the chain, saved with the player" }
+kind = { type = "string", required = true, values = ["start", "match", "chest"], doc = "what it is" }
+page = { type = "int", min = 0, max = 1, default = 0, doc = "the half of the board: 0 = the left one" }
+at = { type = "ints", required = true, max_items = 2, doc = "its left top corner on that half, 256 by 192" }
+to = { type = "ints", doc = "the tiles a way leads to, each way written once" }
+team = { type = "string", doc = "a match: the rival" }
+match = { type = "string", doc = "a match: the match row it is played as: its stadium, its song" }
+crest = { type = "int", min = 0, doc = "a match: the crest of victoryroaddeluxe_town_chain_crests" }
+level = { type = "int", min = 1, max = 99, doc = "a match: the level the rival had in its game; without it he has the one of the player's team" }
+only = { type = "string", values = ["forest", "fire", "mountain", "wind", "girls"], doc = "a match: who alone may play" }
+after = { type = "int", min = 0, doc = "a match: the moment of its story from which it can be played" }
+prize = { type = "table", fields = { technique = { type = "string", doc = "the technique whose manual it is" }, item = { type = "string", ref = "item", doc = "the item" }, character = { type = "string", doc = "the player who joins the club" }, points = { type = "int", min = 1, doc = "Friendship Points" } }, doc = "a chest: what it gives once a tile beside it is won, one of the four" }
+best = { type = "table", fields = { technique = { type = "string", doc = "the technique whose manual it is" }, item = { type = "string", ref = "item", doc = "the item" }, character = { type = "string", doc = "the player who joins the club" }, points = { type = "int", min = 1, doc = "Friendship Points" } }, doc = "a chest: what it gives once every match of its way has the best rank, as `prize`" }
+
+[add.entry.Rules]
+label = {
+  en = "Rules",
+  es = "Reglas",
+}
+entry_table = "VictoryRoadDeluxe.InazumaTown.Rules"
+single = true
+doc = {
+  en = "what gives friendship and Friendship Points, who may play and how strong the rivals are",
+  es = "qué da amistad y puntos, quién puede jugar y la fuerza de los rivales",
+}
+levels = { type = "ints", required = true, min = 1, doc = "the friendship each level needs, lowest first" }
+greeting = { type = "int", required = true, min = 0, doc = "the first talk of a day" }
+liked_outfit = { type = "int", required = true, min = 0, doc = "more, when that talk is in clothes he likes" }
+errand = { type = "int", required = true, min = 0, doc = "an errand done" }
+series = { type = "strings", required = true, doc = "the series whose characters may play in the town's matches" }
+street_game = { type = "string", required = true, doc = "the 5 against 5 match row the street teams play as" }
+difficulty = { type = "int", required = true, min = 0, doc = "the difficulty of the rows the matches are played as" }
+street_over = { type = "ints", required = true, max_items = 2, doc = "the levels over the player's team of the weakest and of the strongest street team; none plays under the level it had" }
+level_max = { type = "int", required = true, min = 1, doc = "the highest level of a rival" }
+street_points = { type = "int", required = true, min = 0, doc = "Friendship Points: a street match won" }
+street_level_points = { type = "int", required = true, min = 0, doc = "more, per level the street team had" }
+again_share = { type = "number", required = true, doc = "the part of them a team beaten before gives" }
+daily_times = { type = "int", required = true, min = 1, doc = "the team of the day gives them as many times" }
+loss_points = { type = "int", required = true, min = 0, doc = "a match not won" }
+chapter_points = { type = "int", required = true, min = 0, doc = "a chapter won" }
+errand_points = { type = "int", required = true, min = 0, doc = "an errand done" }
+challenges_most = { type = "int", required = true, min = 1, doc = "how many challenges the player follows at a time" }
+friend_share = { type = "number", required = true, doc = "a contact's challenge done gives back this part of his cost" }
+first_team = { type = "string", required = true, doc = "the team the player begins with: its kit, its formation and its managers; its players are the first ones of the story" }
+managers = { type = "strings", required = true, doc = "the characters of its managers, in the order of their places" }
+story_levels = { type = "ints", required = true, max_items = 2, doc = "the level of the first and of the last rival of the stories; the club begins at the first" }
+story_curve = { type = "number", required = true, doc = "how the levels rise between them: 1 = evenly, more = later" }
+story_rest = { type = "int", required = true, min = 0, doc = "how many levels under the rival the whole club trains up to after a match of the story is won" }
+chain_over = { type = "number", required = true, doc = "how far a rival of a match chain who was stronger than the last one of his story goes over the levels of that story, as a part of them: the strongest one the game allows goes this far" }
+rank_s_goals = { type = "int", required = true, min = 1, doc = "a match of a chain: the goals of the best rank, with none against" }
+rank_a_by = { type = "int", required = true, min = 1, doc = "a match of a chain: how many goals more than the rival the second rank needs" }
+story_find_points = { type = "int", required = true, min = 0, doc = "Friendship Points in place of an item the story gave in its game" }

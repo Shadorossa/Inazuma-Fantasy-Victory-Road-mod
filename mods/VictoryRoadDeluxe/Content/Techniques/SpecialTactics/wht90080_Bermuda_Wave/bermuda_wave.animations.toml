@@ -1,0 +1,46 @@
+type = "VRFW.Animation"
+owner = "match"
+# The opening of Bermuda Wave: its 3DS scene (Inazuma Eleven GO Galaxy) on the game's players, then the shots of the game event
+# after its first one.
+
+[[add]]
+id = "bermuda_wave"
+base = "VictoryRoadDeluxe.tactic_charge"
+game_id = "ev65_80916"
+telop = "wht90080"
+blank = true
+opponents = 3
+sound_cue = "ev65_80916_me"
+voices = [{ cue = "1_03_TACTICS" }]
+cuts = [
+  { glb = "clips/bermuda_wave_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["s01", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+  { glb = "clips/bermuda_wave_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["s00", "s02", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+  { glb = "clips/bermuda_wave_c0030.glb", action = "c0030", slot = "c0010", effects = false, hide = ["s00", "s01", "ega0001"], bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+  { glb = "clips/bermuda_wave_c0040.glb", action = "c0040", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+  { glb = "clips/bermuda_wave_c0050.glb", action = "c0050", slot = "c0010", effects = false, hide = ["s00", "s01", "s02", "ega0001"], copies = { s04 = "s02", s05 = "s02", s06 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]
+
+[[VRFW.AnimationPose]]
+event = "bermuda_wave"
+cut = "c0010"
+actor = "s00"
+contacts = [
+  { bone = "r_foot_1_0", pin = "ball", frames = [0, 17], offset = [0.0731, 0.1412, 0.112], blend = 4 },
+  { bone = "r_foot_1_0", pin = "ball", frames = [102, 112], offset = [0.0718, -0.0817, 0.019], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "bermuda_wave"
+cut = "c0020"
+actor = "s01"
+contacts = [
+  { bone = "r_foot_1_0", pin = "ball", frames = [50, 59], offset = [0.0301, -0.0157, -0.0072], blend = 4 },
+]
+
+[[VRFW.AnimationPose]]
+event = "bermuda_wave"
+cut = "c0030"
+actor = "s02"
+contacts = [
+  { bone = "l_foot_1_0", pin = "ball", frames = [16, 26], offset = [-0.0291, 0.0018, -0.0109], blend = 4 },
+]

@@ -376,7 +376,7 @@ end
 
 --- The move slot `slot` stores for move `id` on card `card` (saved or not), or nil and the reason: Accepts' reasons
 --- ("create": a create entry, whose flow answers itself whether a partner exists) and "not_owner" (a premade miximax or
---- mode change of another character, or an awakening that needs an ideal miximax on a card without one:
+--- mode change of another character, or an awakening that needs an ideal miximax on a player without one:
 --- ideal_miximax.lua). It reads only this card, its fusions and the move, never the other saved players.
 function Slots.AcceptsFor(slot, card, id)
   card, id = u32(card or 0), u32(id or 0)

@@ -1,40 +1,38 @@
 type = "VRFW.Game.Code"
-read_order = "Spirit"
 # Partner locks (Scripts/partner_lock.lua): a card that is the partner of a Mix slot pair stays in the player bank and wears its system's badge.
 
-# () -> number of the oldest «Mix partner left the club» notice (0 = none), its text, base card, partner character,
-# system (1 miximax, 2 change mode) (Scripts/partner_gone.lua; the pending side of VRFW.pending_notice)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIX_NOTICE"
-handler = "VictoryRoadDeluxe.PartnerGone.Pending"
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_"
+handlers = "VictoryRoadDeluxe.PartnerLock"
+list = [
+  # () -> number of the oldest «Mix partner left the club» notice (0 = none), its text, base card, partner character,
+  # system (1 miximax, 2 change mode) (Scripts/partner_gone.lua; the pending side of VRFW.pending_notice)
+  {
+    name = "MIX_NOTICE",
+    handler = "VictoryRoadDeluxe.PartnerGone.Pending",
+  },
 
-# (number) -> true once, for the one menu that shows that notice (it leaves the store)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIX_NOTICE_TAKE"
-handler = "VictoryRoadDeluxe.PartnerGone.Take"
+  # (number) -> true once, for the one menu that shows that notice (it leaves the store)
+  {
+    name = "MIX_NOTICE_TAKE",
+    handler = "VictoryRoadDeluxe.PartnerGone.Take",
+  },
 
-# () -> { { card, base, sprite, textId, text, set, baseSet, statusSprite, statusSpriteInTeam }, ... } of every locked
-# partner set (set: the partner's set the pair locks; baseSet: the base's set that holds the pair)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PARTNER_LOCKS"
-handler = "VictoryRoadDeluxe.PartnerLock.List"
+  # () -> { { card, base, sprite, textId, text, set, baseSet, statusSprite, statusSpriteInTeam }, ... } of every locked
+  # partner set (set: the partner's set the pair locks; baseSet: the base's set that holds the pair)
+  { name = "PARTNER_LOCKS", handler = "List" },
 
-# (card, move) -> statusSprite, statusSpriteInTeam of the system of `move` (a set's own Mix slot move)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIX_BADGE"
-handler = "VictoryRoadDeluxe.PartnerLock.MixBadge"
+  # (card, move) -> statusSprite, statusSpriteInTeam of the system of `move` (a set's own Mix slot move)
+  "MIX_BADGE",
 
-# (system) -> statusSprite, statusSpriteInTeam of that pairing system (a miximax / change build's kind; 0, 0 = none)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_SYSTEM_BADGE"
-handler = "VictoryRoadDeluxe.PartnerLock.SystemBadge"
+  # (system) -> statusSprite, statusSpriteInTeam of that pairing system (a miximax / change build's kind; 0, 0 = none)
+  "SYSTEM_BADGE",
 
-# (card, set) -> base (0 = free), text id of its system's lock notice (the sentence the team dock's bank shows on a
-# press on that set), text id of the notice's «undo the pair» button and the command (base, base set) that undoes it
-# (0, 0 = one button), pair panel shown, the base's set that holds the pair
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PARTNER_LOCK_NOTICE"
-handler = "VictoryRoadDeluxe.PartnerLock.Notice"
+  # (card, set) -> base (0 = free), text id of its system's lock notice (the sentence the team dock's bank shows on a
+  # press on that set), text id of the notice's «undo the pair» button and the command (base, base set) that undoes it
+  # (0, 0 = one button), pair panel shown, the base's set that holds the pair
+  { name = "PARTNER_LOCK_NOTICE", handler = "Notice" },
+]
 
 # the retail place check of the team editor (handle, to set, position, from set, team): a locked partner is refused
 [[VRFW.CommandFilter]]

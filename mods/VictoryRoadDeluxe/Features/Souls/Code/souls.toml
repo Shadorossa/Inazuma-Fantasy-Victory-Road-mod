@@ -1,5 +1,4 @@
 type = "VRFW.Game.Code"
-read_order = "Spirit"
 # The totem levels and the totem reel (Scripts/souls.lua): the game records they read, the release button, the commands
 # of the reel screen, of the «Habilidades» totem box and of the level-up pop.
 
@@ -23,28 +22,23 @@ game = "Stamina.AuraRelease"
 kind = "function"
 order = 12
 
-# () -> seq, slot, look, cards, rival label: the roll the reel screen shows (0 = none), asked once when it opens
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TOTEM_REEL"
-handler = "VictoryRoadDeluxe.Totems.Reel"
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_TOTEM_"
+handlers = "VictoryRoadDeluxe.Totems"
+list = [
+  # () -> seq, slot, look, cards, rival label: the roll the reel screen shows (0 = none), asked once when it opens
+  "REEL",
 
-# (move) -> the reel slots' labels of that totem move, one per line, slot 1 first (nothing: no declared totem); asked by
-# the «Habilidades» totem box (Keshin/Graft/victoryroaddeluxe_keshin_skill_model/passive_box.lua) on a card fill
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TOTEM_SLOTS"
-handler = "VictoryRoadDeluxe.Totems.Slots"
+  # (move) -> the reel slots' labels of that totem move, one per line, slot 1 first (nothing: no declared totem); asked by
+  # the «Habilidades» totem box (Keshin/Graft/victoryroaddeluxe_keshin_skill_model/passive_box.lua) on a card fill
+  "SLOTS",
 
-# (seq) -> true: the reel screen stopped on that roll's result
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TOTEM_REEL_LANDED"
-handler = "VictoryRoadDeluxe.Totems.ReelLanded"
+  # (seq) -> true: the reel screen stopped on that roll's result
+  "REEL_LANDED",
 
-# (seen) -> seq, scene, hdl, text, bubbles, timing and sizes: the next level-up pop (seq 0 = none; scene 1 while a cut-in plays)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TOTEM_LEVEL_POP"
-handler = "VictoryRoadDeluxe.Totems.LevelPop"
+  # (seen) -> seq, scene, hdl, text, bubbles, timing and sizes: the next level-up pop (seq 0 = none; scene 1 while a cut-in plays)
+  "LEVEL_POP",
 
-# (hdl) -> ok, level, level text, progress to the next level (0..1), top: the totem the player has out now
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TOTEM_LEVEL"
-handler = "VictoryRoadDeluxe.Totems.TotemLevel"
+  # (hdl) -> ok, level, level text, progress to the next level (0..1), top: the totem the player has out now
+  { name = "LEVEL", handler = "TotemLevel" },
+]

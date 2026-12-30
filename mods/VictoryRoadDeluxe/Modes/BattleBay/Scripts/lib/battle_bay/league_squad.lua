@@ -218,9 +218,23 @@ function L.apply(team, order, formation)
     end
     used[param] = true
   end
+  -- the captain stays the captain on his new place; on the bench he leaves it to the row that has it
+  local captain = nil
+  for _, r in ipairs(rows) do
+    if r.captain == 1 then
+      captain = r.param
+    end
+  end
+  local captain_starts = false
+  for _, r in ipairs(rows) do
+    captain_starts = captain_starts or (captain ~= nil and r.slot < L.STARTERS and order[r.slot] == captain)
+  end
   local changed = 0
   for _, r in ipairs(rows) do
     local param = order[r.slot]
+    if captain_starts and not Rows.write_captain(r, param == captain) then
+      return nil, "slot " .. r.slot .. ": captain not written"
+    end
     if r.param ~= param then
       local m = VRFW.memory.struct("MemberRow", r.address)
       local src = have[param]

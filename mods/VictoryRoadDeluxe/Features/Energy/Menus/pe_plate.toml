@@ -62,144 +62,64 @@ add = [
 # team_dock_menu
 [[VRFW.MenuPatch]]
 menu = "team_dock_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_formation_chara_status", groups = [{ group = "common", after = "soccer11_04_formation_chara_status" }, { group = "team_dock_menu_rpg_battle", after = "soccer11_04_formation_chara_status" }] }
-
-[[VRFW.MenuPatch]]
-menu = "team_dock_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_bar" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_bar" }] }
-
-[[VRFW.MenuPatch]]
-menu = "team_dock_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_tag" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_tag" }] }
-
-[[VRFW.MenuPatch]]
-menu = "team_dock_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_num" }] }
-
-[[VRFW.MenuPatch]]
-menu = "team_dock_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num2" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_num2" }] }
-
-[[VRFW.MenuPatch]]
-menu = "team_dock_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num3" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_num3" }] }
-
-[[VRFW.MenuPatch]]
-menu = "team_dock_menu"
-resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"]
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_formation_chara_status", groups = [{ group = "common", after = "soccer11_04_formation_chara_status" }, { group = "team_dock_menu_rpg_battle", after = "soccer11_04_formation_chara_status" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_bar" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_bar" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_tag" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_tag" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_num" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num2" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_num2" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num3" }, { group = "team_dock_menu_rpg_battle", after = "victoryroaddeluxe_pe_plate_num3" }] } },
+  { resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"] },
+]
 
 # personal_plate_menu
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_formation_chara_status", groups = [{ group = "personal_plate_menu", after = "soccer11_04_formation_chara_status" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_bar" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_tag" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num2" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num3" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"]
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_formation_chara_status", groups = [{ group = "personal_plate_menu", after = "soccer11_04_formation_chara_status" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_bar" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_tag" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num2" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num3" }] } },
+  { resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"] },
+]
 
 # personal_plate_menu_for_datafile
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_formation_chara_status", groups = [{ group = "personal_plate_menu", after = "soccer11_04_formation_chara_status" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_bar" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_tag" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num2" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num3" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"]
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_formation_chara_status", groups = [{ group = "personal_plate_menu", after = "soccer11_04_formation_chara_status" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_bar" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_tag" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num2" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_pe_plate_num3" }] } },
+  { resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"] },
+]
 
 # personal_plate_menu_for_mode_change
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu_for_mode_change"
-add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_formation_chara_status", groups = [{ group = "personal_plate_menu_for_mode_change", after = "soccer11_04_formation_chara_status" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_mode_change"
-add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_bar" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_mode_change"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_tag" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_mode_change"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_num" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_mode_change"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_num2" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_mode_change"
-add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_num3" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_mode_change"
-resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"]
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_formation_chara_status", groups = [{ group = "personal_plate_menu_for_mode_change", after = "soccer11_04_formation_chara_status" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_bar" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_tag" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_num" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_num2" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "personal_plate_menu_for_mode_change", after = "victoryroaddeluxe_pe_plate_num3" }] } },
+  { resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"] },
+]
 
 # equip_menu
 [[VRFW.MenuPatch]]
 menu = "equip_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_chara_status", groups = [{ group = "common", after = "soccer11_04_chara_status" }] }
-
-[[VRFW.MenuPatch]]
-menu = "equip_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_bar" }] }
-
-[[VRFW.MenuPatch]]
-menu = "equip_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_tag" }] }
-
-[[VRFW.MenuPatch]]
-menu = "equip_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num" }] }
-
-[[VRFW.MenuPatch]]
-menu = "equip_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num2" }] }
-
-[[VRFW.MenuPatch]]
-menu = "equip_menu"
-add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num3" }] }
-
-[[VRFW.MenuPatch]]
-menu = "equip_menu"
-resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"]
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_bar", object = "victoryroaddeluxe_pe_plate_bar", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_04_chara_status", groups = [{ group = "common", after = "soccer11_04_chara_status" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_tag", object = "victoryroaddeluxe_pe_plate_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_bar", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_bar" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num", object = "victoryroaddeluxe_pe_plate_num", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_tag", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_tag" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num2", object = "victoryroaddeluxe_pe_plate_num2", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_num3", object = "victoryroaddeluxe_pe_plate_num3", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num2", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num2" }] } },
+  { add_layer = { name = "victoryroaddeluxe_pe_plate_fill", object = "victoryroaddeluxe_pe_plate_fill", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_pe_plate_num3", groups = [{ group = "common", after = "victoryroaddeluxe_pe_plate_num3" }] } },
+  { resources = ["#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"] },
+]

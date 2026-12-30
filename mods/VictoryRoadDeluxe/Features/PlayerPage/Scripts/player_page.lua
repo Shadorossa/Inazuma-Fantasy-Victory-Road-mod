@@ -51,10 +51,11 @@ function P.ModelConfig()
     setting("player_page.medium_body_height", 1.6, 0.5, 4)
 end
 
---- The model's stick zoom: closest metres from the head, farthest metres behind the page framing, metres per frame at full tilt, target height share.
+--- The model's stick zoom: closest metres from the head, farthest metres behind the page framing, metres per frame at full tilt, the head's share of the body height for a model without a head joint, the face's place between the head and the fringe joints.
 function P.ZoomConfig()
   return setting("player_page.zoom_near", 1.8, 0.5, 20), setting("player_page.zoom_far", 4.0, 0, 30),
-    setting("player_page.zoom_speed", 0.12, 0.01, 2), setting("player_page.zoom_head", 0.9, 0, 1)
+    setting("player_page.zoom_speed", 0.12, 0.01, 2), setting("player_page.zoom_head", 0.9, 0, 1),
+    setting("player_page.zoom_face", 0.6, 0, 2)
 end
 
 --- The size factor of the player page's type tag.

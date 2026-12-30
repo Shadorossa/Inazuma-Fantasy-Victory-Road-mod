@@ -3,7 +3,7 @@
     SLOT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_SLOT@,           -- () -> rogueSlot, active, returnSlot, rogueHasGame
     BANK_COUNT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_BANK_COUNT@,  -- () -> count, capacity, slot, budget
     BANK_GET = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_BANK_GET@,
-    PICK_STATE = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_PICK_STATE@,  -- (uid) -> picked, starter cost (fragments applied), ...
+    BANK_COST = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_BANK_COST@,   -- (uid) -> what he costs in a starting team
     STARTER = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_STARTER_INFO@,   -- () -> budget, ...
     RUN_INFO = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_INFO@,      -- () -> exists, ...
     RESUME = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_RESUME@,
@@ -17,14 +17,8 @@
     on = false, run = false, set = 0, frames = 0, text = "", spent = 0, budget = 0, foreign = 0, logs = 0, map = nil,
     why = 0,
     T = {
-      MATCH11 = {@crc:inarogue_ird_match11@},
-      MATCH5 = {@crc:inarogue_ird_match5@},
       POINTS = {@crc:inarogue_ird_points@},
       OVER = {@crc:inarogue_ird_over@},
-      FOREIGN = {@crc:inarogue_ird_foreign@},
-      BACK_MAP = {@crc:inarogue_ird_back_map@},
-      BACK_PLAY = {@crc:inarogue_ird_back_play@},
-      NEXT = {@crc:inarogue_ird_next@},
     },
   }
 
@@ -99,7 +93,7 @@
     for i = 0, n - 1 do
       local ok, uid, param = call(IRD.BANK_GET, i, 0)
       if ok == true and type(param) == "number" then
-        local _, cost = call(IRD.PICK_STATE, uid)
+        local cost = call(IRD.BANK_COST, uid)
         m[param] = {uid = uid, cost = type(cost) == "number" and cost or 0}
       end
     end
@@ -255,22 +249,3 @@
     return n
   end
 
-  function IRD.summary()
-    local st, be = IRD.points()
-    local s
-    if IRD.pachanga() then
-      s = IRD.tx(IRD.T.MATCH5, IRD.starters5(), st + be)
-    else
-      s = IRD.tx(IRD.T.MATCH11, st, st + be)
-    end
-    if IRD.budget_on() then
-      s = s .. " · " .. IRD.points_text()
-    end
-    if IRD.foreign > 0 then
-      s = s .. " · " .. IRD.tx(IRD.T.FOREIGN)
-    end
-    if IRD.why == 3 and IRD.rival ~= nil then
-      s = s .. " · " .. IRD.tx(IRD.T.NEXT, IRD.rival, IRD.level or 0)
-    end
-    return s .. " · " .. IRD.tx(IRD.why == 3 and IRD.T.BACK_PLAY or IRD.T.BACK_MAP)
-  end

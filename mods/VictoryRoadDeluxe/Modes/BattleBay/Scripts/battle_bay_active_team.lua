@@ -4,13 +4,15 @@
 -- plays the player's active team as it is (the team the game uses outside the Battle Bay); each Personal Teams tile plays one
 -- of the player's team docks, or a saved team template when a mod offers them (VRFW.team_templates). The menu graft
 -- victoryroaddeluxe_battle_bay_active_team mirrors the team onto the tile's member rows through these commands; the match
--- request of a tile is turned into the player's own team set by the native answers of Features\battle_bay_active_team.toml.
+-- request of a tile is turned into that team set, on either side, by the native answers of Code/battle_bay_active_team.toml.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 
 local Grid = require "lib/battle_bay/grid"
 local Block = require "lib/battle_bay/campaign_block"
 local Rows = require "lib/battle_bay/member_rows"
 local Tiles = require "lib/battle_bay/tiles"
+local Keys = require "lib/battle_bay/state_keys"
+local Request = require "lib/battle_bay/match_request"
 
 local info, warn = VRFW.logger("VictoryRoadDeluxe.BattleBayActiveTeam")
 
@@ -18,28 +20,27 @@ local info, warn = VRFW.logger("VictoryRoadDeluxe.BattleBayActiveTeam")
 local TILE_TABLE = "VictoryRoadDeluxe.BattleBayActiveTeam"
 local SET_TABLE = "VictoryRoadDeluxe.BattleBayActiveSet"
 local NAME_TABLE = "VictoryRoadDeluxe.BattleBayTeamName"
-local REQUEST_MARK_KEY = "VictoryRoadDeluxe.battle_bay_active_team.request_mark"
-local REQUEST_TILE_KEY = "VictoryRoadDeluxe.battle_bay_active_team.request_tile"
--- The save document that keeps the template each picked Personal Teams tile plays ("team:template,...", read as
--- team -> template).
-local RUN_DOCUMENT = "battle_bay_personal_run"
+-- The save document that keeps the template each picked Personal Teams tile plays: { version, tiles = { ["<team id>"] =
+-- template } }, read as team -> template; written with the game's own save, as the runs that play the tiles. Its team ids follow the numbers of a new start (Code/battle_bay_save_ids.toml).
+local RUN_DOCUMENT = "battle_bay_personal_run.json"
+local RUN_VERSION = 1
 local RUN_STORE = VRFW.save.doc.new(RUN_DOCUMENT, {
-  text = true, aside = false, log = "VictoryRoadDeluxe.BattleBayPersonalRun",
+  version = RUN_VERSION, stage = true, log = "VictoryRoadDeluxe.BattleBayPersonalRun",
+  older = { file = "battle_bay_personal_run", format = "personal_run_v1", version = 1 },
   default = function() return {} end,
-  decode = function(text)
+  decode = function(doc)
     local map = {}
-    for team, template in text:gmatch("(%d+):(%d+)") do
+    for team, template in pairs(type(doc.tiles) == "table" and doc.tiles or {}) do
       map[tonumber(team)] = tonumber(template)
     end
     return map
   end,
   encode = function(map)
-    local parts = {}
-    for tile, kept in pairs(map) do
-      parts[#parts + 1] = string.format("%.0f:%d", tile, kept)
+    local tiles = {}
+    for team, template in pairs(map) do
+      tiles[string.format("%.0f", team)] = template
     end
-    table.sort(parts)
-    return table.concat(parts, ",")
+    return { version = RUN_VERSION, tiles = tiles }
   end,
 })
 -- The team sets the game holds: a set number runs from 0 to this count - 1.
@@ -115,13 +116,13 @@ local function write_tiles()
   end
   table.sort(DOCK_LIST)
   local mark = VRFW.memory.buffer("battle_bay_active_request_mark", 8)
-  if type(mark) == "number" and pcall(VRFW.state.set, REQUEST_MARK_KEY, mark) then
+  if type(mark) == "number" and pcall(VRFW.state.set, Request.MARK_KEY, mark) then
     request_mark = mark
   else
     warn("the request mark is not set up: the team set applies only to a request the native answer did not turn")
   end
   local tile_block = VRFW.memory.buffer("battle_bay_active_request_tile", 8)
-  if type(tile_block) == "number" and pcall(VRFW.state.set, REQUEST_TILE_KEY, tile_block) then
+  if type(tile_block) == "number" and pcall(VRFW.state.set, Request.TILE_KEY, tile_block) then
     request_tile = tile_block
   else
     warn("the request's tile is not recorded: a Personal Teams tile turned by the native answer plays the active team set")
@@ -277,13 +278,33 @@ local function write_name(team, name, block_name)
   return "name «" .. name .. "»"
 end
 
+-- The Draft team's match name: the active team's as last mirrored, or the one its run started with while that run's
+-- squad is on the tile (BattleBayDraftName).
+local draft_live_name, draft_run_name = "", ""
+
+local function write_draft_name()
+  local name = draft_run_name ~= "" and draft_run_name or draft_live_name
+  return write_name(Tiles.draft_team(), name, "battle_bay_draft_team_name")
+end
+
 -- The active team's kit and name onto the Draft team -> note.
 local function write_draft_identity(uniform, name)
   local draft = Tiles.draft_team()
   if draft == 0 then
     return "no Draft team"
   end
-  return write_look(draft, "Draft", 0, uniform) .. ", Draft " .. write_name(draft, name, "battle_bay_draft_team_name")
+  draft_live_name = type(name) == "string" and name or ""
+  return write_look(draft, "Draft", 0, uniform) .. ", Draft " .. write_draft_name()
+end
+
+-- (name) -> the active team's name as last mirrored ("" = not read yet). The Draft team plays under `name` until the next
+-- call; "" gives it the active team's name again. Asked by the Draft script when a run's squad comes on or leaves the tile.
+function VictoryRoadDeluxe.BattleBayDraftName(name)
+  draft_run_name = type(name) == "string" and name or ""
+  if Tiles.draft_team() ~= 0 then
+    info("Draft " .. write_draft_name())
+  end
+  return draft_live_name
 end
 
 -- The member rows of `team` with the line-up `want` written over them (empty places keep a placeholder) -> final, written,
@@ -453,7 +474,7 @@ local function on_request(request)
     end
   else
     info(string.format("match request: the tile turned natively into the player's team set, rival %s",
-      VRFW.ids.hex_text(view.RivalTeam or 0)))
+      view.RivalIsTeamSet == 1 and "team set " .. tostring(view.RivalTeamSet) or VRFW.ids.hex_text(view.RivalTeam or 0)))
   end
 end
 
@@ -469,86 +490,176 @@ VRFW.on("hook:BattleBayActiveTeamRequest", function(ev)
   return nil
 end)
 
--- Why a tile decided on the grid is refused; nil when it may be picked. Only the player's side plays a tile, never online.
-local function refusal(menu)
+-- Points tile `team` at the team set it plays now; nil, or why it has none. The native answers read it for the rival's
+-- side, and online the pick carries the game's snapshot of that set (docs/framework/bb-pages.md §7.1), so both PCs build
+-- that side with the player's own players; the grid offers the tiles online only between players with the same mods, and
+-- the guest picks the second side.
+local function set_refusal(team)
+  local set = DOCK_OF[team]
+  if team == ACTIVE then set = active_set() end
+  if type(set) ~= "number" or set == Tiles.NO_DOCK or set < 0 or set >= TEAM_SETS then
+    return "the tile plays no team set of the game (set " .. tostring(set) .. ")"
+  end
+  if not set_tile_set(team, set) then
+    return "the tile's team set was not written"
+  end
+  return nil
+end
+
+-- Why tile `team` decided on the grid is refused; nil when it may be picked.
+local function refusal(team)
   if ACTIVE == 0 or not VRFW.is_on("BattleBayActiveTeamRequest") then
     return "the hook BattleBayActiveTeamRequest is off (the tile would play its placeholder players)"
   end
   if VRFW.online_play() then
-    return "online play (the other player builds this side from the tile's own team)"
-  end
-  local view = Grid.menu(menu)
-  local campaign = view ~= nil and (view.Campaign or 0) ~= 0
-  local player_one_decided = view ~= nil and (view.PlayerOneDecided or 0) ~= 0
-  if not campaign and player_one_decided then
-    return "the rival side (only the player's side plays a tile)"
+    return set_refusal(team)
   end
   return nil
+end
+
+-- The tile of the free match grid the menu's script was asked about: { menu, slot, team, side, held }, `held` while the Decide
+-- that asks runs (Grid.hand_to_menu).
+local asked = nil
+local SIDE_NONE, SIDE_PLAYER, SIDE_RIVAL = 0, 1, 2
+
+-- The grid the last Decide handed to the menu's script is the free match's again.
+local function take_back()
+  local held = asked and asked.held
+  if held then
+    asked.held = nil
+    if not Grid.hand_back(held) then
+      warn("free match: the grid's campaign flag NOT put back")
+    end
+  end
+end
+
+-- CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_SIDE -> the side the free match grid asks a tile for: 1 the player's, 2 the
+-- rival's; 0 when the game decides the tile itself (the Campaign, an online room).
+function VictoryRoadDeluxe.BattleBayTileSide()
+  return asked and asked.side or SIDE_NONE
+end
+
+-- CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_DECIDE -> true: the tile the free match grid asked for is decided, once the
+-- menu's script put its team in play.
+function VictoryRoadDeluxe.BattleBayTileDecide()
+  local tile = asked
+  if tile == nil then
+    return false
+  end
+  take_back()
+  asked = nil
+  local why = tile.side == SIDE_RIVAL and set_refusal(tile.team) or nil
+  local ok = why == nil
+  if ok then
+    ok, why = Grid.decide_tile(tile.menu, tile.slot)
+  end
+  if not ok then
+    warn("free match: the tile in slot " .. tile.slot .. " NOT decided: " .. why)
+    return false
+  end
+  return true
 end
 
 VRFW.on("hook:BattleBayDecide", function(ev)
   local menu, layer_pointer, index = ev.args[1], ev.args[2], ev.args[3]
+  take_back()
+  asked = nil
   if type(index) ~= "number" or index >= Grid.SLOTS or Grid.decided_layer(layer_pointer) ~= Grid.GRID_LAYER then
     return nil
   end
   local slot = Grid.slot(menu, index)
-  if not is_tile(slot and slot.Team or 0) then
+  local team = slot and slot.Team or 0
+  if not is_tile(team) then
     return nil
   end
-  local why = refusal(menu)
+  local why = refusal(team)
   if why then
     info("the tile in slot " .. index .. " refused (" .. why .. ")")
     return { skip = true, ret = 0 }
   end
+  if VRFW.online_play() or Grid.is_campaign(menu) then
+    return nil
+  end
+  local rival = (Grid.menu(menu).PlayerOneDecided or 0) ~= 0
+  local held = Grid.hand_to_menu(menu)
+  if held == nil then
+    warn("free match: the grid's campaign flag not writable: the tile in slot " .. index .. " refused")
+    return { skip = true, ret = 0 }
+  end
+  asked = { menu = menu, slot = index, team = team, side = rival and SIDE_RIVAL or SIDE_PLAYER, held = held }
   return nil
 end)
 
--- The kept document as team -> template, and its entry count.
-local function tile_templates(slot)
-  local map, count = RUN_STORE:get(slot), 0
-  for _ in pairs(map) do
-    count = count + 1
-  end
-  return map, count
-end
+VRFW.on("hook:BattleBayDecide:post", function()
+  take_back()
+  asked = nil
+  return nil
+end)
 
--- The Personal Teams tile a saved Campaign plays; 0 when none.
-local function run_tile()
-  local block = Block.read()
-  if Block.alive(block) and not Block.lent() and is_tile(block.player) and block.player ~= ACTIVE then
-    return block.player
-  end
-  return 0
-end
-
--- CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_RUN -> team, template the saved Campaign plays; nil when none plays a Personal Teams tile
-function VictoryRoadDeluxe.BattleBayTileRun()
-  local slot = VRFW.save.doc.slot()
-  local team = run_tile()
-  local map, count = tile_templates(slot)
-  local template = map[team]
-  -- only the saved Campaign's tile stays in the document: the other picks were single matches
-  if template == nil and count > 0 then
-    local ok, why = VRFW.save.doc.set_aside(RUN_DOCUMENT, slot)
-    RUN_STORE:forget()
-    if not ok then
-      warn("personal run: tile templates no saved Campaign plays not set aside (" .. tostring(why) .. ")")
-    end
-    info("personal run: " .. count .. " tile template(s) no saved Campaign plays dropped")
-  elseif template ~= nil and count > 1 then
-    RUN_STORE:put({[team] = template}, slot)
-    info("personal run: " .. (count - 1) .. " tile template(s) no saved Campaign plays dropped")
-  end
-  if template == nil then
+-- The Personal Teams tile the running run of `mode` plays; 0 when it plays none, nil when the run is not readable now.
+local function run_tile(mode)
+  local team = Keys.run_team(mode)
+  if team == nil then
     return nil
   end
-  return team, template
+  return is_tile(team) and team ~= ACTIVE and team or 0
 end
 
--- CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SET -> the team set the saved Campaign's Personal Teams tile plays; -1 when none
+-- CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_RUNS -> "mode:team:template,…" of every mode, 0:0 for a mode whose run plays no
+-- template. The templates no run plays are dropped from the document (they were single matches), once every run is readable.
+function VictoryRoadDeluxe.BattleBayTileRuns()
+  set_up_tiles()
+  local slot = VRFW.save.doc.slot()
+  local kept, running, words, readable = RUN_STORE:get(slot), {}, {}, true
+  for _, mode in ipairs(Keys.MODES) do
+    local team = run_tile(mode)
+    readable = readable and team ~= nil
+    local template = team and kept[team]
+    if template ~= nil then
+      running[team] = template
+    end
+    words[#words + 1] = string.format("%s:%.0f:%d", mode, template ~= nil and team or 0, template or 0)
+  end
+  local dropped = 0
+  for team in pairs(kept) do
+    dropped = dropped + (running[team] == nil and 1 or 0)
+  end
+  if readable and dropped > 0 then
+    local ok, why = RUN_STORE:put(running, slot)
+    if ok then
+      info("personal runs: " .. dropped .. " tile template(s) no running run plays dropped")
+    else
+      warn("personal runs: tile templates no running run plays not dropped (" .. tostring(why) .. ")")
+    end
+  end
+  return table.concat(words, ",")
+end
+
+-- CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SET -> the team set of the Personal Teams tile the Campaign's fields name now (the
+-- Campaign's, or the one of the mode whose match borrows them); -1 when they name none.
 function VictoryRoadDeluxe.BattleBayRunSet()
-  local set = DOCK_OF[run_tile()]
+  local block = Block.read()
+  local team = Block.alive(block) and VRFW.ids.unsigned(block.player or 0) or 0
+  local set = is_tile(team) and team ~= ACTIVE and DOCK_OF[team] or nil
   return (type(set) == "number" and set >= 0) and set or -1
+end
+
+-- The team set tile `team` plays now (the active one for the Active team tile); -1 for any other team, and for a tile with
+-- none. The Tournament's script tells it to its screens, which show that set's name and crest.
+function VictoryRoadDeluxe.BattleBayTileSet(team)
+  set_up_tiles()
+  team = VRFW.ids.unsigned(tonumber(team) or 0) or 0
+  local set = DOCK_OF[team]
+  if team ~= 0 and team == ACTIVE then
+    set = active_set()
+  end
+  return type(set) == "number" and set >= 0 and set or -1
+end
+
+-- Whether the team of tile `team` can play now (true for a team that is no Personal Teams tile, and for one not read yet);
+-- asked by the Tournament's script before a run's match.
+function VictoryRoadDeluxe.BattleBayTileReady(team)
+  return DOCK_READY[VRFW.ids.unsigned(tonumber(team) or 0) or 0] ~= false
 end
 
 -- CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_PLAYS (team, team set, template) -> true: the tile's matches play that team set
@@ -564,18 +675,21 @@ function VictoryRoadDeluxe.BattleBayTilePlays(team, set, template)
   end
   DOCK_OF[team] = set
   local slot = VRFW.save.doc.slot()
-  local map = tile_templates(slot)
-  map[team] = template
-  local ok, why = RUN_STORE:put(map, slot)
-  if not ok then
-    warn("personal tile " .. VRFW.ids.hex_text(team) .. ": template " .. template .. " not kept for the Campaign (" .. tostring(why) .. ")")
+  local kept = RUN_STORE:get(slot)
+  if kept[team] ~= template then
+    kept[team] = template
+    local ok, why = RUN_STORE:put(kept, slot)
+    if not ok then
+      warn("personal tile " .. VRFW.ids.hex_text(team) .. ": template " .. template .. " not kept for a run (" .. tostring(why) .. ")")
+    end
   end
   info(string.format("personal tile %s plays template %d in team set %d", VRFW.ids.hex_text(team), template, set))
   return true
 end
 
 -- CMND_VICTORYROADDELUXE_BATTLE_BAY_ACTIVE_TEAM_SYNC -> true: the saved Campaign of a team the grid no longer holds, or of a
--- Personal Teams tile whose team has no 11 starters now, is ended (the Battle Bay top menu asks before it opens).
+-- Personal Teams tile whose team has no 11 starters now, is ended (the Battle Bay top menu asks before it opens). A
+-- Tournament or League stays: its next match waits for the 11 starters (BattleBayTileReady).
 function VictoryRoadDeluxe.BattleBayActiveTeamSync()
   set_up_tiles()
   local block = Block.read()

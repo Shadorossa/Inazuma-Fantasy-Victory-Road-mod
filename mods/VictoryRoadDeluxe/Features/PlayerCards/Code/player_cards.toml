@@ -1,22 +1,19 @@
 type = "VRFW.Game.Code"
 # Player cards: the commands the menus ask (Scripts/player_cards.lua, docs/mods/victoryroaddeluxe-player-cards.md).
 
-# ([series]) -> the kept cards, oldest first; a series type (not 0) keeps that season's cards (the list's series tab)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PLAYER_CARDS"
-handler = "VictoryRoadDeluxe.PlayerCards.List"
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_PLAYER_"
+handlers = "VictoryRoadDeluxe.PlayerCards"
+list = [
+  # ([series]) -> the kept cards, oldest first; a series type (not 0) keeps that season's cards (the list's series tab)
+  { name = "CARDS", handler = "List" },
 
-# (card) -> its price and the currency, the card taken out of the store; nil and why when not kept
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PLAYER_CARD_TAKE"
-handler = "VictoryRoadDeluxe.PlayerCards.Take"
+  # (card) -> its price and the currency, the card taken out of the store; nil and why when not kept
+  { name = "CARD_TAKE", handler = "Take" },
 
-# (card) -> true: a card a redemption took and could not use, kept again
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PLAYER_CARD_PUT"
-handler = "VictoryRoadDeluxe.PlayerCards.Put"
+  # (card) -> true: a card a redemption took and could not use, kept again
+  { name = "CARD_PUT", handler = "Put" },
 
-# (after) -> { through, count, points, currency }: what the converted cards numbered after `after` pay
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PLAYER_CARDS_CONVERTED"
-handler = "VictoryRoadDeluxe.PlayerCards.Converted"
+  # (after) -> { through, count, points, currency }: what the converted cards numbered after `after` pay
+  { name = "CARDS_CONVERTED", handler = "Converted" },
+]

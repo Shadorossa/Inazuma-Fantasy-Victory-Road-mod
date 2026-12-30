@@ -1,0 +1,77 @@
+type = "VRFW.Team"
+
+# The auras each Taisen Route refuses, to both teams and also after the win: a chain has only those its game knew (owner 2026-12-29).
+# The chains name these as their `challenge`; a tile with a condition of its own carries the same rule in that challenge.
+
+[[VRFW.MatchChallenge]]  # IE1 to GO1: no armour, miximax or totem
+Name = "VictoryRoadDeluxe.ChainAurasFirst"
+Title = "chronicle_deluxe_chain_auras_first"
+Difficulties = [4]
+[VRFW.MatchChallenge.Auras]
+Allowed = ["keshin", "bond", "awakening", "own_mode_change", "created_mode_change"]
+
+[[VRFW.MatchChallenge]]  # GO2: no totem
+Name = "VictoryRoadDeluxe.ChainAurasGo2"
+Title = "chronicle_deluxe_chain_auras_go2"
+Difficulties = [4]
+[VRFW.MatchChallenge.Auras]
+Allowed = ["keshin", "armour", "miximax", "bond", "awakening", "own_mode_change", "created_mode_change"]
+
+[[VRFW.MatchChallenge]]  # girls only, on an IE3 chain (the Ares chain has its own: no aura rule there)
+Name = "VictoryRoadDeluxe.OnlyGirls"
+Title = "chronicle_deluxe_mc_girls_only"
+Scope = "squad"
+UntilFirstClear = true
+Difficulties = [4]
+[[VRFW.MatchChallenge.Require]]
+Every = { Gender = "female" }
+[VRFW.MatchChallenge.Auras]  # IE1 to GO1 chains, both teams: no armour, miximax or totem, also after the win
+Allowed = ["keshin", "bond", "awakening", "own_mode_change", "created_mode_change"]
+AlwaysRefused = ["armour", "miximax", "totem"]
+Label = "chronicle_deluxe_chain_auras_first_label"
+
+[[VRFW.MatchChallenge.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+
+[[VRFW.MatchChallenge.embed.add]]
+id = "chronicle_deluxe_chain_auras_first"
+text = {
+  en = "No armour, miximax or totems",
+  es = "Sin armaduras, miximax ni tótems",
+  fr = "Ni armures, ni miximax, ni totems",
+  de = "Keine Rüstungen, Miximax oder Totems",
+  it = "Niente armature, miximax o totem",
+  pt = "Sem armaduras, miximax nem totens",
+  ja = "化身アームド・ミキシマックス・ソウル禁止",
+  zh_hans = "禁用化身武装、极限合体和魂兽",
+  zh_hant = "禁用化身武裝、極限合體和魂獸",
+}
+
+[[VRFW.MatchChallenge.embed.add]]
+id = "chronicle_deluxe_chain_auras_first_label"
+text = {
+  en = "no armour, miximax or totems",
+  es = "sin armaduras, miximax ni tótems",
+  fr = "ni armures, ni miximax, ni totems",
+  de = "keine Rüstungen, Miximax oder Totems",
+  it = "niente armature, miximax o totem",
+  pt = "sem armaduras, miximax nem totens",
+  ja = "化身アームド・ミキシマックス・ソウル禁止",
+  zh_hans = "禁用化身武装、极限合体和魂兽",
+  zh_hant = "禁用化身武裝、極限合體和魂獸",
+}
+
+[[VRFW.MatchChallenge.embed.add]]
+id = "chronicle_deluxe_chain_auras_go2"
+text = {
+  en = "No totems",
+  es = "Sin tótems",
+  fr = "Pas de totems",
+  de = "Keine Totems",
+  it = "Niente totem",
+  pt = "Sem totens",
+  ja = "ソウル禁止",
+  zh_hans = "禁用魂兽",
+  zh_hant = "禁用魂獸",
+}

@@ -115,7 +115,7 @@ end
 -- when there is none (PICK.FAILED when the command failed), with the sentence of a refusal of the shown player himself and the set
 -- of his it is about (0 = his own card). A refused candidate says his reason when pressed.
 -- `cover`: the move list still open over the board (Board.open_child_menu with `held`), closed by the bank pick once
--- the bank is up, or here when there is no candidate; the board, hidden under it, comes back here either way. `step`: optional {moves, confirm, sets} of VRFW.bank_pick.run (the
+-- the bank is up, or here when there is no candidate; the board, hidden under it, comes back here either way. `step`: optional {moves, confirm, sets, pair_preview} of VRFW.bank_pick.run (the
 -- partner's set and move picked in the bank); the row then carries the picked move as `move` and the set he wore for
 -- it as `set` (0 = his current build).
 local function pick_partner(command, cover, step)
@@ -136,7 +136,8 @@ local function pick_partner(command, cover, step)
   end
   local pick, move, set = VRFW.bank_pick.run({base = chara, cards = allowed, refusal = Board.text(SPIRIT_TEXT.PARTNER_REFUSED),
     refusals = refusals_of(answer[4]), screen = VRFW.crc32(Board.STEM), cover = cover, models = Board.MODEL.models, layers = Board.MODEL.layers,
-    moves = step and step.moves, confirm = step and step.confirm, sets = step and step.sets})
+    moves = step and step.moves, confirm = step and step.confirm, sets = step and step.sets,
+    pair_preview = step ~= nil and step.pair_preview})
   -- the bank closed the cover once its card list was up: the board comes back now, after the bank
   Board.close_cover(cover)
   local hdl = unsigned(pick)
@@ -225,7 +226,7 @@ end
 local function make_miximax(cover)
   -- the partner, his set and the move he passes on, all in the bank; the question (with the pair panel) is asked there by
   -- the pair dialog (Spirit/Patches/all/950_pair_dialog.lua)
-  local partner, code, why, locked_set = pick_partner(SPIRIT.MIXIMAX_CANDIDATES, cover, {moves = {command = SPIRIT.MIXIMAX_MOVES,
+  local partner, code, why, locked_set = pick_partner(SPIRIT.MIXIMAX_CANDIDATES, cover, {pair_preview = true, moves = {command = SPIRIT.MIXIMAX_MOVES,
     reasons = MOVE_REFUSAL_TEXT}, confirm = {text = SPIRIT_TEXT.ASK_MIXIMAX,
     dialog = VictoryRoadDeluxe.pair_dialog.ID},
     sets = true})

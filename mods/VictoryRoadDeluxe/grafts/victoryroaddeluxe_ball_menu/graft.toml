@@ -1,0 +1,19 @@
+# The screen «Change ball» (docs/framework/ball.md «The ball of a team»): the whole script of the menu
+# victoryroaddeluxe_ball_menu (Features/TeamBall/Menus/ball_screen.toml). A graft because it takes the shared 3D model
+# helper, a library of the framework that only grafts include.
+name = "victoryroaddeluxe_ball_menu"
+mod = "VictoryRoadDeluxe"
+order = 100
+module = "lua_bridge"
+requires = []
+conflicts = []
+wraps = []
+description = "The screen where a team picks its ball (victoryroaddeluxe_ball_menu)"
+
+[[files]]
+path = "common/script/lua/menu/victoryroaddeluxe_ball_menu.lua.bin"
+
+  [[files.ops]]
+  type = "new_file"
+  source = "ball_menu.lua"
+  crc = "at"

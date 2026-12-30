@@ -15,6 +15,7 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.Club"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.Club]
 layered = true
@@ -30,6 +31,7 @@ academies = { type = "strings", ref = "team", doc = "its academy teams: they pla
 coaches_out = { type = "cards", doc = "coaches and managers of its team that are not offered when a career starts with the club" }
 series = { type = "string", ref = "series", doc = "its series when its team declares none" }
 variant_cards = { type = "bool", default = false, doc = "its aura variant cards (miximax forms), which no other club has, play for it, each a player of his own" }
+sponsors = { type = "strings", ref = "record:decl/VictoryRoadDeluxe.Career.Sponsor/Sponsor", doc = "the brands on the boards of its career scenes (press room, tunnel, club house), after the one of its running deal" }
 in_career = { type = "bool", default = true, doc = "false: the team is no club of the career; its players go to the other clubs that have them, else to the free players" }
 players_too = { type = "bool", default = false, doc = "with `in_career = false`: the players no other team has are out of the career with it" }
 
@@ -44,11 +46,12 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.Player"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.Player]
 layered = true
 unique = "player"
-player = { type = "string", required = true, ref = "player", doc = "the player: every card of him, or one card (`VR.Character.Mark_Evans@IE1#1`), which wins over the player's record" }
+player = { type = "string", required = true, ref = "player", doc = "the player: every card of him, or one card (`VR.Character.Mark_Evans@IE1#1`), whose fields win over the player's record; the ones it leaves out come from it" }
 country = { type = "string", ref = "record:decl/VictoryRoadDeluxe.Career.Country/Country", doc = "his country's id" }
 overall = { type = "int", min = 1, max = 99, doc = "the level he starts a career with" }
 potential = { type = "int", min = 1, max = 99, doc = "the level he can grow to (at least his starting one)" }
@@ -69,6 +72,7 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.Country"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.Country]
 layered = true
@@ -93,6 +97,7 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.Rivalry"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.Rivalry]
 clubs = { type = "strings", required = true, ref = "team", max_items = 2, doc = "the two clubs (a version of a club counts as the club)" }
@@ -110,12 +115,14 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.Sponsor"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.Sponsor]
 layered = true
 unique = "id"
 id = { type = "name", required = true, doc = "the brand's id (a-z 0-9 _), saved with a deal" }
 name = { type = "text", doc = "the brand's name" }
+logo = { type = "string", doc = "its logo: the name of a picture in #/menu/200_icon/01_icon_emblem/ (<logo>.g4tx), drawn on white boards" }
 teams = { type = "strings", ref = "team", doc = "the teams whose kit carries the brand: it offers their clubs a deal more often" }
 
 [[add]]
@@ -129,6 +136,7 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.SponsorDeal"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.SponsorDeal]
 layered = true
@@ -158,6 +166,7 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.Facility"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.Facility]
 layered = true
@@ -190,6 +199,7 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.ObjectiveGroup"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.ObjectiveGroup]
 layered = true
@@ -211,6 +221,7 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.Objective"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.Objective]
 layered = true
@@ -251,6 +262,7 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.Mail"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.Mail]
 layered = true
@@ -263,6 +275,7 @@ body = { type = "text", doc = "its text" }
 other_bodies = { type = "records", fields = { text = { type = "text", required = true } }, doc = "other wordings of the text: one is picked for each mail sent" }
 days = { type = "int", min = 0, doc = "the days it waits for an answer; then the default one is taken (0 = for ever)" }
 stops_days = { type = "bool", default = false, doc = "the days stop passing when it arrives" }
+only_one = { type = "bool", default = false, doc = "a new one takes the place of the last one of its kind" }
 
 [add.entry.Mail.replies]
 type = "records"
@@ -278,6 +291,14 @@ promise = { type = "table", fields = { starts = { type = "int", min = 1 }, withi
 transfer_list = { type = "bool", doc = "puts the player on the transfer list" }
 list_next_window = { type = "bool", doc = "puts the player on the transfer list when the next window opens" }
 board_confidence = { type = "string", doc = "the change of the board's confidence (\"+1%\")" }
+squad_morale = { type = "string", doc = "the change of the morale of every player of the club (\"+3\")" }
+squad_energy = { type = "string", doc = "the change of every player's energy, a share of the full bar (\"-25%\")" }
+training_points = { type = "int", doc = "the training points the club gains, or loses with a minus" }
+heal_days = { type = "int", min = 1, doc = "the days sooner the injured come back" }
+injury_chance = { type = "string", doc = "the chance that one player gets hurt (\"6%\")" }
+money = { type = "string", doc = "the money the club gains or pays, a share of its expected income of a season (\"+4%\")" }
+money_reason = { type = "string", doc = "the money movement the office shows for it (preseason_tour, preseason_camp)" }
+backfire = { type = "table", fields = { chance = { type = "string" }, morale = { type = "string" }, mail = { type = "string" } }, doc = "the chance that the player takes it badly: the change of his morale and the mail he sends" }
 does = { type = "string", doc = "what only a script can do: open_market, accept_job, decline_job, contract_talk, contract_let_go, loan_exercise, loan_recall, accept_sponsor, decline_sponsor" }
 
 [[add]]
@@ -291,6 +312,7 @@ doc = {
 }
 id = "VictoryRoadDeluxe.Career.Training"
 version = 1
+kind_folder = "Modes/CareerMode/Careers"
 
 [add.entry.Training]
 layered = true
@@ -299,3 +321,151 @@ technique = { type = "string", required = true, ref = "move", doc = "the techniq
 days = { type = "int", min = 1, doc = "the days it takes, whatever its power" }
 cost = { type = "int", min = 0, doc = "the training points it costs, whatever its power" }
 in_training = { type = "bool", doc = "false: it cannot be trained; true: it can, whatever the other rules say" }
+
+[[add]]
+label = {
+  en = "Career tournaments",
+  es = "Torneos de la carrera",
+}
+doc = {
+  en = "A club tournament played inside the season: its name, who enters, its format, its days and its prizes.",
+  es = "Un torneo de clubes dentro de la temporada: su nombre, quién entra, su formato, sus fechas y sus premios.",
+}
+id = "VictoryRoadDeluxe.Career.Tournament"
+version = 1
+kind_folder = "Modes/CareerMode/Careers"
+
+[add.entry.Tournament]
+layered = true
+unique = "id"
+id = { type = "name", required = true, doc = "the tournament's id (a-z 0-9 _), saved with a career; not superliga, league, frontier or worldcup" }
+name = { type = "text", doc = "its name" }
+colour = { type = "string", default = "gold", doc = "its colour in the calendar and the trophy page: a career_tint swatch name (gold, orange, navy, direct, win, loss…)" }
+first_season = { type = "int", min = 1, default = 1, doc = "the first season of a career that has it" }
+every = { type = "int", min = 1, default = 1, doc = "it is played every so many seasons" }
+tickets = { type = "string", default = "100%", doc = "the ticket income of its home matches against a normal match (\"180%\")" }
+reputation = { type = "int", min = 0, default = 0, doc = "the reputation the manager gains by winning it" }
+scenes = { type = "strings", doc = "the game scenes the hub plays when it starts for the player's club (none = [config.career.scenes] start; [] = no scene)" }
+
+[add.entry.Tournament.entry]
+type = "records"
+doc = "who enters by the last season's results, line by line until it is full; a club already in leaves its place to the next line"
+
+[add.entry.Tournament.entry.fields]
+rule = { type = "string", required = true, values = ["league_place", "superliga_place", "frontier"], doc = "what is read: the places of every league, the places of the SuperLiga, or a finalist of the Football Frontier" }
+places = { type = "ints", min = 1, max_items = 2, doc = "league_place and superliga_place: the first and the last place that enter ([1, 2])" }
+reached = { type = "string", values = ["champion", "final"], doc = "frontier: its champion, or the one that lost the final" }
+order = { type = "string", values = ["points_per_match"], doc = "league_place: the best of the leagues first, by points per match (else league by league)" }
+top_seed = { type = "bool", default = false, doc = "the club heads a group, or is a top seed of a knockout" }
+
+[add.entry.Tournament.fill]
+type = "records"
+doc = "the lines that give the places `entry` leaves free (after them, the strongest clubs that are not the player's)"
+
+[add.entry.Tournament.fill.fields]
+rule = { type = "string", required = true, values = ["league_place", "superliga_place", "frontier"], doc = "as in `entry`" }
+places = { type = "ints", min = 1, max_items = 2, doc = "as in `entry`" }
+reached = { type = "string", values = ["champion", "final"], doc = "as in `entry`" }
+order = { type = "string", values = ["points_per_match"], doc = "as in `entry`" }
+
+[add.entry.Tournament.format]
+type = "table"
+doc = "groups and then a knockout (groups, group_size, legs, advance), or a knockout alone (clubs)"
+
+[add.entry.Tournament.format.fields]
+clubs = { type = "int", min = 2, max = 16, doc = "a knockout alone: 2, 4, 8 or 16 clubs" }
+groups = { type = "int", min = 2, max = 4, doc = "how many groups" }
+group_size = { type = "int", min = 2, doc = "the clubs of a group, an even number" }
+legs = { type = "int", min = 1, max = 2, doc = "how many times two clubs of a group meet" }
+advance = { type = "int", min = 1, doc = "the clubs of each group that go on" }
+
+[add.entry.Tournament.days]
+type = "table"
+doc = "the part of the season its rounds take (none = season); rounds that do not fit there take free midweeks of the whole season"
+
+[add.entry.Tournament.days.fields]
+groups = { type = "string", values = ["before_winter", "winter", "after_winter", "season"], doc = "the group days: free midweeks before or after the winter break or of the whole season, or days inside the break" }
+knockout = { type = "string", values = ["before_winter", "winter", "after_winter", "season"], doc = "the knockout rounds, after the group days" }
+
+[add.entry.Tournament.prizes]
+type = "table"
+doc = "what each result pays, a share of the money the club expects in a season (\"5%\")"
+
+[add.entry.Tournament.prizes.fields]
+group_win = { type = "string", doc = "a group match won" }
+group_draw = { type = "string", doc = "a group match drawn" }
+round16 = { type = "string", doc = "reaching the round of 16 from the groups" }
+quarter = { type = "string", doc = "reaching the quarter-finals" }
+semi = { type = "string", doc = "reaching the semi-finals" }
+final = { type = "string", doc = "reaching the final" }
+champion = { type = "string", doc = "winning it" }
+
+[[add]]
+label = {
+  en = "Career scenes",
+  es = "Escenas de la carrera",
+}
+doc = {
+  en = "An animated scene the career shows at one of its moments (a signing, a win, an injury, a title).",
+  es = "Una escena animada que la carrera enseña en uno de sus momentos (un fichaje, una victoria, una lesión, un título).",
+}
+id = "VictoryRoadDeluxe.Career.Scene"
+version = 1
+kind_folder = "Modes/CareerMode/Careers"
+
+[add.entry.Scene]
+layered = true
+unique = "id"
+id = { type = "name", required = true, doc = "the scene's id (a-z 0-9 _), saved with a career while it waits" }
+moment = { type = "string", values = ["first_day", "signing", "signing_good", "signing_star", "sale", "deal_opening", "deal_agreed", "deal_broken", "before_big_match", "before_key_match", "before_match", "title", "awards", "hat_trick_won", "hat_trick_lost", "red_card_won", "red_card_lost", "injury_won", "injury_lost", "shootout_won", "shootout_lost", "big_win", "big_loss", "first_start", "good_form", "player_of_match_won", "player_of_match_lost", "win", "draw", "loss", "training_done"], doc = "when it shows; how often is [config.career.scenes.moments]. Of a moment's scenes one is drawn, never the last one again. None = it only shows as another scene's `intro`" }
+intro = { type = "string", doc = "the id of the scene that shows right before this one, with its own `place` and its own actors for the same people" }
+events = { type = "strings", required = true, doc = "the game events it is made of, played one after another with the same people" }
+place = { type = "string", required = true, values = ["stadium", "locker_room", "press_room", "club_house", "tunnel", "gala", "parade", "office"], doc = "where it happens: a career_<place> menu scene, in the club's colours" }
+star = { type = "strings", doc = "the actors (their names in the events) the player the moment is about plays" }
+coach = { type = "strings", doc = "the actors the club's coach plays" }
+rival_coach = { type = "strings", doc = "the actors the coach of the club just played against plays, in a moment after a match" }
+staff = { type = "strings", doc = "the actors the club's managers play" }
+keeper = { type = "strings", doc = "the actors the club's first goalkeeper plays" }
+players = { type = "strings", doc = "the actors the club's other players play, in lineup order" }
+press = { type = "strings", doc = "the actors the press plays (VictoryRoadDeluxe.Career.SceneGuests)" }
+host = { type = "strings", doc = "the actors a gala's presenters play (VictoryRoadDeluxe.Career.SceneGuests)" }
+crowd = { type = "strings", doc = "the actors players of other clubs play, in their own clothes" }
+
+[[add]]
+label = {
+  en = "Guests of the career's scenes",
+  es = "Invitados de las escenas de la carrera",
+}
+doc = {
+  en = "The characters that play the people around the club in its scenes.",
+  es = "Los personajes que hacen de la gente que rodea al club en sus escenas.",
+}
+id = "VictoryRoadDeluxe.Career.SceneGuests"
+version = 1
+kind_folder = "Modes/CareerMode/Careers"
+
+[add.entry.SceneGuests]
+layered = true
+unique = "id"
+id = { type = "string", required = true, values = ["press", "host", "staff"], doc = "the part they play; staff = who stands in for a club without a coach or managers" }
+players = { type = "cards", required = true, doc = "the characters; the press is drawn anew for each scene, the presenters come in this order" }
+kit = { type = "int", doc = "the uniform (uniform_config id) they all wear; without it, their own clothes" }
+
+[[add]]
+label = {
+  en = "Poses of the career's news",
+  es = "Posturas de las noticias de la carrera",
+}
+doc = {
+  en = "More poses for the player in the picture of a news item.",
+  es = "Más posturas para el jugador de la foto de una noticia.",
+}
+id = "VictoryRoadDeluxe.Career.NewsPose"
+version = 1
+kind_folder = "Modes/CareerMode/Careers"
+
+[add.entry.NewsPose]
+layered = true
+unique = "id"
+id = { type = "string", required = true, values = ["celebrate", "let_down", "proud", "stand", "signing", "training"], doc = "what the item is about; these poses join the ones of [config.career.news.poses]" }
+clips = { type = "strings", required = true, doc = "the poses, `bank:clip` of the player bodies (a bank of the game, p250, or one a [[clip]] with `bank` makes)" }

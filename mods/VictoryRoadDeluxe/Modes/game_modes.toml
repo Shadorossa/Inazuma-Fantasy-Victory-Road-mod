@@ -211,8 +211,8 @@ label = {
   zh_hant = "小遊戲的卡片",
 }
 
-# Kizuna Station: the game's own Kizuna mode (its root menu kizuna_town_top_menu, title mode 3), the first card of the
-# Experience tab (owner 2026-11-28, tab 2026-12-03); the main menu's own Kizuna button is hidden
+# Kizuna Station: the game's own Kizuna mode (its root menu kizuna_town_top_menu, title mode 3), the last card of the
+# Free Match tab (owner 2026-12-28); the main menu's own Kizuna button is hidden
 # (Features/ModesHub/Menus/title_row.toml). Its name is the game's own (menu text 309104990, the title's button), its
 # line the title's balloon for that button (menu text 105078362) on one line. Its own Back to the title comes back to
 # this card (VRFW.direct_row.ask_root, docs/framework/modes-hub.md §50).
@@ -243,8 +243,8 @@ description = {
 }
 
 [[add.entry]]
-host = "VictoryRoadDeluxe.experience"
-order = 10
+host = "VictoryRoadDeluxe.free_match"
+order = 40
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_kizuna_wide"   # the card's picture: the landscape card of the modes hub's slanted row
@@ -286,6 +286,9 @@ order = 10
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_cpu_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+column_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_cpu_compact"   # its short picture in the column
+# one column with «Play vs My Teams», this one on top (owner 2026-12-28; docs/framework/modes-hub.md §37)
+column = "victoryroaddeluxe_free_match"
 
 # the game's free-match list over the «Game modes» stadium, the camera flying over the team first
 # (Features/ModesHub/PickOverHub, docs/framework/modes-hub.md §67); the match itself goes through the Competition menu,
@@ -368,6 +371,8 @@ order = 20
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_my_teams_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+column_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_free_match_my_teams_compact"   # its short picture in the column
+column = "victoryroaddeluxe_free_match"
 
 [add.flow.start]
 lua = "VictoryRoadDeluxe_pick_over_hub"
@@ -517,12 +522,10 @@ start = { direct = { menu = "bb_stadium_top_menu", title_mode = 2, row = { item 
 id = "battle_bay_league"
 icon = "#/menu/100_mainmenu/mainmenu90/mainmenu90_11/mainmenu90_11.g4tx:icon_list_m04_on"
 name = {
+  all = "Liga",
   en = "League",
-  es = "Liga",
   fr = "Championnat",
-  de = "Liga",
   it = "Campionato",
-  pt = "Liga",
   ja = "リーグ",
   zh_hans = "联赛",
   zh_hant = "聯賽",
@@ -665,10 +668,58 @@ order = 20
 
 [add.card]
 wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_career_locked_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+column_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_career_locked_compact"   # its short picture in the column
+# one column with «Be a Legend» below (docs/framework/modes-hub.md §37)
+column = "victoryroaddeluxe_career"
 
 [add.unlock]
 locked_until = "0.5.0"
 reason = "VictoryRoadDeluxe.ModesHub.ChristmasUpdatePart3"   # owner 2026-12-19: the update by its name
+
+[add.flow]
+start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
+
+# «Be a Legend»: the career of one player, a later release (owner 2026-12-24). Only its card for now, locked, under Career
+# Mode's in one column; it is here, not in Modes/CareerMode, so it shows before Career Mode ships too (owner 2026-12-28).
+[[add]]
+id = "be_a_legend"
+icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
+name = {
+  en = "Be a Legend",
+  es = "Ser una leyenda",
+  fr = "Devenir une légende",
+  de = "Werde zur Legende",
+  it = "Diventa una leggenda",
+  pt = "Seja uma lenda",
+  ja = "レジェンドへの道",
+  zh_hans = "成为传奇",
+  zh_hant = "成為傳奇",
+}
+description = {
+  en = "Live the career of a single player, from the first match to becoming a legend.",
+  es = "Vive la carrera de un solo jugador, desde su primer partido hasta ser una leyenda.",
+  fr = "Vis la carrière d'un seul joueur, de son premier match jusqu'à la légende.",
+  de = "Erlebe die Karriere eines einzelnen Spielers, vom ersten Spiel bis zur Legende.",
+  it = "Vivi la carriera di un solo giocatore, dalla prima partita fino alla leggenda.",
+  pt = "Viva a carreira de um só jogador, da primeira partida até virar uma lenda.",
+  ja = "一人の選手として、デビュー戦から伝説になるまでのキャリアを歩もう。",
+  zh_hans = "体验一名球员的生涯，从首场比赛直到成为传奇。",
+  zh_hant = "體驗一名球員的生涯，從首場比賽直到成為傳奇。",
+}
+
+# right after Career Mode (order 20), so the two cards are next to each other and make the column
+[[add.entry]]
+host = "VictoryRoadDeluxe.experience"
+order = 21
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_be_a_legend_wide"
+column_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_be_a_legend_compact"
+column = "victoryroaddeluxe_career"
+
+[add.unlock]
+locked_until = "X"
+reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
 
 [add.flow]
 start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
@@ -763,6 +814,51 @@ reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
 [add.flow]
 start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 
+# The Inazuma Town placeholder card of the «Game modes» scene's Experience tab: locked
+# ([add.unlock] locked_until) with its update's name as the lock line. Its picture is the game's own art. Where the mode
+# ships (its folder Modes/InazumaTown is there), its own card takes this place (`replaces`).
+
+[[add]]
+id = "inazuma_town_locked"
+icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_sp_area10"
+name = {
+  en = "Inazuma Town",
+  es = "Ciudad Inazuma",
+  fr = "Ville d'Inazuma",
+  de = "Stadt Inazuma",
+  it = "Città di Inazuma",
+  pt = "Cidade Inazuma",
+  ja = "稲妻町",
+  zh_hans = "稻妻町",
+  zh_hant = "稻妻町",
+}
+description = {
+  en = "Live the stories of Inazuma Eleven 1, 2 and 3 from the start: begin with Raimon, sign players and grow up to level 200.",
+  es = "Vive las historias de Inazuma Eleven 1, 2 y 3 desde el principio: empieza con el Raimon, ficha jugadores y llega al nivel 200.",
+  fr = "Vis les histoires d'Inazuma Eleven 1, 2 et 3 depuis le début : commence avec Raimon, recrute des joueurs et atteins le niveau 200.",
+  de = "Erlebe die Geschichten von Inazuma Eleven 1, 2 und 3 von Anfang an: Starte mit Raimon, verpflichte Spieler, erreiche Level 200.",
+  it = "Vivi le storie di Inazuma Eleven 1, 2 e 3 dall'inizio: parti con la Raimon, ingaggia giocatori e arriva al livello 200.",
+  pt = "Viva as histórias de Inazuma Eleven 1, 2 e 3 desde o início: comece com a Raimon, contrate jogadores e chegue ao nível 200.",
+  ja = "「イナズマイレブン」1・2・3の物語を最初から体験しよう。雷門中から始め、選手を集めてレベル200を目指せ。",
+  zh_hans = "从头体验《闪电十一人》1、2、3的故事：从雷门中学出发，招募球员，挑战200级。",
+  zh_hant = "從頭體驗《閃電十一人》1、2、3的故事：從雷門中學出發，招募球員，挑戰200級。",
+}
+
+# the last card of the tab
+[[add.entry]]
+host = "VictoryRoadDeluxe.experience"
+order = 50
+
+[add.card]
+wide_image = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_inazuma_town_locked_wide"   # the card's picture: the landscape card of the modes hub's slanted row
+
+[add.unlock]
+locked_until = "X"
+reason = "VictoryRoadDeluxe.ModesHub.UpdateSoon"
+
+[add.flow]
+start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
+
 # The InaRogue placeholder card of the «Game modes» scene's Experience tab (owner 2026-12-02: the «???» card is InaRogue; it ships in 1.0.0). It is locked
 # ([add.unlock] locked_until) with the update's name as its lock line, so the card shows a padlock and cannot be entered: no mode code is behind
 # it. Where the mode ships (its folder Modes/InaRogue is there), its own card takes this place (`replaces`).
@@ -771,15 +867,7 @@ start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 id = "mystery_mode_0_8"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
 name = {
-  en = "???",
-  es = "???",
-  fr = "???",
-  de = "???",
-  it = "???",
-  pt = "???",
-  ja = "???",
-  zh_hans = "???",
-  zh_hant = "???",
+  all = "???",
 }
 description = {
   en = "A mystery mode, still hidden.",
@@ -816,12 +904,7 @@ start = { root_menu = "victoryroaddeluxe_modes_hub_menu" }
 id = "super_victory_road_locked"
 icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_vroad01"
 name = {
-  en = "Super Victory Road",
-  es = "Super Victory Road",
-  fr = "Super Victory Road",
-  de = "Super Victory Road",
-  it = "Super Victory Road",
-  pt = "Super Victory Road",
+  all = "Super Victory Road",
   ja = "スーパービクトリーロード",
   zh_hans = "超级胜利之路",
   zh_hant = "超級勝利之路",

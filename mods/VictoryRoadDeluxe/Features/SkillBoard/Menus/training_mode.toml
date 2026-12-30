@@ -31,55 +31,27 @@ type = "VRFW.Menu"
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_panel", object = "victoryroaddeluxe_training_panel", count = 1, after = "victoryroaddeluxe_skill_board_move_panel_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_skill_board_move_panel_row" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_row", object = "victoryroaddeluxe_training_row", count = 9, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_training_panel", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_panel" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_gauge", object = "team13_16_beans_gauge", count = 9, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_training_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_row" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_talent", object = "team13_16_beans_gauge", count = 9, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_training_gauge", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_gauge" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_arrow", object = "soccer11_06_p1_formation_status_graph_param_num", count = 18, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_training_talent", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_talent" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_keys", object = "victoryroaddeluxe_training_key_ring", count = 2, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_arrow", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_arrow" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_card", object = "team13_16_beans_gauge", count = 1, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_keys", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_keys" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_head", object = "victoryroaddeluxe_training_head", count = 7, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_card", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_card" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_use_line", object = "victoryroaddeluxe_training_use_line", count = 6, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_head", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_head" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_training_orb", object = "victoryroaddeluxe_training_orb", count = 3, align = ["none", "none"], scale = 1, after = "victoryroaddeluxe_training_use_line", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_use_line" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-resources = [
-    "#/menu/10_win/win04/win04_12/win04_12.g4tx",  # the key rings
-    "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx",  # the column backing and the purple band (Features/Training/Images/training_mode)
-    "#/menu/102_team/team11/team11_01/team11_01.g4tx",  # the white card's sprite (Features/PlayerPage/Images)
-    "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx",  # the stat rows' icons, the player page's (Features/Equipment/Images/ItemCard)
-    "#/menu/200_icon/victoryroaddeluxe_stat_icons/victoryroaddeluxe_stat_icons.g4tx",  # Luck's dice: its row and stat card icons (Features/Training/Images/stat_icons)
-    "#/menu/200_icon/02_icon_item/icon_item01.g4tx",  # the level orbs' item icons (the retail EXP orbs ex0001-ex0003)
-    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",  # the plain blank sprite the item icon command paints on
-    "#/menu/220_img/vrfw_ui_flat/vrfw_ui_flat.g4tx",  # VRFW's UI palette square: the stat card's use cells' plates (VRFW.ui_palette)
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_training_panel", object = "victoryroaddeluxe_training_panel", count = 1, align = ["left", "middle"], scale = 0.2, after = "victoryroaddeluxe_skill_board_move_panel_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_skill_board_move_panel_row" }] } },
+  { add_layer = { name = "victoryroaddeluxe_training_row", object = "victoryroaddeluxe_training_row", count = 9, align = ["left", "middle"], scale = 0.2, after = "victoryroaddeluxe_training_panel", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_panel" }] } },
+  { add_layer = { name = "victoryroaddeluxe_training_gauge", object = "team13_16_beans_gauge", count = 9, align = ["left", "middle"], scale = 0.2, after = "victoryroaddeluxe_training_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_row" }] } },
+  { add_layer = { name = "victoryroaddeluxe_training_talent", object = "team13_16_beans_gauge", count = 9, align = ["left", "middle"], scale = 0.2, after = "victoryroaddeluxe_training_gauge", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_gauge" }] } },
+  { add_layer = { name = "victoryroaddeluxe_training_arrow", object = "soccer11_06_p1_formation_status_graph_param_num", count = 18, align = ["left", "middle"], scale = 0.2, after = "victoryroaddeluxe_training_talent", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_talent" }] } },
+  { add_layer = { name = "victoryroaddeluxe_training_keys", object = "victoryroaddeluxe_training_key_ring", count = 2, align = ["left", "middle"], scale = 0.2, after = "victoryroaddeluxe_training_arrow", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_arrow" }] } },
+  { add_layer = { name = "victoryroaddeluxe_training_card", object = "team13_16_beans_gauge", count = 1, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_training_keys", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_keys" }] } },
+  { add_layer = { name = "victoryroaddeluxe_training_head", object = "victoryroaddeluxe_training_head", count = 7, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_training_card", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_card" }] } },
+  { add_layer = { name = "victoryroaddeluxe_training_use_line", object = "victoryroaddeluxe_training_use_line", count = 6, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_training_head", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_head" }] } },
+  { add_layer = { name = "victoryroaddeluxe_training_orb", object = "victoryroaddeluxe_training_orb", count = 3, align = ["left", "middle"], scale = 0.2, after = "victoryroaddeluxe_training_use_line", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_training_use_line" }] } },
+  { resources = [
+      "#/menu/10_win/win04/win04_12/win04_12.g4tx",  # the key rings
+      "#/menu/102_team/victoryroaddeluxe_training/victoryroaddeluxe_training.g4tx",  # the column backing and the purple band (Features/Training/Images/training_mode)
+      "#/menu/102_team/team11/team11_01/team11_01.g4tx",  # the white card's sprite (Features/PlayerPage/Images)
+      "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx",  # the stat rows' icons, the player page's (Features/Equipment/Images/ItemCard)
+      "#/menu/200_icon/victoryroaddeluxe_stat_icons/victoryroaddeluxe_stat_icons.g4tx",  # Luck's dice: its row and stat card icons (Features/Training/Images/stat_icons)
+      "#/menu/200_icon/02_icon_item/icon_item01.g4tx",  # the level orbs' item icons (the retail EXP orbs ex0001-ex0003)
+      "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",  # the plain blank sprite the item icon command paints on
+      "#/menu/220_img/vrfw_ui_flat/vrfw_ui_flat.g4tx",  # VRFW's UI palette square: the stat card's use cells' plates (VRFW.ui_palette)
+  ] },
 ]
 
 # The panel: the retail team passive plate (soccer11_20) on the frozen layout cr_trn_panel; row and gauge k hang on
@@ -179,30 +151,12 @@ add = [
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
 from = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
-joint = "_item_list_base01"
-translate = [0.0, 0.0, 0.0]
-scale = [112.0, 48.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
-joint = "_text_item01"
-translate = [0.0, 0.0, 0.0]
-scale = [150.0, 22.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
-joint = "_text_item02"
-translate = [0.0, -26.0, 0.0]
-scale = [150.0, 44.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_head/victoryroaddeluxe_training_head.g4pkm"
-joint = "_text_item03"
-translate = [154.0, -40.0, 0.0]
-scale = [140.0, 28.0, 1.0]
+joints = [
+  { joint = "_item_list_base01", translate = [0.0, 0.0, 0.0], scale = [112.0, 48.0, 1.0] },
+  { joint = "_text_item01", translate = [0.0, 0.0, 0.0], scale = [150.0, 22.0, 1.0] },
+  { joint = "_text_item02", translate = [0.0, -26.0, 0.0], scale = [150.0, 44.0, 1.0] },
+  { joint = "_text_item03", translate = [154.0, -40.0, 0.0], scale = [140.0, 28.0, 1.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_training_head"
@@ -221,30 +175,12 @@ set = [
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
 from = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
-joint = "_title_list_base01"
-translate = [0.0, 0.0, 0.0]
-scale = [449.0, 44.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
-joint = "_icon_item_dmy01"
-translate = [10.0, -8.0, 0.0]
-scale = [28.0, 28.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
-joint = "_text_item01"
-translate = [48.0, -9.0, 0.0]
-scale = [257.0, 26.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_use_line/victoryroaddeluxe_training_use_line.g4pkm"
-joint = "_text_item03"
-translate = [317.0, -9.0, 0.0]
-scale = [120.0, 26.0, 1.0]
+joints = [
+  { joint = "_title_list_base01", translate = [0.0, 0.0, 0.0], scale = [449.0, 44.0, 1.0] },
+  { joint = "_icon_item_dmy01", translate = [10.0, -8.0, 0.0], scale = [28.0, 28.0, 1.0] },
+  { joint = "_text_item01", translate = [48.0, -9.0, 0.0], scale = [257.0, 26.0, 1.0] },
+  { joint = "_text_item03", translate = [317.0, -9.0, 0.0], scale = [120.0, 26.0, 1.0] },
+]
 
 # The cell's object: the plate's material forms the colour preset victoryroaddeluxe_training_use_cell_tint, so
 # CMND_MATERIAL_COLOR tints the white UI palette square the plate shows (the retail object has none;
@@ -266,30 +202,12 @@ set = [
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
 from = "common/menu/00_soccer/soccer11/soccer11_08/soccer11_08.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
-joint = "_icon_item_dmy01"
-translate = [0.0, 0.0, 0.0]
-scale = [64.0, 64.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
-joint = "_item_list_focus01"
-translate = [-6.0, 6.0, 0.0]
-scale = [76.0, 80.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
-joint = "_text_item01"
-translate = [0.0, -46.0, 0.0]
-scale = [68.0, 22.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_training_orb/victoryroaddeluxe_training_orb.g4pkm"
-joint = "_touch_list01"
-translate = [0.0, 0.0, 0.0]
-scale = [64.0, 64.0, 1.0]
+joints = [
+  { joint = "_icon_item_dmy01", translate = [0.0, 0.0, 0.0], scale = [64.0, 64.0, 1.0] },
+  { joint = "_item_list_focus01", translate = [-6.0, 6.0, 0.0], scale = [76.0, 80.0, 1.0] },
+  { joint = "_text_item01", translate = [0.0, -46.0, 0.0], scale = [68.0, 22.0, 1.0] },
+  { joint = "_touch_list01", translate = [0.0, 0.0, 0.0], scale = [64.0, 64.0, 1.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_training_orb"

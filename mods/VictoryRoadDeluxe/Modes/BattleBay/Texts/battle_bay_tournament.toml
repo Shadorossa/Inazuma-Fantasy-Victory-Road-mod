@@ -1,7 +1,6 @@
 type = "VRFW.Game.Text"
 # The Battle Bay Tournament and League (graft victoryroaddeluxe_battle_bay_tournament, Scripts\battle_bay_tournament.lua):
 # the mode selector, the options panel, the bracket, the tables and the League hub (menu_text rows, 9 languages).
-# The game's text table these rows go into.
 table = "menu_text"
 
 [[add]]
@@ -89,20 +88,6 @@ text = {
 }
 
 [[add]]
-id = "VictoryRoadDeluxe.battle_bay_tournament_new_q"
-text = {
-  en = "Start a new tournament? The one in progress will be lost.",
-  es = "¿Empezar un torneo nuevo? Se perderá el torneo en curso.",
-  fr = "Commencer un nouveau tournoi ? Le tournoi en cours sera perdu.",
-  de = "Ein neues Turnier beginnen? Das laufende Turnier geht verloren.",
-  it = "Iniziare un nuovo torneo? Il torneo in corso andrà perso.",
-  pt = "Começar um novo torneio? O torneio em andamento será perdido.",
-  ja = "新しいトーナメントを始めますか？進行中のトーナメントは失われます。",
-  zh_hans = "要开始新的锦标赛吗？进行中的锦标赛将会丢失。",
-  zh_hant = "要開始新的錦標賽嗎？進行中的錦標賽將會遺失。",
-}
-
-[[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_tree"
 text = {
   en = "Knockout bracket",
@@ -147,7 +132,7 @@ text = {
 # the group tables (every group on one page): the header title, the column labels, the legend
 
 [[add]]
-id = "victoryroaddeluxe_battle_bay_groups_title"
+id = "VictoryRoadDeluxe.battle_bay_tournament_groups_title"
 text = {
   en = "Group stage",
   es = "Fase de grupos",
@@ -161,7 +146,7 @@ text = {
 }
 
 [[add]]
-id = "victoryroaddeluxe_battle_bay_groups_md"
+id = "VictoryRoadDeluxe.battle_bay_tournament_groups_md"
 text = {
   en = "Group stage · Matchday <VALUE> of 3",
   es = "Fase de grupos · Jornada <VALUE> de 3",
@@ -176,27 +161,15 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_team"
-text = {
-  en = "Team",
-  es = "Equipo",
-  fr = "Équipe",
-  de = "Team",
-  it = "Squadra",
-  pt = "Time",
-  ja = "チーム",
-  zh_hans = "球队",
-  zh_hant = "球隊",
-}
+text = "VRFW.Common.TeamColumn"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_form"
 text = {
+  all = "Forma",
   en = "Form",
-  es = "Forma",
   fr = "Forme",
   de = "Form",
-  it = "Forma",
-  pt = "Forma",
   ja = "直近",
   zh_hans = "近况",
   zh_hant = "近況",
@@ -204,54 +177,22 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_pj"
-text = {
-  en = "P",
-  es = "PJ",
-  fr = "J",
-  de = "Sp",
-  it = "G",
-  pt = "J",
-  ja = "試",
-  zh_hans = "赛",
-  zh_hant = "賽",
-}
+text = "VRFW.Common.PlayedColumn"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_g"
-text = {
-  en = "W",
-  es = "G",
-  fr = "G",
-  de = "S",
-  it = "V",
-  pt = "V",
-  ja = "勝",
-  zh_hans = "胜",
-  zh_hant = "勝",
-}
+text = "VRFW.Common.WonColumn"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_e"
-text = {
-  en = "D",
-  es = "E",
-  fr = "N",
-  de = "U",
-  it = "N",
-  pt = "E",
-  ja = "分",
-  zh_hans = "平",
-  zh_hant = "平",
-}
+text = "VRFW.Common.DrawnColumn"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_p"
 text = {
+  all = "P",
   en = "L",
-  es = "P",
-  fr = "P",
   de = "N",
-  it = "P",
   pt = "D",
   ja = "負",
   zh_hans = "负",
@@ -261,11 +202,9 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_gf"
 text = {
-  en = "GF",
-  es = "GF",
+  all = "GF",
   fr = "BP",
   de = "T",
-  it = "GF",
   pt = "GP",
   ja = "得",
   zh_hans = "进",
@@ -275,15 +214,13 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_gc"
 text = {
+  all = "失",
   en = "GA",
   es = "GC",
   fr = "BC",
   de = "GT",
   it = "GS",
   pt = "GC",
-  ja = "失",
-  zh_hans = "失",
-  zh_hant = "失",
 }
 
 [[add]]
@@ -303,12 +240,9 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_pts"
 text = {
-  en = "Pts",
-  es = "Pts",
-  fr = "Pts",
+  all = "Pts",
   de = "Pkt",
   it = "Pt",
-  pt = "Pts",
   ja = "勝点",
   zh_hans = "积分",
   zh_hant = "積分",
@@ -400,41 +334,19 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_form_w"
-text = {
-  en = "W",
-  es = "V",
-  fr = "V",
-  de = "S",
-  it = "V",
-  pt = "V",
-  ja = "勝",
-  zh_hans = "胜",
-  zh_hant = "勝",
-}
+text = "VRFW.Common.WonLetter"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_form_d"
-text = {
-  en = "D",
-  es = "E",
-  fr = "N",
-  de = "U",
-  it = "N",
-  pt = "E",
-  ja = "分",
-  zh_hans = "平",
-  zh_hant = "平",
-}
+text = "VRFW.Common.DrawnColumn"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_form_l"
 text = {
+  all = "D",
   en = "L",
-  es = "D",
-  fr = "D",
   de = "N",
   it = "P",
-  pt = "D",
   ja = "負",
   zh_hans = "负",
   zh_hant = "負",
@@ -541,15 +453,11 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_pts"
 text = {
-  en = "pts",
-  es = "pts",
-  fr = "pts",
+  all = "pts",
   de = "Pkt.",
   it = "pt",
-  pt = "pts",
   ja = "点",
-  zh_hans = "分",
-  zh_hant = "分",
+  zh = "分",
 }
 
 [[add]]
@@ -638,129 +546,39 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_champion"
-text = {
-  en = "Tournament champions!",
-  es = "¡Campeones del torneo!",
-  fr = "Champions du tournoi !",
-  de = "Turniersieger!",
-  it = "Campioni del torneo!",
-  pt = "Campeões do torneio!",
-  ja = "トーナメント優勝！",
-  zh_hans = "锦标赛冠军！",
-  zh_hant = "錦標賽冠軍！",
-}
+text = "VRFW.Bracket.Champion"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_out_groups"
-text = {
-  en = "Out in the group stage",
-  es = "Eliminados en la fase de grupos",
-  fr = "Éliminés en phase de groupes",
-  de = "In der Gruppenphase ausgeschieden",
-  it = "Eliminati nella fase a gironi",
-  pt = "Eliminados na fase de grupos",
-  ja = "グループステージ敗退",
-  zh_hans = "小组赛出局",
-  zh_hant = "小組賽出局",
-}
+text = "VRFW.Bracket.OutGroups"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_out_ko_1"
-text = {
-  en = "Runners-up",
-  es = "Subcampeones",
-  fr = "Finalistes",
-  de = "Zweiter Platz",
-  it = "Secondi classificati",
-  pt = "Vice-campeões",
-  ja = "準優勝",
-  zh_hans = "亚军",
-  zh_hant = "亞軍",
-}
+text = "VRFW.Bracket.OutFinal"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_out_ko_2"
-text = {
-  en = "Out in the semi-finals",
-  es = "Eliminados en semifinales",
-  fr = "Éliminés en demi-finale",
-  de = "Im Halbfinale ausgeschieden",
-  it = "Eliminati in semifinale",
-  pt = "Eliminados nas semifinais",
-  ja = "準決勝敗退",
-  zh_hans = "半决赛出局",
-  zh_hant = "半決賽出局",
-}
+text = "VRFW.Bracket.OutSemifinals"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_out_ko_3"
-text = {
-  en = "Out in the quarter-finals",
-  es = "Eliminados en cuartos de final",
-  fr = "Éliminés en quart de finale",
-  de = "Im Viertelfinale ausgeschieden",
-  it = "Eliminati ai quarti di finale",
-  pt = "Eliminados nas quartas de final",
-  ja = "準々決勝敗退",
-  zh_hans = "四分之一决赛出局",
-  zh_hant = "八強賽出局",
-}
+text = "VRFW.Bracket.OutQuarterfinals"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_out_ko_4"
-text = {
-  en = "Out in the round of 16",
-  es = "Eliminados en octavos de final",
-  fr = "Éliminés en huitième de finale",
-  de = "Im Achtelfinale ausgeschieden",
-  it = "Eliminati agli ottavi di finale",
-  pt = "Eliminados nas oitavas de final",
-  ja = "ベスト16敗退",
-  zh_hans = "十六强赛出局",
-  zh_hant = "十六強賽出局",
-}
+text = "VRFW.Bracket.OutRoundOf16"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_out_ko_5"
-text = {
-  en = "Out in the round of 32",
-  es = "Eliminados en dieciseisavos",
-  fr = "Éliminés en seizième de finale",
-  de = "Im Sechzehntelfinale ausgeschieden",
-  it = "Eliminati ai sedicesimi",
-  pt = "Eliminados nos dezesseis-avos",
-  ja = "ベスト32敗退",
-  zh_hans = "三十二强赛出局",
-  zh_hant = "三十二強賽出局",
-}
+text = "VRFW.Bracket.OutRoundOf32"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_out_ko_6"
-text = {
-  en = "Out in the round of 64",
-  es = "Eliminados en treintaidosavos",
-  fr = "Éliminés en trente-deuxième de finale",
-  de = "Im Zweiunddreißigstelfinale ausgeschieden",
-  it = "Eliminati ai trentaduesimi",
-  pt = "Eliminados nos trinta e dois avos",
-  ja = "ベスト64敗退",
-  zh_hans = "六十四强赛出局",
-  zh_hant = "六十四強賽出局",
-}
+text = "VRFW.Bracket.OutRoundOf64"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_group"
-text = {
-  en = "Group {1}",
-  es = "Grupo {1}",
-  fr = "Groupe {1}",
-  de = "Gruppe {1}",
-  it = "Girone {1}",
-  pt = "Grupo {1}",
-  ja = "グループ{1}",
-  zh_hans = "{1}组",
-  zh_hant = "{1}組",
-}
+text = "VRFW.Common.Group"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_opt_groups_1"
@@ -788,34 +606,6 @@ text = {
   ja = "グループステージ：なし",
   zh_hans = "小组赛：无",
   zh_hant = "小組賽：無",
-}
-
-[[add]]
-id = "VictoryRoadDeluxe.battle_bay_tournament_opt_filter_1"
-text = {
-  en = "Filter minor teams: Yes",
-  es = "Sin equipos menores: Sí",
-  fr = "Filtrer les équipes mineures : Oui",
-  de = "Unwichtige Teams filtern: Ja",
-  it = "Filtra squadre minori: Sì",
-  pt = "Filtrar times menores: Sim",
-  ja = "重要でないチームを除外：する",
-  zh_hans = "过滤次要球队：是",
-  zh_hant = "過濾次要球隊：是",
-}
-
-[[add]]
-id = "VictoryRoadDeluxe.battle_bay_tournament_opt_filter_0"
-text = {
-  en = "Filter minor teams: No",
-  es = "Sin equipos menores: No",
-  fr = "Filtrer les équipes mineures : Non",
-  de = "Unwichtige Teams filtern: Nein",
-  it = "Filtra squadre minori: No",
-  pt = "Filtrar times menores: Não",
-  ja = "重要でないチームを除外：しない",
-  zh_hans = "过滤次要球队：否",
-  zh_hant = "過濾次要球隊：否",
 }
 
 [[add]]
@@ -903,20 +693,6 @@ text = {
 }
 
 [[add]]
-id = "VictoryRoadDeluxe.battle_bay_tournament_opt_ko_rules"
-text = {
-  en = "Knockout: extra time and Advantage Judgement",
-  es = "Eliminatorias: prórroga y Juicio de Ventaja",
-  fr = "Élimination : prolongation et Jugement d'avantage",
-  de = "K.-o.: Verlängerung und Vorteilsbewertung",
-  it = "Eliminazione: supplementari e Giudizio di vantaggio",
-  pt = "Eliminatórias: prorrogação e Critérios de Desempate",
-  ja = "ノックアウト：延長戦とアドバンスジャッジ",
-  zh_hans = "淘汰赛：加时和优势判定",
-  zh_hant = "淘汰賽：延長賽和優勢判定",
-}
-
-[[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_opt_start"
 text = {
   en = "Start the tournament",
@@ -948,17 +724,7 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_mode_league"
-text = {
-  en = "League",
-  es = "Liga",
-  fr = "Ligue",
-  de = "Liga",
-  it = "Campionato",
-  pt = "Liga",
-  ja = "リーグ",
-  zh_hans = "联赛",
-  zh_hant = "聯賽",
-}
+text = "VRFW.Common.League"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_opt_double_0"
@@ -1032,31 +798,11 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_out_league"
-text = {
-  en = "Final place: <VALUE>",
-  es = "Puesto final: <VALUE>.º",
-  fr = "Classement final : <VALUE>",
-  de = "Endplatzierung: <VALUE>.",
-  it = "Posizione finale: <VALUE>º",
-  pt = "Posição final: <VALUE>º",
-  ja = "最終順位：<VALUE>位",
-  zh_hans = "最终排名：第<VALUE>名",
-  zh_hant = "最終排名：第<VALUE>名",
-}
+text = "VRFW.Bracket.OutLeague"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_champion_league"
-text = {
-  en = "League champions!",
-  es = "¡Campeones de la liga!",
-  fr = "Champions de la ligue !",
-  de = "Ligameister!",
-  it = "Campioni del campionato!",
-  pt = "Campeões da liga!",
-  ja = "リーグ優勝！",
-  zh_hans = "联赛冠军！",
-  zh_hant = "聯賽冠軍！",
-}
+text = "VRFW.Bracket.ChampionLeague"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_continue_league"
@@ -1098,20 +844,6 @@ text = {
   ja = "新しいリーグ",
   zh_hans = "新联赛",
   zh_hant = "新聯賽",
-}
-
-[[add]]
-id = "VictoryRoadDeluxe.battle_bay_tournament_legend_league_first"
-text = {
-  en = "1st: champion",
-  es = "1.º: campeón",
-  fr = "1er : champion",
-  de = "1.: Meister",
-  it = "1º: campione",
-  pt = "1º: campeão",
-  ja = "1位：優勝",
-  zh_hans = "第1名：冠军",
-  zh_hant = "第1名：冠軍",
 }
 
 [[add]]
@@ -1328,31 +1060,7 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_title"
-text = {
-  en = "League",
-  es = "Liga",
-  fr = "Ligue",
-  de = "Liga",
-  it = "Campionato",
-  pt = "Liga",
-  ja = "リーグ",
-  zh_hans = "联赛",
-  zh_hant = "聯賽",
-}
-
-[[add]]
-id = "VictoryRoadDeluxe.battle_bay_tournament_hub_continue"
-text = {
-  en = "Continue",
-  es = "Continuar",
-  fr = "Continuer",
-  de = "Weiter",
-  it = "Continua",
-  pt = "Continuar",
-  ja = "続ける",
-  zh_hans = "继续",
-  zh_hant = "繼續",
-}
+text = "VRFW.Common.League"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_calendar"
@@ -1370,31 +1078,11 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_competition"
-text = {
-  en = "Competition",
-  es = "Competición",
-  fr = "Compétition",
-  de = "Wettbewerb",
-  it = "Competizione",
-  pt = "Competição",
-  ja = "大会",
-  zh_hans = "赛事",
-  zh_hant = "賽事",
-}
+text = "VRFW.Common.Competition"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_roster"
-text = {
-  en = "Squad",
-  es = "Plantilla",
-  fr = "Effectif",
-  de = "Kader",
-  it = "Rosa",
-  pt = "Elenco",
-  ja = "メンバー",
-  zh_hans = "阵容",
-  zh_hant = "陣容",
-}
+text = "VRFW.Common.Squad"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_exit"
@@ -1556,31 +1244,11 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_player"
-text = {
-  en = "Player",
-  es = "Jugador",
-  fr = "Joueur",
-  de = "Spieler",
-  it = "Giocatore",
-  pt = "Jogador",
-  ja = "選手",
-  zh_hans = "球员",
-  zh_hant = "球員",
-}
+text = "VRFW.Common.Player"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_col_goals"
-text = {
-  en = "Goals",
-  es = "Goles",
-  fr = "Buts",
-  de = "Tore",
-  it = "Gol",
-  pt = "Gols",
-  ja = "得点",
-  zh_hans = "进球",
-  zh_hant = "進球",
-}
+text = "VRFW.Common.Goals"
 
 # «Equipos: Todos | Importantes | Personalizado» (Torneo and Liga) and the team picker
 
@@ -1714,59 +1382,19 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_round_1"
-text = {
-  en = "Final",
-  es = "Final",
-  fr = "Finale",
-  de = "Finale",
-  it = "Finale",
-  pt = "Final",
-  ja = "決勝",
-  zh_hans = "决赛",
-  zh_hant = "決賽",
-}
+text = "VRFW.Bracket.Final"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_round_2"
-text = {
-  en = "Semi-finals",
-  es = "Semifinales",
-  fr = "Demi-finales",
-  de = "Halbfinale",
-  it = "Semifinali",
-  pt = "Semifinais",
-  ja = "準決勝",
-  zh_hans = "半决赛",
-  zh_hant = "準決賽",
-}
+text = "VRFW.Bracket.Semifinals"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_round_3"
-text = {
-  en = "Quarter-finals",
-  es = "Cuartos de final",
-  fr = "Quarts de finale",
-  de = "Viertelfinale",
-  it = "Quarti di finale",
-  pt = "Quartas de final",
-  ja = "準々決勝",
-  zh_hans = "四分之一决赛",
-  zh_hant = "八強賽",
-}
+text = "VRFW.Bracket.Quarterfinals"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_round_4"
-text = {
-  en = "Round of 16",
-  es = "Octavos de final",
-  fr = "Huitièmes de finale",
-  de = "Achtelfinale",
-  it = "Ottavi di finale",
-  pt = "Oitavas de final",
-  ja = "ベスト16",
-  zh_hans = "十六强赛",
-  zh_hant = "十六強賽",
-}
+text = "VRFW.Bracket.RoundOf16"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_round_5"
@@ -1798,17 +1426,7 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_sched_rival_tbd"
-text = {
-  en = "Opponent to be decided",
-  es = "Rival por decidir",
-  fr = "Adversaire à déterminer",
-  de = "Gegner noch offen",
-  it = "Avversario da definire",
-  pt = "Adversário a definir",
-  ja = "対戦相手は未定",
-  zh_hans = "对手待定",
-  zh_hant = "對手待定",
-}
+text = "VRFW.Bracket.RivalToBeDecided"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_nav_home"
@@ -1843,22 +1461,44 @@ id = "VictoryRoadDeluxe.battle_bay_tournament_key_sim"
 text = "<CMD_FUNC3>"
 
 [[add]]
+id = "VictoryRoadDeluxe.battle_bay_tournament_hub_watch"
+text = {
+  en = "Watch a match",
+  es = "Ver un partido",
+  fr = "Regarder un match",
+  de = "Spiel ansehen",
+  it = "Guarda una partita",
+  pt = "Ver um jogo",
+  ja = "試合を観戦",
+  zh_hans = "观看比赛",
+  zh_hant = "觀看比賽",
+}
+
+[[add]]
+id = "VictoryRoadDeluxe.battle_bay_tournament_key_watch"
+text = "<CMD_FUNC1>"
+
+[[add]]
+id = "VictoryRoadDeluxe.battle_bay_tournament_watch_title"
+text = {
+  en = "Which match do you want to watch?",
+  es = "¿Qué partido quieres ver?",
+  fr = "Quel match veux-tu regarder ?",
+  de = "Welches Spiel möchtest du ansehen?",
+  it = "Quale partita vuoi guardare?",
+  pt = "Que jogo queres ver?",
+  ja = "どの試合を観戦しますか？",
+  zh_hans = "要观看哪场比赛？",
+  zh_hant = "要觀看哪場比賽？",
+}
+
+[[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_key_play"
 text = "<CMD_ENTER>"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_play"
-text = {
-  en = "Play",
-  es = "Jugar",
-  fr = "Jouer",
-  de = "Spielen",
-  it = "Gioca",
-  pt = "Jogar",
-  ja = "試合開始",
-  zh_hans = "开始比赛",
-  zh_hant = "開始比賽",
-}
+text = "VRFW.Common.Play"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_standings"
@@ -1959,48 +1599,6 @@ text = {
 }
 
 [[add]]
-id = "VictoryRoadDeluxe.battle_bay_tournament_hub_points"
-text = {
-  en = "<VALUE> pts",
-  es = "<VALUE> pts",
-  fr = "<VALUE> pts",
-  de = "<VALUE> Pkt.",
-  it = "<VALUE> pt",
-  pt = "<VALUE> pts",
-  ja = "<VALUE>pt",
-  zh_hans = "<VALUE>分",
-  zh_hant = "<VALUE>分",
-}
-
-[[add]]
-id = "VictoryRoadDeluxe.battle_bay_tournament_hub_place_label"
-text = {
-  en = "Place",
-  es = "Posición",
-  fr = "Place",
-  de = "Platz",
-  it = "Posizione",
-  pt = "Posição",
-  ja = "順位",
-  zh_hans = "排名",
-  zh_hant = "排名",
-}
-
-[[add]]
-id = "VictoryRoadDeluxe.battle_bay_tournament_hub_ordinal"
-text = {
-  en = "<VALUE>",
-  es = "<VALUE>.º",
-  fr = "<VALUE>e",
-  de = "<VALUE>.",
-  it = "<VALUE>º",
-  pt = "<VALUE>º",
-  ja = "<VALUE>位",
-  zh_hans = "第<VALUE>",
-  zh_hant = "第<VALUE>",
-}
-
-[[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_md_short"
 text = {
   en = "MD<VALUE>",
@@ -2031,29 +1629,23 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_home_short"
 text = {
-  en = "H",
+  all = "H",
   es = "L",
   fr = "D",
-  de = "H",
   it = "C",
   pt = "M",
-  ja = "H",
-  zh_hans = "主",
-  zh_hant = "主",
+  zh = "主",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_hub_away_short"
 text = {
-  en = "A",
+  all = "A",
   es = "V",
   fr = "E",
-  de = "A",
   it = "T",
   pt = "V",
-  ja = "A",
-  zh_hans = "客",
-  zh_hant = "客",
+  zh = "客",
 }
 
 [[add]]
@@ -2106,17 +1698,7 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_squad_starters"
-text = {
-  en = "Starters",
-  es = "Titulares",
-  fr = "Titulaires",
-  de = "Startelf",
-  it = "Titolari",
-  pt = "Titulares",
-  ja = "スタメン",
-  zh_hans = "首发",
-  zh_hant = "首發",
-}
+text = "VRFW.Common.Starters"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_tournament_squad_subs"
@@ -2200,4 +1782,34 @@ text = {
   ja = "次：{3} vs {1}",
   zh_hans = "下一场：{3} vs {1}",
   zh_hant = "下一場：{3} vs {1}",
+}
+
+# The next match is refused: the player's team (a Personal Teams tile) has no 11 starters.
+[[add]]
+id = "VictoryRoadDeluxe.battle_bay_tournament_lineup_missing"
+text = {
+  en = "Your team can't play this match: it needs 11 starters. Complete its lineup in the team roster and try again.",
+  es = "Tu equipo no puede jugar este partido: necesita 11 titulares. Completa su alineación en la plantilla e inténtalo de nuevo.",
+  fr = "Ton équipe ne peut pas jouer ce match : il lui faut 11 titulaires. Complète sa composition dans l'effectif et réessaie.",
+  de = "Dein Team kann dieses Spiel nicht bestreiten: Es braucht 11 Startspieler. Vervollständige die Aufstellung im Kader und versuch es erneut.",
+  it = "La tua squadra non può giocare questa partita: servono 11 titolari. Completa la formazione nella rosa e riprova.",
+  pt = "A sua equipe não pode jogar esta partida: precisa de 11 titulares. Complete a escalação no elenco e tente de novo.",
+  ja = "このチームでは試合ができません。スタメンが11人必要です。チーム編成でスタメンをそろえてから、もう一度お試しください。",
+  zh_hans = "你的球队无法参加这场比赛：需要11名首发。请在球队编成中补齐阵容后重试。",
+  zh_hant = "你的球隊無法參加這場比賽：需要11名首發。請在球隊編成中補齊陣容後重試。",
+}
+
+# The next rival is no team of the game now (its mod was removed).
+[[add]]
+id = "VictoryRoadDeluxe.battle_bay_tournament_walkover"
+text = {
+  en = "The rival team is no longer installed, so it can't play. You win the match by walkover.",
+  es = "El equipo rival ya no está instalado y no puede jugar. Ganas el partido por incomparecencia.",
+  fr = "L'équipe adverse n'est plus installée et ne peut pas jouer. Tu gagnes le match par forfait.",
+  de = "Das gegnerische Team ist nicht mehr installiert und kann nicht antreten. Du gewinnst das Spiel kampflos.",
+  it = "La squadra avversaria non è più installata e non può giocare. Vinci la partita a tavolino.",
+  pt = "A equipe rival não está mais instalada e não pode jogar. Você vence a partida por W.O.",
+  ja = "相手チームがインストールされていないため、試合ができません。不戦勝になります。",
+  zh_hans = "对手球队已不再安装，无法参赛。你不战而胜。",
+  zh_hant = "對手球隊已不再安裝，無法參賽。你不戰而勝。",
 }

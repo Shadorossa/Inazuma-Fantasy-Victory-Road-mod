@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "ie2_rika"` in chain_ie2_rika_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "ie2_rika"
@@ -9,6 +7,7 @@ difficulty = 4
 single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasFirst"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "Suzette's Mother's Route",
@@ -23,7 +22,6 @@ title = {
 }
 board = { layout = "hex", cols = 10, rows = 4 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)

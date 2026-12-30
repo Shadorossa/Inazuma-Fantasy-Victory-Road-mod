@@ -130,9 +130,6 @@ local NAME = {text = @crc:_text_mode01@, bar = @crc:title_base01@, tint = @crc:v
 -- the sprite targets of the band's plates: a card's band, a prompt and the group's name draw no plate
 local PLATE_TARGETS = {"list_base_s01_on", "list_base_s01_off", "list_base_s01_ol", "list_base_s01_ok"}
 local BLANK_PLATE = "vrfw_plain_blank"          -- the blank sprite of VRFW.screen_art.PLAIN that stands for no plate
--- The materials a card's look tints (MATERIAL_COLOR): the band's icon dummies (the mode's white icon in the theme's
--- colour, greyed with the card; an arrow in the same colour).
-local MATERIALS = {icons = {@crc:list_icon_dmy_s01_on_mat_01@, @crc:list_icon_dmy_s01_ok_mat_01@, @crc:list_icon_dmy_s01_off_mat_01@}}
 -- The framework's own card bodies (sprites of VRFW.slot_card.ATLAS): a mode without a picture, and a locked mode.
 local OWN_CARD = {plain = {on = "vrfw_slot_card_on", off = "vrfw_slot_card_off"},
   locked = {on = "vrfw_slot_card_locked_on", off = "vrfw_slot_card_locked_off"}}
@@ -253,13 +250,13 @@ local function SceneLayout()
   local keys = {"tab_gap", "tab_scale", "tab_limit", "tab_icon_height", "tab_priority",
     "prompt_style", "prompt_scale", "prompt_width", "text_shift", "row_y", "card_off_scale",
     "choice_y", "choice_pitch", "choice_width", "choice_scale", "choice_style", "choice_fade_frames", "choice_veil_sprite",
-    "choice_veil_alpha", "choice_veil_width", "choice_veil_height", "card_width", "tab_off_alpha", "tab_off_size",
+    "choice_veil_role", "choice_veil_alpha", "choice_veil_width", "choice_veil_height", "card_width", "tab_off_alpha", "tab_off_size",
     "stack_width", "stack_gap", "stack_title_gap", "banner_dx", "banner_lift",
     "locked_label_y", "locked_label_style", "focus_frames", "focus_easing", "card_off_shade", "card_icon_height",
     "card_icon_top", "stack_icon_height", "stack_icon_top", "card_icon_colour", "arrow_x", "arrow_height",
     "arrow_pulse", "arrow_pulse_frames", "arrow_press", "arrow_hover", "arrow_icon_height", "arrow_icon_dy",
     "shape_width", "shape_height", "shape_title_gap", "card_columns", "page_pitch", "frame_sprite", "frame_width",
-    "frame_height", "frame_colour_key", "frame_colour_row", "name_bar_sprite", "name_bar_lift", "name_bar_scale",
+    "frame_height", "name_bar_sprite", "name_bar_lift", "name_bar_scale",
     "stack_name_bar_scale", "lock_line", "stack_frame_sprite", "stack_frame_height",
     "card_icon_dx", "stack_icon_dx", "cursor_gap", "lock_icon", "lock_icon_height", "lock_icon_gap", "lock_separator",
     "stack_locked_label_y", "stack_lock_scale", "stack_height", "dot_lift"}
@@ -608,22 +605,6 @@ local function LayOutCardWindow(i, width, height, title_gap)
   return centre
 end
 
--- r, g, b (0..1) of the menus' contrast colour: the served theme's palette key [config.modes_hub] frame_colour_key, else
--- the stored colour of the row frame_colour_row ("#RRGGBB" kept as its 24-bit number); nil when neither answers
-local function ContrastColour()
-  local r, g, b = VRFW.host.command(VRFW.commands.VRFW_THEME_COLOR, layout.frame_colour_key)
-  if type(r) == "number" and type(g) == "number" and type(b) == "number" then
-    return r / 255, g / 255, b / 255
-  end
-  -- the row's colour also while its parent row (the theme) is off: a view argument, the stored value comes second
-  local v, stored = VRFW.host.command(VRFW.commands.VRFW_OPTION_GET, layout.frame_colour_row, 0)
-  v = type(v) == "number" and v or stored
-  if type(v) ~= "number" then
-    return nil
-  end
-  return math.floor(v / 65536) % 256 / 255, math.floor(v / 256) % 256 / 255, v % 256 / 255
-end
-
 -- lays the focus frame of window instance `i` out once when the scene opens, hidden (ShowFrame shows it): the frame
 -- sprite of the card's shape ([config.modes_hub] frame_sprite on a full card, stack_frame_sprite on a card of a column)
 -- on the window's frame quad, frame_width x the frame's height, centred on the picture whose centre is `centre`. The
@@ -667,6 +648,11 @@ local function LayOutNameBar(i, rgb, priority)
   funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L_NAME, i, false)
   look.bars[i] = {visible = false}
   look.named[i] = false
+end
+
+-- tints every icon dummy of band instance `i` (the mode's white icon, an arrow, a page dot) with r, g, b (0..1)
+local function TintIcons(i, r, g, b)
+  funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_ROW, i, Card.BAND.icon_tint, r, g, b)
 end
 
 -- draws no plate on band instance `i`: every plate of it is the blank sprite, whatever focus look it plays
@@ -761,14 +747,10 @@ local function CardLook(i, place)
   local c = look.tints[i] or look.rgb
   local shade = layout.card_off_shade + (1 - layout.card_off_shade) * FocusWeight(place)
   if not cards[pages:cards_of(pages:page()) + place + 1].mode.unlocked then
-    for _, material in ipairs(MATERIALS.icons) do
-      VRFW.disabled_rows.paint_card(L_ROW, i, material, c)
-    end
+    VRFW.disabled_rows.paint_card(L_ROW, i, Card.BAND.icon_tint, c)
     return
   end
-  for _, material in ipairs(MATERIALS.icons) do
-    funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_ROW, i, material, c[1] * shade, c[2] * shade, c[3] * shade)
-  end
+  TintIcons(i, c[1] * shade, c[2] * shade, c[3] * shade)
 end
 
 -- the size of the card at `place` (a card of the shown page, 0-based): its place's size, times its focus's part
@@ -800,8 +782,8 @@ local function SetupLockLines()
 end
 
 -- lays the question's bands out once the scene opens, in front of the cards, hidden: the veil at `priority` (its plates
--- the [config.modes_hub] choice_veil_sprite tinted black, choice_veil_width x choice_veil_height px about the pictures'
--- centre, no touch area) and the options one above it
+-- the [config.modes_hub] choice_veil_sprite, choice_veil_width x choice_veil_height px about the pictures' centre, no
+-- touch area; TintVeil colours it when the question opens) and the options one above it
 local function SetupChoice(priority)
   local atlas, sprite = SpriteReference(layout.choice_veil_sprite)
   CHOICE.veil_ready = atlas ~= nil
@@ -813,7 +795,6 @@ local function SetupChoice(priority)
     if atlas ~= nil then
       funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_ROW, Texture(atlas), VRFW.ids.crc32(sprite), VRFW.ids.crc32(target), 0, CHOICE.veil)
     end
-    funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_ROW, CHOICE.veil, VRFW.ids.crc32(target .. "_mat_01"), 0, 0, 0)
   end
   local touch = VRFW.ids.crc32(BAND_JOINTS.touch)
   funcLuaMenuCommand(VRFW.commands.NODE_SIZE, L_ROW, CHOICE.veil, touch, 0, 0)
@@ -1189,9 +1170,7 @@ local function ShowArrowIcon(k, group)
   Card.band_icons_visible(i, true)
   Card.band_icon(i, Texture(atlas), VRFW.ids.crc32(sprite), VRFW.ids.crc32(sprite))
   local c = IconTint(sprite)
-  for _, material in ipairs(MATERIALS.icons) do
-    funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_ROW, i, material, c[1], c[2], c[3])
-  end
+  TintIcons(i, c[1], c[2], c[3])
   funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_POS, L_ROW, (k == 1 and -1 or 1) * layout.arrow_x,
     PictureCentreY() - layout.arrow_icon_dy, 0, i)
 end
@@ -1229,9 +1208,7 @@ end
 -- dot band `i`: a circle `size` px wide in colour `rgb` at (x, y)
 function DOTS.paint(i, size, rgb, x, y)
   LayOutTabBand(i, size, size, size)
-  for _, material in ipairs(MATERIALS.icons) do
-    funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_ROW, i, material, rgb[1], rgb[2], rgb[3])
-  end
+  TintIcons(i, rgb[1], rgb[2], rgb[3])
   funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_POS, L_ROW, x, y, 0, i)
   funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L_ROW, i, true)
 end
@@ -1289,9 +1266,7 @@ local function SetupArrows()
     LayOutTabBand(i, width, width, height)
     Card.band_icons_visible(i, true)
     Card.band_icon(i, Texture(VRFW.screen_art.PLAIN), VRFW.ids.crc32(sprite), VRFW.ids.crc32(sprite))
-    for _, material in ipairs(MATERIALS.icons) do
-      funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_ROW, i, material, c[1], c[2], c[3])
-    end
+    TintIcons(i, c[1], c[2], c[3])
     funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_POS, L_ROW, (k == 1 and -1 or 1) * layout.arrow_x, PictureCentreY(), 0, i)
     funcLuaMenuCommand(VRFW.commands.SET_LAYER_LOCAL_SCALE, L_ROW, 1, 1, 1, i)
   end
@@ -1490,7 +1465,7 @@ local function StepOpen()
       look.rgb = {r / 255, g / 255, b / 255}
     end
     -- the focus frame's colour, read once per opening (a theme or colour change shows the next time the scene opens)
-    r, g, b = ContrastColour()
+    r, g, b = VRFW.ui_palette.contrast()
     frame_rgb = r ~= nil and {r, g, b} or nil
   end
   look.frame_rgb = frame_rgb
@@ -1630,6 +1605,16 @@ local function ChoiceAlpha(t)
   end
 end
 
+-- colours the shown veil's plates in the UI palette role [config.modes_hub] choice_veil_role (the theme's or the light
+-- mode's colour, read at each question)
+local function TintVeil()
+  local r, g, b = VRFW.ui_palette.rgb(layout.choice_veil_role)
+  if r == nil then
+    return
+  end
+  funcLuaMenuCommand(VRFW.commands.MATERIAL_COLOR, L_ROW, CHOICE.veil, Card.BAND.plate_tint, r, g, b)
+end
+
 -- hides the question's option bands and its veil
 local function ClosePicker()
   picker = nil
@@ -1649,7 +1634,7 @@ local function StepPicker()
 end
 
 -- asks the question of `card`'s game row in front of everything: one band per option asked now (`options`, from
--- VRFW.mode.direct_row_options; [config.modes_hub] choice_*), the first one lit, over the dark veil that covers the
+-- VRFW.mode.direct_row_options; [config.modes_hub] choice_*), the first one lit, over the veil that covers the
 -- cards; over a full card the first option is choice_y above its picture's centre, over a card of a column the options
 -- are centred on the column (the whole list of the column's cards)
 local function OpenPicker(card, options)
@@ -1664,6 +1649,9 @@ local function OpenPicker(card, options)
   end
   ChoiceAlpha(layout.choice_fade_frames > 0 and 0 or 1)
   funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, L_ROW, CHOICE.veil, CHOICE.veil_ready == true)
+  if CHOICE.veil_ready then
+    TintVeil()
+  end
   for k = 0, CHOICE.limit - 1 do
     local i = CHOICE.first + k
     local key = options[k + 1] and options[k + 1].key

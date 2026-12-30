@@ -17,12 +17,8 @@ from = "soccer08_10_p3_recast_gauge"
 
 [[VRFW.MenuPatch]]
 menu = "soccer_command_action_menu"
-add_layer = { name = "vrd_real_skill_cmd", object = "vrd_real_skill_cmd", count = 1, after = "soccer08_08_cmd_act_base_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_command_action_menu"
-add_layer = { name = "vrd_real_skill_recast_gauge", object = "vrd_real_skill_recast_gauge", count = 1, after = "vrd_real_skill_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_command_action_menu"
-add_layer = { name = "vrd_real_skill_caption", object = "cr_transform_name", count = 1, after = "vrd_real_skill_recast_gauge", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+changes = [
+  { add_layer = { name = "vrd_real_skill_cmd", object = "vrd_real_skill_cmd", count = 1, after = "soccer08_08_cmd_act_base_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] } },
+  { add_layer = { name = "vrd_real_skill_recast_gauge", object = "vrd_real_skill_recast_gauge", count = 1, after = "vrd_real_skill_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] } },
+  { add_layer = { name = "vrd_real_skill_caption", object = "cr_transform_name", count = 1, after = "vrd_real_skill_recast_gauge", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] } },
+]

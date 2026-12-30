@@ -1,8 +1,8 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the VictoryRoadDeluxe.Rogue.Formation type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Formation"
+kind_folder = "Modes/InaRogue/Rogue"
 label = {
   en = "Formations",
   es = "Formaciones",
@@ -13,8 +13,15 @@ doc = {
 }
 
 [add.entry.Formation]
+label = {
+  en = "Formation",
+  es = "Formaciones de una rareza",
+}
 entry_table = "loot"
-doc = "the formations of one rarity a run can give"
+doc = {
+  en = "the formations of one rarity a run can give",
+  es = "las formaciones de una rareza que puede dar una partida",
+}
 rarity = { type = "int", required = true, doc = "its stars, 1 to 4" }
 formations = { type = "ints", required = true, doc = "the game's numbers of the formations" }
 

@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "ie3_ultimate_2"` in chain_ie3_ultimate_2_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "ie3_ultimate_2"
@@ -9,6 +7,7 @@ difficulty = 4
 single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasFirst"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "Dream Teams",
@@ -23,7 +22,6 @@ title = {
 }
 board = { layout = "hex", cols = 13, rows = 3 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -133,8 +131,6 @@ drops = {
   "VR.Technique.Gigant_Wall" = 15,  # «Gigant Wall» (a move this team plays)
   "VR.Technique.Killer_Slide" = 15,  # «Killer Slide» (a move this team plays)
 }
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 # 1: Ases Sudamericanos (ie3_07 p1, original level 40; new team)
 [[add.tile]]
@@ -311,8 +307,6 @@ drops = {
   "VR.Technique.Heel_Drop" = 15,  # «Heel Drop» (a usual drop of the same game)
 }
 
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
-
 # a new lock before the chest dr_c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
 [[add.tile]]
 id = "dr_l_new1"
@@ -328,7 +322,7 @@ kind = "chest"
 at = [12, 1]
 links = ["dr_l_new1"]
 rewards = [
-  { item = "VR.Equipment.Pendant_Of_Youth" },  # pendant of youth (an accessory VR lacks)
+  { item = "VR.Tactic.Amazon_Wave" },  # super tactic of the IE3 era; no other source gives it
 ]
 
 # a new lock before the chest sn_c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -346,7 +340,7 @@ kind = "chest"
 at = [1, 3]
 links = ["sn_l_new1"]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # supertechnique upgrade (an ability manual or a move VR lacks)
+  { item = "VR.Tactic.Perfect_Zone_Press" },  # super tactic of International United; no other source gives it
 ]
 
 # a new lock before the chest sn_c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -364,6 +358,5 @@ kind = "chest"
 at = [2, 1]
 links = ["sn_l_new2"]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Circular_Drive" },  # super tactic of International United; no other source gives it
 ]

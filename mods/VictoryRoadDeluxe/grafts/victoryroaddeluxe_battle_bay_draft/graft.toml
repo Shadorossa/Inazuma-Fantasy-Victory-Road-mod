@@ -17,8 +17,8 @@ order = 345
 module = "lua_bridge"
 requires = []
 conflicts = []
-wraps = ["OnInit", "OnSetupLayer", "OnOpenLayer", "OnDecideFocus", "OnBack", "OnFunction", "OnCloseEndLayer", "Step", "SetupEmblemIcon", "UpdateFormation", "UpdateTacticsLayer", "UpdateButtonGuide", "OnChangeFocus", "GetSelectDifficultyIdx", "UpdateMenuTextSoccerGameOptionListItem", "CallbackCloseCondSelectDifficultySubWin", "OnEnter", "OpenWindow"]
-description = "Battle Bay: the Draft screen, the squad viewer, the free match's rival difficulty row and the Campaign grid's run settings"
+wraps = ["OnInit", "OnSetupLayer", "OnOpenLayer", "OnDecideFocus", "OnBack", "OnFunction", "OnCloseEndLayer", "Step", "SetupEmblemIcon", "UpdateFormation", "UpdateTeamNameText", "UpdateTacticsLayer", "UpdateButtonGuide", "OnChangeFocus", "GetSelectDifficultyIdx", "UpdateMenuTextSoccerGameOptionListItem", "CallbackCloseCondSelectDifficultySubWin", "OnEnter", "OpenWindow", "OpenSoccerGameOptionList", "CloseSoccerGameOptionList"]
+description = "Battle Bay: the Draft screen, the squad viewer, the free match's rival difficulty row, the Campaign grid's run settings and both grids' local multiplayer sides"
 
 # first: the innermost OnDecideFocus wrapper
 [[files]]
@@ -96,6 +96,11 @@ stem = "enjoy_team_select_menu_campaign"
 
   [[files.ops]]
   type = "append_block"
+  source = "local_sides.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft local sides"
+
+  [[files.ops]]
+  type = "append_block"
   source = "card.lua"
   marker = "victoryroaddeluxe_battle_bay_draft card"
 
@@ -156,6 +161,11 @@ stem = "enjoy_team_select_menu_offline"
   type = "append_block"
   source = "screen_wraps.lua"
   marker = "victoryroaddeluxe_battle_bay_draft wraps"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "local_sides.lua"
+  marker = "victoryroaddeluxe_battle_bay_draft local sides"
 
 [[files]]
 stem = "sub_window_group"

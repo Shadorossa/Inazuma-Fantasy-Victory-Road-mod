@@ -1,5 +1,4 @@
 type = "VRFW.Game.SpriteRedirect"
-read_order = "Spirit"
 # The partner plates and the card corner status badges of the Mix pairs are served from the part's own atlases
 # (the picture atlas embedded in it): the Lua asks the retail plate and card atlases for them by name.
 
@@ -16,24 +15,12 @@ sprites = [
 # plate, each the size of the retail kizuna plate quad (built pictures: `_frozen_assets.tsv` beside the files (family `spirit`)).
 [[add.embed]]
 type = "VRFW.Image"
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_badges.g4tx"
 
 [[add.embed.VRFW.ImageTexture]]
-atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_badges.g4tx"
 id = "victoryroaddeluxe_partner_badges"
 size = [160, 108]
-
-[[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_badges.g4tx"
-id = "victoryroaddeluxe_miximax_partner_badge"
-texture = "victoryroaddeluxe_partner_badges"
-x = 0
-y = 0
-png = "victoryroaddeluxe_miximax_partner_badge.png"
-
-[[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_badges.g4tx"
-id = "victoryroaddeluxe_change_partner_badge"
-texture = "victoryroaddeluxe_partner_badges"
-x = 0
-y = 56
-png = "victoryroaddeluxe_change_partner_badge.png"
+sprites = [
+  { png = "victoryroaddeluxe_miximax_partner_badge.png" },
+  { y = 56, png = "victoryroaddeluxe_change_partner_badge.png" },
+]

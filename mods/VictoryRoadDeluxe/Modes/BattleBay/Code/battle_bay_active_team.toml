@@ -1,8 +1,8 @@
 type = "VRFW.Game.Code"
 
 # The Estadio BB Active team and Personal Teams tiles' native pieces (Scripts\battle_bay_active_team.lua, graft
-# victoryroaddeluxe_battle_bay_active_team): a match request whose player's team is a tile plays the player's own team set,
-# and the match team set takes the mirrored team's name.
+# victoryroaddeluxe_battle_bay_active_team): a match request whose player's team or rival is a tile plays that team
+# set of the player, and the match team set takes the mirrored team's name.
 
 # ------------------------------------------------------------------------------------------------ globals
 
@@ -91,6 +91,35 @@ when = [
 value = "0"
 write = "[args[2] + MatchStartRequest.PlayerTeam]"
 
+# A tile on the rival's side plays its team set too, as the game's own «Compete against my team» does: the rival is a team
+# set (RivalIsTeamSet, RivalTeamSet) and no team id. The id goes last: the answers before it read it.
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { value = "[args[2] + MatchStartRequest.ExplicitTeams]", equals = 1 },
+  { value = "[args[2] + MatchStartRequest.RivalTeam]", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+]
+value = "lookup(VictoryRoadDeluxe.BattleBayActiveSet, [args[2] + MatchStartRequest.RivalTeam])"
+write = "[args[2] + MatchStartRequest.RivalTeamSet]"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { value = "[args[2] + MatchStartRequest.ExplicitTeams]", equals = 1 },
+  { value = "[args[2] + MatchStartRequest.RivalTeam]", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+]
+value = "1"
+write = "[args[2] + MatchStartRequest.RivalIsTeamSet]"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { value = "[args[2] + MatchStartRequest.ExplicitTeams]", equals = 1 },
+  { value = "[args[2] + MatchStartRequest.RivalTeam]", in_table = "VictoryRoadDeluxe.BattleBayActiveTeam" },
+]
+value = "0"
+write = "[args[2] + MatchStartRequest.RivalTeam]"
+
 # ------------------------------------------------------------------------------------------------ commands
 
 # (captain, line-up "position:chara_param,…", team set, emblem, kit, name[, Personal Teams tile]) -> ok, note: the team
@@ -110,22 +139,35 @@ handler = "VictoryRoadDeluxe.BattleBayPersonalDocks"
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_PERSONAL_DOCK_READY"
 handler = "VictoryRoadDeluxe.BattleBayPersonalDockReady"
 
-# -> team, template a saved Campaign plays with a Personal Teams tile; nil when none does.
+# -> "mode:team:template,…": the Personal Teams tile and team template the running Campaign, Tournament and League play
+# (0:0 for a mode that plays none).
 [[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_RUN"
-handler = "VictoryRoadDeluxe.BattleBayTileRun"
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_RUNS"
+handler = "VictoryRoadDeluxe.BattleBayTileRuns"
 needs = ["battle_bay_session", "BattleBaySession"]
 
-# -> the team set the saved Campaign's Personal Teams tile plays (its players wear that team's sets); -1 when none.
+# -> the team set of the Personal Teams tile the Campaign's fields name now, the Campaign's or the one of the mode whose
+# match borrows them (its players wear that team's sets); -1 when none.
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_RUN_SET"
 handler = "VictoryRoadDeluxe.BattleBayRunSet"
 needs = ["battle_bay_session", "BattleBaySession"]
 
-# (team, team set, template) -> true: the Personal Teams tile's matches play that team set, kept for its saved Campaign.
+# (team, team set, template) -> true: the Personal Teams tile's matches play that team set, kept for the run it starts.
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_PLAYS"
 handler = "VictoryRoadDeluxe.BattleBayTilePlays"
+
+# -> the side the free match grid asks a tile for now: 1 the player's, 2 the rival's, 0 none (the game decides it itself).
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_SIDE"
+handler = "VictoryRoadDeluxe.BattleBayTileSide"
+
+# -> true: the tile the free match grid asked for is decided (the menu's script put its team in play first).
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_TILE_DECIDE"
+handler = "VictoryRoadDeluxe.BattleBayTileDecide"
+needs = ["BattleBay.EnjoyMenuDecide", "BattleBayGridMenu"]
 
 # -> true: a saved Campaign of a team the grid no longer holds, or of a Personal Teams tile without 11 starters, is ended.
 [[VRFW.Command]]

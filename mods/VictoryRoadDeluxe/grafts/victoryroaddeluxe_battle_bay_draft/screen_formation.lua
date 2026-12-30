@@ -187,8 +187,9 @@ function VictoryRoadDeluxe.battle_bay_draft_formation_strip(show)
     return
   end
   local h = 1080 - F.STRIP_TOP
-  VictoryRoadDeluxe.battle_bay_draft_formation_quad(F.I_BAND, 960, F.STRIP_TOP + h / 2, 1920, h, F.SPR_BAND)
-  VictoryRoadDeluxe.battle_bay_draft_formation_quad(F.I_EDGE, 960, F.STRIP_TOP, 1920, 4, F.SPR_EDGE)
+  local w = VRFW.screen_space.cover()   -- the strip goes from edge to edge of the screen
+  VictoryRoadDeluxe.battle_bay_draft_formation_quad(F.I_BAND, 960, F.STRIP_TOP + h / 2, w, h, F.SPR_BAND)
+  VictoryRoadDeluxe.battle_bay_draft_formation_quad(F.I_EDGE, 960, F.STRIP_TOP, w, 4, F.SPR_EDGE)
   local first = VictoryRoadDeluxe.battle_bay_draft_formation_first()
   local framed = false
   for j = 0, F.VISIBLE - 1 do
@@ -368,6 +369,7 @@ function VictoryRoadDeluxe.battle_bay_draft_formation_confirm()
   VictoryRoadDeluxe.battle_bay_draft_load_slots()
   funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0010@ --[[decide]])
   B.sel = VictoryRoadDeluxe.battle_bay_draft_next_empty(0)
+  B.nextCaptain = F.from == "start" -- the draft's first pack is the captain's
   VictoryRoadDeluxe.battle_bay_draft_formation_close()
   VictoryRoadDeluxe.battle_bay_draft_log("formation", id)
 end

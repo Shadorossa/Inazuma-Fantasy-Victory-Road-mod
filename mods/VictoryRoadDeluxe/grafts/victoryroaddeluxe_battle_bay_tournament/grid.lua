@@ -372,6 +372,9 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick_tile(tile)
     or ("refused " .. tostring(r.why)), "count", pk.n)
 end
 
+-- The Steps the marks follow the tiles closely after a pick or a page turn, and the Steps between two looks when idle.
+local P_SETTLE, MARKS_EVERY = 45, 15
+
 -- Picker for `need` teams (the player's included), in the options coroutine
 function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
   local G = VictoryRoadDeluxe.battle_bay_tournament_grid
@@ -381,7 +384,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
     return nil
   end
   G.new_picks = false
-  local pk = { order = {}, n = r.n or 1, max = r.max or need, done = nil, prev = true }
+  local pk = { order = {}, n = r.n or 1, max = r.max or need, done = nil, prev = true, frames = 0, moving = P_SETTLE }
   VictoryRoadDeluxe.battle_bay_tournament_grid_pick_order(pk, r.teams)
   G.pick = pk
   VictoryRoadDeluxe.battle_bay_tournament_grid_cursor(true)
@@ -389,7 +392,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
   local answer = nil
   while answer == nil do
     while pk.done == nil do
-      local key = VRFW.input_news.down(VictoryRoadDeluxe.battle_bay_tournament_picker.KEY, @crc:MENU_CTRL@)
+      local key = VRFW.input_news.down(VictoryRoadDeluxe.battle_bay_tournament_picker.KEY)
       if key and not pk.prev then
         if pk.n >= pk.max then
           pk.done = "full"
@@ -398,7 +401,11 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
         end
       end
       pk.prev = key
-      pcall(VictoryRoadDeluxe.battle_bay_tournament_grid_pick_marks, true)
+      -- the tiles move only after a key (a pick, a page turn): the marks follow them then, else now and then
+      pk.frames, pk.moving = pk.frames + 1, pk.moving - 1
+      if pk.moving > 0 or pk.frames % MARKS_EVERY == 0 then
+        pcall(VictoryRoadDeluxe.battle_bay_tournament_grid_pick_marks, true)
+      end
       coroutine.yield()
     end
     if pk.done ~= "full" then
@@ -481,8 +488,7 @@ end
 -- Handles a failed start.
 function VictoryRoadDeluxe.battle_bay_tournament_grid_fail(why)
   VictoryRoadDeluxe.battle_bay_tournament_log("start failed:", tostring(why))
-  -- Two rows (message and Accept)
-  pcall(VictoryRoadDeluxe.battle_bay_tournament_choose, { VictoryRoadDeluxe.battle_bay_tournament_id("start_failed"), VictoryRoadDeluxe.battle_bay_tournament_id("pick_accept") }, 1)
+  pcall(VictoryRoadDeluxe.battle_bay_tournament_window, VictoryRoadDeluxe.battle_bay_tournament_id("start_failed"))
 end
 
 do
@@ -493,6 +499,7 @@ do
       if VictoryRoadDeluxe.battle_bay_tournament_grid.pick.asking then
         return 1
       end
+      VictoryRoadDeluxe.battle_bay_tournament_grid.pick.moving = P_SETTLE
       if a1 == VictoryRoadDeluxe.battle_bay_tournament.GRID then
         pcall(VictoryRoadDeluxe.battle_bay_tournament_grid_pick_tile, a2)
       else
@@ -532,6 +539,13 @@ do
       end
     end
     return decide(a1, a2, ...)
+  end })
+
+  -- A page turn moves the tiles under the picker's marks.
+  Wrap("VictoryRoadDeluxe.battle_bay_tournament_grid", "OnFunction", { before = function()
+    if VictoryRoadDeluxe.battle_bay_tournament_grid.pick then
+      VictoryRoadDeluxe.battle_bay_tournament_grid.pick.moving = P_SETTLE
+    end
   end })
 
   Wrap("VictoryRoadDeluxe.battle_bay_tournament_grid", "OnBack", { around = function(back, a1, ...)

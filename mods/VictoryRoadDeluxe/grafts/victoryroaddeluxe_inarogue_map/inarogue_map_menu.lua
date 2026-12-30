@@ -41,7 +41,6 @@ local RL = {
   STAGE = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_STAGE@,     -- (stage) -> code (2 = the line event is done)
   RESUME = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_RESUME@,
   MATCH = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_MATCH@,     -- (node) -> ok, game, diff, stadium, kind, level, rival, emblem
-  RESERVE = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_RESERVE@,
   CLEAR = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_CLEAR@,     -- () -> code, isBoss
   NEXT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_NEXT_PHASE@, -- () -> code, phase
   ABANDON = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_ABANDON@, -- () -> code
@@ -63,8 +62,8 @@ local PL = {
   IDX_HDL = @crc:CMND_REJECT_ALIGN_HUMAN@,   -- the position lookup is VRFW.commands.TEAM_POSITION_MEMBER, read where it runs
 }
 local CMD_CHARA_INFO = @crc:CMND_GET_CHARA_INFO@   -- (param, 0) -> ok, name
-local ST_ARRIVED, ST_NODE, ST_MATCH = 1, 2, 3   -- stages of the node in progress (run file; audit A19)
-local ST_LOCKED, ST_NEXT, ST_CLEAR, ST_CUR, ST_VISITED = 0, 1, 2, 3, 4
+-- the stages of the node in progress (run file), and the states of a node on the map (0: locked)
+local ST = {ARRIVED = 1, NODE = 2, NEXT = 1, CLEAR = 2, CUR = 3, VISITED = 4}
 -- The node kinds and line events of Rogue/map_nodes.toml (RL.KIND / RL.LINE), read once when the map first opens:
 -- KIND_OF[number] = the kind's row, K.<id> = its number; LINE_OF[road number] = the line event, LINE.<id> = its number.
 local KIND_OF, K, LINE_OF, LINE = nil, {}, {}, {}
@@ -84,17 +83,20 @@ local L_CURSOR = @crc:cmn05_01_cursor@     -- cmn05_01_cursor
 local L_BTN_GUIDE = @crc:mainmenu01_06_base_button_guide@  -- mainmenu01_06_base_button_guide
 local L_BTN = @crc:mainmenu01_07_button_guide@           -- mainmenu01_07_button_guide
 local L_RET = @crc:mainmenu01_10_return_arrow_button_guide@        -- mainmenu01_10_return_arrow_button_guide
-local L_BG = @crc:inarogue_map_bg@
-local L_LINE = @crc:inarogue_map_line@
-local L_PLAT = @crc:inarogue_map_plat@
-local L_PIECE = @crc:inarogue_map_piece@
-local L_TAG = @crc:inarogue_map_tag@         -- the plates of the signs
-local L_HERE = @crc:inarogue_map_here@
-local L_LEV = @crc:inarogue_map_lev@         -- line-event icons (Tienda / Gacha / Tragaperras)
-local L_EMB = @crc:inarogue_map_emb@
+-- the map's own layers
+local LY = {
+  BG = @crc:inarogue_map_bg@,
+  LINE = @crc:inarogue_map_line@,
+  PLAT = @crc:inarogue_map_plat@,
+  PIECE = @crc:inarogue_map_piece@,
+  TAG = @crc:inarogue_map_tag@,  -- the plates of the signs
+  HERE = @crc:inarogue_map_here@,
+  LEV = @crc:inarogue_map_lev@,  -- line-event icons (Tienda / Gacha / Tragaperras)
+  EMB = @crc:inarogue_map_emb@,
+  HINT = @crc:inarogue_map_hint@,  -- 2 instances: "more map" arrows (0 left, 1 right)
+  RUNNER = @crc:inarogue_map_runner@,  -- inarogue_map_runner: 0 shadow, 1 the runner sprite
+}
 local N_LEV = 24
-local L_HINT = @crc:inarogue_map_hint@       -- 2 instances: "more map" arrows (0 left, 1 right)
-local L_RUNNER = @crc:inarogue_map_runner@     -- inarogue_map_runner: 0 shadow, 1 the runner sprite
 local N_PIECES, N_LINES = 50, 90
 
 local C = {
@@ -119,7 +121,7 @@ local G_QUIT = 1330251112 --[[Abandonar]]
 -- the items screen over the map (Menus/items): its menu, what it is told and answers, its texts
 local ITEMS = {MENU = @crc:inarogue_items_menu@, CHOICE = "VictoryRoadDeluxe.InaRogue.Items.Choice",
                TAKEN = "VictoryRoadDeluxe.InaRogue.Items.Taken", KEY = @crc:VictoryRoadDeluxe.InaRogue.items_title@,
-               COINS = {@crc:VictoryRoadDeluxe.InaRogue.items_coins_shown@}}
+               COINS = {@crc:VictoryRoadDeluxe.InaRogue.items_coins_shown@}, LIVES = {@crc:VictoryRoadDeluxe.InaRogue.run_lives@}}
 local SE_OK, SE_DECIDE, SE_BACK = @crc:sy0000@, @crc:sy0010@, @crc:sy0006@
 local ROW_MESHES = {@crc:_list_base_s01_on@, @crc:_list_base_s01_off@, @crc:_list_icon_dmy_s01_on@, @crc:_list_icon_dmy_s01_off@, @crc:_list_base_s01_ol@, @crc:_list_base_s01_ok@, @crc:_list_icon_dmy_s01_ok@}
 
@@ -138,6 +140,7 @@ local crest_of = {}
 local seeded_of = {}            -- pick -> seeded board sprite name ("" none)
 local emblems_in = false   -- a rival emblem came in: the map is drawn again once no screen coroutine runs
 local RT = {
+  BOSS_PRIZE = {@crc:inarogue_ir_loot_boss@},
   RIVAL = {@crc:inarogue_rmap_rival@},
   CHEST = {@crc:inarogue_rmap_cofre@},
   FORM = {@crc:inarogue_rmap_form@},
@@ -149,7 +152,7 @@ local RT = {
 local LOOT = {
   CMD = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_LOOT@,
   ADD = @crc:CMND_ADD_ITEM_ONLY@,                   -- CMND_ADD_ITEM_ONLY (item, n)
-  SALT_COFRE = 1,
+  SALT_COFRE = 1, SALT_BOSS = 2,
 }
 local G = {}                     -- the screen's layout ([config.inarogue.map_screen], names in capitals; ReadScreen)
 local TITLE_ADV = {}            -- the advance of the title's digits 0 .. 9
@@ -288,7 +291,7 @@ local function Hidden(i)
   if not board.fog then
     return Fogged(n) and not AlwaysShown(n.kind)
   end
-  if n.state == ST_CLEAR or n.state == ST_CUR or n.state == ST_VISITED then
+  if n.state == ST.CLEAR or n.state == ST.CUR or n.state == ST.VISITED then
     return false
   end
   if n.kind == K.boss and board.reveal_boss then
@@ -375,17 +378,17 @@ local function ReadRun()
     return
   end
   ReadKinds()
-  local exists, phase, cols, nn, ne, cur, curCol, seed, _, budget, _, stage, _, _, _, fog, rboss, coins, rules = Call(RL.INFO)
+  local exists, phase, cols, nn, ne, cur, curCol, seed, _, budget, _, stage, _, _, _, fog, rboss, coins, rules, lives = Call(RL.INFO)
   if exists ~= true then
     local code, s = Call(RL.START, 0)
     Log("no run: new run, code", Int(code), "seed", tostring(s))
-    exists, phase, cols, nn, ne, cur, curCol, seed, _, budget, _, stage, _, _, _, fog, rboss, coins, rules = Call(RL.INFO)
+    exists, phase, cols, nn, ne, cur, curCol, seed, _, budget, _, stage, _, _, _, fog, rboss, coins, rules, lives = Call(RL.INFO)
     if exists ~= true then
       return
     end
   end
   run = {phase = Int(phase), cols = Int(cols), cur = Int(cur), curCol = Int(curCol), seed = seed, budget = Int(budget),
-         coins = Int(coins), rules = type(rules) == "string" and rules or ""}
+         coins = Int(coins), lives = Int(lives), rules = type(rules) == "string" and rules or ""}
   board.fog = type(fog) ~= "number" or fog ~= 0
   board.reveal_boss = type(rboss) ~= "number" or rboss ~= 0
   n_nodes, n_edges = Int(nn), Int(ne)
@@ -403,7 +406,7 @@ local function ReadRun()
           nodes[i].emblem = VRFW.ids.unsigned(emblem)
         end
       end
-      if Int(state) == ST_NEXT then
+      if Int(state) == ST.NEXT then
         table.insert(reach, i)
       end
     end
@@ -506,8 +509,8 @@ end
 
 local function Dead(i)
   local n = nodes[i]
-  return n ~= nil and not alive[i] and n.kind ~= K.start and n.state ~= ST_CLEAR and n.state ~= ST_CUR and
-      n.state ~= ST_VISITED
+  return n ~= nil and not alive[i] and n.kind ~= K.start and n.state ~= ST.CLEAR and n.state ~= ST.CUR and
+      n.state ~= ST.VISITED
 end
 
 -- Returns whether a road can no longer be walked.
@@ -555,7 +558,7 @@ local function Layout()
 end
 
 local function DrawBg()
-  Quad(L_BG, 0, "rogue_map_bg", 960, 540, 1920, 1080)
+  Quad(LY.BG, 0, "rogue_map_bg", 960, 540, VRFW.screen_space.cover())
 end
 
 -- Draws "Phase N" centred under the header: the word and up to 3 digit sprites on the hint layer (instances 2..5); the ribbon behind them is part of the backdrop.
@@ -568,7 +571,7 @@ local function DrawTitle()
   end
   if #digits == 0 or #digits > TITLE_DIGITS then
     for i = 0, TITLE_DIGITS do
-      Kit.hide_off_screen(L_HINT, TITLE_I0 + i)
+      Kit.hide_off_screen(LY.HINT, TITLE_I0 + i)
     end
     return
   end
@@ -577,15 +580,15 @@ local function DrawTitle()
     total = total + TITLE_ADV[d + 1]
   end
   local x = G.SW / 2 - total / 2
-  Quad(L_HINT, TITLE_I0, "rogue_map_title_word", x + G.TWA / 2, G.TY, G.TWW, G.TH)
+  Quad(LY.HINT, TITLE_I0, "rogue_map_title_word", x + G.TWA / 2, G.TY, G.TWW, G.TH)
   x = x + G.TWA + G.TGAP
   for i = 1, TITLE_DIGITS do
     local d = digits[i]
     if d ~= nil then
-      Quad(L_HINT, TITLE_I0 + i, "rogue_map_title_d" .. d, x + TITLE_ADV[d + 1] / 2, G.TY, G.TDW, G.TH)
+      Quad(LY.HINT, TITLE_I0 + i, "rogue_map_title_d" .. d, x + TITLE_ADV[d + 1] / 2, G.TY, G.TDW, G.TH)
       x = x + TITLE_ADV[d + 1]
     else
-      Kit.hide_off_screen(L_HINT, TITLE_I0 + i)
+      Kit.hide_off_screen(LY.HINT, TITLE_I0 + i)
     end
   end
 end
@@ -593,26 +596,26 @@ end
 local function DrawHints()
   DrawTitle()
   if run == nil or (run.cols - 1) * G.DX + 2 * G.X0 <= G.SW then
-    Kit.hide_off_screen(L_HINT, 0)
-    Kit.hide_off_screen(L_HINT, 1)
+    Kit.hide_off_screen(LY.HINT, 0)
+    Kit.hide_off_screen(LY.HINT, 1)
     return
   end
   if cam > 1 then
-    Quad(L_HINT, 0, "rogue_map_hint_l", 8 + G.HW / 2, G.CY, G.HW, G.HH)
+    Quad(LY.HINT, 0, "rogue_map_hint_l", 8 + G.HW / 2, G.CY, G.HW, G.HH)
   else
-    Kit.hide_off_screen(L_HINT, 0)
+    Kit.hide_off_screen(LY.HINT, 0)
   end
   if cam < MaxCam() - 1 then
-    Quad(L_HINT, 1, "rogue_map_hint_r", G.SW - 8 - G.HW / 2, G.CY, G.HW, G.HH)
+    Quad(LY.HINT, 1, "rogue_map_hint_r", G.SW - 8 - G.HW / 2, G.CY, G.HW, G.HH)
   else
-    Kit.hide_off_screen(L_HINT, 1)
+    Kit.hide_off_screen(LY.HINT, 1)
   end
 end
 
 local function DrawLine(li)
   local e = edges[line_edge[li] or -1]
   if run == nil or e == nil then
-    Kit.hide_off_screen(L_LINE, li)
+    Kit.hide_off_screen(LY.LINE, li)
     return
   end
   local a, b = nodes[e.from], nodes[e.to]
@@ -621,9 +624,9 @@ local function DrawLine(li)
   local d = b.slot - a.slot
   local blue = e.walked or (pending == 0 and run ~= nil and e.from == run.cur and e.to == reach[focus])
   local name = string.format("rogue_map_line_p_%s%d", d < 0 and "u" or "d", math.abs(d))
-  Quad(L_LINE, li, name, (xa + xb) / 2, (ya + yb) / 2, G.DX, math.abs(d) * G.DY + 2 * G.PAD)
+  Quad(LY.LINE, li, name, (xa + xb) / 2, (ya + yb) / 2, G.DX, math.abs(d) * G.DY + 2 * G.PAD)
   local c = blue and FX.BLUE or (DeadEdge(e) and FX.DEAD or FX.WALK)
-  Kit.colour(L_LINE, li, c)
+  Kit.colour(LY.LINE, li, c)
 end
 
 local function DrawPathLines()
@@ -642,7 +645,7 @@ local function DrawLev(li)
   local e = edges[lev_edge[li] or -1]
   local line = e ~= nil and LINE_OF[e.ev] or nil
   if run == nil or line == nil or line.sprite == "" then
-    Kit.hide_off_screen(L_LEV, li)
+    Kit.hide_off_screen(LY.LEV, li)
     return
   end
   local xa, ya = XY(nodes[e.from])
@@ -651,13 +654,13 @@ local function DrawLev(li)
   if e.ev == LINE.gacha and GACHA[e.coin] ~= nil then
     sprite = string.format("rogue_map_coin_%02d", e.coin)      -- the constellation's coin
   end
-  Quad(L_LEV, li, sprite, (xa + xb) / 2, (ya + yb) / 2, G.LEV, G.LEV)
+  Quad(LY.LEV, li, sprite, (xa + xb) / 2, (ya + yb) / 2, G.LEV, G.LEV)
   local c = DeadEdge(e) and FX.DEAD or FX.WALK
-  Kit.colour(L_LEV, li, c)
+  Kit.colour(LY.LEV, li, c)
 end
 
 local function InProgress(n)
-  return n.state == ST_CUR and pending > 0
+  return n.state == ST.CUR and pending > 0
 end
 
 -- The node's own picture (Rogue/map_nodes.toml `plat` / `icon`, "<texture>:<sprite>"; "" = none).
@@ -681,20 +684,20 @@ end
 local function PlatArt(n)
   local own = Art(n, "plat")
   local state = ART.map .. ":rogue_map_plat_"
-  local done = n.state == ST_CLEAR or n.state == ST_VISITED
+  local done = n.state == ST.CLEAR or n.state == ST.VISITED
   if own ~= "" and (n.kind == K.start or n.kind == K.boss) then
     return own
   elseif own ~= "" and (n.kind == K.epic or n.kind == K.gate) and not done then
     return own
   elseif InProgress(n) then
     return own ~= "" and own or state .. "next"
-  elseif done or n.state == ST_CUR then
+  elseif done or n.state == ST.CUR then
     return state .. "clear"
   elseif Fogged(n) then
     return state .. "fog"
   elseif own ~= "" then
     return own
-  elseif n.state == ST_NEXT then
+  elseif n.state == ST.NEXT then
     return state .. "next"
   end
   return state .. "normal"
@@ -702,7 +705,7 @@ end
 
 -- The text id and the colour of the node's sign; nil when it has none.
 function SIGN.of(n)
-  if n.kind ~= K.start and (n.state == ST_CLEAR or (n.state == ST_CUR and not InProgress(n))) then
+  if n.kind ~= K.start and (n.state == ST.CLEAR or (n.state == ST.CUR and not InProgress(n))) then
     return TXT.SIGN_CLEAR[1], G.SIGN_CLEAR
   end
   local x = KIND_OF ~= nil and KIND_OF[n.kind] or nil
@@ -733,7 +736,7 @@ function SIGN.draw(k, id, colour, x, y)
       plate = SIGN.PLATES[i]
     end
   end
-  Kit.textured_quad(L_TAG, k, CRC32(ART.spaces), CRC32("rogue_sign_" .. plate), x, y, plate, G.SIGN_H)
+  Kit.textured_quad(LY.TAG, k, CRC32(ART.spaces), CRC32("rogue_sign_" .. plate), x, y, plate, G.SIGN_H)
   Kit.show(SIGN.LAYER, k)
   Kit.scale(SIGN.LAYER, k, scale, scale)
   Kit.set(SIGN.LAYER, k, "text", C.TEXT, SIGN.LAYER, text_on, words, k)
@@ -743,7 +746,7 @@ function SIGN.draw(k, id, colour, x, y)
 end
 
 function SIGN.hide(k)
-  Kit.hide_off_screen(L_TAG, k)
+  Kit.hide_off_screen(LY.TAG, k)
   Kit.hide_off_screen(SIGN.LAYER, k)
 end
 
@@ -763,15 +766,15 @@ end
 
 -- Sets the mouse hit zone.
 local function SetHit(k, on)
-  funcLuaMenuCommand(MS.HIT, L_PLAT, k, on)
-  funcLuaMenuCommand(MS.HOVER, L_PLAT, k, on)
+  funcLuaMenuCommand(MS.HIT, LY.PLAT, k, on)
+  funcLuaMenuCommand(MS.HOVER, LY.PLAT, k, on)
 end
 
 -- Syncs the focus after keys moved the cursor.
 local function SyncFocus()
   local k = reach[focus] ~= nil and node_inst[reach[focus]] or nil
-  if k ~= nil and funcLuaMenuCommand(MS.FOCUS_ACTIVE, L_PLAT) then
-    funcLuaMenuCommand(VRFW.commands.FOCUS_MOVE, L_PLAT, k)
+  if k ~= nil and funcLuaMenuCommand(MS.FOCUS_ACTIVE, LY.PLAT) then
+    funcLuaMenuCommand(VRFW.commands.FOCUS_MOVE, LY.PLAT, k)
   end
 end
 
@@ -782,61 +785,61 @@ local function DrawNode(k)
   local n = i ~= nil and nodes[i] or nil
   SetHit(k, run ~= nil and n ~= nil and ReachOf(k) ~= nil)
   if run == nil or n == nil then
-    Kit.hide_off_screen(L_PLAT, k)
-    Kit.hide_off_screen(L_EMB, k)
-    Kit.hide_off_screen(L_PIECE, k)
+    Kit.hide_off_screen(LY.PLAT, k)
+    Kit.hide_off_screen(LY.EMB, k)
+    Kit.hide_off_screen(LY.PIECE, k)
     SIGN.hide(k)
-    funcLuaMenuCommand(C.ATTACH_TRACE, L_PIECE, k, PIECE_HERE, false)
-    funcLuaMenuCommand(C.ATTACH_TRACE, L_PIECE, k, PIECE_CURSOR, false)
+    funcLuaMenuCommand(C.ATTACH_TRACE, LY.PIECE, k, PIECE_HERE, false)
+    funcLuaMenuCommand(C.ATTACH_TRACE, LY.PIECE, k, PIECE_CURSOR, false)
     return
   end
   local x, y = XY(n)
-  DrawArt(L_PLAT, k, PlatArt(n), x, y + G.PDY, G.PW, G.PH)
+  DrawArt(LY.PLAT, k, PlatArt(n), x, y + G.PDY, G.PW, G.PH)
   local walk = ReachOf(k) ~= nil or InProgress(n)
-  local tint = walk and FX.WALK or ((n.state == ST_CLEAR or n.state == ST_CUR or n.state == ST_VISITED or
+  local tint = walk and FX.WALK or ((n.state == ST.CLEAR or n.state == ST.CUR or n.state == ST.VISITED or
       n.kind == K.start) and FX.CLEARED or (Dead(i) and FX.DEAD or FX.LOCKED))
-  Kit.colour(L_PLAT, k, tint)
-  Kit.colour(L_EMB, k, tint)
+  Kit.colour(LY.PLAT, k, tint)
+  Kit.colour(LY.EMB, k, tint)
   -- What the platform shows is drawn on the mod's quad layer in the normal pass, because the backdrop quad covered the retail piece (emblem, INICIO, focus ring).
   local hid = Hidden(i)
   if n.kind ~= K.start and (hid or AlwaysShown(n.kind) or not Fogged(n)) then
     local ex, ey = x, y + G.EMB_DY
     local icon = Art(n, "icon")
     if hid and (icon == "" or Fogged(n)) then
-      Kit.textured_quad(L_EMB, k, CRC32(ART.marker), RN.UNKNOWN, ex, ey, G.EMB, G.EMB)
+      Kit.textured_quad(LY.EMB, k, CRC32(ART.marker), RN.UNKNOWN, ex, ey, G.EMB, G.EMB)
     elseif icon ~= "" then
-      DrawArt(L_EMB, k, icon, ex, ey, G.EMB, G.EMB)
+      DrawArt(LY.EMB, k, icon, ex, ey, G.EMB, G.EMB)
     else
       local etex, esprite = Emblem(n)
       if etex ~= nil then
-        Kit.textured_quad(L_EMB, k, etex, esprite, ex, ey, G.EMB, G.EMB)
+        Kit.textured_quad(LY.EMB, k, etex, esprite, ex, ey, G.EMB, G.EMB)
       else
-        Kit.hide_off_screen(L_EMB, k)
+        Kit.hide_off_screen(LY.EMB, k)
       end
     end
   else
-    Kit.hide_off_screen(L_EMB, k)
+    Kit.hide_off_screen(LY.EMB, k)
   end
   -- Shows the retail piece at 80 %.
-  Kit.show(L_PIECE, k)
-  funcLuaMenuCommand(C.SCALE, L_PIECE, G.PS, G.PS, 1, k)
-  Kit.place(L_PIECE, k, x, y)
-  funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, MESH_BASE, false, k)
+  Kit.show(LY.PIECE, k)
+  funcLuaMenuCommand(C.SCALE, LY.PIECE, G.PS, G.PS, 1, k)
+  Kit.place(LY.PIECE, k, x, y)
+  funcLuaMenuCommand(C.MESH_VISIBLE, LY.PIECE, MESH_BASE, false, k)
   for _, m in ipairs(PIECE_HIDE) do
-    funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, m, false, k)
+    funcLuaMenuCommand(C.MESH_VISIBLE, LY.PIECE, m, false, k)
   end
-  funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, MESH_RING, n.state == ST_NEXT or InProgress(n), k)
+  funcLuaMenuCommand(C.MESH_VISIBLE, LY.PIECE, MESH_RING, n.state == ST.NEXT or InProgress(n), k)
   -- The piece is drawn in the normal pass.
   if n.kind == K.start then
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_PIECE, CRC32(TEX_PIECE), SPR_START, NODE_EMBLEM, 0, k)
-    funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, MESH_EMBLEM, true, k)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, LY.PIECE, CRC32(TEX_PIECE), SPR_START, NODE_EMBLEM, 0, k)
+    funcLuaMenuCommand(C.MESH_VISIBLE, LY.PIECE, MESH_EMBLEM, true, k)
   elseif Fogged(n) and not hid and not AlwaysShown(n.kind) then
-    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, L_PIECE, CRC32(TEX_PIECE), SPR_FOG, NODE_EMBLEM, 0, k)
-    funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, MESH_EMBLEM, true, k)
+    funcLuaMenuCommand(VRFW.commands.SET_SPRITE, LY.PIECE, CRC32(TEX_PIECE), SPR_FOG, NODE_EMBLEM, 0, k)
+    funcLuaMenuCommand(C.MESH_VISIBLE, LY.PIECE, MESH_EMBLEM, true, k)
   else
-    funcLuaMenuCommand(C.MESH_VISIBLE, L_PIECE, MESH_EMBLEM, false, k)
+    funcLuaMenuCommand(C.MESH_VISIBLE, LY.PIECE, MESH_EMBLEM, false, k)
   end
-  funcLuaMenuCommand(C.ATTACH_TRACE, L_PIECE, k, PIECE_HERE, i == run.cur)
+  funcLuaMenuCommand(C.ATTACH_TRACE, LY.PIECE, k, PIECE_HERE, i == run.cur)
   local sign, colour = SIGN.of(n)
   if sign ~= nil then
     SIGN.draw(k, sign, colour, x, y + G.TAG_DY)
@@ -849,7 +852,7 @@ local function ShowCursor()
   local node = reach[focus]
   local k = node ~= nil and node_inst[node] or nil
   if shown >= 0 and shown ~= k then
-    funcLuaMenuCommand(C.ATTACH_TRACE, L_PIECE, shown, PIECE_CURSOR, false)
+    funcLuaMenuCommand(C.ATTACH_TRACE, LY.PIECE, shown, PIECE_CURSOR, false)
   end
   if k == nil then
     funcLuaMenuCommand(C.LAYER_VISIBLE, L_CURSOR, 0, false)
@@ -857,8 +860,8 @@ local function ShowCursor()
     return
   end
   funcLuaMenuCommand(C.LAYER_VISIBLE, L_CURSOR, 0, true)
-  funcLuaMenuCommand(C.ATTACH_TRACE, L_PIECE, k, PIECE_CURSOR, true)
-  funcLuaMenuCommand(C.CURSOR_LOC, L_PIECE, PIECE_CURSOR, k, N_PIECES)
+  funcLuaMenuCommand(C.ATTACH_TRACE, LY.PIECE, k, PIECE_CURSOR, true)
+  funcLuaMenuCommand(C.CURSOR_LOC, LY.PIECE, PIECE_CURSOR, k, N_PIECES)
   shown = k
 end
 
@@ -867,6 +870,9 @@ end
 -- The header: the mode's plate, the coins of the run, and the theme and the trial it is in.
 local function UpdateMapHeader()
   local coins = run ~= nil and VRFW.text_fold.fill_template(Kit.text(ITEMS.COINS[1]), run.coins) or ""
+  if run ~= nil then
+    coins = coins .. "  ·  " .. VRFW.text_fold.fill_template(Kit.text(ITEMS.LIVES[1]), run.lives)
+  end
   if run ~= nil and run.rules ~= "" then
     coins = coins .. "  ·  " .. run.rules
   end
@@ -937,11 +943,11 @@ local function Animate()
   local x, y = XY(n)
   local w = math.sin(anim_t * 2 * math.pi / FX.PERIOD)
   local s = 1 + FX.PULSE * (0.5 + 0.5 * w)
-  Kit.set(L_PLAT, k, "sc", C.SCALE, L_PLAT, G.PW * s / G.Q, G.PH * s / G.Q, 1, k)   -- the scale the kit's quads use
+  Kit.set(LY.PLAT, k, "sc", C.SCALE, LY.PLAT, G.PW * s / G.Q, G.PH * s / G.Q, 1, k)   -- the scale the kit's quads use
   local c = 0.86 + 0.14 * (0.5 + 0.5 * w)
-  Kit.colour(L_PLAT, k, {c, c, 1})
+  Kit.colour(LY.PLAT, k, {c, c, 1})
   if n.kind ~= K.start and (Hidden(node) or AlwaysShown(n.kind) or not Fogged(n)) then
-    Kit.place(L_EMB, k, x, y + G.EMB_DY - FX.BOB * w)
+    Kit.place(LY.EMB, k, x, y + G.EMB_DY - FX.BOB * w)
   end
 end
 
@@ -964,8 +970,8 @@ local function RunnerAt(i)
 end
 
 local function RunnerHide()
-  Kit.hide_off_screen(L_RUNNER, 0)
-  Kit.hide_off_screen(L_RUNNER, 1)
+  Kit.hide_off_screen(LY.RUNNER, 0)
+  Kit.hide_off_screen(LY.RUNNER, 1)
   if rn ~= nil then
     rn.drawn = nil
   end
@@ -1060,8 +1066,8 @@ local function RunnerStep()
     return
   end
   rn.drawn = key
-  Kit.textured_quad(L_RUNNER, 0, CRC32(ART.marker), RN.SHADOW, x, y, RN.SHADOW_W, RN.SHADOW_H)
-  Kit.textured_quad(L_RUNNER, 1, CRC32(rn.tex), CRC32(rn.prefix .. suffix), x, y - RN.FOOT + RN.BOX / 2, RN.BOX, RN.BOX)
+  Kit.textured_quad(LY.RUNNER, 0, CRC32(ART.marker), RN.SHADOW, x, y, RN.SHADOW_W, RN.SHADOW_H)
+  Kit.textured_quad(LY.RUNNER, 1, CRC32(rn.tex), CRC32(rn.prefix .. suffix), x, y - RN.FOOT + RN.BOX / 2, RN.BOX, RN.BOX)
 end
 
 --@lib victoryroaddeluxe_inarogue_screen.lua#Ask
@@ -1083,21 +1089,27 @@ end
 
 local save_watch = nil   -- the pending save of INAROGUE's slot (SaveWatch), run by Step
 
-local function Cofre()
-  local kind, id, tier, name, owned, total = Call(LOOT.CMD, run.cur, LOOT.SALT_COFRE)
+--@lib victoryroaddeluxe_inarogue_screen.lua#FormationName
+
+-- What the loot table gives at the node in progress for `salt`, told with the text `title`.
+local function GiveLoot(salt, title)
+  local kind, id, tier, name, owned, total = Call(LOOT.CMD, run.cur, salt)
   kind = Int(kind)
-  Log("cofre", run.cur, "kind", kind, "id", tostring(id), "tier", Int(tier), "name", tostring(name))
-  Message(RTx(RT.CHEST))
+  Log("loot", run.cur, "salt", salt, "kind", kind, "id", tostring(id), "tier", Int(tier), "name", tostring(name))
+  if kind == 0 and salt == LOOT.SALT_BOSS then
+    return
+  end
+  Message(RTx(title))
   if kind == 3 then
     funcLuaCommand(C.SE, SE_OK)
-    Message(RTx(RT.FORM, tostring(name), Int(tier), Int(owned), Int(total)))
+    Message(RTx(RT.FORM, FormationName(id), Int(tier), Int(owned), Int(total)))
   elseif (kind == 1 or kind == 2) and type(id) == "number" and id ~= 0 then
     if Call(VRFW.commands.ITEM_FITS, id, 1) == false then
       Message(RTx(RT.FULL))
       return
     end
     Call(LOOT.ADD, id, 1)
-    save_watch = SaveWatch("chest item", Log)   -- the item is in the INAROGUE save before the node counts as cleared
+    save_watch = SaveWatch("loot item", Log)   -- the item is in the INAROGUE save before the node counts as cleared
     save_watch.step()
     funcLuaCommand(C.SE, SE_OK)
     ItemGet(id)
@@ -1321,6 +1333,7 @@ local function AfterClear(boss)
   if not boss then
     return
   end
+  GiveLoot(LOOT.SALT_BOSS, RT.BOSS_PRIZE)
   local done = run.phase
   local c3, phase, theme = Call(RL.NEXT)
   Log("next phase code", Int(c3), "phase", Int(phase))
@@ -1335,6 +1348,18 @@ local function AfterClear(boss)
   else
     Message(RTx(TXT.ERROR, Int(c3)))
   end
+end
+
+-- What a won match left, also after a restart: a beaten boss's prize and the next phase, then the offers and the items
+-- that wait for a slot.
+local function AfterWin()
+  if run ~= nil and pending == 0 and nodes[run.cur] ~= nil and nodes[run.cur].kind == K.boss then
+    AfterClear(true)
+  end
+  if run ~= nil then
+    Offers()
+  end
+  SettleItems()
 end
 
 -- Writes the match to the run file (RESERVE) and the dock launches it.
@@ -1366,7 +1391,7 @@ local function NodeEffect(n)
     Recruit()
   elseif k == K.chest then
     if not OpenOffer(OFFER.CHEST) then        -- a relic to choose; else the loot table
-      Cofre()
+      GiveLoot(LOOT.SALT_COFRE, RT.CHEST)
     end
   elseif not OpenOffer(OFFER.EVENT) then
     local x = KIND_OF ~= nil and KIND_OF[k] or nil
@@ -1389,9 +1414,9 @@ local function Resume()
     return false
   end
   Log("resume node", run.cur, "stage", stage, "kind", Int(kind), "event", Int(ev))
-  if stage == ST_ARRIVED then
+  if stage == ST.ARRIVED then
     LineEvent(Int(ev), Int(coin))
-    local c = Int(Call(RL.STAGE, ST_NODE))
+    local c = Int(Call(RL.STAGE, ST.NODE))
     if c ~= 0 then
       Message(RTx(TXT.ERROR, c))
       return true
@@ -1438,13 +1463,13 @@ local function Go()
     t = t + 1
   until t > 180 or (rn ~= nil and rn.goal == run.cur and #rn.way == 0)
   LineEvent(ev, coin)                         -- what he finds on the road (shop / gacha / slot machine)
-  local c = Int(Call(RL.STAGE, ST_NODE))
+  local c = Int(Call(RL.STAGE, ST.NODE))
   if c ~= 0 then
     Message(RTx(TXT.ERROR, c))
     return
   end
   -- Sets the pending stage to NodeEffect.
-  pending = ST_NODE
+  pending = ST.NODE
   UpdateButtonGuide()
 end
 
@@ -1565,7 +1590,7 @@ local function PlatformBox(k)
   if box ~= nil and box.sure then
     return box
   end
-  local gx, gy = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, L_PLAT, k)
+  local gx, gy = funcLuaMenuCommand(VRFW.commands.LAYER_GLOBAL_POSITION, LY.PLAT, k)
   if type(gx) ~= "number" or type(gy) ~= "number" then
     plat_box[k] = nil
     return nil
@@ -1629,24 +1654,24 @@ function OnInit()
 end
 
 local function OpenMapLayers()
-  funcLuaMenuCommand(C.OPEN_LAYER, L_BG, 0)
-  funcLuaMenuCommand(C.OPEN_LAYER, L_HERE, 0)
-  funcLuaMenuCommand(C.OPEN_LAYER, L_RUNNER, 0)
-  funcLuaMenuCommand(C.OPEN_LAYER, L_RUNNER, 1)
+  funcLuaMenuCommand(C.OPEN_LAYER, LY.BG, 0)
+  funcLuaMenuCommand(C.OPEN_LAYER, LY.HERE, 0)
+  funcLuaMenuCommand(C.OPEN_LAYER, LY.RUNNER, 0)
+  funcLuaMenuCommand(C.OPEN_LAYER, LY.RUNNER, 1)
   for i = 0, TITLE_I0 + TITLE_DIGITS - 1 do
-    funcLuaMenuCommand(C.OPEN_LAYER, L_HINT, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, LY.HINT, i)
   end
   for i = 0, N_LEV - 1 do
-    funcLuaMenuCommand(C.OPEN_LAYER, L_LEV, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, LY.LEV, i)
   end
   for i = 0, N_LINES - 1 do
-    funcLuaMenuCommand(C.OPEN_LAYER, L_LINE, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, LY.LINE, i)
   end
   for i = 0, N_PIECES - 1 do
-    funcLuaMenuCommand(C.OPEN_LAYER, L_PLAT, i)
-    funcLuaMenuCommand(C.OPEN_LAYER, L_PIECE, i)
-    funcLuaMenuCommand(C.OPEN_LAYER, L_EMB, i)
-    funcLuaMenuCommand(C.OPEN_LAYER, L_TAG, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, LY.PLAT, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, LY.PIECE, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, LY.EMB, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, LY.TAG, i)
     funcLuaMenuCommand(C.OPEN_LAYER, SIGN.LAYER, i)
   end
 end
@@ -1663,13 +1688,13 @@ function OnSetupLayer(a1, a2)
     OpenMapLayers()
   elseif a1 == L_ROW then
     BlankRowAnchor(a1, a2)
-  elseif a1 == L_PIECE then
+  elseif a1 == LY.PIECE then
     funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, PIECE_CURSOR, false)
     funcLuaMenuCommand(C.ATTACH_TRACE, a1, a2, PIECE_HERE, false)
     DrawNode(a2)
-  elseif a1 == L_LINE then
+  elseif a1 == LY.LINE then
     DrawLine(a2)
-  elseif a1 == L_EMB then
+  elseif a1 == LY.EMB then
     if inst_node[a2] == nil then
       Kit.hide_off_screen(a1, a2)
     else
@@ -1682,20 +1707,20 @@ function OnSetupLayer(a1, a2)
     else
       DrawNode(a2)
     end
-  elseif a1 == L_PLAT or a1 == L_TAG then
+  elseif a1 == LY.PLAT or a1 == LY.TAG then
     if inst_node[a2] == nil then
       Kit.hide_off_screen(a1, a2)
-      if a1 == L_PLAT then
+      if a1 == LY.PLAT then
         SetHit(a2, false)
       end
     end
-  elseif a1 == L_HINT then
+  elseif a1 == LY.HINT then
     DrawHints()
-  elseif a1 == L_LEV then
+  elseif a1 == LY.LEV then
     DrawLev(a2)
-  elseif a1 == L_BG then
+  elseif a1 == LY.BG then
     DrawBg()
-  elseif a1 == L_RUNNER then
+  elseif a1 == LY.RUNNER then
     Kit.hide_off_screen(a1, a2)
     if rn ~= nil then
       rn.drawn = nil
@@ -1709,7 +1734,7 @@ function OnOpenLayer(a1, a2)
   Kit.forget()                  -- a layer that (re)opens has none of the commands sent so far
   if a1 == L_ROW and a2 == 0 then
     funcLuaMenuCommand(C.OPEN_LAYER, L_CURSOR, 0)
-    funcLuaMenuCommand(MS.FOCUS_ENABLE, L_PLAT, true)   -- mouse: the platforms take hover / click (MOUSE_LAYERS)
+    funcLuaMenuCommand(MS.FOCUS_ENABLE, LY.PLAT, true)   -- mouse: the platforms take hover / click (MOUSE_LAYERS)
     Kit.open_list_anchor(a1)
     DrawAll()
     Ptr.reset()
@@ -1717,14 +1742,14 @@ function OnOpenLayer(a1, a2)
     if funcLuaCommand(C.FADE_DONE) then
       funcLuaCommand(VRFW.commands.FADE, 0, 0.3)
     end
-    StartCo(SettleItems)
-  elseif a1 == L_PIECE then
+    StartCo(AfterWin)
+  elseif a1 == LY.PIECE then
     DrawNode(a2)
     if reach[focus] ~= nil and node_inst[reach[focus]] == a2 then
       shown = -1
       ShowCursor()
     end
-  elseif a1 == L_LINE then
+  elseif a1 == LY.LINE then
     DrawLine(a2)
   elseif a1 == L_GUIDE_LINE then
     UpdateGuideLine()
@@ -1733,10 +1758,10 @@ end
 
 -- Handles mouse hover when the engine focus moved onto a platform.
 function OnChangeFocus(a1, a2)
-  if a1 ~= L_PLAT or vrfw_co ~= nil then
+  if a1 ~= LY.PLAT or vrfw_co ~= nil then
     return
   end
-  HoverFocus(VRFW.focus.get(L_PLAT) or a2)
+  HoverFocus(VRFW.focus.get(LY.PLAT) or a2)
 end
 
 -- Handles decide.
@@ -1784,8 +1809,8 @@ function OnDecideFocus(a1, a2)
       return
     end
     DecideAt(nil)
-  elseif a1 == L_PLAT then
-    DecideAt(ReachOf(a2) ~= nil and a2 or VRFW.focus.get(L_PLAT))
+  elseif a1 == LY.PLAT then
+    DecideAt(ReachOf(a2) ~= nil and a2 or VRFW.focus.get(LY.PLAT))
   end
 end
 
@@ -1820,7 +1845,7 @@ function OnEnter(a1, a2)
   end
   if a1 == L_ROW then
     OnDecideFocus(a1, a2)
-  elseif a1 == L_PLAT then
+  elseif a1 == LY.PLAT then
     DecideAt(ReachOf(a2) ~= nil and a2 or nil)   -- Enter after the mouse left the engine focus on a platform
   end
 end
@@ -1834,7 +1859,7 @@ function OnBack(a1)
   return 1
 end
 
--- frame-calls: own screen: the pointer is read on input news (VRFW.pointer); loop left: the focused platform's pulse and the runner's walk are drawn frame by frame. The platform pulses scale, prim colour and the emblem's place together: VRFW.layer_pulse writes only the scale, and the prim colour goes through the CMenuCreatePrimitiveComponent getter 0xAE7B0, one of ~110 identical template getters with no unique pattern, so the pulse stays here
+-- frame-calls: own screen: the pointer is read on input news (VRFW.pointer); loop left: the focused platform's pulse and the runner's walk are drawn frame by frame. The platform pulses scale, prim colour and the emblem's place together: VRFW.layer_pulse writes only the scale, and the prim colour goes through the CMenuCreatePrimitiveComponent getter 0xAE890, one of ~110 identical template getters with no unique pattern, so the pulse stays here
 function Step()
   ResumeCo("inarogue_map_menu")
   if save_watch ~= nil and save_watch.step() ~= "waiting" then

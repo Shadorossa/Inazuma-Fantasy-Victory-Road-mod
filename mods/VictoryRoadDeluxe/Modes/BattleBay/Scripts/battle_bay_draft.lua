@@ -2,15 +2,15 @@
 -- The Draft: the Draft tile's 16 picks written over its member rows (with «Random special moves», each with a drawn set
 -- of moves), the drafted squad kept in the save slot while its Campaign runs, and the Draft tile's decide in the free
 -- match; it tells the Tournament script when a run's drafted squad is lost (a signal); in «Chaos mode» it gives each
--- drafted player his drawn element, position, passives and spirit in the match (effects: the spirit slot's set_move)
+-- drafted player his drawn element and spirit in the match (effects: the spirit slot's set_move)
 -- Victory Road Deluxe, Battle Bay part: the Estadio BB Draft. The Draft tile's 16 places are filled one at a time, each from
 -- five candidates of the Battle Bay squads (and of the persons in no squad); the picks are written over the Draft tile's
 -- member rows in memory, so the drafted squad plays the Campaign (kept in the save slot while it runs) or a free match.
--- After the players the draft takes its loadout (lib\battle_bay\draft\loadout.lua): the kit among the
+-- After the players the draft takes its loadout (lib/battle_bay/draft/loadout.lua): the kit among the
 -- kits the player owns and the special tactics, each drafted from a pack of its own; the match built for the Draft team
 -- wears and equips them.
--- Its parts are in lib\battle_bay\draft\ (they share one context table); the screen is the graft
--- victoryroaddeluxe_battle_bay_draft, which asks through the commands of Features\battle_bay_draft.toml. This file holds
+-- Its parts are in lib/battle_bay/draft/ (they share one context table); the screen is the graft
+-- victoryroaddeluxe_battle_bay_draft, which asks through the commands of Code/battle_bay_draft.toml. This file holds
 -- the Draft tile's decide on the grid, the free match's decide of a drafted squad and the top menu sync.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 
@@ -24,9 +24,11 @@ require "lib/battle_bay/draft/session"
 require "lib/battle_bay/draft/filters"
 require "lib/battle_bay/draft/commands"
 require "lib/battle_bay/draft/loadout"
+require "lib/battle_bay/draft/open_draft"
 require "lib/battle_bay/draft/screen"
 local Grid = require "lib/battle_bay/grid"
 local Block = require "lib/battle_bay/campaign_block"
+local Keys = require "lib/battle_bay/state_keys"
 
 local Draft = Shared.D
 local info, warn = Shared.info, Shared.warn
@@ -49,7 +51,7 @@ local campaign_start = nil
 local function give_back(why)
   local held = borrowed
   borrowed = nil
-  if held and not pcall(function() Grid.menu(held.menu).Campaign = held.was end) then
+  if held and not Grid.hand_back(held) then
     warn("free match: the grid's campaign flag NOT put back (" .. why .. ")")
   end
 end
@@ -75,7 +77,7 @@ local function gate(menu, layer_pointer, index)
     info("the Draft tile (slot " .. index .. ") outside the Campaign refused (" .. why .. ")")
     return "refuse"
   end
-  if Draft.ready_to_play() then
+  if Draft.finished() then
     info("free match: the Draft tile (slot " .. index .. ") decided with the drafted squad")
     return "pass"
   end
@@ -107,13 +109,11 @@ VRFW.on("hook:BattleBayDecide", function(ev)
     return { skip = true, ret = 0 }
   end
   if answer == "open" then
-    local view = Grid.menu(menu)
-    local was = view and view.Campaign
-    if was == nil or not pcall(function() view.Campaign = 1 end) then
+    borrowed = Grid.hand_to_menu(menu)
+    if borrowed == nil then
       warn("free match: the grid's campaign flag not writable: the Draft tile refused")
       return { skip = true, ret = 0 }
     end
-    borrowed = { menu = menu, was = was }
     free_screen = { menu = menu, slot = index }
     info("free match: the Draft tile (slot " .. index .. ") opens the Draft screen")
   end
@@ -129,7 +129,7 @@ VRFW.on("hook:BattleBayDecide:post", function(ev)
     campaign_start = nil
     local block = Block.read()
     if block and Block.alive(block) and block.player == Draft.team() then
-      Draft.campaign_started()
+      Draft.run_started("campaign")
     end
   end
   return nil
@@ -154,49 +154,69 @@ function VictoryRoadDeluxe.BattleBayDraftDecide(slot)
     warn("free match: the grid changed (slot " .. screen.slot .. " no longer the Draft tile): nothing decided")
     return false
   end
-  local layer = VRFW.memory.buffer("VictoryRoadDeluxe.battle_bay_draft_decide_layer", 4)
-  if not layer or not VRFW.memory.write("u32", layer, Grid.GRID_LAYER) then
-    return false
-  end
-  local ok, why = pcall(VRFW.call, "BattleBay.EnjoyMenuDecide", screen.menu, layer, screen.slot)
+  local ok, why = Grid.decide_tile(screen.menu, screen.slot)
   if not ok then
-    warn("free match: the game's decide failed: " .. tostring(why))
+    warn("free match: the game's decide failed: " .. why)
     return false
   end
   info("free match: the drafted Draft team decided (slot " .. screen.slot .. ")")
   return true
 end
 
--- -> the Draft's phase: the top menu sync. A saved Campaign with the Draft team gets its drafted squad back on the rows,
--- or ends when the squad is not stored; without one the placeholders go back.
+-- The runs that play the Draft team: mode -> true, false when the run is not readable now.
+local function runs_of(team)
+  local runs = {}
+  for _, mode in ipairs(Keys.MODES) do
+    local run_team = Keys.run_team(mode)
+    if run_team == nil then
+      runs[mode] = false
+    elseif run_team == team then
+      runs[mode] = true
+    end
+  end
+  return runs
+end
+
+-- -> the Draft's phase: the top menu sync. A saved run with the Draft team gets its drafted squad back on the rows, or
+-- ends when the squad is not stored; without one the placeholders go back.
 function VictoryRoadDeluxe.BattleBayDraftSync()
-  local block = Block.read()
-  local campaign = Block.alive(block) and not Block.lent()
-  local player = campaign and block.player or 0
-  local phase, lost = Draft.sync(campaign, player)
+  local phase, lost = Draft.sync(runs_of(Draft.team()))
   -- the pool is built over the next frames while the player is still on the top menu: the Draft opens without it
   Draft.prepare()
-  if lost and campaign and player == Draft.team() then
-    if Block.clear() then
-      info("top menu sync: the saved Campaign with the Draft team ended (its drafted squad is not stored)")
-    else
-      warn("top menu sync: the saved Campaign with the Draft team could not be ended")
+  for _, mode in ipairs(lost) do
+    if mode ~= "campaign" then
+      -- a running Tournament or League ends in its own script
+      pcall(VRFW.signal, Keys.draft_lost(mode))
+    elseif not Block.lent() then
+      if Block.clear() then
+        info("top menu sync: the saved Campaign with the Draft team ended (its drafted squad is not stored)")
+      else
+        warn("top menu sync: the saved Campaign with the Draft team could not be ended")
+      end
     end
-  elseif lost then
-    -- a running Tournament or League with the Draft team ends in its own script (its drafted squad is not stored)
-    pcall(VRFW.signal, "VictoryRoadDeluxe.battle_bay_draft_lost")
   end
   return phase
 end
 
--- A Tournament or League started with the Draft team: the drafted squad is kept for the run.
-VRFW.on("script:signal:VictoryRoadDeluxe.battle_bay_draft_run_started", function()
-  Draft.campaign_started()
-  return nil
-end)
+-- The Draft hears of every mode's run: started with the Draft team (the complete draft is its squad from now on), and
+-- about to use its squad (its match, its pages): that squad on the rows.
+for _, mode in ipairs(Keys.MODES) do
+  VRFW.on("script:signal:" .. Keys.draft_run_started(mode), function()
+    Draft.run_started(mode)
+    return nil
+  end)
+  VRFW.on("script:signal:" .. Keys.draft_run_squad(mode), function()
+    Draft.before_run_match(mode .. " match", mode)
+    return nil
+  end)
+end
 
--- A Tournament or League match with the Draft team is about to be played: the drafted squad back on the rows.
-VRFW.on("script:signal:VictoryRoadDeluxe.battle_bay_draft_run_match", function()
-  Draft.before_run_match("Tournament match")
+-- A match built with the Draft team ends the open draft it plays (a free match).
+VRFW.on("hook:VictoryRoadDeluxe.BattleBayDraftLoadout", function(ev)
+  local request = ev.args and ev.args[2]
+  if type(request) == "number" and VRFW.memory.is_pointer(request) and Draft.team() ~= 0
+      and VRFW.ids.unsigned(VRFW.memory.read("u32", request) or 0) == Draft.team() then
+    Draft.match_built()
+  end
   return nil
 end)

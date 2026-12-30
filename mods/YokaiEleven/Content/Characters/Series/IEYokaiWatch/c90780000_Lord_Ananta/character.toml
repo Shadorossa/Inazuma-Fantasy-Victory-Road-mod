@@ -1,0 +1,96 @@
+type = "VRFW.Character"
+
+# Lord Ananta (Kaira, Shadowside form of Yo-kai Watch 4: y01690000): forward, wind, on the retail tall c000301 skeleton,
+# wearing his own outfit (Content/Characters/Series/IEYokaiWatch/c90780000_Lord_Ananta/Kits/lord_ananta_outfit.toml; force_kit 1: no team kit replaces it). Stats: Suzaku's card total, kick-led.
+# Yo-kai Watch 4 Ukiukipedia No. 152 (Yo-kai list)
+[[add]]
+id = "Lord_Ananta"
+template = "VR.Character.Luke_Triton"
+
+[add.base]
+name = {
+  all = "Lord Ananta",
+  ja = "蛇王カイラ",
+  zh_hans = "蛇王凯拉",
+  zh_hant = "蛇王凱拉",
+}
+short = {
+  all = "Ananta",
+  ja = "カイラ",
+  zh_hans = "凯拉",
+  zh_hant = "凱拉",
+}
+upper = "LORD ANANTA"
+description = {
+  en = """
+The Shadowside form of the serpent
+king who covets the Yo-kai world.""",
+  es = """
+La forma Shadowside del rey serpiente
+que codicia el mundo yo-kai.""",
+  fr = """
+La forme Shadowside du roi serpent
+qui convoite le monde yo-kai.""",
+  de = """
+Die Shadowside-Form des Schlangenkönigs,
+der die Yo-kai-Welt begehrt.""",
+  it = """
+La forma Shadowside del re serpente
+che brama il mondo yo-kai.""",
+  pt = """
+A forma Shadowside do rei serpente
+que cobiça o mundo yo-kai.""",
+  ja = """
+[妖魔界/ようまかい]を[狙/ねら]う[蛇王/じゃおう]の
+シャドウサイドの[姿/すがた]。""",
+  zh_hans = """
+觊觎妖魔界的蛇王
+的影之姿态。""",
+  zh_hant = """
+覬覦妖魔界的蛇王
+的影之姿態。""",
+}
+team = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"
+list_after = "YokaiEleven.Character.Jibanyan"
+
+[add.model]
+from = "c05029720"
+body = "c90780000_body"
+clothes = "YokaiEleven.Kit.Lord_Ananta_Outfit"
+skin = "#F4E1CB"
+shoes = 0
+force_kit = 1
+
+[add.param]
+from = "VR.Character.Luke_Triton"
+element = "wind"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 380, control = 250, technique = 250, pressure = 160, physical = 160, intelligence = 200, agility = 215, stamina = 207, luck = 96, freedom = 137 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Eternal_Blizzard" = 1,
+  "VR.Technique.Dash_Storm" = 20,
+  "VR.Technique.Polar_Pike" = 38,
+  "VR.Technique.Stargazer" = 60,
+}
+
+[add.motion]
+menu_pose = "YokaiEleven.Pose.Lord_Ananta"
+
+# Lord Ananta's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them
+# (measured by the rip_humanoid build): his blue hair is the hair colour (its most common texel), his pale skin the face and
+# body skin, and his blue eyes the iris.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#546B99"
+face = "#F4E1CB"
+iris = "#4492FF"
+skin = "#F4E1CB"
+zones = { face = "c90780000_face.png", hair = "c90780000_hair.png" }

@@ -1,0 +1,26 @@
+type = "VictoryRoadDeluxe.ChangedSetMove"
+# The set moves that gave way to another one in the learn lists of some cards. A saved player of a card that learns `now` and no
+# longer `before` changes once, with the move's uses, grade and power, on his board and in his team builds
+# (Features/SkillBoard/Scripts/lib/changed_set_moves.lua). Players whose card still learns `before` keep it.
+
+# The players of Ares and Orion learn the (A) versions (owner 2026-12-28).
+[[add]]
+id = "the_wall"
+before = "VR.Technique.The_Wall"
+now = "VictoryRoadDeluxe.Technique.The_Wall_Ares"
+
+[[add]]
+id = "infinite_wall"
+before = "VR.Technique.Infinite_Wall"
+now = "VictoryRoadDeluxe.Technique.Infinite_Wall_Ao"
+
+[[add]]
+id = "astro_break"
+before = "VR.Technique.Astro_Break"
+now = "VictoryRoadDeluxe.Technique.Astro_Break_Ares"
+
+# Zell had a mode change of his own; he and Dvalin use one (owner 2026-12-28).
+[[add]]
+id = "zell_advanced_epsilon"
+before = "mode_change_victoryroaddeluxe_c02021310"
+now = "VictoryRoadDeluxe.ModeChange.Advanced_Epsilon_Mode"

@@ -2,21 +2,20 @@
 -- The Campaign's special-conditions fields, their order kept in the save slot
 -- Victory Road Deluxe, Battle Bay part: the Campaign's seven matches are played on special-conditions fields, the maps of the
 -- game's stadium gimmick table. The order is drawn once per Campaign and kept in the save slot, so a retried or reloaded
--- match keeps its field.
-local Grid = require "lib/battle_bay/grid"
+-- match keeps its field; the document reaches the slot's files with the game's own save, as the Campaign does.
 local Block = require "lib/battle_bay/campaign_block"
+local Request = require "lib/battle_bay/match_request"
 
 local info, warn = VRFW.logger("VictoryRoadDeluxe.BattleBayCampaignFields")
 
 local DOCUMENT = "battle_bay_campaign_fields.json"
 local DOCUMENT_VERSION = 1
--- A request whose ExplicitTeams byte is this names both teams itself.
-local EXPLICIT_TEAMS = 1
 -- A fixed seed for the field order (0 = a new draw per Campaign).
 local SEED = VRFW.config("campaign.seed", 0)
 
 local STORE = VRFW.save.doc.new(DOCUMENT, {
   aside = false,
+  stage = true,
   log = "Battle Bay campaign fields",
   version = DOCUMENT_VERSION,
   default = function() return nil end,
@@ -44,49 +43,6 @@ local function fields()
   return FIELDS
 end
 
--- True while a Decide of the free match grid runs: its request is never the Campaign's.
-local free_grid_decide = false
-
-VRFW.on("hook:BattleBayDecide", function(ev)
-  free_grid_decide = not Grid.is_campaign(ev.args[1])
-  return nil
-end)
-
-VRFW.on("hook:BattleBayDecide:post", function()
-  free_grid_decide = false
-  return nil
-end)
-
--- The Campaign's fields when `request` asks for the Campaign's next match; nil for any other match.
-local function campaign_block_of(request)
-  local view = VRFW.memory.struct("BattleBayMatchRequest", request)
-  if free_grid_decide or not view or view.ExplicitTeams ~= EXPLICIT_TEAMS then
-    return nil
-  end
-  local block = Block.read()
-  if not Block.alive(block) or Block.lent() then
-    return nil
-  end
-  local index = block.index
-  if type(index) ~= "number" or index >= Block.RIVALS then
-    return nil
-  end
-  local rival = view.RivalTeam
-  if rival == nil or VRFW.ids.unsigned(rival) ~= VRFW.ids.unsigned(block.rivals[index + 1] or 0) then
-    return nil
-  end
-  if VRFW.ids.unsigned(view.PlayerTeam or 0) ~= VRFW.ids.unsigned(block.player or 0) then
-    return nil
-  end
-  return block
-end
-
--- Whether the kept `document` belongs to the Campaign in `block`.
-local function belongs_to_run(document, block)
-  return document ~= nil and #document.order > 0 and VRFW.ids.unsigned(document.player or 0) == VRFW.ids.unsigned(block.player or 0)
-    and VRFW.ids.unsigned(document.first_rival or 0) == VRFW.ids.unsigned(block.rivals[1] or 0) and document.clears == block.clears
-end
-
 local draws = 0
 
 -- The gimmick fields in a new order for the Campaign in `block`.
@@ -109,12 +65,11 @@ end
 local function run_order(request, block)
   local slot = Block.slot()
   local document = STORE:load(slot)
-  if belongs_to_run(document, block) then
+  if Block.stamped(document, block) and #document.order > 0 then
     return document.order
   end
-  document = { version = DOCUMENT_VERSION, player = VRFW.ids.unsigned(block.player or 0),
-    first_rival = VRFW.ids.unsigned(block.rivals[1] or 0), clears = block.clears, order = shuffled_fields(request, block) }
-  local written, why = STORE:write(document, slot, true)
+  document = Block.stamp({ version = DOCUMENT_VERSION, order = shuffled_fields(request, block) }, block)
+  local written, why = STORE:write(document, slot)
   if not written then
     warn(DOCUMENT .. " not written (" .. tostring(why) .. "): a reload of this Campaign draws its fields again")
   end
@@ -123,11 +78,8 @@ end
 
 VRFW.on("match:start_request", function(ev)
   local request = ev.args and ev.args[2]
-  if type(request) ~= "number" or not VRFW.memory.readable(request) then
-    return nil
-  end
   -- the gimmick table is read only for a Campaign match, not on every match request
-  local block = campaign_block_of(request)
+  local block = Request.campaign(request)
   if not block or #fields() == 0 then
     return nil
   end

@@ -14,7 +14,7 @@ local CFG = Shared.CFG
 local position_class = Shared.position_class
 local formation_lists = Shared.formation_lists
 local formation_places = Shared.formation_places
-local index_players = Shared.index_players
+local use_players = Shared.use_players
 local new_draft = Shared.new_draft
 local draft_slots = Shared.draft_slots
 local draft_formation = Shared.draft_formation
@@ -22,6 +22,8 @@ local filled = Shared.filled
 local done = Shared.done
 local candidates = Shared.candidates
 local draft_pick = Shared.draft_pick
+local captain_candidates = Shared.captain_candidates
+local captain_pick = Shared.captain_pick
 local draft_roster = Shared.draft_roster
 local set_phase = Shared.set_phase
 local with = Shared.with
@@ -59,7 +61,7 @@ function VictoryRoadDeluxe.BattleBayDraftFilters(row, dir)
     local held = key == "random_moves" and FILTERS.chaos == 1
     filter_step(key, (i - 1 == row and not held) and dir or 0)
   end
-  local players = filtered_players(r.src)
+  local players = filtered_players(r.src, FILTERS)
   local fine = pool_fillable(r, players)
   return true, FILTERS.scouts, FILTERS.gender, random_moves_shown(), FILTERS.chaos, fine, #players
 end
@@ -69,32 +71,36 @@ function VictoryRoadDeluxe.BattleBayDraftBegin(filtered)
   local total = nil
   if r then
     open_pool(r)
-    local start_formation = nil
+    local start_formation, filters = nil, nil
+    local players = r.pool.players
     local random_moves, chaos = false, false
     if Shared.int(filtered, 0) == 1 then
       filters_load()
-      local players = filtered_players(r.src)
+      players = filtered_players(r.src, FILTERS)
       local fine, alt = pool_fillable(r, players)
       if not fine then
         warn(string.format("the filters leave %d players: not enough for a draft", #players))
         return false, 0
       end
       start_formation = alt
-      if r.pool.players ~= players then
-        r.pool.players = players
-        index_players(r.pool)
-      end
+      filters = { scouts = FILTERS.scouts, gender = FILTERS.gender }
       filters_save()
       random_moves = random_moves_shown() == 1
       chaos = FILTERS.chaos == 1
     end
-    local n = Shared.BEGUN
-    Shared.BEGUN = Shared.BEGUN + 1
-    -- a menu draw, not match play: without a [config.campaign] seed the clock makes each draft differ
-    local words = CFG.seed ~= 0 and { CFG.seed, n } or { n, VRFW.now_ms() }
+    -- a draft left before it was played gives its seed to the next one: leaving deals no new packs
+    local words = Shared.open_words()
+    if not words then
+      local n = Shared.BEGUN
+      Shared.BEGUN = Shared.BEGUN + 1
+      -- a menu draw, not match play: without a [config.campaign] seed the clock makes each draft differ
+      words = CFG.seed ~= 0 and { CFG.seed, n } or { n, VRFW.now_ms() }
+    end
     local ok, why = restore(r)
     if ok then
+      use_players(r, players)
       r.draft = new_draft(VRFW.random(Shared.RANDOM_NAME, words), #r.pool.slots)
+      r.draft.words, r.draft.filters = words, filters
       r.draft.moves = random_moves and new_moves(words, chaos) or nil
       if start_formation then
         draft_formation(r.draft, r.pool, start_formation)
@@ -147,7 +153,7 @@ local function role_texts(role)
 end
 
 -- (place) -> ok, slot, position class, x, y, pick, placeholder, the place's role label text ids (left side, right side;
--- 0 = none: the bench, the staff, a role [config.draft.roles] does not name)
+-- 0 = none: the bench, the staff, a role [config.draft.roles] does not name), whether the captain is on it
 function VictoryRoadDeluxe.BattleBayDraftSlot(k)
   k = Shared.int(k, -1)
   local r = with()
@@ -157,7 +163,8 @@ function VictoryRoadDeluxe.BattleBayDraftSlot(k)
   end
   local s = e.spec
   local left, right = role_texts(s.role)
-  return true, s.slot, s.pos, s.x, s.y, e.pick or 0, s.placeholder, left, right
+  return true, s.slot, s.pos, s.x, s.y, e.pick or 0, s.placeholder, left, right,
+    e.pick ~= nil and e.pick == r.draft.captain
 end
 
 local PLACES = {}
@@ -207,6 +214,19 @@ function VictoryRoadDeluxe.BattleBayDraftCandidates(k)
   return table.unpack(out)
 end
 
+-- A write of new picks failed: the picks of `taken` (place -> the pack it was taken from) go back to their packs, the
+-- draft stays open with the others.
+local function undo_picks(r, taken)
+  for k, ids in pairs(taken) do
+    r.draft.picks[k] = nil
+    r.draft.offers[k] = ids
+  end
+  local ok, why = apply(r, draft_roster(r.draft, r.pool))
+  if not ok then
+    warn("the earlier picks were not written again: " .. tostring(why))
+  end
+end
+
 function VictoryRoadDeluxe.BattleBayDraftPick(k, i)
   k, i = Shared.int(k, -1), Shared.int(i, -1)
   local r = with()
@@ -216,7 +236,7 @@ function VictoryRoadDeluxe.BattleBayDraftPick(k, i)
     if r.phase ~= PICKING or k < 0 or i < 0 or not r.draft then
       why = string.format("pick %d/%d refused (phase %s)", k, i, PHASE_NAME[r.phase] or tostring(r.phase))
     else
-      local spec, id = draft_pick(r.draft, r.pool, k + 1, i)
+      local spec, id, pack = draft_pick(r.draft, r.pool, k + 1, i)
       if not spec then
         why = id
       else
@@ -224,7 +244,7 @@ function VictoryRoadDeluxe.BattleBayDraftPick(k, i)
         local fin, n = done(r.draft), filled(r.draft)
         local ok, aerr = apply(r, want)
         if not ok then
-          restore(r)
+          undo_picks(r, { [k + 1] = pack })
           why = aerr
         else
           if fin then
@@ -250,6 +270,53 @@ function VictoryRoadDeluxe.BattleBayDraftPick(k, i)
   return false
 end
 
+-- -> ok, candidates, then card, position class, team per candidate: the captain's pack, while the draft waits for one
+function VictoryRoadDeluxe.BattleBayDraftCaptains()
+  local r = with()
+  if not r or r.phase ~= PICKING or not r.draft then
+    return false
+  end
+  local list = captain_candidates(r.draft, r.pool)
+  if #list == 0 then
+    return false
+  end
+  local out = { true, #list }
+  for _, p in ipairs(list) do
+    out[#out + 1] = p.param
+    out[#out + 1] = p.pos
+    out[#out + 1] = p.team or 0
+  end
+  return table.unpack(out)
+end
+
+-- (candidate) -> ok, place, card: the captain takes a starter place of his position
+function VictoryRoadDeluxe.BattleBayDraftCaptainPick(i)
+  i = Shared.int(i, -1)
+  local r = with()
+  if not r or r.phase ~= PICKING or not r.draft or i < 0 then
+    warn("captain pick refused (no draft being picked)")
+    return false
+  end
+  local d = r.draft
+  local k, spec, id = captain_pick(d, r.pool, i)
+  if not k then
+    warn("captain pick refused: " .. tostring(spec))
+    return false
+  end
+  local offer = d.offers[k]
+  d.offers[k] = nil
+  local ok, why = apply(r, draft_roster(d, r.pool))
+  if not ok then
+    d.captain = nil
+    undo_picks(r, { [k] = offer or {} })
+    warn("captain pick not written: " .. tostring(why))
+    return false
+  end
+  info(string.format("captain: slot %d = %s", spec.slot, VRFW.ids.hex_text(id)))
+  sync_leader("captain")
+  return true, k - 1, id
+end
+
 local FORMATION_LIST = nil
 local SPOT_PRECISION = 100
 -- the offer's candidate (0-based) the automatic pick takes, by [config.draft] auto_pick
@@ -271,7 +338,14 @@ function VictoryRoadDeluxe.BattleBayDraftAuto()
     warn("automatic picks: [config.draft] auto_pick = " .. tostring(CFG.auto_pick) .. " is not a known policy")
     return false
   end
-  local d, taken = r.draft, {}
+  local d, taken, count = r.draft, {}, 0
+  local captains = captain_candidates(d, r.pool)
+  local with_captain = #captains > 0
+  if with_captain then
+    local k = captain_pick(d, r.pool, choose(d, captains))
+    taken[k] = {}
+    count = 1
+  end
   for k = 1, d.n do
     if not d.picks[k] then
       local offer = candidates(d, r.pool, k)
@@ -279,28 +353,29 @@ function VictoryRoadDeluxe.BattleBayDraftAuto()
         warn("automatic picks: place " .. (k - 1) .. " has no candidate")
         break
       end
-      local spec, id = draft_pick(d, r.pool, k, choose(d, offer))
+      local spec, id, pack = draft_pick(d, r.pool, k, choose(d, offer))
       if not spec then
         warn("automatic picks: " .. tostring(id))
         break
       end
-      taken[#taken + 1] = k
+      taken[k] = pack
+      count = count + 1
     end
   end
   local fin, total = done(d), filled(d)
   local ok, aerr = apply(r, draft_roster(d, r.pool))
   if not ok then
-    restore(r)
-    for _, k in ipairs(taken) do
-      d.picks[k] = nil
+    if with_captain then
+      d.captain = nil
     end
+    undo_picks(r, taken)
     warn("automatic picks not written: " .. tostring(aerr))
     return false
   end
   if fin then
     set_phase(r, COMPLETE)
   end
-  info(string.format("automatic picks (%s): %d place(s), %d/%d filled", CFG.auto_pick, #taken, total, d.n))
+  info(string.format("automatic picks (%s): %d place(s), %d/%d filled", CFG.auto_pick, count, total, d.n))
   sync_leader("auto")
   return true, fin, total
 end
@@ -415,11 +490,17 @@ function VictoryRoadDeluxe.BattleBayDraftSetFormation(formation)
       return false
     end
   end
-  local ok, why = draft_formation(r.draft, r.pool, id)
+  local d = r.draft
+  local formation, slots, offers = d.formation, d.slots, {}
+  for k, offer in pairs(d.offers) do
+    offers[k] = offer
+  end
+  local ok, why = draft_formation(d, r.pool, id)
   if ok then
-    ok, why = apply(r, draft_roster(r.draft, r.pool))
+    ok, why = apply(r, draft_roster(d, r.pool))
   end
   if not ok then
+    d.formation, d.slots, d.offers = formation, slots, offers
     warn("formation " .. VRFW.ids.hex_text(id) .. " not set: " .. tostring(why))
     return false
   end
@@ -427,16 +508,15 @@ function VictoryRoadDeluxe.BattleBayDraftSetFormation(formation)
   return true
 end
 
-function VictoryRoadDeluxe.BattleBayDraftAbandon()
+-- The player leaves the Draft or its grid: the open draft waits in the save slot, the placeholders go back.
+function VictoryRoadDeluxe.BattleBayDraftLeave()
   local r = Shared.RT
-  if r and (r.phase == PICKING or r.phase == COMPLETE) then
-    local ok, why = restore(r)
-    if ok then
-      info("abandoned: placeholders back")
-    else
-      err("abandoned, placeholders NOT written back (" .. tostring(why) .. ")")
+  if r and Shared.is_open(r) then
+    local ok, why = Shared.park(r)
+    if not ok then
+      err("left, placeholders NOT written back (" .. tostring(why) .. ")")
     end
   end
-  sync_leader("abandon")
+  sync_leader("leave")
   return true
 end

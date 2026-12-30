@@ -8,11 +8,10 @@ if_option = "team_orders"
 # the wheel.
 [[VRFW.MenuPatch]]
 menu = "soccer_command_action_menu"
-add_layer = { name = "vrd_team_orders_wheel", object = "vrd_team_orders_wheel", count = 1, after = "soccer08_14_tactics_screen_guide", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_command_action_menu"
-add_layer = { name = "vrd_team_orders_plate", object = "vrd_team_orders_plate", count = 5, after = "soccer08_12_cmd_act_tactics_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+changes = [
+  { add_layer = { name = "vrd_team_orders_wheel", object = "vrd_team_orders_wheel", count = 1, after = "soccer08_14_tactics_screen_guide", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }] } },
+  { add_layer = { name = "vrd_team_orders_plate", object = "vrd_team_orders_plate", count = 5, after = "soccer08_12_cmd_act_tactics_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }] } },
+]
 
 # The wheel: the widget's first icon is the whole picture, 140 units wide on the centre (the retail ring is 144). The
 # widget's own art has no size here: hidden from Lua, its opening animation shows it again. Its button glyph is a text,
@@ -20,38 +19,14 @@ add_layer = { name = "vrd_team_orders_plate", object = "vrd_team_orders_plate", 
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
 from = "common/menu/00_soccer/soccer08/soccer08_14/soccer08_14.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
-joint = "_icon_tactics_g_dmy01"
-translate = [-70.0, 70.0, 0.0]
-scale = [140.0, 140.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
-joint = "_tactics_guide_base01"
-scale = [0.0001, 0.0001, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
-joint = "_pos_sp_tactics01"
-scale = [0.0001, 0.0001, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
-joint = "_icon_tactics_g_dmy02"
-scale = [0.0001, 0.0001, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
-joint = "_icon_tactics_g_dmy03"
-scale = [0.0001, 0.0001, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_wheel/vrd_team_orders_wheel.g4pkm"
-joint = "_atc_plates01"
-parent = "_pos_base01"
-translate = [0.0, 0.0, 0.0]
+joints = [
+  { joint = "_icon_tactics_g_dmy01", translate = [-70.0, 70.0, 0.0], scale = [140.0, 140.0, 1.0] },
+  { joint = "_tactics_guide_base01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_pos_sp_tactics01", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_icon_tactics_g_dmy02", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_icon_tactics_g_dmy03", scale = [0.0001, 0.0001, 1.0] },
+  { joint = "_atc_plates01", parent = "_pos_base01", translate = [0.0, 0.0, 0.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "vrd_team_orders_wheel"
@@ -73,58 +48,16 @@ add = [
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
 from = "common/menu/00_soccer/soccer08/soccer08_12/soccer08_12.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
-joint = "_cmd_base_t01"
-translate = [-178.0, 46.0, 0.0]
-scale = [356.0, 92.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
-joint = "_cmd_base_t_add01"
-translate = [-178.0, 46.0, 0.0]
-scale = [356.0, 92.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
-joint = "_cmd_base_t_add02"
-translate = [-178.0, 46.0, 0.0]
-scale = [356.0, 92.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
-joint = "_cmd_base_t_grayout01"
-translate = [-178.0, 46.0, 0.0]
-scale = [356.0, 92.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
-joint = "_text_cmd01"
-translate = [-137.0, 26.0, 0.0]
-scale = [254.0, 52.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
-joint = "_icon_tactics_dmy01"
-translate = [101.0, 20.0, 0.0]
-scale = [56.0, 40.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
-joint = "_icon_tens01"
-copy_of = "_icon_tactics_dmy01"
-texture_slot = "icon_tens01"
-translate = [92.0, 20.0, 0.0]
-scale = [56.0, 40.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer08/vrd_team_orders_plate/vrd_team_orders_plate.g4pkm"
-joint = "_icon_units01"
-copy_of = "_icon_tactics_dmy01"
-texture_slot = "icon_units01"
-translate = [110.0, 20.0, 0.0]
-scale = [56.0, 40.0, 1.0]
+joints = [
+  { joint = "_cmd_base_t01", translate = [-178.0, 46.0, 0.0], scale = [356.0, 92.0, 1.0] },
+  { joint = "_cmd_base_t_add01", translate = [-178.0, 46.0, 0.0], scale = [356.0, 92.0, 1.0] },
+  { joint = "_cmd_base_t_add02", translate = [-178.0, 46.0, 0.0], scale = [356.0, 92.0, 1.0] },
+  { joint = "_cmd_base_t_grayout01", translate = [-178.0, 46.0, 0.0], scale = [356.0, 92.0, 1.0] },
+  { joint = "_text_cmd01", translate = [-137.0, 26.0, 0.0], scale = [254.0, 52.0, 1.0] },
+  { joint = "_icon_tactics_dmy01", translate = [101.0, 20.0, 0.0], scale = [56.0, 40.0, 1.0] },
+  { joint = "_icon_tens01", copy_of = "_icon_tactics_dmy01", texture_slot = "icon_tens01", translate = [92.0, 20.0, 0.0], scale = [56.0, 40.0, 1.0] },
+  { joint = "_icon_units01", copy_of = "_icon_tactics_dmy01", texture_slot = "icon_units01", translate = [110.0, 20.0, 0.0], scale = [56.0, 40.0, 1.0] },
+]
 
 [[VRFW.MenuObject]]
 name = "vrd_team_orders_plate"

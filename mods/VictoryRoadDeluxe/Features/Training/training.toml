@@ -1,7 +1,6 @@
 type = "VRFW.Game.Text"
 # The player training texts (menu_text rows, 9 languages): the skill board's training mode, the team dock row and the
 # bean notice.
-# The game's text table these rows go into.
 
 [[add]]
 id = "VictoryRoadDeluxe.TrainingTitleNoName"
@@ -160,57 +159,43 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.TrainingPositionShortGK"
 text = {
-  en = "GK",
+  all = "GK",
   es = "POR",
   fr = "GAR",
   de = "TW",
   it = "POR",
   pt = "GOL",
-  ja = "GK",
-  zh_hans = "GK",
-  zh_hant = "GK",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.TrainingPositionShortFW"
 text = {
-  en = "FW",
+  all = "FW",
   es = "DC",
   fr = "ATT",
   de = "ST",
   it = "ATT",
   pt = "ATA",
-  ja = "FW",
-  zh_hans = "FW",
-  zh_hant = "FW",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.TrainingPositionShortMF"
 text = {
-  en = "MF",
+  all = "MF",
   es = "MC",
   fr = "MIL",
-  de = "MF",
   it = "CC",
   pt = "MEI",
-  ja = "MF",
-  zh_hans = "MF",
-  zh_hant = "MF",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.TrainingPositionShortDF"
 text = {
-  en = "DF",
-  es = "DF",
+  all = "DF",
   fr = "DÉF",
   de = "VT",
   it = "DIF",
   pt = "DEF",
-  ja = "DF",
-  zh_hans = "DF",
-  zh_hant = "DF",
 }
 
 [[add]]
@@ -273,12 +258,8 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.TrainingBarBase"
 text = {
-  en = "Base",
-  es = "Base",
-  fr = "Base",
+  all = "Base",
   de = "Basis",
-  it = "Base",
-  pt = "Base",
   ja = "基本",
   zh_hans = "基础",
   zh_hant = "基礎",
@@ -301,10 +282,8 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.TrainingBarTalent"
 text = {
-  en = "Talent",
+  all = "Talent",
   es = "Talento",
-  fr = "Talent",
-  de = "Talent",
   it = "Talento",
   pt = "Talento",
   ja = "タレント",
@@ -315,12 +294,9 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.TrainingTotalLabel"
 text = {
-  en = "Total",
-  es = "Total",
-  fr = "Total",
+  all = "Total",
   de = "Gesamt",
   it = "Totale",
-  pt = "Total",
   ja = "合計",
   zh_hans = "合计",
   zh_hant = "合計",
@@ -330,30 +306,19 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.TrainingTotalMax"
 text = {
-  en = "✓ Maximum",
+  all = "✓ Maximum",
   es = "✓ Máximo",
-  fr = "✓ Maximum",
-  de = "✓ Maximum",
   it = "✓ Massimo",
   pt = "✓ Máximo",
   ja = "✓ 最大",
-  zh_hans = "✓ 最大",
-  zh_hant = "✓ 最大",
+  zh = "✓ 最大",
 }
 
 # A legend entry of the stat card's bar: the part's name {1} and its points {2} («Base 247»).
 [[add]]
 id = "VictoryRoadDeluxe.TrainingUseLabel"
 text = {
-  en = "{1} {2}",
-  es = "{1} {2}",
-  fr = "{1} {2}",
-  de = "{1} {2}",
-  it = "{1} {2}",
-  pt = "{1} {2}",
-  ja = "{1} {2}",
-  zh_hans = "{1} {2}",
-  zh_hant = "{1} {2}",
+  all = "{1} {2}",
 }
 
 # The stat card's Freedom text: the player's unspent Freedom ({1}) over his whole Freedom ({2}), shown at 0 too so a
@@ -376,17 +341,7 @@ text = {
 # DecimalSep writes it.
 [[add]]
 id = "VictoryRoadDeluxe.TrainingDecimalMark"
-text = {
-  en = ".",
-  es = ",",
-  fr = ",",
-  de = ",",
-  it = ",",
-  pt = ",",
-  ja = ".",
-  zh_hans = ".",
-  zh_hant = ".",
-}
+text = "VRFW.Common.DecimalMark"
 
 [[add]]
 id = "VictoryRoadDeluxe.TrainingNoTrade"
@@ -475,20 +430,6 @@ text = {
 # The names of luck's match uses under Suerte (stat_uses.toml; their percent rule and amount are VRFW's
 # vrfw_stat_use_percent_rule / vrfw_stat_use_percent_amount).
 [[add]]
-id = "VictoryRoadDeluxe.StatUseCriticalCatch"
-text = {
-  en = "Critical catch",
-  es = "Parada crítica",
-  fr = "Arrêt critique",
-  de = "Kritische Parade",
-  it = "Parata critica",
-  pt = "Defesa crítica",
-  ja = "クリティカルキャッチ",
-  zh_hans = "暴击扑救",
-  zh_hant = "暴擊撲救",
-}
-
-[[add]]
 id = "VictoryRoadDeluxe.StatUseMoveCritical"
 text = {
   en = "Critical move",
@@ -537,30 +478,18 @@ text = {
 # guide line and the question before leaving unsaved training.
 [[add]]
 id = "VictoryRoadDeluxe.TrainingOrbCount"
-text = {
-  en = "×{1}",
-  es = "×{1}",
-  fr = "×{1}",
-  de = "×{1}",
-  it = "×{1}",
-  pt = "×{1}",
-  ja = "×{1}",
-  zh_hans = "×{1}",
-  zh_hant = "×{1}",
-}
+text = "×{1}"
 
 [[add]]
 id = "VictoryRoadDeluxe.TrainingOrbLevel"
 text = {
+  all = "Lv.{1}",
   en = "Lv. {1}",
   es = "Nv. {1}",
   fr = "Niv. {1}",
   de = "Lv. {1}",
   it = "Liv. {1}",
   pt = "Nv. {1}",
-  ja = "Lv.{1}",
-  zh_hans = "Lv.{1}",
-  zh_hant = "Lv.{1}",
 }
 
 [[add]]

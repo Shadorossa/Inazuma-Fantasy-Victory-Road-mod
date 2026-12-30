@@ -1,0 +1,127 @@
+type = "VRFW.Game.Code"
+
+# The places of this mod's per-save documents that hold 32-bit ids: a read of a slot gives them the new number of
+# a key whose number moved (docs/framework/save-id-map.md §4c).
+
+# The drafted squads of the runs (`squads`, one per mode), the draft still open (`open`) and, at the top, the one squad
+# of a version 1 document. A drafted move set is its card (element 0) and its moves: each number takes the move of the one
+# space it moved in.
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.DraftIds"
+file = "battle_bay_draft.json"
+ids = [
+  { at = "squads.*.team", space = "team", form = "number" },
+  { at = "squads.*.roster.*.1", space = "chara", form = "number" },
+  { at = "squads.*.formation", space = "formation", form = "number" },
+  { at = "squads.*.random_moves.sets.*.*", space = "any", form = "number" },
+  { at = "squads.*.loadout.kit", space = "item", form = "number" },
+  { at = "squads.*.loadout.tactics.*", space = "skill", form = "number" },
+  { at = "open.team", space = "team", form = "number" },
+  { at = "open.picks.*.1", space = "chara", form = "number" },
+  { at = "open.shown.*", space = "chara", form = "number" },
+  { at = "open.offers.*.cards.*", space = "chara", form = "number" },
+  { at = "open.formation", space = "formation", form = "number" },
+  { at = "open.formations.*", space = "formation", form = "number" },
+  { at = "open.random_moves.sets.*.*", space = "any", form = "number" },
+  { at = "open.loadout.kit", space = "item", form = "number" },
+  { at = "open.loadout.tactics.*", space = "skill", form = "number" },
+  { at = "open.tactic_offers.*.tactics.*", space = "skill", form = "number" },
+  { at = "team", space = "team", form = "number" },
+  { at = "roster.*.1", space = "chara", form = "number" },
+  { at = "formation", space = "formation", form = "number" },
+  { at = "random_moves.sets.*.*", space = "any", form = "number" },
+  { at = "loadout.kit", space = "item", form = "number" },
+  { at = "loadout.tactics.*", space = "skill", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.PersonalRunIds"
+file = "battle_bay_personal_run.json"
+ids = [
+  { at = "tiles.<key>", space = "team", form = "decimal" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.CampaignFieldIds"
+file = "battle_bay_campaign_fields.json"
+ids = [
+  { at = "rivals.*", space = "team", form = "number" },
+  { at = "player", space = "team", form = "number" },
+  { at = "first_rival", space = "team", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.CampaignSettingIds"
+file = "battle_bay_campaign_settings.json"
+ids = [
+  { at = "rivals.*", space = "team", form = "number" },
+  { at = "player", space = "team", form = "number" },
+  { at = "first_rival", space = "team", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.TournamentCampaignIds"
+file = "battle_bay_tournament_campaign.json"
+ids = [
+  { at = "player", space = "team", form = "number" },
+  { at = "rivals.*", space = "team", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.DailyCampaignIds"
+file = "battle_bay_daily_campaign.json"
+ids = [
+  { at = "player", space = "team", form = "number" },
+  { at = "rivals.*", space = "team", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.NetCampaignIds"
+file = "battle_bay_net_campaign.json"
+ids = [
+  { at = "player", space = "team", form = "number" },
+  { at = "rivals.*", space = "team", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.DailyChallengeIds"
+file = "battle_bay_daily_challenge.json"
+ids = [
+  { at = "run.team", space = "team", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.TournamentRunIds"
+file = "battle_bay_tournament.json"
+ids = [
+  { at = "teams.*", space = "team", form = "number" },
+  { at = "player_team", space = "team", form = "number" },
+  { at = "sess.player", space = "team", form = "number" },
+  { at = "sess.r1", space = "team", form = "number" },
+  { at = "scorers.*.c", space = "chara", form = "number" },
+  { at = "lineup.team", space = "team", form = "number" },
+  { at = "lineup.formation", space = "formation", form = "number" },
+  { at = "lineup.order", space = "chara", form = "decimal_in_text" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.LeagueRunIds"
+file = "battle_bay_league.json"
+ids = [
+  { at = "teams.*", space = "team", form = "number" },
+  { at = "player_team", space = "team", form = "number" },
+  { at = "sess.player", space = "team", form = "number" },
+  { at = "sess.r1", space = "team", form = "number" },
+  { at = "scorers.*.c", space = "chara", form = "number" },
+  { at = "lineup.team", space = "team", form = "number" },
+  { at = "lineup.formation", space = "formation", form = "number" },
+  { at = "lineup.order", space = "chara", form = "decimal_in_text" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.TournamentPickIds"
+file = "battle_bay_tournament_picks.json"
+ids = [
+  { at = "tournament.*", space = "team", form = "number" },
+  { at = "league.*", space = "team", form = "number" },
+]

@@ -93,7 +93,6 @@ local RL = {
   EMBLEM = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_EMBLEM@,
 }
 local CMD_CHARA_INFO = @crc:CMND_GET_CHARA_INFO@   -- CMND_GET_CHARA_INFO (paramId, 0) -> ok, name
-local N_ORDERS = 6
 -- Sort cycle values; the first is the base order.
 local SORT_CYCLE = {0, 1, 3, 4, 5}
 local TEAM_ORDERS = {[0] = true, [2] = true, [3] = true}
@@ -179,9 +178,9 @@ local FN = {
   TEAM_PREV = @crc:rogue_album_team_prev@, TEAM_NEXT = @crc:rogue_album_team_next@,
   TAB_NEXT = @crc:inarogue_album_tab_next@,       -- crc32("inarogue_album_tab_next"): CMD_FUNC3, the next collection tab
 }
-local G_SORT, G_PAGE, G_TEAM = 1844975998, 884337385, 2058233886
-local I_FUNC2, I_R1, I_R2 = 2387151820, 1596629152, 3487556099
-local K_FUNC2, K_R1, K_R2 = @crc:CMD_FUNC2@, @crc:CMD_FUNCR1@, @crc:CMD_FUNCR2@
+local G_SORT, G_TEAM = 1844975998, 2058233886
+local I_FUNC2, I_R2 = 2387151820, 3487556099
+local K_FUNC2, K_R2 = @crc:CMD_FUNC2@, @crc:CMD_FUNCR2@
 Tabs.I_FUNC3, Tabs.K_FUNC3 = 3794706590 --[[<CMD_FUNC3>: Y on a pad, V on the keyboard]], @crc:CMD_FUNC3@
 local SE_OK, SE_BACK = @crc:sy0000@, @crc:sy0006@
 local SE_PAGE = @crc:sy0000@
@@ -859,7 +858,7 @@ function Tabs.draw_tabs()
 end
 
 -- Fills the info card of an item or team (Objetos / Equipos).
-function Tabs.fill_collection_info(e, at, Unknown, Missing, Boxes)
+function Tabs.fill_collection_info(e, at, UnknownIcon, Missing, Boxes)
   local function Box3(l1, v1, l2, v2, l3, v3, l4, v4, l5, v5)
     Box(I.COST, I.COST_N, l1, v1, G.IW / 2 - G.I_R1_DX, G.I_ROW_Y, G.TXT_S_INUM)
     Box(I.GAMES, I.GAMES_N, l2, v2, G.IW / 2, G.I_ROW_Y, G.TXT_S_INUM)
@@ -875,9 +874,9 @@ function Tabs.fill_collection_info(e, at, Unknown, Missing, Boxes)
   if e == nil or not e.owned then
     InfoTextC(I.TITLE, Unknown(), G.IW / 2, G.I_NAME_Y, G.TXT_S_ITITLE)
     Missing(true)
-    Unknown(INFO_ELEM, 1)
-    Unknown(INFO_POS, 2)
-    Unknown(INFO_CLUB, 3)
+    UnknownIcon(INFO_ELEM, 1)
+    UnknownIcon(INFO_POS, 2)
+    UnknownIcon(INFO_CLUB, 3)
     Box3(labels[1], "?", labels[2], "?", labels[3], "?", labels[4], "?", labels[5], "?")
     return
   end
@@ -926,7 +925,7 @@ local function FillInfo()
   local ol = 2 * G.I_OL
   SetQuad(L_PLATE, PLATE_OL_ELEM, nil)
   SetQuad(L_PLATE, PLATE_OL_POS, nil)
-  local function Unknown(inst, k)
+  local function UnknownIcon(inst, k)
     emb_pending[L_INFO .. ":" .. inst] = nil
     InfoQuad(inst, TEX, "rogue_album_unknown", at[k][1], at[k][2], G.I_UNK_S, G.I_UNK_S)
   end
@@ -950,15 +949,15 @@ local function FillInfo()
   Box(I.NUM, I.NUM_N, Label(TXT.number), e ~= nil and tostring(e.number) or "?", G.I_GX2, G.I_GY2, G.TXT_S_INUM)
   if tab ~= Tabs.TAB_PLAYERS then
     SetCard(PANEL, nil)
-    Tabs.fill_collection_info(e, at, Unknown, Missing, Boxes)
+    Tabs.fill_collection_info(e, at, UnknownIcon, Missing, Boxes)
     return
   end
   if e == nil or not e.owned then
     InfoTextC(I.TITLE, Unknown(), G.IW / 2, G.I_NAME_Y, G.TXT_S_ITITLE)
     Missing(true)
-    Unknown(INFO_ELEM, 1)
-    Unknown(INFO_POS, 2)
-    Unknown(INFO_CLUB, 3)
+    UnknownIcon(INFO_ELEM, 1)
+    UnknownIcon(INFO_POS, 2)
+    UnknownIcon(INFO_CLUB, 3)
     Boxes("?", "?", "?", "?", "?")
     SetCard(PANEL, nil)
     return
@@ -969,13 +968,13 @@ local function FillInfo()
     SetQuad(L_PLATE, PLATE_OL_ELEM, TEX, "rogue_album_ol_elem", G.IX + at[1][1], G.IY + at[1][2], G.I_ELEM_S + ol, G.I_ELEM_S + ol)
     InfoQuad(INFO_ELEM, VRFW.chara_icons.ELEMENT_TEX, es, at[1][1], at[1][2], G.I_ELEM_S, G.I_ELEM_S)
   else
-    Unknown(INFO_ELEM, 1)
+    UnknownIcon(INFO_ELEM, 1)
   end
   if ps ~= nil then
     SetQuad(L_PLATE, PLATE_OL_POS, TEX, "rogue_album_ol_pos", G.IX + at[2][1], G.IY + at[2][2], G.I_POS_W + ol, G.I_POS_H + ol)
     InfoQuad(INFO_POS, VRFW.atlases.POSITION_ICONS, ps, at[2][1], at[2][2], G.I_POS_W, G.I_POS_H)
   else
-    Unknown(INFO_POS, 2)
+    UnknownIcon(INFO_POS, 2)
   end
   EmblemQuad(L_INFO, INFO_CLUB, e.club, G.IX + at[3][1], G.IY + at[3][2], G.I_CLUB_S, G.I_CLUB_S)
   local src = TXT.src[e.source]

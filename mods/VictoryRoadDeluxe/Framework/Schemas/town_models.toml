@@ -1,0 +1,31 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the DS kits of Inazuma town's matches (type VictoryRoadDeluxe.TownKit, Modes/InazumaTown/Models/town_kits.toml;
+# docs/mods/victoryroaddeluxe-inazuma-town-models.md): read when Modes/InazumaTown/Scripts/lib/inazuma_town/models.lua loads.
+
+[[add]]
+label = {
+  en = "Town kit",
+  es = "Equipación de la ciudad",
+}
+doc = {
+  en = "Which DS kit a uniform of the game or a street team wears in the matches of Inazuma town. Generated.",
+  es = "Qué equipación de la DS lleva cada uniforme del juego o equipo callejero en los partidos de la ciudad Inazuma. Generado.",
+}
+id = "VictoryRoadDeluxe.TownKit"
+version = 1
+kind_folder = "Modes/InazumaTown/Models"
+
+[add.entry.TownKit]
+label = {
+  en = "Kit",
+  es = "Equipación",
+}
+doc = {
+  en = "one DS kit, a uniform of Modes/InazumaTown/Models/uniforms.toml, and who wears it",
+  es = "una equipación de la DS y quién la lleva",
+}
+unique = "id"
+id = { type = "string", required = true, doc = "the uniform's name in Models/uniforms.toml" }
+stand_in = { type = "string", values = ["team", "street"], doc = "it is also worn by the player's team (`team`) or the street teams (`street`) that have no DS kit of their own" }
+uniforms = { type = "strings", doc = "the uniforms of the game it stands for: `VR.Kit.<Name>`, or the id of one without a name" }
+street_teams = { type = "strings", doc = "the street teams that wear it: `<mod>.<team>`; they all share one uniform of the game" }

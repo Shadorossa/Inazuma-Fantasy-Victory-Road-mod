@@ -46,9 +46,6 @@ local function ReadNames()
     CROSS_CALL = cmd.CROSS_CALL,              -- (menu, function name, ...): a function of another menu's Lua
     CHARA_OF_CARD = cmd.PARAM_TO_CHARA,       -- (card) -> chara id
     CHARA_NAME = cmd.CHARA_NAME,              -- (chara id) -> name
-    OWN_TILES = cmd.VICTORYROADDELUXE_BATTLE_BAY_PERSONAL_DOCKS, -- -> "team:set,…" of the Personal Teams tiles, the Active team tile's team
-    VS_SET = cmd.GET_VS_USE_TEAM_SET,         -- -> the active VS team set
-    SET_INFO = cmd.GET_TEAM_SET_INFO,         -- (set, team, field, …) -> ok, value
   }
   NODE_QUAD, Q = kit.QUAD_SLOT, kit.QUAD_SIDE
   local id = VRFW.name_ids
@@ -121,99 +118,6 @@ end
 
 local function Text(key)
   return VRFW.host.text("VictoryRoadDeluxe.battle_bay_tournament_" .. key)
-end
-
--- The player's own teams: the Active team tile and the Personal Teams tiles with a team dock. Their team_config rows are
--- placeholders («Equipo activo», the computer crest, level 40); a run of one shows the team set it plays: the active VS
--- team set or the tile's dock, read as the team dock shows it (CMND_GET_TEAM_SET_INFO name, crest and level).
--- OWN: team id -> team set (ACTIVE = the active VS team set), asked once; LOOK: team id -> { name, emblem, level },
--- read again at each drawing (a team changed in the team dock shows at the next drawing).
-local ACTIVE = "active"
-local SET_LEVEL = 1   -- CMND_GET_TEAM_SET_INFO field: the team's level (the team dock's «Lv.», retail GetTeamLevel)
-local OWN = nil
-local LOOK = {}
-
-local function OwnSets()
-  if OWN == nil then
-    local list, active = VRFW.host.command(C.OWN_TILES)
-    if type(list) ~= "string" then
-      return {}   -- the scripts were busy: asked again at the next drawing
-    end
-    OWN = {}
-    for team, set in list:gmatch("(%d+):(%-?%d+)") do
-      if tonumber(set) >= 0 then
-        OWN[VRFW.ids.unsigned(tonumber(team))] = tonumber(set)
-      end
-    end
-    if type(active) == "number" and active ~= 0 then
-      OWN[VRFW.ids.unsigned(active)] = ACTIVE
-    end
-  end
-  return OWN
-end
-
-local function ReadLook(team, set)
-  if set == ACTIVE then
-    set = VRFW.host.command(C.VS_SET)
-  end
-  if type(set) ~= "number" or set < 0 then
-    return nil
-  end
-  local function field(kind, ...)
-    local ok, v = VRFW.host.command(C.SET_INFO, set, 0, kind, ...)
-    if ok == true then
-      return v
-    end
-    return nil
-  end
-  local name, emblem = field(VRFW.team.NAME), tonumber(field(VRFW.team.EMBLEM, 0))
-  local level = tonumber(field(SET_LEVEL))
-  local look = { name = type(name) == "string" and name or "", emblem = emblem ~= 0 and emblem or nil,
-    level = level and level >= 1 and math.floor(level) or nil }
-  if look.name == "" then
-    look.name = VRFW.team.name(team)   -- the game answered no name for the set: the tile's own
-  end
-  return look
-end
-
--- Reads the look of every own team again (once per drawing).
-local function ReadLooks()
-  LOOK = {}
-  for team, set in pairs(OwnSets()) do
-    local ok, look = pcall(ReadLook, team, set)
-    if ok then
-      LOOK[team] = look
-    else
-      Log("groups menu: own team look not read:", tostring(look))
-    end
-  end
-end
-
-local function LookOf(team)
-  if (team or 0) == 0 then
-    return nil
-  end
-  return LOOK[VRFW.ids.unsigned(team)]
-end
-
--- A team's name, crest and level: an own team's from its team set, any other team's from the game's team table.
-local function TeamName(team)
-  local look = LookOf(team)
-  return look and look.name or VRFW.team.name(team)
-end
-
-local function TeamEmblem(layer, i, team, shown)
-  local look = LookOf(team)
-  if look and look.emblem then
-    VRFW.team.crest(layer, i, look.emblem, shown)
-  else
-    VRFW.team.emblem(layer, i, team, shown)
-  end
-end
-
-local function TeamLevel(team, level)
-  local look = LookOf(team)
-  return look and look.level or level
 end
 
 -- The title of group n (1 = A): the group text with {1} filled by the letter; empty outside 1-16.
@@ -308,7 +212,7 @@ local function TeamRowObject(r, x, y, s, maxpx, white, a)
   for _, m in ipairs(PLATE) do
     funcLuaMenuCommand(C.MESH_VISIBLE, l, m, false, i)
   end
-  local name = Fit(TeamName(r.team), math.floor(maxpx / (G.NAME_PX * s * G.NAME_CHAR)))
+  local name = Fit(VRFW.team.name(r.team), math.floor(maxpx / (G.NAME_PX * s * G.NAME_CHAR)))
   funcLuaMenuCommand(C.TEXT, l, TXT_ON, white and name or "", i)
   funcLuaMenuCommand(C.TEXT, l, TXT_OFF, white and "" or name, i)
   funcLuaMenuCommand(C.TEXT_VISIBLE, l, TXT_ON, white, i)
@@ -317,7 +221,7 @@ local function TeamRowObject(r, x, y, s, maxpx, white, a)
   VRFW.host.menu_command(C.MODEL_ALPHA, l, i, 0, a)
   VRFW.host.menu_command(C.TEXT_ALPHA, l, i, TXT_ON, a)
   VRFW.host.menu_command(C.TEXT_ALPHA, l, i, TXT_OFF, a)
-  TeamEmblem(L.row, i, r.team, S.emb)
+  VRFW.team.emblem(L.row, i, r.team, S.emb)
 end
 
 local function Row(r, x, y, s, maxpx)
@@ -732,7 +636,7 @@ local function Crest(team, x, y, px)
   funcLuaMenuCommand(C.TEXT_VISIBLE, l, TXT_OFF, false, i)
   funcLuaMenuCommand(C.PRIM_COLOR, l, i, MESH_EMBLEM, 1, 1, 1)
   VRFW.host.menu_command(C.MODEL_ALPHA, l, i, 0, 1)
-  TeamEmblem(L.row, i, team, S.emb)
+  VRFW.team.emblem(L.row, i, team, S.emb)
 end
 
 -- a card's header title with its list-tab icon on the navy band
@@ -792,7 +696,7 @@ local function DrawNav(v, cur)
   Art("card", "victoryroaddeluxe_battle_bay_league_art_nav", HubNav.X, HubNav.Y, HubNav.W, HubNav.H)
   local cx = HubNav.X + HubNav.W / 2
   Crest(v.team, cx, HubNav.CREST_Y, HubNav.CREST)
-  Txt(Fit(TeamName(v.team), 16), cx, HubNav.NAME_Y, 0.85, G.ST.pts_me)
+  Txt(Fit(VRFW.team.name(v.team), 16), cx, HubNav.NAME_Y, 0.85, G.ST.pts_me)
   if v.level then
     Txt(TextValue2("hub_level", v.level), cx, HubNav.LEVEL_Y, 1.0, G.ST.label_head)
   end
@@ -916,7 +820,7 @@ local function DrawStandings(v)
     end
     Txt(tostring(r.pos or 0), x0 + 48, yc, 0.9, r.me and G.ST.num_me or G.ST.num)
     Crest(r.team, x0 + 92, yc, P.CREST)
-    local name = Fit(TeamName(r.team), 26)
+    local name = Fit(VRFW.team.name(r.team), 26)
     if r.me then
       TxtLeft(name, x0 + 116, yc, 0.72, G.ST.title)
     else
@@ -997,7 +901,7 @@ local function DrawResultsPanel(v, x0)
     Txt(TextValue2("hub_md_short", r.md or 0), x0 + 46, yc, 0.8, G.ST.num_dim)
     Txt(Text(r.home and "hub_home_short" or "hub_away_short"), x0 + 92, yc, 0.8, G.ST.num_dim)
     Crest(r.team, x0 + 134, yc, 30)
-    TxtLeft(Fit(TeamName(r.team), 18), x0 + 158, yc, 1.0, G.ST.label_l)
+    TxtLeft(Fit(VRFW.team.name(r.team), 18), x0 + 158, yc, 1.0, G.ST.label_l)
     Rect("mark", SP.pts_me, x1 - 150, y + 6, x1 - 76, y + pitch - 6)
     Txt(string.format("%d - %d", r.gf or 0, r.ga or 0), x1 - 113, yc, 0.85, G.ST.num_me)
     Quad("mark", SP[r.r] or SP.none, x1 - 50, yc, 24, 24)
@@ -1013,7 +917,7 @@ local function DrawSquadPanel(v, x0)
   local by = y0 + P.head
   Crest(v.team, x0 + 92, by + (P.H - P.head) / 2, 112)
   local tx = x0 + 172
-  TxtLeft(Fit(TeamName(v.team), 22), tx, by + 34, 1.2, G.ST.label_l)
+  TxtLeft(Fit(VRFW.team.name(v.team), 22), tx, by + 34, 1.2, G.ST.label_l)
   if v.level then
     TxtLeft(TextValue2("hub_level", v.level), tx, by + 72, 1.0, G.ST.label_l)
   end
@@ -1047,7 +951,7 @@ local function FixtureCard(team, r, x, y)
   else
     Txt(Text("hub_vs"), cx, cy, 0.9, G.ST.pts)
   end
-  Txt(Fit(TeamName(r.team), 22), cx, y + P.FIX_H - 22, 0.95, G.ST.label)
+  Txt(Fit(VRFW.team.name(r.team), 22), cx, y + P.FIX_H - 22, 0.95, G.ST.label)
 end
 
 local function DrawCalendar(v)
@@ -1205,7 +1109,7 @@ local function DrawSquad(v)
   local y = (G.Y0 + G.Y1) / 2 - SQUAD.H / 2
   local sk = BigCard("table", x, y, SQUAD.W, SQUAD.H)
   Crest(v.team, x + sk + 46, y + SQUAD.head / 2, SQUAD.CREST)
-  local head = Fit(TeamName(v.team), 30)
+  local head = Fit(VRFW.team.name(v.team), 30)
   if v.level then
     head = head .. "  ·  " .. TextValue2("hub_level", v.level)
   end
@@ -1261,10 +1165,7 @@ local function Draw()
   if type(v) ~= "table" then
     return false
   end
-  ReadLooks()
-  if v.level ~= nil then
-    v.level = TeamLevel(v.team, v.level)
-  end
+  VRFW.team.plays_sets(v.team_sets)
   S.used, S.miss = {}, {}
   local okd, err = pcall(function()
     if v.kind == "groups" then

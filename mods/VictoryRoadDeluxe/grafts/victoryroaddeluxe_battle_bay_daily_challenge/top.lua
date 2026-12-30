@@ -54,18 +54,6 @@ function VictoryRoadDeluxe.battle_bay_daily_challenge_is_campaign_row(l, i)
   return ok and row ~= nil and row.menuObjectName == T.ROW_CAMPAIGN
 end
 
--- Waits until the sub window is fully gone (else the closing one reads as a cancel).
-function VictoryRoadDeluxe.battle_bay_daily_challenge_window_gone()
-  local g = 0
-  while funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, VictoryRoadDeluxe.battle_bay_tournament.SUB_WINDOW) == true and g < 300 do
-    g = g + 1
-    coroutine.yield()
-  end
-  for _ = 1, 6 do
-    coroutine.yield()
-  end
-end
-
 -- This graft's window on the Campaign row: New game / Daily challenge, or with a running run Continue / New (the
 -- Tournament's or League's texts) / Daily challenge. Answers "campaign", "daily", "started" or nil (closed).
 function VictoryRoadDeluxe.battle_bay_daily_challenge_campaign_menu()
@@ -83,7 +71,7 @@ function VictoryRoadDeluxe.battle_bay_daily_challenge_campaign_menu()
     local id = ids[c + 1]
     if c < 0 or id == nil then
       funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0006@)
-      VictoryRoadDeluxe.battle_bay_daily_challenge_window_gone()
+      VictoryRoadDeluxe.battle_bay_tournament_window_gone()
       return nil
     end
     if id == daily then
@@ -188,7 +176,7 @@ end
 
 -- The window fully gone, then the run's next match.
 function VictoryRoadDeluxe.battle_bay_daily_challenge_play_from_window()
-  VictoryRoadDeluxe.battle_bay_daily_challenge_window_gone()
+  VictoryRoadDeluxe.battle_bay_tournament_window_gone()
   local ok, err = pcall(VictoryRoadDeluxe.battle_bay_daily_challenge_play)
   if not ok then
     VictoryRoadDeluxe.battle_bay_daily_challenge_log("error", tostring(err))
@@ -343,7 +331,7 @@ do
     if not ok then
       VictoryRoadDeluxe.battle_bay_daily_challenge_log("menu error", tostring(pick))
     elseif pick == "campaign" then
-      VictoryRoadDeluxe.battle_bay_daily_challenge_window_gone()
+      VictoryRoadDeluxe.battle_bay_tournament_window_gone()
       return decide(a1, a2, ...)
     elseif pick == "daily" then
       VictoryRoadDeluxe.battle_bay_daily_challenge_play_from_window()

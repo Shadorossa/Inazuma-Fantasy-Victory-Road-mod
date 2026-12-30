@@ -6,7 +6,7 @@
 -- The game pays a pending action in `Duel.ProcessPending` (hook `match:action_commit`): with the no-cost flag nothing is
 -- paid; with the hyper gauge flag the cost goes to the hyper gauge; else a negative pending cost is looked up by the
 -- pending kind (the move's slot cost for a slot move, the move's table cost for a form move; any other kind costs 0)
--- and `Stamina.TensionPay` takes it from the tension (RE v7.2.1, agents' hissatsu sheet). An aura move the game sends to
+-- and `Stamina.TensionPay` takes it from the tension (RE v7.3.1, agents' hissatsu sheet). An aura move the game sends to
 -- the hyper gauge or to no cost gets its slot cost as the pending cost and both flags cleared, so the game's own
 -- `Stamina.TensionPay` takes it from the tension (the pay's passive rate and the `match:tension_pay` rules apply). Every
 -- aura move no pool pays leaves one log line: what it pays, or why it pays nothing.

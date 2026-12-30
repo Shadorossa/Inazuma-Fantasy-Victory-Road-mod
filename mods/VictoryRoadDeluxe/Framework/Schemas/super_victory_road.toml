@@ -17,9 +17,17 @@ doc = {
 }
 id = "VictoryRoadDeluxe.SuperVictoryRoad"
 version = 1
+kind_folder = "Modes/SuperVictoryRoad/Routes"
 
 [add.entry.SuperVictoryRoad]
-doc = "one level: a row of the level selector, its route (its run of matches) and its missions"
+label = {
+  en = "Super victory road",
+  es = "Nivel",
+}
+doc = {
+  en = "one level: a row of the level selector, its route (its run of matches) and its missions",
+  es = "un nivel: su fila, sus partidos y sus misiones",
+}
 unique = "id"
 id = { type = "name", required = true, doc = "the level's id (a-z 0-9 _): its progress key in the save slot" }
 order = { type = "int", default = 100, doc = "the level's place among the selector's rows (lowest first)" }
@@ -30,16 +38,30 @@ chain = { type = "string", required = true, doc = "the key of the level's VRFW.C
 boss_tile = { type = "string", required = true, doc = "the id of the chain's match tile of the last match (the boss): its team's roster is the best players of the rivals' teams" }
 
 [add.entry.Rival]
+label = {
+  en = "Rival",
+  es = "Rival",
+}
 entry_table = "VictoryRoadDeluxe.SuperVictoryRoad.Rival"
-doc = "one rival of a level: one match of the run against the strongest of its tiles' teams (the versions of one team)"
+doc = {
+  en = "one rival of a level: one match of the run against the strongest of its tiles' teams (the versions of one team)",
+  es = "un rival de un nivel: un partido contra el más fuerte de sus equipos",
+}
 level = { type = "string", required = true, ref = "entry:SuperVictoryRoad", doc = "the level's id" }
 id = { type = "name", required = true, doc = "the rival's id (a-z 0-9 _)" }
 name = { type = "string", default = "", doc = "a note for the reader (the team's name); the screen shows the played team's own name" }
 tiles = { type = "strings", required = true, doc = "the ids of the chain's match tiles of this team's versions: the one whose team is the strongest is played, and the boss takes players from all of them" }
 
 [add.entry.Difficulty]
+label = {
+  en = "Difficulty",
+  es = "Dificultad",
+}
 entry_table = "VictoryRoadDeluxe.SuperVictoryRoad.Difficulty"
-doc = "one difficulty of every level: a chip of the screen picked before a run starts, kept until the run ends"
+doc = {
+  en = "one difficulty of every level: a chip of the screen picked before a run starts, kept until the run ends",
+  es = "una dificultad de los niveles, que se elige antes de empezar",
+}
 unique = "id"
 id = { type = "name", required = true, doc = "the difficulty's id (a-z 0-9 _), what a mission's `difficulty` names" }
 order = { type = "int", default = 100, doc = "its place among the choices (lowest first)" }
@@ -50,8 +72,15 @@ letter = { type = "text", default = "", doc = "the text key of the letter on its
 friendly = { type = "string", required = true, doc = "the VRFW.Match.Friendly id its matches play (its `options` fix the rival AI level)" }
 
 [add.entry.Mission]
+label = {
+  en = "Mission",
+  es = "Misión",
+}
 entry_table = "VictoryRoadDeluxe.SuperVictoryRoad.Mission"
-doc = "one mission of a level: paid once per save slot, in Challenge tokens, when a cleared run meets it"
+doc = {
+  en = "one mission of a level: paid once per save slot, in Challenge tokens, when a cleared run meets it",
+  es = "una misión de un nivel: se paga una vez por partida guardada",
+}
 level = { type = "string", required = true, ref = "entry:SuperVictoryRoad", doc = "the level's id" }
 id = { type = "name", required = true, doc = "the mission's id (a-z 0-9 _): its paid mark in the save slot" }
 order = { type = "int", default = 100, doc = "its place in the screen's list (lowest first)" }
@@ -62,7 +91,14 @@ difficulty = { type = "string", default = "", doc = "the lowest difficulty (by r
 value = { type = "int", default = 0, min = 0, doc = "the number the kind compares with" }
 
 [add.entry.Upcoming]
+label = {
+  en = "Upcoming",
+  es = "Nivel por llegar",
+}
 entry_table = "VictoryRoadDeluxe.SuperVictoryRoad.Upcoming"
-doc = "one level still to come: a locked «???» row after the levels"
+doc = {
+  en = "one level still to come: a locked «???» row after the levels",
+  es = "un nivel que aún no está: una fila cerrada con «???»",
+}
 order = { type = "int", default = 100, doc = "its place among the coming levels (lowest first)" }
 title = { type = "text", required = true, doc = "the text key of its row's line under «???» (e.g. «coming soon»)" }

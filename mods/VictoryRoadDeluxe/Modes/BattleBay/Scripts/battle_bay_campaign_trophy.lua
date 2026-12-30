@@ -1,9 +1,10 @@
 -- vrfw: budget = 5000000, memory_kb = 65536, allow = ["flags"], after = "battle_bay_campaign_fields.lua"
 -- The champions' celebration after the Campaign's last match (the signal VRFW.trophy)
--- Victory Road Deluxe, Battle Bay part: the champions' celebration of the Campaign. A match that starts with the Campaign at
--- its last match remembers that match's rival; once the result is in, a match against that rival asks for the trophy lift
--- (VRFW.trophy, docs/framework/trophy.md, played only when the player won) with the Campaign's name on the photo's plate.
+-- Victory Road Deluxe, Battle Bay part: the champions' celebration of the Campaign. The match request of
+-- the Campaign's last match is remembered; once its result is in, the trophy lift is asked for (VRFW.trophy,
+-- docs/framework/trophy.md, played only when the player won) with the Campaign's name on the photo's plate.
 local Block = require "lib/battle_bay/campaign_block"
+local Request = require "lib/battle_bay/match_request"
 
 local info, warn = VRFW.logger("VictoryRoadDeluxe.BattleBayCampaignTrophy")
 
@@ -12,15 +13,12 @@ local CAMPAIGN_NAME = "VictoryRoadDeluxe.BattleBayCampaign"
 -- The result's side numbers: the user's side 0 plays home.
 local HOME_SIDE = 0
 
--- The rival of the Campaign's last match while that match is played; nil otherwise.
+-- The rival of the Campaign's last match from its request to the next match request; nil otherwise.
 local last_match_rival = nil
 
-VRFW.on("match:start", function()
-  last_match_rival = nil
-  local block = Block.read()
-  if Block.alive(block) and block.index == Block.RIVALS - 1 then
-    last_match_rival = VRFW.ids.unsigned(block.rivals[Block.RIVALS] or 0)
-  end
+VRFW.on("match:start_request", function(ev)
+  local block = Request.campaign(ev.args and ev.args[2])
+  last_match_rival = block and block.index == Block.RIVALS - 1 and VRFW.ids.unsigned(block.rivals[Block.RIVALS] or 0) or nil
   return nil
 end)
 
@@ -32,7 +30,6 @@ end
 
 VRFW.on("script:signal:VRFW.match_result", function()
   local expected = last_match_rival
-  last_match_rival = nil
   if not expected then
     return nil
   end

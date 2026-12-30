@@ -1,0 +1,5647 @@
+type = "VictoryRoadDeluxe.ScoutPachanga"
+# The street pachangas of South Cirrus: every scout (a character on no team roster) in one five. Each table is a pachanga
+# and its team: `zone` gives the stadium and the music, `map` is where its captain stands, the first of `members` is the
+# goalkeeper, and any other key of a team file may be written too (`name`, `coach`...). A pachanga's id never changes: the
+# save keeps its win by it. Edited by hand; `vrfw data-compile` only adds pachangas for new scouts (builder
+# scout_pachangas).
+team_table = { name = "pachangas", other_keys = ["zone", "map"] }
+
+# what a pachanga leaves out
+[defaults]
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_001_Formation"
+
+# {captain}: the name of its captain
+[defaults.name]
+en = "{captain}'s Team"
+es = "Equipo de {captain}"
+fr = "Équipe de {captain}"
+it = "Squadra di {captain}"
+de = "Team von {captain}"
+pt = "Time de {captain}"
+ja = "{captain}チーム"
+zh_hans = "{captain}的球队"
+zh_hant = "{captain}的球隊"
+
+[pachangas.sc_pachanga_0001]
+zone = "ie2_inazuma_town"
+map = "w51"
+level = 11
+captain = "VictoryRoadDeluxe.Character.Isabelle_Trick_Cafe"
+kit = "VR.Kit.Genesis"
+emblem = "VR.Crest.Genesis"
+members = [
+  "VictoryRoadDeluxe.Character.Alternate_Style_Looks_Edwin_Alternate_Style_Look_Card",
+  "VR.Character.King_Colossal_FUL_Umibozu",
+  "VictoryRoadDeluxe.Character.Isabelle_Trick_Cafe",
+  "VictoryRoadDeluxe.Character.Beta_Cafe",
+  "VictoryRoadDeluxe.Character.Sue_Hartland_Chef",
+]
+
+[pachangas.sc_pachanga_0002]
+zone = "go_raimon"
+map = "w50"
+level = 55
+captain = "VR.Character.Dawntavius_Spectrum@GO1_2"
+kit = "VR.Kit.Revolutionary_Raimon"
+emblem = "VR.Crest.Revolutionary_Raimon"
+members = [
+  "VR.Character.Carrie_Ogrova",
+  "VR.Character.Leao_Samus",
+  "VR.Character.Dawntavius_Spectrum@GO1_2",
+  "VR.Character.Bailong@GO1_3",
+  "VR.Character.Bailong@GO1_2",
+]
+
+[pachangas.sc_pachanga_0003]
+zone = "go_inazuma_town"
+map = "w17"
+level = 58
+captain = "VR.Character.Harrold_Houdini@GO1_2"
+kit = "VR.Kit.Black_Templars"
+emblem = "VR.Crest.Black_Templars"
+members = [
+  "VR.Character.Abram_Cadabra@GO1_2",
+  "VR.Character.Tsync@GO2_2",
+  "VR.Character.Harrold_Houdini@GO1_2",
+  "VR.Character.Pocus_Sesame@GO1_2",
+  "VR.Character.Hocus_Sesame@GO1_2",
+]
+
+[pachangas.sc_pachanga_0004]
+zone = "cs_raimon"
+map = "w21"
+level = 100
+captain = "VR.Character.Ghiris@GO2_2"
+kit = "VR.Kit.Inazuma_Another_National"
+emblem = "VR.Crest.Inazuma_Another_National"
+members = [
+  "VR.Character.Bhufa@GO2_2",
+  "VR.Character.Kia_Tanner@Ares_2",
+  "VR.Character.Ghiris@GO2_2",
+  "VR.Character.Chell@GO2_2",
+  "VR.Character.Zetoh@GO2_2",
+]
+
+[pachangas.sc_pachanga_0005]
+zone = "go_prodigy_grammar"
+map = "w10"
+level = 60
+captain = "VR.Character.Elmer_Trommel"
+kit = "VR.Kit.Raimon_Kings"
+emblem = "VR.Crest.Raimon_Kings"
+members = [
+  "VR.Character.Montgomery_Marchand@Victory_Road",
+  "VictoryRoadDeluxe.Character.Market_Go_Okumura_Tatsuya_Card",
+  "VR.Character.Elmer_Trommel",
+  "VR.Character.Chesney_Horse",
+  "VR.Character.Hunter_Foster@Ares_2",
+]
+
+[pachangas.sc_pachanga_0006]
+zone = "go_milky_way"
+map = "w10i000"
+level = 65
+captain = "VictoryRoadDeluxe.Character.Market_Go_Tsunoda_Keigo_Card"
+kit = "VR.Kit.Universal"
+emblem = "VR.Crest.Universal"
+members = [
+  "VR.Character.Alessandro_Il_Grande@GO1_2",
+  "VR.Character.Katsu",
+  "VictoryRoadDeluxe.Character.Market_Go_Tsunoda_Keigo_Card",
+  "VR.Character.Nobby_Naga@GO1_2",
+  "VR.Character.Robert_Lee@GO1_2",
+]
+
+[pachangas.sc_pachanga_0007]
+zone = "cs_inazuma_town"
+map = "w11"
+level = 97
+captain = "VR.Character.Rodh@GO2_2"
+kit = "VR.Kit.White_Deer"
+emblem = "VR.Crest.White_Deer"
+members = [
+  "VR.Character.Feduhm@GO2_2",
+  "VictoryRoadDeluxe.Character.Fused_Forms_Aitriel_Card",
+  "VR.Character.Rodh@GO2_2",
+  "VR.Character.Heath_Moore@Ares_2",
+  "VictoryRoadDeluxe.Character.Market_Go_C11904040_Card",
+]
+
+[pachangas.sc_pachanga_0008]
+zone = "go_almighty_faith"
+map = "w15"
+level = 67
+captain = "VR.Character.Othello_Go"
+kit = "VR.Kit.Inazuma_Kids_FC_Go"
+emblem = "VR.Crest.Inazuma_Kids_FC_Go"
+members = [
+  "VR.Character.Duske_Grayling@Ares_2",
+  "VR.Character.Queen_Of_Dragons@GO2",
+  "VictoryRoadDeluxe.Character.Samuel_Buster_Cross",
+  "VictoryRoadDeluxe.Character.Wao02030_Card",
+  "VR.Character.Othello_Go",
+]
+
+[pachangas.sc_pachanga_0009]
+zone = "cs_god_eden"
+map = "w13"
+level = 102
+captain = "VictoryRoadDeluxe.Character.Fused_Forms_Markion_Card"
+kit = "VR.Kit.Zanarks_Domain"
+emblem = "VR.Crest.Zanarks_Domain"
+members = [
+  "VR.Character.Janison_Veteran@GO1_2",
+  "VictoryRoadDeluxe.Character.Fused_Forms_Ribriel_Card",
+  "VictoryRoadDeluxe.Character.Fused_Forms_Markion_Card",
+  "VictoryRoadDeluxe.Character.Fused_Forms_Baictor_Card",
+  "VictoryRoadDeluxe.Character.Fused_Forms_Baizcat_Card",
+]
+
+[pachangas.sc_pachanga_0010]
+zone = "cs_okinawa"
+map = "w40"
+level = 94
+captain = "VR.Character.Nagahide_Niwa"
+kit = "VR.Kit.Perfect_Cascade"
+emblem = "VR.Crest.Perfect_Cascade"
+members = [
+  "VictoryRoadDeluxe.Character.Market_Go_Satou_Seiji_Card",
+  "VR.Character.Cao_Cao@GO2_2",
+  "VR.Character.Nagahide_Niwa",
+  "VictoryRoadDeluxe.Character.Fused_Forms_Shaxel_Card",
+  "VR.Character.Big@GO2",
+]
+
+[pachangas.sc_pachanga_0011]
+zone = "cs_tonghana"
+map = "w10g201"
+level = 105
+captain = "VR.Character.Hurricane_Zeta@GO2"
+kit = "VR.Kit.Knights_Of_The_Round_Table"
+emblem = "VR.Crest.Knights_Of_The_Round_Table"
+members = [
+  "VictoryRoadDeluxe.Character.Miximax_Carrier_Card",
+  "VR.Character.Quetzalcoatlus@GO2",
+  "VictoryRoadDeluxe.Character.Francis_Tell_Cross",
+  "VictoryRoadDeluxe.Character.Wad_Devoramentes_DF_Card",
+  "VR.Character.Hurricane_Zeta@GO2",
+]
+
+[pachangas.sc_pachanga_0012]
+zone = "cs_nobunaga"
+map = "w20"
+level = 108
+captain = "VictoryRoadDeluxe.Character.Fused_Forms_Victarion_Card"
+kit = "VR.Kit.Zan"
+emblem = "VR.Crest.Zan"
+members = [
+  "VR.Character.Justin_Shipwood",
+  "VR.Character.Thales_Foreman",
+  "VictoryRoadDeluxe.Character.Fused_Forms_Victarion_Card",
+  "VR.Character.Toshiie_Maeda",
+  "VR.Character.Catra_Page@GO3",
+]
+
+[pachangas.sc_pachanga_0013]
+zone = "cs_france"
+map = "w51"
+level = 110
+captain = "VR.Character.Yoshinobu_Tokugawa"
+kit = "VR.Kit.Gihl"
+emblem = "VR.Crest.Gihl"
+members = [
+  "VR.Character.Ptumri",
+  "VR.Character.Globulus_Ava@GO3",
+  "VR.Character.Yoshinobu_Tokugawa",
+  "VR.Character.Catra_Page@GO3_2",
+  "VR.Character.Axel_Blaze@GO3",
+]
+
+[pachangas.sc_pachanga_0014]
+zone = "cs_three_kingdoms"
+map = "w12"
+level = 113
+captain = "VR.Character.Zhuge_Liang@GO2_2"
+kit = "VR.Kit.Gahl"
+emblem = "VR.Crest.Gahl"
+members = [
+  "VR.Character.Elreid_Orbes",
+  "VR.Character.Globulus_Ava@GO3_2",
+  "VR.Character.Zhuge_Liang@GO2_2",
+  "VR.Character.Ducksquiggan_Barboyle@GO3",
+  "VR.Character.Ptumri_Emnator@GO3_2",
+]
+
+[pachangas.sc_pachanga_0015]
+zone = "cs_edo_kyoto"
+map = "w18"
+level = 116
+captain = "VictoryRoadDeluxe.Character.Fused_Forms_Juleb_Card"
+kit = "VR.Kit.Ragnah"
+emblem = "VR.Crest.Ragnah"
+members = [
+  "VR.Character.Chester_Horse_Sr@IE1",
+  "VR.Character.Zak_Wallside",
+  "VictoryRoadDeluxe.Character.Fused_Forms_Juleb_Card",
+  "VR.Character.Fake_Victor@GO3_2",
+  "VR.Character.Ptumri_Emnator@GO3",
+]
+
+[pachangas.sc_pachanga_0016]
+zone = "galaxy_silice"
+map = "w14"
+level = 127
+captain = "VR.Character.Laraya_Orbes@GO3"
+kit = "VR.Kit.Earth_Eleven"
+emblem = "VR.Crest.Earth_Eleven"
+members = [
+  "VR.Character.Gregory_Smith",
+  "VictoryRoadDeluxe.Character.Market_IE2_Hide_King_Card",
+  "VR.Character.Laraya_Orbes@GO3",
+  "VR.Character.Sonny_Raimon@IE1",
+  "VR.Character.In_Chikita",
+]
+
+[pachangas.sc_pachanga_0017]
+zone = "galaxy_naiadi"
+map = "w50"
+level = 130
+captain = "VR.Character.Laraya_Orbes@GO3_2"
+kit = "VR.Kit.Fire_Dragon_Go_3"
+emblem = "VR.Crest.Fire_Dragon_Go_3"
+members = [
+  "VictoryRoadDeluxe.Character.Market_IE2_Astram_B_Schiller_Card",
+  "VR.Character.Maxtor_Lunde",
+  "VR.Character.Laraya_Orbes@GO3_2",
+  "VR.Character.Nelly_Evans@Victory_Road",
+  "VictoryRoadDeluxe.Character.Market_Go_Tsutsui_Ryouta_Card",
+]
+
+[pachangas.sc_pachanga_0018]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Ton_Nino@IE1"
+kit = "VR.Kit.Raimon"
+emblem = "VR.Crest.Raimon"
+members = [
+  "VR.Character.Mark_Evans@Victory_Road",
+  "VR.Character.Terrell_Brightley",
+  "VR.Character.Ton_Nino@IE1",
+  "VR.Character.Kraken",
+  "VR.Character.Victorio_Cryptix@Victory_Road_3",
+]
+
+[pachangas.sc_pachanga_0019]
+zone = "ie2_fuji_forest"
+map = "w21"
+level = 34
+captain = "VR.Character.Stewart_Vanguard"
+kit = "VR.Kit.Secret_Service"
+emblem = "VR.Crest.Secret_Service"
+members = [
+  "VR.Character.Ah_Dackchin",
+  "VR.Character.Elaine_Sereno@Victory_Road",
+  "VR.Character.Stewart_Vanguard",
+  "VR.Character.Harper_Evans@Victory_Road_2",
+  "VR.Character.Misty@Victory_Road",
+]
+
+[pachangas.sc_pachanga_0020]
+zone = "ie2_osaka"
+map = "w22"
+level = 25
+captain = "VictoryRoadDeluxe.Character.Market_IE2_Shuu_Maimai_Card"
+kit = "VR.Kit.Alpine"
+emblem = "VR.Crest.Alpine"
+members = [
+  "VR.Character.Kota",
+  "VR.Character.Caelum_Wade",
+  "VictoryRoadDeluxe.Character.Market_IE2_Shuu_Maimai_Card",
+  "VR.Character.Ayle_Holland",
+  "VR.Character.Josephine@Victory_Road",
+]
+
+[pachangas.sc_pachanga_0021]
+zone = "ie2_fukuoka"
+map = "w51"
+level = 28
+captain = "VictoryRoadDeluxe.Character.Market_IE2_Ebirina_Card"
+kit = "VR.Kit.Gemini_Storm"
+emblem = "VR.Crest.Gemini_Storm"
+members = [
+  "VR.Character.Lumina",
+  "VictoryRoadDeluxe.Character.Market_VR_C11600080_Card",
+  "VictoryRoadDeluxe.Character.Market_IE2_Ebirina_Card",
+  "VR.Character.Eshin",
+  "VictoryRoadDeluxe.Character.Edgar_Partinus_White_Day",
+]
+
+[pachangas.sc_pachanga_0022]
+zone = "ie2_hokkaido"
+map = "w10"
+level = 14
+captain = "VR.Character.Steve_Sancey"
+kit = "VR.Kit.Cloister_Divinity"
+emblem = "VR.Crest.Cloister_Divinity"
+members = [
+  "VR.Character.Eric_Motter",
+  "VR.Character.Rose_Snelgrove",
+  "VR.Character.Steve_Sancey",
+  "VR.Character.Hannah_Breer",
+  "VR.Character.Siria_Chattsley",
+]
+
+[pachangas.sc_pachanga_0023]
+zone = "ie2_ehime"
+map = "w10i000"
+level = 20
+captain = "VR.Character.Susan_Doiley"
+kit = "VR.Kit.Royal_Academy_Redux"
+emblem = "VR.Crest.Royal_Academy_Redux"
+members = [
+  "VR.Character.Vanity_Percy",
+  "VR.Character.Leon_Morcey",
+  "VR.Character.Susan_Doiley",
+  "VR.Character.Gyll_Netters",
+  "VR.Character.Bert_Emmerson",
+]
+
+[pachangas.sc_pachanga_0024]
+zone = "ie2_okinawa"
+map = "w11"
+level = 31
+captain = "VR.Character.Cody_Fink"
+kit = "VR.Kit.Epsilon"
+emblem = "VR.Crest.Epsilon"
+members = [
+  "VR.Character.Terry_Pinn",
+  "VR.Character.Shirly_Quirk",
+  "VR.Character.Cody_Fink",
+  "VR.Character.Tess_Masters",
+  "VR.Character.Tony_Frogge",
+]
+
+[pachangas.sc_pachanga_0025]
+zone = "ie2_kyoto"
+map = "w15"
+level = 17
+captain = "VR.Character.Harpo_Thermier"
+kit = "VR.Kit.Fauxshore"
+emblem = "VR.Crest.Fauxshore"
+members = [
+  "VR.Character.Justin_Cush",
+  "VR.Character.Wally_Cooper",
+  "VR.Character.Harpo_Thermier",
+  "VR.Character.Brenda_Brandish",
+  "VR.Character.Pace_Maker",
+]
+
+[pachangas.sc_pachanga_0026]
+zone = "ie2_redux_ship"
+map = "w13"
+level = 23
+captain = "VR.Character.Bob_Daruma"
+kit = "VR.Kit.Mary_Times"
+emblem = "VR.Crest.Mary_Times"
+members = [
+  "VR.Character.Phil_Pagoda",
+  "VR.Character.Rhoda_Dough",
+  "VR.Character.Bob_Daruma",
+  "VR.Character.Jerry_Bateman",
+  "VR.Character.Curtis_Rebell",
+]
+
+[pachangas.sc_pachanga_0027]
+zone = "ie2_nara"
+map = "w16"
+level = 9
+captain = "VR.Character.Ethan_Swallow"
+kit = "VR.Kit.Dark_Emperors"
+emblem = "VR.Crest.Dark_Emperors"
+members = [
+  "VR.Character.Wilma_Morgan",
+  "VR.Character.Kath_Leaflin",
+  "VR.Character.Ethan_Swallow",
+  "VR.Character.Bobbie_Tomey",
+  "VR.Character.Sabrina_Passman",
+]
+
+[pachangas.sc_pachanga_0028]
+zone = "ie2_inazuma_town"
+map = "w40"
+level = 11
+captain = "VR.Character.Elias_Lens"
+kit = "VR.Kit.Prominence"
+emblem = "VR.Crest.Prominence"
+members = [
+  "VR.Character.Duke_Scrubine",
+  "VR.Character.Michael_Gibe",
+  "VR.Character.Elias_Lens",
+  "VR.Character.Craig_Placid",
+  "VR.Character.Phil_Seebold",
+]
+
+[pachangas.sc_pachanga_0029]
+zone = "ie2_fuji_forest"
+map = "w50"
+level = 34
+captain = "VR.Character.Colin_Glower"
+kit = "VR.Kit.Diamond_Dust"
+emblem = "VR.Crest.Diamond_Dust"
+members = [
+  "VR.Character.Vince_Tinct",
+  "VR.Character.Colet_First",
+  "VR.Character.Colin_Glower",
+  "VR.Character.Tailor_Wilden",
+  "VR.Character.James_Strang",
+]
+
+[pachangas.sc_pachanga_0030]
+zone = "ie2_osaka"
+map = "w51"
+level = 25
+captain = "VR.Character.August_Dyers"
+kit = "VR.Kit.Chaos"
+emblem = "VR.Crest.Chaos"
+members = [
+  "VR.Character.Sim_Cebus",
+  "VR.Character.Shaun_Bonnie",
+  "VR.Character.August_Dyers",
+  "VR.Character.Crystal_Clears",
+  "VR.Character.Simeon_Squareyes",
+]
+
+[pachangas.sc_pachanga_0031]
+zone = "ie2_fukuoka"
+map = "w17"
+level = 28
+captain = "VR.Character.Dom_Edarry"
+kit = "VR.Kit.Forest_Team"
+emblem = "VR.Crest.Forest_Team"
+members = [
+  "VR.Character.Clark_Tappen",
+  "VR.Character.Flo_Nighting",
+  "VR.Character.Dom_Edarry",
+  "VR.Character.Pete_Pimento",
+  "VR.Character.Dreama_Bartle",
+]
+
+[pachangas.sc_pachanga_0032]
+zone = "ie2_hokkaido"
+map = "w10g201"
+level = 14
+captain = "VR.Character.Sally_Tare"
+kit = "VR.Kit.Genesis"
+emblem = "VR.Crest.Genesis"
+members = [
+  "VR.Character.Conn_Fuchus",
+  "VR.Character.Lana_Service",
+  "VR.Character.Sally_Tare",
+  "VR.Character.Del_Brighton",
+  "VR.Character.Sofia_Brashier",
+]
+
+[pachangas.sc_pachanga_0033]
+zone = "ie2_ehime"
+map = "w20"
+level = 20
+captain = "VR.Character.Peter_Fakhoury"
+kit = "VR.Kit.Secret_Service"
+emblem = "VR.Crest.Secret_Service"
+members = [
+  "VR.Character.Boomer_Smolen",
+  "VR.Character.Lewis_Brownie",
+  "VR.Character.Peter_Fakhoury",
+  "VR.Character.Ben_Danna",
+  "VR.Character.Archy_Seago",
+]
+
+[pachangas.sc_pachanga_0034]
+zone = "ie2_okinawa"
+map = "w21"
+level = 31
+captain = "VR.Character.Ian_Watchen"
+kit = "VR.Kit.Alpine"
+emblem = "VR.Crest.Alpine"
+members = [
+  "VR.Character.Perry_Postiche",
+  "VR.Character.Ardel_Kernel",
+  "VR.Character.Ian_Watchen",
+  "VR.Character.Waylon_Tripp",
+  "VR.Character.Carys_Chaparon",
+]
+
+[pachangas.sc_pachanga_0035]
+zone = "ie2_kyoto"
+map = "w12"
+level = 17
+captain = "VR.Character.Mary_Cramer"
+kit = "VR.Kit.Gemini_Storm"
+emblem = "VR.Crest.Gemini_Storm"
+members = [
+  "VR.Character.Gregg_Deremer",
+  "VR.Character.Stu_Borneman",
+  "VR.Character.Mary_Cramer",
+  "VR.Character.Elinor_Maven",
+  "VR.Character.Claire_Hostess",
+]
+
+[pachangas.sc_pachanga_0036]
+zone = "ie2_redux_ship"
+map = "w18"
+level = 23
+captain = "VR.Character.Belle_Allure"
+kit = "VR.Kit.Cloister_Divinity"
+emblem = "VR.Crest.Cloister_Divinity"
+members = [
+  "VR.Character.Wayne_Fluke",
+  "VR.Character.Pam_Vision",
+  "VR.Character.Belle_Allure",
+  "VR.Character.Tigh_Gerwhite",
+  "VR.Character.Hilda_Bronski",
+]
+
+[pachangas.sc_pachanga_0037]
+zone = "ie2_nara"
+map = "w10"
+level = 9
+captain = "VR.Character.Chester_Takes"
+kit = "VR.Kit.Royal_Academy_Redux"
+emblem = "VR.Crest.Royal_Academy_Redux"
+members = [
+  "VR.Character.Herbie_Garnet",
+  "VR.Character.Ryan_O_Laugh",
+  "VR.Character.Chester_Takes",
+  "VR.Character.Terry_Toolan",
+  "VR.Character.Dan_Cawarry",
+]
+
+[pachangas.sc_pachanga_0038]
+zone = "ie2_inazuma_town"
+map = "w10i000"
+level = 11
+captain = "VR.Character.Lynne_Mandel"
+kit = "VR.Kit.Epsilon"
+emblem = "VR.Crest.Epsilon"
+members = [
+  "VR.Character.Carl_Belcher",
+  "VR.Character.Cash_Winfall",
+  "VR.Character.Lynne_Mandel",
+  "VR.Character.Leon_Hotair",
+  "VR.Character.Bigsby_Pigford",
+]
+
+[pachangas.sc_pachanga_0039]
+zone = "ie2_fuji_forest"
+map = "w51"
+level = 34
+captain = "VR.Character.Arnan_Wheelie"
+kit = "VR.Kit.Fauxshore"
+emblem = "VR.Crest.Fauxshore"
+members = [
+  "VR.Character.Jim_Bunner",
+  "VR.Character.Stu_Boilin",
+  "VR.Character.Arnan_Wheelie",
+  "VR.Character.Mitch_Blackston",
+  "VR.Character.Orpah_Talkington",
+]
+
+[pachangas.sc_pachanga_0040]
+zone = "ie2_osaka"
+map = "w50"
+level = 25
+captain = "VR.Character.Callum_Biddy"
+kit = "VR.Kit.Mary_Times"
+emblem = "VR.Crest.Mary_Times"
+members = [
+  "VR.Character.Clay_Turnor",
+  "VR.Character.Jarmon_Fisk",
+  "VR.Character.Callum_Biddy",
+  "VR.Character.Mac_Robat",
+  "VR.Character.Mac_Gabbon",
+]
+
+[pachangas.sc_pachanga_0041]
+zone = "ie2_fukuoka"
+map = "w11"
+level = 28
+captain = "VR.Character.Neil_Seating"
+kit = "VR.Kit.Dark_Emperors"
+emblem = "VR.Crest.Dark_Emperors"
+members = [
+  "VR.Character.Mark_Smudge",
+  "VR.Character.Iain_Igma",
+  "VR.Character.Neil_Seating",
+  "VR.Character.Erica_Hogland",
+  "VR.Character.Farrah_Fairway",
+]
+
+[pachangas.sc_pachanga_0042]
+zone = "ie2_hokkaido"
+map = "w15"
+level = 14
+captain = "VR.Character.Terry_Dryden"
+kit = "VR.Kit.Prominence"
+emblem = "VR.Crest.Prominence"
+members = [
+  "VR.Character.Garry_Planer",
+  "VR.Character.Ian_Fantile",
+  "VR.Character.Terry_Dryden",
+  "VR.Character.Darren_Catt",
+  "VR.Character.Esther_Egerer",
+]
+
+[pachangas.sc_pachanga_0043]
+zone = "ie2_ehime"
+map = "w13"
+level = 20
+captain = "VR.Character.Clint_Peacock"
+kit = "VR.Kit.Diamond_Dust"
+emblem = "VR.Crest.Diamond_Dust"
+members = [
+  "VR.Character.Achilles_Chinner",
+  "VR.Character.Hans_Freesing",
+  "VR.Character.Clint_Peacock",
+  "VR.Character.Angus_Hogg",
+  "VR.Character.Wiley_Blinks",
+]
+
+[pachangas.sc_pachanga_0044]
+zone = "ie2_okinawa"
+map = "w17"
+level = 31
+captain = "VR.Character.Fonda_Katz"
+kit = "VR.Kit.Chaos"
+emblem = "VR.Crest.Chaos"
+members = [
+  "VR.Character.Dale_Riverhead",
+  "VR.Character.Wright_Tandem",
+  "VR.Character.Fonda_Katz",
+  "VR.Character.John_Bleach",
+  "VR.Character.Florian_Fauna",
+]
+
+[pachangas.sc_pachanga_0045]
+zone = "ie2_kyoto"
+map = "w14"
+level = 17
+captain = "VR.Character.Casey_Leather"
+kit = "VR.Kit.Forest_Team"
+emblem = "VR.Crest.Forest_Team"
+members = [
+  "VR.Character.Justin_Primm",
+  "VR.Character.Fred_Punch",
+  "VR.Character.Casey_Leather",
+  "VR.Character.Joe_Divide",
+  "VR.Character.Olivia_Twist",
+]
+
+[pachangas.sc_pachanga_0046]
+zone = "ie2_redux_ship"
+map = "w19"
+level = 23
+captain = "VR.Character.Cerise_Crane"
+kit = "VR.Kit.Genesis"
+emblem = "VR.Crest.Genesis"
+members = [
+  "VR.Character.Bomber_Pikes",
+  "VR.Character.Pat_Lubow",
+  "VR.Character.Cerise_Crane",
+  "VR.Character.Nick_Uman",
+  "VR.Character.Haden_Safe",
+]
+
+[pachangas.sc_pachanga_0047]
+zone = "ie2_nara"
+map = "w51"
+level = 9
+captain = "VR.Character.Marg_Shuttle"
+kit = "VR.Kit.Secret_Service"
+emblem = "VR.Crest.Secret_Service"
+members = [
+  "VR.Character.Hugh_Dunnit",
+  "VR.Character.Jasmin_Trier",
+  "VR.Character.Marg_Shuttle",
+  "VR.Character.Stuart_Leafe",
+  "VR.Character.Georgio_Plumber",
+]
+
+[pachangas.sc_pachanga_0048]
+zone = "ie2_inazuma_town"
+map = "w21"
+level = 11
+captain = "VR.Character.Ruth_Karnes"
+kit = "VR.Kit.Alpine"
+emblem = "VR.Crest.Alpine"
+members = [
+  "VR.Character.Coe_Dachy",
+  "VR.Character.Nelson_Levene",
+  "VR.Character.Ruth_Karnes",
+  "VR.Character.Prunella_Keep",
+  "VR.Character.Cary_Fearless",
+]
+
+[pachangas.sc_pachanga_0049]
+zone = "ie2_fuji_forest"
+map = "w40"
+level = 34
+captain = "VR.Character.Sadey_Stewer"
+kit = "VR.Kit.Gemini_Storm"
+emblem = "VR.Crest.Gemini_Storm"
+members = [
+  "VR.Character.Mary_Hugland",
+  "VR.Character.Harry_Angue",
+  "VR.Character.Sadey_Stewer",
+  "VR.Character.Chip_Stocks",
+  "VR.Character.Flip_Sliden",
+]
+
+[pachangas.sc_pachanga_0050]
+zone = "ie2_osaka"
+map = "w50"
+level = 25
+captain = "VR.Character.Floyd_Spades"
+kit = "VR.Kit.Cloister_Divinity"
+emblem = "VR.Crest.Cloister_Divinity"
+members = [
+  "VR.Character.Skip_Docker",
+  "VR.Character.Langley_Span",
+  "VR.Character.Floyd_Spades",
+  "VR.Character.Harry_Keenan",
+  "VR.Character.Elegance_Stuckon",
+]
+
+[pachangas.sc_pachanga_0051]
+zone = "ie2_fukuoka"
+map = "w10g201"
+level = 28
+captain = "VR.Character.Serena_Besse"
+kit = "VR.Kit.Royal_Academy_Redux"
+emblem = "VR.Crest.Royal_Academy_Redux"
+members = [
+  "VR.Character.Rock_Poulon",
+  "VR.Character.Barbara_Clector",
+  "VR.Character.Serena_Besse",
+  "VR.Character.Lisle_Plotter",
+  "VR.Character.Beck_Hand",
+]
+
+[pachangas.sc_pachanga_0052]
+zone = "ie2_hokkaido"
+map = "w10"
+level = 14
+captain = "VR.Character.Lamar_Bonesteel"
+kit = "VR.Kit.Epsilon"
+emblem = "VR.Crest.Epsilon"
+members = [
+  "VR.Character.Sherlock_Sagers",
+  "VR.Character.Glenn_Broth",
+  "VR.Character.Lamar_Bonesteel",
+  "VR.Character.Ray_Bowing",
+  "VR.Character.Rod_Sweeper",
+]
+
+[pachangas.sc_pachanga_0053]
+zone = "ie2_ehime"
+map = "w10i000"
+level = 20
+captain = "VR.Character.Isabell_Mish"
+kit = "VR.Kit.Fauxshore"
+emblem = "VR.Crest.Fauxshore"
+members = [
+  "VR.Character.Bob_Beelzy",
+  "VR.Character.Fawn_Blossom",
+  "VR.Character.Isabell_Mish",
+  "VictoryRoadDeluxe.Character.Alternate_Style_Looks_Axel_Blaze_Alternate_Style_Look_Card",
+  "VR.Character.Redd_Hazzard@GO2_2",
+]
+
+[pachangas.sc_pachanga_0054]
+zone = "ie2_okinawa"
+map = "w20"
+level = 31
+captain = "VR.Character.Nolene_Ider"
+kit = "VR.Kit.Mary_Times"
+emblem = "VR.Crest.Mary_Times"
+members = [
+  "VR.Character.Tim_Pression",
+  "VR.Character.Owen_Rage",
+  "VR.Character.Nolene_Ider",
+  "VR.Character.Silvain_Hache@GO2_2",
+  "VictoryRoadDeluxe.Character.Was_Fantasy_K002011_Card",
+]
+
+[pachangas.sc_pachanga_0055]
+zone = "ie2_kyoto"
+map = "w17"
+level = 17
+captain = "VR.Character.Rayce_Sprinton"
+kit = "VR.Kit.Dark_Emperors"
+emblem = "VR.Crest.Dark_Emperors"
+members = [
+  "VR.Character.Egon_Omercer",
+  "VR.Character.Katy_Punter",
+  "VR.Character.Rayce_Sprinton",
+  "VR.Character.Dominic_Hewitt",
+  "VR.Character.Coraline_Quisittor",
+]
+
+[pachangas.sc_pachanga_0056]
+zone = "ie2_redux_ship"
+map = "w51"
+level = 23
+captain = "VR.Character.Beth_Doodle"
+kit = "VR.Kit.Prominence"
+emblem = "VR.Crest.Prominence"
+members = [
+  "VR.Character.Juan_Word",
+  "VR.Character.Dexter_Caise",
+  "VR.Character.Beth_Doodle",
+  "VictoryRoadDeluxe.Character.Market_Galaxy_C06039360_Card",
+  "VR.Character.Zanark_Avalonic@GO2_2",
+]
+
+[pachangas.sc_pachanga_0057]
+zone = "ie2_nara"
+map = "w11"
+level = 9
+captain = "VR.Character.Tam_Boyish"
+kit = "VR.Kit.Diamond_Dust"
+emblem = "VR.Crest.Diamond_Dust"
+members = [
+  "VR.Character.Aya_Strand",
+  "VR.Character.Nancy_Pickney",
+  "VR.Character.Tam_Boyish",
+  "VR.Character.Zanark_Avalonic@GO2_3",
+  "VR.Character.Navan@GO2_2",
+]
+
+[pachangas.sc_pachanga_0058]
+zone = "ie2_inazuma_town"
+map = "w15"
+level = 11
+captain = "VR.Character.Sam_Banks"
+kit = "VR.Kit.Chaos"
+emblem = "VR.Crest.Chaos"
+members = [
+  "VR.Character.Hugh_Tinter",
+  "VR.Character.Tim_Opener",
+  "VR.Character.Sam_Banks",
+  "VR.Character.Dasan@GO2_2",
+  "VR.Character.Beta@GO2_2",
+]
+
+[pachangas.sc_pachanga_0059]
+zone = "ie2_fuji_forest"
+map = "w13"
+level = 34
+captain = "VR.Character.Benny_Terra"
+kit = "VR.Kit.Forest_Team"
+emblem = "VR.Crest.Forest_Team"
+members = [
+  "VR.Character.Marvin_Reading",
+  "VR.Character.Arvin_Inkwell",
+  "VR.Character.Benny_Terra",
+  "VR.Character.Simeon_Ayp@GO2_4",
+  "VR.Character.Kyon_Canis@GO2_2",
+]
+
+[pachangas.sc_pachanga_0060]
+zone = "ie3_japan"
+map = "w12"
+level = 36
+captain = "VR.Character.Tom_Dark"
+kit = "VR.Kit.Inazuma_National"
+emblem = "VR.Crest.Inazuma_National"
+members = [
+  "VR.Character.Eka@GO2_2",
+  "VR.Character.Nerida_Neuland",
+  "VR.Character.Tom_Dark",
+  "VR.Character.Simeon_Ayp@GO2_3",
+  "VR.Character.Simeon_Ayp@GO2_2",
+]
+
+[pachangas.sc_pachanga_0061]
+zone = "cs_camelot"
+map = "w21"
+level = 119
+captain = "VR.Character.Katya_Felis@GO2_2"
+kit = "VR.Kit.Inazuma_Legend_National"
+emblem = "VR.Crest.Inazuma_Legend_National"
+members = [
+  "VR.Character.Hippos_Kohlt@GO2_2",
+  "VR.Character.Djung_Hamstah@GO2_2",
+  "VR.Character.Katya_Felis@GO2_2",
+  "VictoryRoadDeluxe.Character.Market_Galaxy_C06039350_Card",
+  "VR.Character.Clint_Loggan",
+]
+
+[pachangas.sc_pachanga_0062]
+zone = "ie3_liocott_japan"
+map = "w18"
+level = 47
+captain = "VR.Character.Atlas_Strongwater@Orion"
+kit = "VR.Kit.Inazuma_National_War_God"
+emblem = "VR.Crest.Inazuma_National_War_God"
+members = [
+  "VR.Character.Hotel@GO2_2",
+  "VictoryRoadDeluxe.Character.Market_VR_C11600070_Card",
+  "VR.Character.Atlas_Strongwater@Orion",
+  "VR.Character.Alpha@GO2_2",
+  "VR.Character.Maxim_Millennium@GO1_2",
+]
+
+[pachangas.sc_pachanga_0063]
+zone = "go_royal_academy"
+map = "w50"
+level = 68
+captain = "VR.Character.Judis_Nitcher"
+kit = "VR.Kit.South_Cirrus"
+emblem = "VR.Crest.South_Cirrus"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Aum_Nirvana@GO1_2",
+  "VR.Character.Ordin_Scriben",
+  "VR.Character.Eljas_Viisi@GO1_2",
+  "VR.Character.Judis_Nitcher",
+  "VR.Character.Langford_Ash@GO1_2",
+]
+
+[pachangas.sc_pachanga_0064]
+zone = "ie2_osaka"
+map = "w51"
+level = 25
+captain = "VR.Character.Robin_Traylor"
+kit = "VR.Kit.Genesis"
+emblem = "VR.Crest.Genesis"
+members = [
+  "VR.Character.Strom_Boojum@GO1_2",
+  "VR.Character.Mal_Maroon",
+  "VR.Character.Robin_Traylor",
+  "VR.Character.Victor_Blade@GO1_2",
+  "VR.Character.Victor_Blade@GO1_3",
+]
+
+[pachangas.sc_pachanga_0065]
+zone = "go_imperial_road"
+map = "w40"
+level = 71
+captain = "VR.Character.Riccardo_Di_Rigo@GO1_3"
+kit = "VR.Kit.Prodigy_Grammar"
+emblem = "VR.Crest.Prodigy_Grammar"
+members = [
+  "VR.Character.Jean_Pierre_Lapin@GO1_2",
+  "VR.Character.Gabriel_Garcia@GO1_2",
+  "VR.Character.Riccardo_Di_Rigo@GO1_3",
+  "VR.Character.Victor_Blade@GO2_2",
+  "VR.Character.Gamma@GO2_2",
+]
+
+[pachangas.sc_pachanga_0066]
+zone = "ie2_fukuoka"
+map = "w17"
+level = 28
+captain = "VR.Character.Quill_Inker"
+kit = "VR.Kit.Secret_Service"
+emblem = "VR.Crest.Secret_Service"
+members = [
+  "VR.Character.Romeo@GO2_2",
+  "VR.Character.Toya_Boyde",
+  "VR.Character.Quill_Inker",
+  "VR.Character.Stan_Tistischen",
+  "VR.Character.Bombasta_Flamboyanzi",
+]
+
+[pachangas.sc_pachanga_0067]
+zone = "ie3_liocott_south_america"
+map = "w10"
+level = 51
+captain = "VR.Character.Morty_Portland"
+kit = "VR.Kit.Neo_National"
+emblem = "VR.Crest.Neo_National"
+members = [
+  "VR.Character.Lucien_Thrope",
+  "VR.Character.Melody_Toontune",
+  "VR.Character.Morty_Portland",
+  "VR.Character.Zahida_Zahid",
+  "VR.Character.Shelley_Wordsworth",
+]
+
+[pachangas.sc_pachanga_0068]
+zone = "ie3_liocott_cotarl"
+map = "w10i000"
+level = 53
+captain = "VR.Character.Blowie_Armstraw"
+kit = "VR.Kit.Big_Waves"
+emblem = "VR.Crest.Big_Waves"
+members = [
+  "VR.Character.Tiger_Bleriot",
+  "VR.Character.Levi_Atherton",
+  "VR.Character.Blowie_Armstraw",
+  "VR.Character.Bob_Jobbe",
+  "VR.Character.Snowy_Bergman",
+]
+
+[pachangas.sc_pachanga_0069]
+zone = "ie3_liocott_usa"
+map = "w14"
+level = 45
+captain = "VR.Character.Haydn_Woe"
+kit = "VR.Kit.Desert_Lions"
+emblem = "VR.Crest.Desert_Lions"
+members = [
+  "VR.Character.Malachi_Way",
+  "VR.Character.Fala_Polaris",
+  "VR.Character.Haydn_Woe",
+  "VR.Character.Debra_Lee",
+  "VR.Character.Quincy_Wang",
+]
+
+[pachangas.sc_pachanga_0070]
+zone = "ie3_liocott_europe"
+map = "w23"
+level = 42
+captain = "VictoryRoadDeluxe.Character.Market_IE3_Sugaya_Risako_Card"
+kit = "VR.Kit.Fire_Dragon"
+emblem = "VR.Crest.Fire_Dragon"
+members = [
+  "VR.Character.Inke_Marks",
+  "VR.Character.Gracey_Grapples",
+  "VictoryRoadDeluxe.Character.Market_IE3_Sugaya_Risako_Card",
+  "VR.Character.Mike_Roscopy",
+  "VR.Character.Fez_Monkton",
+]
+
+[pachangas.sc_pachanga_0071]
+zone = "ie3_liocott_roads"
+map = "w51"
+level = 39
+captain = "VR.Character.Ewan_Envoi"
+kit = "VR.Kit.Queens_Knights"
+emblem = "VR.Crest.Queens_Knights"
+members = [
+  "VR.Character.Caffrey_Punt",
+  "VR.Character.Simon_Borg",
+  "VR.Character.Ewan_Envoi",
+  "VR.Character.Gruff_Dorman",
+  "VR.Character.Dan_Fei",
+]
+
+[pachangas.sc_pachanga_0072]
+zone = "ie3_japan"
+map = "w22"
+level = 36
+captain = "VR.Character.Maasa_Sudou"
+kit = "VR.Kit.Team_D"
+emblem = "VR.Crest.Team_D"
+members = [
+  "VR.Character.Lee_Bei",
+  "VR.Character.Lenton_Gouger",
+  "VR.Character.Maasa_Sudou",
+  "VR.Character.Bucky_Colt",
+  "VR.Character.Marthin_Bannister",
+]
+
+[pachangas.sc_pachanga_0073]
+zone = "ie3_liocott_japan"
+map = "w50"
+level = 47
+captain = "VR.Character.Derry_Farmer"
+kit = "VR.Kit.The_Empire"
+emblem = "VR.Crest.The_Empire"
+members = [
+  "VR.Character.Walt_Whittler",
+  "VR.Character.Fabrice_Pesci",
+  "VR.Character.Derry_Farmer",
+  "VR.Character.Pasha_Lomo",
+  "VR.Character.Ugg_Lemugg",
+]
+
+[pachangas.sc_pachanga_0074]
+zone = "ie3_liocott_south_america"
+map = "w21"
+level = 51
+captain = "VR.Character.Traylor_Beadle"
+kit = "VR.Kit.Unicorn"
+emblem = "VR.Crest.Unicorn"
+members = [
+  "VR.Character.Lucien_Brightside",
+  "VR.Character.Paddy_Filler",
+  "VR.Character.Traylor_Beadle",
+  "VictoryRoadDeluxe.Character.Market_IE3_Kmc_Card",
+  "VR.Character.Regina_Raffles",
+]
+
+[pachangas.sc_pachanga_0075]
+zone = "ie3_liocott_cotarl"
+map = "w11"
+level = 53
+captain = "VR.Character.Penny_Linguine"
+kit = "VR.Kit.Team_Ogre"
+emblem = "VR.Crest.Team_Ogre"
+members = [
+  "VR.Character.Venus_Demila",
+  "VR.Character.Gary_Baldi",
+  "VR.Character.Penny_Linguine",
+  "VR.Character.Nishan_Naudle",
+  "VR.Character.Direm_Ederi",
+]
+
+[pachangas.sc_pachanga_0076]
+zone = "ie3_liocott_usa"
+map = "w15"
+level = 45
+captain = "VictoryRoadDeluxe.Character.Market_IE3_Ryuu_Riku_Card"
+kit = "VR.Kit.Orpheus"
+emblem = "VR.Crest.Orpheus"
+members = [
+  "VR.Character.Laurie_Driver",
+  "VictoryRoadDeluxe.Character.Market_IE3_Tsugunaga_Momoko_Card",
+  "VictoryRoadDeluxe.Character.Market_IE3_Ryuu_Riku_Card",
+  "VictoryRoadDeluxe.Character.Market_IE3_Kitajima_Yuuta_Card",
+  "VR.Character.Percy_Verens",
+]
+
+[pachangas.sc_pachanga_0077]
+zone = "ie3_liocott_europe"
+map = "w13"
+level = 42
+captain = "VR.Character.Bobby_Peeler"
+kit = "VR.Kit.The_Kingdom"
+emblem = "VR.Crest.The_Kingdom"
+members = [
+  "VR.Character.Placido_Cannes",
+  "VR.Character.Stu_Potter",
+  "VR.Character.Bobby_Peeler",
+  "VR.Character.Campen_Allerjee",
+  "VR.Character.Fanny_Oakley",
+]
+
+[pachangas.sc_pachanga_0078]
+zone = "ie3_liocott_roads"
+map = "w10g201"
+level = 39
+captain = "VR.Character.Chip_Tatum"
+kit = "VR.Kit.Team_Zoolan"
+emblem = "VR.Crest.Team_Zoolan"
+members = [
+  "VR.Character.Climie_Hills",
+  "VR.Character.Berthel_Stagg",
+  "VR.Character.Chip_Tatum",
+  "VR.Character.Ria_Vivalist",
+  "VR.Character.Onslow_Mastick",
+]
+
+[pachangas.sc_pachanga_0079]
+zone = "ie3_japan"
+map = "w20"
+level = 36
+captain = "VR.Character.Ian_Fountry"
+kit = "VR.Kit.Little_Gigantes"
+emblem = "VR.Crest.Little_Gigantes"
+members = [
+  "VR.Character.Bishop_Carver",
+  "VR.Character.Goodie_Touchouse",
+  "VR.Character.Ian_Fountry",
+  "VR.Character.Suphis_Cheops",
+  "VR.Character.Adam_Venturus",
+]
+
+[pachangas.sc_pachanga_0080]
+zone = "ie3_liocott_japan"
+map = "w17"
+level = 47
+captain = "VR.Character.Chandler_Spillane"
+kit = "VR.Kit.Apostles_From_The_Sky"
+emblem = "VR.Crest.Apostles_From_The_Sky"
+members = [
+  "VR.Character.Wowzer_Bigtop",
+  "VictoryRoadDeluxe.Character.Market_IE3_Tokunaga_Chinami_Card",
+  "VR.Character.Chandler_Spillane",
+  "VR.Character.Martha_Hubbard",
+  "VR.Character.Yurina_Kumai",
+]
+
+[pachangas.sc_pachanga_0081]
+zone = "ie3_liocott_south_america"
+map = "w51"
+level = 51
+captain = "VR.Character.Rocco_Shale"
+kit = "VR.Kit.Devil_Army_Z"
+emblem = "VR.Crest.Devil_Army_Z"
+members = [
+  "VR.Character.Al_Opino",
+  "VR.Character.Will_Wary",
+  "VR.Character.Rocco_Shale",
+  "VR.Character.Sonny_Wukong",
+  "VR.Character.Joy_Seeker",
+]
+
+[pachangas.sc_pachanga_0082]
+zone = "ie3_liocott_cotarl"
+map = "w10"
+level = 53
+captain = "VR.Character.Chuckie_Roper"
+kit = "VR.Kit.Dark_Angels"
+emblem = "VR.Crest.Dark_Angels"
+members = [
+  "VR.Character.Ria_Carnival",
+  "VictoryRoadDeluxe.Character.Market_IE3_Matsushita_Riku_Card",
+  "VR.Character.Chuckie_Roper",
+  "VR.Character.Miyabi_Natsuyaki",
+  "VR.Character.Raine_Walker",
+]
+
+[pachangas.sc_pachanga_0083]
+zone = "ie3_liocott_usa"
+map = "w10i000"
+level = 45
+captain = "VR.Character.Skyler_Styler"
+kit = "VR.Kit.Red_Matador"
+emblem = "VR.Crest.Red_Matador"
+members = [
+  "VR.Character.Sahara_Kalahari",
+  "VR.Character.Odo_Riffeck",
+  "VR.Character.Skyler_Styler",
+  "VR.Character.Jen_Derites",
+  "VR.Character.Orion_Tearing",
+]
+
+[pachangas.sc_pachanga_0084]
+zone = "ie3_liocott_europe"
+map = "w12"
+level = 42
+captain = "VR.Character.Nat_Meg"
+kit = "VR.Kit.Rose_Griffons"
+emblem = "VR.Crest.Rose_Griffons"
+members = [
+  "VR.Character.Abel_Forager",
+  "VR.Character.Nick_Pincher",
+  "VR.Character.Nat_Meg",
+  "VR.Character.Neville_Boyle",
+  "VR.Character.Phineas_Hudd",
+]
+
+[pachangas.sc_pachanga_0085]
+zone = "ie3_liocott_roads"
+map = "w18"
+level = 39
+captain = "VR.Character.Gladius_Swinger"
+kit = "VR.Kit.Brocken_Brigade"
+emblem = "VR.Crest.Brocken_Brigade"
+members = [
+  "VictoryRoadDeluxe.Character.Market_IE3_Shimizu_Saki_Card",
+  "VR.Character.Thomas_Oquendo",
+  "VR.Character.Gladius_Swinger",
+  "VR.Character.Zipp_Fastener",
+  "VR.Character.Khefren_Chepren",
+]
+
+[pachangas.sc_pachanga_0086]
+zone = "ie3_japan"
+map = "w50"
+level = 36
+captain = "VR.Character.Phil_Debonair"
+kit = "VR.Kit.Inazuma_National"
+emblem = "VR.Crest.Inazuma_National"
+members = [
+  "VR.Character.Michael_Shako",
+  "VR.Character.Assumpta_Meakin",
+  "VR.Character.Phil_Debonair",
+  "VR.Character.Roland_Allardyce",
+  "VR.Character.Mykerinos_Menkh",
+]
+
+[pachangas.sc_pachanga_0087]
+zone = "ie3_liocott_japan"
+map = "w40"
+level = 47
+captain = "VR.Character.Hedwig_Setter"
+kit = "VR.Kit.Neo_National"
+emblem = "VR.Crest.Neo_National"
+members = [
+  "VictoryRoadDeluxe.Character.Market_IE3_Yoshida_Kazuki_Card",
+  "VR.Character.Manny_Pickles",
+  "VR.Character.Hedwig_Setter",
+  "VR.Character.Adam_Montayne",
+  "VR.Character.Dino_Zolletta",
+]
+
+[pachangas.sc_pachanga_0088]
+zone = "ie3_liocott_south_america"
+map = "w21"
+level = 51
+captain = "VR.Character.Judge_Jury"
+kit = "VR.Kit.Big_Waves"
+emblem = "VR.Crest.Big_Waves"
+members = [
+  "VR.Character.Roman_Fawkes",
+  "VR.Character.Marty_Oshker",
+  "VR.Character.Judge_Jury",
+  "VR.Character.Mark_Brand",
+  "VR.Character.Fabrice_Soffner",
+]
+
+[pachangas.sc_pachanga_0089]
+zone = "ie3_liocott_cotarl"
+map = "w51"
+level = 53
+captain = "VR.Character.Colin_Mando"
+kit = "VR.Kit.Desert_Lions"
+emblem = "VR.Crest.Desert_Lions"
+members = [
+  "VR.Character.Dee_Tarrant",
+  "VR.Character.Ameen_Abel",
+  "VR.Character.Colin_Mando",
+  "VR.Character.Lovell_Ribner",
+  "VR.Character.Buster_Lungs",
+]
+
+[pachangas.sc_pachanga_0090]
+zone = "ie3_liocott_usa"
+map = "w16"
+level = 45
+captain = "VR.Character.Genghis_Cohen"
+kit = "VR.Kit.Fire_Dragon"
+emblem = "VR.Crest.Fire_Dragon"
+members = [
+  "VR.Character.Mark_Osman",
+  "VR.Character.Lee_Bartarian",
+  "VR.Character.Genghis_Cohen",
+  "VR.Character.Clark_Phylen",
+  "VR.Character.Avid_Peddler",
+]
+
+[pachangas.sc_pachanga_0091]
+zone = "ie3_liocott_europe"
+map = "w11"
+level = 42
+captain = "VR.Character.Ben_Feuer"
+kit = "VR.Kit.Queens_Knights"
+emblem = "VR.Crest.Queens_Knights"
+members = [
+  "VR.Character.Pacey_Mack",
+  "VR.Character.Reese_Fryer",
+  "VR.Character.Ben_Feuer",
+  "VR.Character.Gene_Bulge",
+  "VR.Character.Kandhul_Lai",
+]
+
+[pachangas.sc_pachanga_0092]
+zone = "ie3_liocott_roads"
+map = "w17"
+level = 39
+captain = "VR.Character.Joe_Java"
+kit = "VR.Kit.Team_D"
+emblem = "VR.Crest.Team_D"
+members = [
+  "VR.Character.Wesley_Provolone",
+  "VR.Character.Noyss_Kensler",
+  "VR.Character.Joe_Java",
+  "VR.Character.Des_Einer",
+  "VR.Character.Aidull_Wanabi",
+]
+
+[pachangas.sc_pachanga_0093]
+zone = "ie3_japan"
+map = "w15"
+level = 36
+captain = "VR.Character.Artie_Xan"
+kit = "VR.Kit.The_Empire"
+emblem = "VR.Crest.The_Empire"
+members = [
+  "VR.Character.Rich_Fowler",
+  "VR.Character.Rio_Shoring",
+  "VR.Character.Artie_Xan",
+  "VR.Character.Bjorn_Villen",
+  "VR.Character.Eva_Chatton",
+]
+
+[pachangas.sc_pachanga_0094]
+zone = "ie3_liocott_japan"
+map = "w13"
+level = 47
+captain = "VR.Character.Rebus_Stumper"
+kit = "VR.Kit.Unicorn"
+emblem = "VR.Crest.Unicorn"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Holly_Marx",
+  "VR.Character.Preston_Digitator",
+  "VR.Character.Rebus_Stumper",
+  "VR.Character.Preston_Creasefree",
+  "VR.Character.Demerara_Kane",
+]
+
+[pachangas.sc_pachanga_0095]
+zone = "ie3_liocott_south_america"
+map = "w10g201"
+level = 51
+captain = "VR.Character.Grim_Jinxweaver"
+kit = "VR.Kit.Team_Ogre"
+emblem = "VR.Crest.Team_Ogre"
+members = [
+  "VR.Character.Indira_Patil",
+  "VR.Character.Justice_Gavel",
+  "VR.Character.Grim_Jinxweaver",
+  "VR.Character.Springer_Boreham",
+  "VR.Character.Irina_Swift",
+]
+
+[pachangas.sc_pachanga_0096]
+zone = "ie3_liocott_cotarl"
+map = "w20"
+level = 53
+captain = "VR.Character.Titania_Khamun"
+kit = "VR.Kit.Orpheus"
+emblem = "VR.Crest.Orpheus"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Yasser_Rightaway",
+  "VR.Character.Anil_Latikal",
+  "VR.Character.Titania_Khamun",
+  "VR.Character.Laititia_Cheeseman",
+  "VR.Character.Yang@GO1_2",
+]
+
+[pachangas.sc_pachanga_0097]
+zone = "go_turbine"
+map = "w50"
+level = 74
+captain = "VR.Character.Barry_Tone"
+kit = "VR.Kit.Milky_Way"
+emblem = "VR.Crest.Milky_Way"
+members = [
+  "VR.Character.Kingston_Whitebridge@GO1_2",
+  "VR.Character.Erwin_Goel",
+  "VR.Character.Barry_Tone",
+  "VR.Character.Turner_Tabel",
+  "VR.Character.Vier_Whitely",
+]
+
+[pachangas.sc_pachanga_0098]
+zone = "go_iceberg"
+map = "w51"
+level = 77
+captain = "VR.Character.Serena_Halcyon"
+kit = "VR.Kit.Almighty_Faith"
+emblem = "VR.Crest.Almighty_Faith"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Kingley_Blackcrown@GO1_2",
+  "VR.Character.Zwei_Whitely",
+  "VR.Character.Serena_Halcyon",
+  "VR.Character.Turco_Quoisey",
+  "VR.Character.Steph_Scorer",
+]
+
+[pachangas.sc_pachanga_0099]
+zone = "go_raft"
+map = "w14"
+level = 81
+captain = "VR.Character.Trixie_Playfair"
+kit = "VR.Kit.Raimon_Second_Squad"
+emblem = "VR.Crest.Raimon_Second_Squad"
+members = [
+  "VR.Character.Patty_Sierra",
+  "VR.Character.Gen_Tallgiant",
+  "VR.Character.Trixie_Playfair",
+  "VR.Character.Leon_Griffin",
+  "VR.Character.Rosa_Welle",
+]
+
+[pachangas.sc_pachanga_0100]
+zone = "go_god_eden"
+map = "w10"
+level = 91
+captain = "VR.Character.Reilly_Italot"
+kit = "VR.Kit.Pirates_Cove"
+emblem = "VR.Crest.Pirates_Cove"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Samson_Bigglesworth",
+  "VR.Character.Tom_Tom_Thrasher",
+  "VR.Character.Reilly_Italot",
+  "VR.Character.Dirk_Eisberg",
+  "VR.Character.Ivor_Kernel",
+]
+
+[pachangas.sc_pachanga_0101]
+zone = "go_pinball"
+map = "w10i000"
+level = 84
+captain = "VR.Character.Rain_Bowe"
+kit = "VR.Kit.Golden_Oldies"
+emblem = "VR.Crest.Golden_Oldies"
+members = [
+  "VR.Character.Art_Turner",
+  "VR.Character.Patton_Fairway",
+  "VR.Character.Rain_Bowe",
+  "VR.Character.Damo_Jukes",
+  "VR.Character.Neil_Yetty",
+]
+
+[pachangas.sc_pachanga_0102]
+zone = "go_desert"
+map = "w21"
+level = 86
+captain = "VR.Character.Noah_Nymous"
+kit = "VR.Kit.Lunar_Sea"
+emblem = "VR.Crest.Lunar_Sea"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Nick_Yergrub@GO1",
+  "VR.Character.Beatrix_Hunny",
+  "VR.Character.Noah_Nymous",
+  "VR.Character.Robin_O_Cruise",
+  "VR.Character.Silvio_Di_Fence",
+]
+
+[pachangas.sc_pachanga_0103]
+zone = "go_zenith"
+map = "w17"
+level = 89
+captain = "VR.Character.Tre_Blackley"
+kit = "VR.Kit.Alpine_Go"
+emblem = "VR.Crest.Alpine_Go"
+members = [
+  "VR.Character.Benji_Near",
+  "VR.Character.Sapp_Hirell",
+  "VR.Character.Tre_Blackley",
+  "VR.Character.Rhiannon_Hoode",
+  "VR.Character.Taranis_Virga",
+]
+
+[pachangas.sc_pachanga_0104]
+zone = "go_raimon"
+map = "w40"
+level = 55
+captain = "VR.Character.Humphrey_Hedrass"
+kit = "VR.Kit.Kirkwood_Go"
+emblem = "VR.Crest.Kirkwood_Go"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Hippolytus_Horseriver",
+  "VR.Character.Miles_Panzer",
+  "VR.Character.Humphrey_Hedrass",
+  "VR.Character.Abby_De_Valera",
+  "VR.Character.Molly_Gunn",
+]
+
+[pachangas.sc_pachanga_0105]
+zone = "go_inazuma_town"
+map = "w51"
+level = 58
+captain = "VR.Character.Tia_Towell"
+kit = "VR.Kit.Mirage"
+emblem = "VR.Crest.Mirage"
+members = [
+  "VR.Character.Spacey_Flipper",
+  "VR.Character.Radius_Pye",
+  "VR.Character.Tia_Towell",
+  "VR.Character.Nate_Blackside",
+  "VR.Character.Jack_O_Nonne",
+]
+
+[pachangas.sc_pachanga_0106]
+zone = "go_prodigy_grammar"
+map = "w11"
+level = 60
+captain = "VR.Character.Rick_Tangle"
+kit = "VR.Kit.Revolutionaries"
+emblem = "VR.Crest.Revolutionaries"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Tommy_Wobbal",
+  "VR.Character.Saul_Durban",
+  "VR.Character.Rick_Tangle",
+  "VR.Character.Xanthe_Crosse",
+  "VR.Character.Trump_Dealer",
+]
+
+[pachangas.sc_pachanga_0107]
+zone = "go_milky_way"
+map = "w15"
+level = 65
+captain = "VR.Character.Buzz_O_Hare"
+kit = "VR.Kit.Mount_Olympus"
+emblem = "VR.Crest.Mount_Olympus"
+members = [
+  "VR.Character.Hulk_Flounder",
+  "VR.Character.Bishopp_Blackside",
+  "VR.Character.Buzz_O_Hare",
+  "VR.Character.Ruth_Byron",
+  "VR.Character.Burt_Zerka",
+]
+
+[pachangas.sc_pachanga_0108]
+zone = "go_almighty_faith"
+map = "w13"
+level = 67
+captain = "VR.Character.Dylan_Quint"
+kit = "VR.Kit.Dragon_Link"
+emblem = "VR.Crest.Dragon_Link"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Beau_Gotcher",
+  "VR.Character.Ord_Ayshus",
+  "VR.Character.Dylan_Quint",
+  "VR.Character.Drew_Pii",
+  "VR.Character.Tez_Beyan",
+]
+
+[pachangas.sc_pachanga_0109]
+zone = "go_royal_academy"
+map = "w50"
+level = 68
+captain = "VR.Character.Shaun_Asparr"
+kit = "VR.Kit.Eternal_Light"
+emblem = "VR.Crest.Eternal_Light"
+members = [
+  "VR.Character.Preston_Digitate",
+  "VR.Character.Humphrey_Dictable",
+  "VR.Character.Shaun_Asparr",
+  "VR.Character.Teo_Chaspet",
+  "VR.Character.Kik_O_Round",
+]
+
+[pachangas.sc_pachanga_0110]
+zone = "go_imperial_road"
+map = "w12"
+level = 71
+captain = "VR.Character.Orson_Riffe"
+kit = "VR.Kit.Ancient_Darkness"
+emblem = "VR.Crest.Ancient_Darkness"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Bertie_Cees",
+  "VR.Character.Spark_Volt",
+  "VR.Character.Orson_Riffe",
+  "VR.Character.Selwyn_Crawler",
+  "VR.Character.Cinque_Blackley",
+]
+
+[pachangas.sc_pachanga_0111]
+zone = "go_turbine"
+map = "w18"
+level = 74
+captain = "VR.Character.Keir_Mudgeon"
+kit = "VR.Kit.Southern_Claw"
+emblem = "VR.Crest.Southern_Claw"
+members = [
+  "VR.Character.Olympe_Haymes",
+  "VR.Character.Mickey_Schmitt",
+  "VR.Character.Keir_Mudgeon",
+  "VR.Character.Luca_Cervus",
+  "VR.Character.Cain_Cavalier",
+]
+
+[pachangas.sc_pachanga_0112]
+zone = "go_iceberg"
+map = "w10"
+level = 77
+captain = "VR.Character.Alex_Gottlieb"
+kit = "VR.Kit.Northern_Fang"
+emblem = "VR.Crest.Northern_Fang"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Ollie_Impix",
+  "VR.Character.Wilfred_Coggle",
+  "VR.Character.Alex_Gottlieb",
+  "VR.Character.Perpetua_Naim",
+  "VR.Character.Bill_Ingsgate",
+]
+
+[pachangas.sc_pachanga_0113]
+zone = "go_raft"
+map = "w10i000"
+level = 81
+captain = "VR.Character.Gee_Kasoid"
+kit = "VR.Kit.Demons_Horn"
+emblem = "VR.Crest.Demons_Horn"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Trappy_Zeum",
+  "VR.Character.Ash_Cagger",
+  "VR.Character.Roland_Dent",
+  "VR.Character.Gee_Kasoid",
+  "VR.Character.Callum_Rocke",
+]
+
+[pachangas.sc_pachanga_0114]
+zone = "go_god_eden"
+map = "w51"
+level = 91
+captain = "VR.Character.Romeo_Wheedler"
+kit = "VR.Kit.Team_Zero"
+emblem = "VR.Crest.Team_Zero"
+members = [
+  "VR.Character.Price_Shaids",
+  "VR.Character.Everard_Valiant",
+  "VR.Character.Romeo_Wheedler",
+  "VR.Character.Quattro_Blackley",
+  "VR.Character.Pyro_Nyah",
+]
+
+[pachangas.sc_pachanga_0115]
+zone = "cs_el_dorado"
+map = "w21"
+level = 122
+captain = "VR.Character.Mehr@GO2_2"
+kit = "VR.Kit.The_Despairadoes"
+emblem = "VR.Crest.The_Despairadoes"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Beorn_Kodiak",
+  "VR.Character.Nitey_Niht",
+  "VR.Character.Chrissy_Urchin",
+  "VR.Character.Mehr@GO2_2",
+  "VR.Character.Fletch_Blitzen",
+]
+
+[pachangas.sc_pachanga_0116]
+zone = "ie2_hokkaido"
+map = "w17"
+level = 14
+captain = "VR.Character.Gerald_Pourer"
+kit = "VR.Kit.Alpine"
+emblem = "VR.Crest.Alpine"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Rudy_Blush",
+  "VR.Character.Erhardt_Knead",
+  "VR.Character.Frank_Homey",
+  "VR.Character.Gerald_Pourer",
+  "VR.Character.Cole_Optera",
+]
+
+[pachangas.sc_pachanga_0117]
+zone = "ie2_ehime"
+map = "w10g201"
+level = 20
+captain = "VR.Character.Chris_Country"
+kit = "VR.Kit.Gemini_Storm"
+emblem = "VR.Crest.Gemini_Storm"
+members = [
+  "VR.Character.Eins_Whitely",
+  "VR.Character.Joe_Chugger",
+  "VR.Character.Chris_Country",
+  "VR.Character.Damon_Valiant",
+  "VR.Character.Nitely_Whitehurst",
+]
+
+[pachangas.sc_pachanga_0118]
+zone = "ie2_okinawa"
+map = "w20"
+level = 31
+captain = "VR.Character.Guy_Pinnay"
+kit = "VR.Kit.Cloister_Divinity"
+emblem = "VR.Crest.Cloister_Divinity"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Gabe_Roundhouse",
+  "VR.Character.Ed_Hartsell",
+  "VR.Character.Guy_Pinnay",
+  "VR.Character.Verity_Soliz",
+  "VR.Character.Watson_Itfamie",
+]
+
+[pachangas.sc_pachanga_0119]
+zone = "ie2_kyoto"
+map = "w50"
+level = 17
+captain = "VR.Character.Polly_Targest"
+kit = "VR.Kit.Royal_Academy_Redux"
+emblem = "VR.Crest.Royal_Academy_Redux"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Apnus_Braithwaite",
+  "VR.Character.Gil_Holden",
+  "VR.Character.Arthur_Easley",
+  "VR.Character.Polly_Targest",
+  "VR.Character.Funf_Whitely",
+]
+
+[pachangas.sc_pachanga_0120]
+zone = "ie2_redux_ship"
+map = "w50i001"
+level = 23
+captain = "VR.Character.Beau_Hammock"
+kit = "VR.Kit.Epsilon"
+emblem = "VR.Crest.Epsilon"
+members = [
+  "VR.Character.Singer_Long",
+  "VR.Character.Tip_Bolster",
+  "VR.Character.Beau_Hammock",
+  "VR.Character.Tezcat@GO1_3",
+  "VR.Character.Tezcat@GO1_2",
+]
+
+[pachangas.sc_pachanga_0121]
+zone = "ie2_nara"
+map = "w12i001"
+level = 9
+captain = "VR.Character.Sym_Copate"
+kit = "VR.Kit.Fauxshore"
+emblem = "VR.Crest.Fauxshore"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Harold_Oldings",
+  "VR.Character.Anne_Somnia",
+  "VR.Character.Sym_Copate",
+  "VR.Character.Egon_Timing",
+  "VR.Character.Howie_Itzer@GO1_2",
+]
+
+[pachangas.sc_pachanga_0122]
+zone = "ie2_inazuma_town"
+map = "w51"
+level = 11
+captain = "VR.Character.Travis_Borer"
+kit = "VR.Kit.Mary_Times"
+emblem = "VR.Crest.Mary_Times"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Shah_Lott",
+  "VR.Character.Fern_Mycota",
+  "VR.Character.Kate_Later",
+  "VR.Character.Travis_Borer",
+  "VictoryRoadDeluxe.Character.David_Samford_Idol_Look",
+]
+
+[pachangas.sc_pachanga_0123]
+zone = "ie2_fuji_forest"
+map = "w11"
+level = 34
+captain = "VR.Character.Bertram_Manning"
+kit = "VR.Kit.Dark_Emperors"
+emblem = "VR.Crest.Dark_Emperors"
+members = [
+  "VR.Character.Heezbie_Heindyu",
+  "VR.Character.Niki_Colbeck",
+  "VR.Character.Bertram_Manning",
+  "VictoryRoadDeluxe.Character.David_Samford_Halloween_Card",
+  "VictoryRoadDeluxe.Character.Briar_Bloomhurst_Cross",
+]
+
+[pachangas.sc_pachanga_0124]
+zone = "ie2_osaka"
+map = "w15"
+level = 25
+captain = "VR.Character.Nate_Checker"
+kit = "VR.Kit.Prominence"
+emblem = "VR.Crest.Prominence"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Gazza_Irons",
+  "VR.Character.Bert_Mcclure",
+  "VR.Character.Nate_Checker",
+  "VR.Character.Philippa_Konik",
+  "VictoryRoadDeluxe.Character.Raika_Shinohara_Cross",
+]
+
+[pachangas.sc_pachanga_0125]
+zone = "ie2_fukuoka"
+map = "w13"
+level = 28
+captain = "VR.Character.Anton_Donce"
+kit = "VR.Kit.Diamond_Dust"
+emblem = "VR.Crest.Diamond_Dust"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Abel_Bumpkin",
+  "VR.Character.Paul_Steed",
+  "VR.Character.Rock_Scowlon",
+  "VR.Character.Anton_Donce",
+  "VictoryRoadDeluxe.Character.Nikas_Himmelstein_Cross",
+]
+
+[pachangas.sc_pachanga_0126]
+zone = "ie2_hokkaido"
+map = "w40"
+level = 14
+captain = "VR.Character.Will_Kilmon"
+kit = "VR.Kit.Chaos"
+emblem = "VR.Crest.Chaos"
+members = [
+  "VR.Character.Uno_Blackley",
+  "VR.Character.Jimmy_Brim",
+  "VR.Character.Will_Kilmon",
+  "VR.Character.Rex_Remington@GO1_2",
+  "VR.Character.Woodrow_Stake@GO2_2",
+]
+
+[pachangas.sc_pachanga_0127]
+zone = "ie2_ehime"
+map = "w14"
+level = 20
+captain = "VR.Character.Ramona_Wriston"
+kit = "VR.Kit.Forest_Team"
+emblem = "VR.Crest.Forest_Team"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Kingston_Whitebridge@GO1",
+  "VR.Character.Roy_Diggins",
+  "VR.Character.Ramona_Wriston",
+  "VR.Character.Kim_Knotted",
+  "VR.Character.Nora_Flexion@GO2_2",
+]
+
+[pachangas.sc_pachanga_0128]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VictoryRoadDeluxe.Character.Rin_Nonomi"
+kit = "VR.Kit.Zeus"
+emblem = "VR.Crest.Zeus"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VictoryRoadDeluxe.Character.Alix_La_Fontaine_Cross",
+  "VictoryRoadDeluxe.Character.Nathan_Swift_Halloween_Card",
+  "VictoryRoadDeluxe.Character.Kelvin_Steelborne_Cross",
+  "VictoryRoadDeluxe.Character.Rin_Nonomi",
+  "VR.Character.Millie_Moonlight@GO1_2",
+]
+
+[pachangas.sc_pachanga_0129]
+zone = "ie2_okinawa"
+map = "w21"
+level = 31
+captain = "VR.Character.Odessa_Ryder"
+kit = "VR.Kit.Genesis"
+emblem = "VR.Crest.Genesis"
+members = [
+  "VR.Character.Baz_Azel",
+  "VR.Character.Jay_Asher",
+  "VR.Character.Odessa_Ryder",
+  "VR.Character.Millie_Moonlight@IE1_2",
+  "VictoryRoadDeluxe.Character.Market_IE2_C02024320_Card",
+]
+
+[pachangas.sc_pachanga_0130]
+zone = "cs_ragnarok"
+map = "w10"
+level = 124
+captain = "VR.Character.Tzeikh@GO2_2"
+kit = "VR.Kit.Lunar_Howl"
+emblem = "VR.Crest.Lunar_Howl"
+members = [
+  "VR.Character.Tzeikh@GO2_2",
+  "VR.Character.Dracon_Yale@GO1_2",
+  "VR.Character.Yurkeh@GO2_2",
+  "VR.Character.Yuh@GO2_2",
+  "VictoryRoadDeluxe.Character.Wao_Devoramentes_MF_Armour",
+]
+
+[pachangas.sc_pachanga_0131]
+zone = "ie2_kyoto"
+map = "w10i000"
+level = 17
+captain = "VR.Character.Rudy_Stemper"
+kit = "VR.Kit.Secret_Service"
+emblem = "VR.Crest.Secret_Service"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Jim_Trainer",
+  "VR.Character.Pace_Keeping",
+  "VR.Character.Lucille_Strummon",
+  "VR.Character.Rudy_Stemper",
+  "VR.Character.Dekih@GO2_2",
+]
+
+[pachangas.sc_pachanga_0132]
+zone = "cs_raimon"
+map = "w50"
+level = 100
+captain = "VR.Character.Desmodus_Drakul@GO2_2"
+kit = "VR.Kit.Nosfanatica"
+emblem = "VR.Crest.Nosfanatica"
+members = [
+  "VR.Character.Vince_Sizor@GO2_2",
+  "VR.Character.Ron_Innwater@GO2_2",
+  "VR.Character.Desmodus_Drakul@GO2_2",
+  "VR.Character.Davy_Jones@GO1_2",
+  "VR.Character.Nikas_Himmelstein@Victory_Road_2",
+]
+
+[pachangas.sc_pachanga_0133]
+zone = "ie2_redux_ship"
+map = "w51"
+level = 23
+captain = "VR.Character.Bryan_Klamm"
+kit = "VR.Kit.Alpine"
+emblem = "VR.Crest.Alpine"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Chitoh@GO2_2",
+  "VR.Character.Pearl_Wann",
+  "VR.Character.Bryan_Klamm",
+  "VR.Character.Al_Itchen",
+  "VR.Character.Glorian_Flaunt",
+]
+
+[pachangas.sc_pachanga_0134]
+zone = "ie2_nara"
+map = "w22"
+level = 9
+captain = "VR.Character.James_Hearson"
+kit = "VR.Kit.Gemini_Storm"
+emblem = "VR.Crest.Gemini_Storm"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Mecha_Mark@GO2_2",
+  "VR.Character.Nina_Trowel",
+  "VR.Character.Carl_Rhodes",
+  "VR.Character.James_Hearson",
+  "VR.Character.Triton_Nettuno@GO1_2",
+]
+
+[pachangas.sc_pachanga_0135]
+zone = "ie3_liocott_usa"
+map = "w12"
+level = 45
+captain = "VictoryRoadDeluxe.Character.Market_Orion_C11908010_Card"
+kit = "VR.Kit.Raging_Bulls"
+emblem = "VR.Crest.Raging_Bulls"
+members = [
+  "VR.Character.Mary_Times_Eleven@Victory_Road",
+  "VR.Character.Hurley_Kane@Victory_Road",
+  "VictoryRoadDeluxe.Character.Market_Orion_C11908010_Card",
+  "VR.Character.Sol_Daystar@GO1_2",
+  "VR.Character.Troy_Trucker",
+]
+
+[pachangas.sc_pachanga_0136]
+zone = "ie2_inazuma_town"
+map = "w18"
+level = 11
+captain = "VR.Character.Ant_Anomy"
+kit = "VR.Kit.Cloister_Divinity"
+emblem = "VR.Crest.Cloister_Divinity"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Mary_Times_Eleven@Victory_Road_3",
+  "VR.Character.Ovie_Whisker",
+  "VR.Character.Ant_Anomy",
+  "VR.Character.Ollie_Tuckney",
+  "VR.Character.Char_Shumaker",
+]
+
+[pachangas.sc_pachanga_0137]
+zone = "ie2_fuji_forest"
+map = "w19"
+level = 34
+captain = "VR.Character.Betty_Evenson"
+kit = "VR.Kit.Royal_Academy_Redux"
+emblem = "VR.Crest.Royal_Academy_Redux"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Mary_Times_Eleven@Victory_Road_2",
+  "VR.Character.Ben_Whistler",
+  "VR.Character.Dom_Round",
+  "VR.Character.Betty_Evenson",
+  "VR.Character.Ray_Dioset",
+]
+
+[pachangas.sc_pachanga_0138]
+zone = "ie2_osaka"
+map = "w10g201"
+level = 25
+captain = "VR.Character.Portia_Maricle"
+kit = "VR.Kit.Epsilon"
+emblem = "VR.Crest.Epsilon"
+members = [
+  "VR.Character.Mary_Times_Eleven@Victory_Road_4",
+  "VR.Character.Adrian_Heartly",
+  "VR.Character.Portia_Maricle",
+  "VR.Character.Bambis_Shakin",
+  "VR.Character.Sonny_Rentman",
+]
+
+[pachangas.sc_pachanga_0139]
+zone = "ie2_fukuoka"
+map = "w20"
+level = 28
+captain = "VR.Character.Bern_Macmahon"
+kit = "VR.Kit.Fauxshore"
+emblem = "VR.Crest.Fauxshore"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Ringo_Saturn@GO1_2",
+  "VR.Character.Jane_Ledbelly",
+  "VR.Character.Bern_Macmahon",
+  "VR.Character.Zach_Putter",
+  "VR.Character.Perry_Pincher",
+]
+
+[pachangas.sc_pachanga_0140]
+zone = "ie2_hokkaido"
+map = "w51"
+level = 14
+captain = "VR.Character.Beat_Scatton"
+kit = "VR.Kit.Mary_Times"
+emblem = "VR.Crest.Mary_Times"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Alexander_Scrivener",
+  "VR.Character.Emma_Barres",
+  "VR.Character.Remy_Diggun",
+  "VR.Character.Beat_Scatton",
+  "VR.Character.Rick_Hatter",
+]
+
+[pachangas.sc_pachanga_0141]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Conn_Pass"
+kit = "VR.Kit.Occult"
+emblem = "VR.Crest.Occult"
+members = [
+  "VR.Character.Rich_Eden",
+  "VR.Character.Clerk_Welcome",
+  "VR.Character.Conn_Pass",
+  "VR.Character.Barry_Lugh",
+  "VR.Character.Al_Askan",
+]
+
+[pachangas.sc_pachanga_0142]
+zone = "ie1_raimon"
+map = "w11"
+level = 6
+captain = "VR.Character.Peter_Malus"
+kit = "VR.Kit.Wild"
+emblem = "VR.Crest.Wild"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Romeo_Montague",
+  "VR.Character.Toby_Patient",
+  "VR.Character.Peter_Malus",
+  "VR.Character.Kurt_Price",
+  "VR.Character.Sylver_Stone",
+]
+
+[pachangas.sc_pachanga_0143]
+zone = "ie1_raimon"
+map = "w15"
+level = 6
+captain = "VR.Character.Alistair_Horizon"
+kit = "VR.Kit.Brainwashing"
+emblem = "VR.Crest.Brainwashing"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Bill_Phee",
+  "VR.Character.Paul_Pitcher",
+  "VR.Character.Shylock_Watson",
+  "VR.Character.Alistair_Horizon",
+  "VR.Character.Pica_Vellosum",
+]
+
+[pachangas.sc_pachanga_0144]
+zone = "ie1_raimon"
+map = "w13"
+level = 6
+captain = "VR.Character.Bryce_Bergman"
+kit = "VR.Kit.Otaku"
+emblem = "VR.Crest.Otaku"
+members = [
+  "VR.Character.Sascha_Powder",
+  "VR.Character.Colin_Lection",
+  "VR.Character.Bryce_Bergman",
+  "VR.Character.Mo_Lusk",
+  "VR.Character.Haden_Seek",
+]
+
+[pachangas.sc_pachanga_0145]
+zone = "ie1_raimon"
+map = "w21"
+level = 6
+captain = "VR.Character.Page_Helper"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.Shuriken"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Scrap_Salvadge",
+  "VR.Character.Grant_Mardy",
+  "VR.Character.Page_Helper",
+  "VR.Character.Nathin_Gaunt",
+  "VR.Character.Victor_Mancey",
+]
+
+[pachangas.sc_pachanga_0146]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VR.Character.Fingus_Inky"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Nick_Orner",
+  "VR.Character.Harvey_Lifter",
+  "VR.Character.Hale_Quinn",
+  "VR.Character.Fingus_Inky",
+  "VR.Character.Hike_Basher",
+]
+
+[pachangas.sc_pachanga_0147]
+zone = "ie1_raimon"
+map = "w10"
+level = 6
+captain = "VR.Character.Pat_Greene"
+kit = "VR.Kit.Kirkwood"
+emblem = "VR.Crest.Kirkwood"
+members = [
+  "VR.Character.Alec_Smart",
+  "VR.Character.Turner_Fortune",
+  "VR.Character.Pat_Greene",
+  "VR.Character.Julian_Siezer",
+  "VR.Character.Pace_Storey",
+]
+
+[pachangas.sc_pachanga_0148]
+zone = "ie1_raimon"
+map = "w10i000"
+level = 6
+captain = "VR.Character.Winston_Windfall"
+kit = "VR.Kit.Inazuma_Kids_FC"
+emblem = "VR.Crest.Inazuma_Kids_FC"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Mike_Chequer",
+  "VR.Character.Rob_Anchor",
+  "VR.Character.Winston_Windfall",
+  "VR.Character.Tel_Egram",
+  "VR.Character.Hollis_Ticure",
+]
+
+[pachangas.sc_pachanga_0149]
+zone = "ie1_raimon"
+map = "w40"
+level = 6
+captain = "VR.Character.Max_Bright"
+kit = "VR.Kit.Umbrella"
+emblem = "VR.Crest.Umbrella"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Benny_Factor",
+  "VR.Character.Carson_Haynes",
+  "VR.Character.Al_Urgy",
+  "VR.Character.Max_Bright",
+  "VR.Character.Chick_Adiddy",
+]
+
+[pachangas.sc_pachanga_0150]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Olly_Popman"
+kit = "VR.Kit.Street_Sallys"
+emblem = "VR.Crest.Street_Sallys"
+members = [
+  "VR.Character.Powers_Flawless",
+  "VR.Character.Anthony_Coyne",
+  "VR.Character.Olly_Popman",
+  "VR.Character.Preston_Gumbs",
+  "VR.Character.Dwight_Self",
+]
+
+[pachangas.sc_pachanga_0151]
+zone = "ie1_raimon"
+map = "w16"
+level = 6
+captain = "VR.Character.Cameron_Hameha"
+kit = "VR.Kit.Raimon_Veterans"
+emblem = "VR.Crest.Raimon_Veterans"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Berty_Adman",
+  "VR.Character.Paddy_Rise",
+  "VR.Character.Cameron_Hameha",
+  "VR.Character.Dom_Anding",
+  "VR.Character.Al_Plates",
+]
+
+[pachangas.sc_pachanga_0152]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Paddy_Popper"
+kit = "VR.Kit.Raimon"
+emblem = "VR.Crest.Raimon"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Drew_Straitedge",
+  "VR.Character.Buck_Teachey",
+  "VR.Character.Keifer_Tiliser",
+  "VR.Character.Paddy_Popper",
+  "VR.Character.Matthew_Pencil",
+]
+
+[pachangas.sc_pachanga_0153]
+zone = "ie1_raimon"
+map = "w14"
+level = 6
+captain = "VR.Character.Olly_Gammy"
+kit = "VR.Kit.Zeus"
+emblem = "VR.Crest.Zeus"
+members = [
+  "VR.Character.Rod_Entwhistle",
+  "VR.Character.Teagen_Brewer",
+  "VR.Character.Olly_Gammy",
+  "VR.Character.Lee_Figreene",
+  "VR.Character.Frank_Koshar",
+]
+
+[pachangas.sc_pachanga_0154]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VR.Character.Gill_O_Mend"
+kit = "VR.Kit.Occult"
+emblem = "VR.Crest.Occult"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Bud_Hunter",
+  "VR.Character.Sim_Pathy",
+  "VR.Character.Gill_O_Mend",
+  "VR.Character.Skip_Rooter",
+  "VR.Character.Jon_Driedon",
+]
+
+[pachangas.sc_pachanga_0155]
+zone = "ie1_raimon"
+map = "w21"
+level = 6
+captain = "VR.Character.Grew_Driver"
+kit = "VR.Kit.Wild"
+emblem = "VR.Crest.Wild"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Cal_Emarry",
+  "VR.Character.Heath_Cover",
+  "VR.Character.Tiny_Forester",
+  "VR.Character.Grew_Driver",
+  "VR.Character.Seymour_Senary",
+]
+
+[pachangas.sc_pachanga_0156]
+zone = "ie1_raimon"
+map = "w11"
+level = 6
+captain = "VR.Character.Gabriel_Shekinah"
+kit = "VR.Kit.Brainwashing"
+emblem = "VR.Crest.Brainwashing"
+members = [
+  "VR.Character.Powers_Squatts",
+  "VR.Character.Vin_Spinner",
+  "VR.Character.Gabriel_Shekinah",
+  "VR.Character.Quentin_Quartz",
+  "VR.Character.Bob_Shishker",
+]
+
+[pachangas.sc_pachanga_0157]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Reagan_Boneman"
+kit = "VR.Kit.Otaku"
+emblem = "VR.Crest.Otaku"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Andrew_Meikle",
+  "VR.Character.Ry_Sling",
+  "VR.Character.Reagan_Boneman",
+  "VR.Character.Den_Taligene",
+  "VR.Character.Troy_Carr",
+]
+
+[pachangas.sc_pachanga_0158]
+zone = "ie1_raimon"
+map = "w15"
+level = 6
+captain = "VR.Character.Sam_Aritan"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.Shuriken"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Cody_Barani",
+  "VR.Character.Mack_Ramey",
+  "VR.Character.Paisley_Onepiece",
+  "VR.Character.Sam_Aritan",
+  "VR.Character.Martin_Sheller",
+]
+
+[pachangas.sc_pachanga_0159]
+zone = "ie1_raimon"
+map = "w13"
+level = 6
+captain = "VR.Character.Mark_Tinney"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
+members = [
+  "VR.Character.Simon_Stryker",
+  "VR.Character.Nathan_Weyton",
+  "VR.Character.Mark_Tinney",
+  "VR.Character.Butler_Chambers",
+  "VR.Character.Bo_Luger",
+]
+
+[pachangas.sc_pachanga_0160]
+zone = "ie1_raimon"
+map = "w12"
+level = 6
+captain = "VR.Character.Ivor_Parrot"
+kit = "VR.Kit.Kirkwood"
+emblem = "VR.Crest.Kirkwood"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Les_Knightley",
+  "VR.Character.Ed_Ripp",
+  "VR.Character.Ivor_Parrot",
+  "VR.Character.Shay_Chez",
+  "VR.Character.Lyle_O_Day",
+]
+
+[pachangas.sc_pachanga_0161]
+zone = "ie1_raimon"
+map = "w18"
+level = 6
+captain = "VR.Character.Biron_Pendexter"
+kit = "VR.Kit.Inazuma_Kids_FC"
+emblem = "VR.Crest.Inazuma_Kids_FC"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Jem_Paste",
+  "VR.Character.Nigel_Bramel",
+  "VR.Character.Jim_Cook",
+  "VR.Character.Biron_Pendexter",
+  "VR.Character.Jon_Quill",
+]
+
+[pachangas.sc_pachanga_0162]
+zone = "ie1_raimon"
+map = "w10"
+level = 6
+captain = "VR.Character.Brock_Twigg"
+kit = "VR.Kit.Umbrella"
+emblem = "VR.Crest.Umbrella"
+members = [
+  "VR.Character.Albert_Wister",
+  "VR.Character.Manuel_Gere",
+  "VR.Character.Brock_Twigg",
+  "VR.Character.Carl_Gnu",
+  "VR.Character.Andy_Crafter",
+]
+
+[pachangas.sc_pachanga_0163]
+zone = "ie1_raimon"
+map = "w10i000"
+level = 6
+captain = "VR.Character.Al_Istatin"
+kit = "VR.Kit.Street_Sallys"
+emblem = "VR.Crest.Street_Sallys"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Rob_Ottman",
+  "VR.Character.Ebenezer_Marner",
+  "VR.Character.Al_Istatin",
+  "VR.Character.Rayburn_Lightly",
+  "VR.Character.Lou_Paster",
+]
+
+[pachangas.sc_pachanga_0164]
+zone = "ie1_raimon"
+map = "w10g201"
+level = 6
+captain = "VR.Character.Walter_Geyser"
+kit = "VR.Kit.Raimon_Veterans"
+emblem = "VR.Crest.Raimon_Veterans"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Finn_Carper",
+  "VR.Character.Stu_Venier",
+  "VR.Character.Gene_Bates",
+  "VR.Character.Walter_Geyser",
+  "VR.Character.John_Corder",
+]
+
+[pachangas.sc_pachanga_0165]
+zone = "ie1_raimon"
+map = "w20"
+level = 6
+captain = "VR.Character.Brent_Cross"
+kit = "VR.Kit.Raimon"
+emblem = "VR.Crest.Raimon"
+members = [
+  "VR.Character.Cam_Vass",
+  "VR.Character.Euan_Stamper",
+  "VR.Character.Brent_Cross",
+  "VR.Character.Carl_Sacks",
+  "VR.Character.Kim_Ono",
+]
+
+[pachangas.sc_pachanga_0166]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Jig_Charleston"
+kit = "VR.Kit.Zeus"
+emblem = "VR.Crest.Zeus"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Archy_Medez",
+  "VR.Character.Tim_Mittus",
+  "VR.Character.Jig_Charleston",
+  "VR.Character.Mike_Creasewell",
+  "VR.Character.Sandy_Beecher",
+]
+
+[pachangas.sc_pachanga_0167]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Manny_Steele"
+kit = "VR.Kit.Occult"
+emblem = "VR.Crest.Occult"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Cam_O_Miles",
+  "VR.Character.Philip_Flagg",
+  "VR.Character.Bill_Looney",
+  "VR.Character.Manny_Steele",
+  "VR.Character.Pippin_Flowers",
+]
+
+[pachangas.sc_pachanga_0168]
+zone = "ie1_raimon"
+map = "w40"
+level = 6
+captain = "VR.Character.Nat_Picker"
+kit = "VR.Kit.Wild"
+emblem = "VR.Crest.Wild"
+members = [
+  "VR.Character.Kevin_Doors",
+  "VR.Character.Tosh_Coach",
+  "VR.Character.Nat_Picker",
+  "VR.Character.Carey_Ginu",
+  "VR.Character.Walter_Card",
+]
+
+[pachangas.sc_pachanga_0169]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VR.Character.Thor_Toise"
+kit = "VR.Kit.Brainwashing"
+emblem = "VR.Crest.Brainwashing"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Sam_Which",
+  "VR.Character.Harold_Derry",
+  "VR.Character.Thor_Toise",
+  "VR.Character.Rupert_Spiers",
+  "VR.Character.Mo_Hawkes",
+]
+
+[pachangas.sc_pachanga_0170]
+zone = "ie1_raimon"
+map = "w21"
+level = 6
+captain = "VR.Character.Percy_Wrench"
+kit = "VR.Kit.Otaku"
+emblem = "VR.Crest.Otaku"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Pip_Goodweather",
+  "VR.Character.Fran_Zimmer",
+  "VR.Character.Andy_Sided",
+  "VR.Character.Percy_Wrench",
+  "VR.Character.Ash_Cloud",
+]
+
+[pachangas.sc_pachanga_0171]
+zone = "ie1_raimon"
+map = "w17i003"
+level = 6
+captain = "VR.Character.Bob_Dingnagian"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.Shuriken"
+members = [
+  "VR.Character.Shawn_Broker",
+  "VR.Character.Mal_Inger",
+  "VR.Character.Bob_Dingnagian",
+  "VR.Character.Reese_Ickle",
+  "VR.Character.Gaston_Berry",
+]
+
+[pachangas.sc_pachanga_0172]
+zone = "ie1_raimon"
+map = "w11"
+level = 6
+captain = "VR.Character.Frank_Meyer"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Tyche_Winham",
+  "VR.Character.Leon_Lawn",
+  "VR.Character.Frank_Meyer",
+  "VR.Character.Rip_Winkle",
+  "VR.Character.Monty_Hillary",
+]
+
+[pachangas.sc_pachanga_0173]
+zone = "ie1_raimon"
+map = "w15"
+level = 6
+captain = "VR.Character.Dougie_Mcflea"
+kit = "VR.Kit.Kirkwood"
+emblem = "VR.Crest.Kirkwood"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Bill_Dozer",
+  "VR.Character.Linden_Dray",
+  "VR.Character.Doug_Lee",
+  "VR.Character.Dougie_Mcflea",
+  "VR.Character.Florian_Selles",
+]
+
+[pachangas.sc_pachanga_0174]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Keenan_Brainard"
+kit = "VR.Kit.Inazuma_Kids_FC"
+emblem = "VR.Crest.Inazuma_Kids_FC"
+members = [
+  "VR.Character.Paddy_Streehan",
+  "VR.Character.Mel_Lowe",
+  "VR.Character.Keenan_Brainard",
+  "VR.Character.Callan_Trens",
+  "VR.Character.Manny_Kinsland",
+]
+
+[pachangas.sc_pachanga_0175]
+zone = "ie1_raimon"
+map = "w13"
+level = 6
+captain = "VR.Character.Garland_Gathers"
+kit = "VR.Kit.Umbrella"
+emblem = "VR.Crest.Umbrella"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Biff_Beeston",
+  "VR.Character.Clark_Watcher",
+  "VR.Character.Garland_Gathers",
+  "VR.Character.Chris_Glover",
+  "VR.Character.Vern_Ironfist",
+]
+
+[pachangas.sc_pachanga_0176]
+zone = "ie1_raimon"
+map = "w10"
+level = 6
+captain = "VR.Character.Lucky_Winn"
+kit = "VR.Kit.Street_Sallys"
+emblem = "VR.Crest.Street_Sallys"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Grover_Bearing",
+  "VR.Character.Matt_Tudor",
+  "VR.Character.Rip_Airman",
+  "VR.Character.Lucky_Winn",
+  "VR.Character.Fox_Copier",
+]
+
+[pachangas.sc_pachanga_0177]
+zone = "ie1_raimon"
+map = "w10i000"
+level = 6
+captain = "VR.Character.Crane_Clawson"
+kit = "VR.Kit.Raimon_Veterans"
+emblem = "VR.Crest.Raimon_Veterans"
+members = [
+  "VR.Character.Kim_Arite",
+  "VR.Character.Homer_Pidgeon",
+  "VR.Character.Crane_Clawson",
+  "VR.Character.Spike_Clutcher",
+  "VR.Character.Ryan_Ferry",
+]
+
+[pachangas.sc_pachanga_0178]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Trey_Spotter"
+kit = "VR.Kit.Raimon"
+emblem = "VR.Crest.Raimon"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Jim_Sweatman",
+  "VR.Character.Clint_Wester",
+  "VR.Character.Trey_Spotter",
+  "VR.Character.Sandy_Insolls",
+  "VR.Character.Jebb_Ettow",
+]
+
+[pachangas.sc_pachanga_0179]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VR.Character.Guy_Dance"
+kit = "VR.Kit.Zeus"
+emblem = "VR.Crest.Zeus"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Edward_Albion",
+  "VR.Character.Silver_Platt",
+  "VR.Character.Ronny_O_Mania",
+  "VR.Character.Guy_Dance",
+  "VR.Character.Dustin_Westend",
+]
+
+[pachangas.sc_pachanga_0180]
+zone = "ie1_raimon"
+map = "w22"
+level = 6
+captain = "VR.Character.Healey_Proctor"
+kit = "VR.Kit.Occult"
+emblem = "VR.Crest.Occult"
+members = [
+  "VR.Character.Chris_Pecracker",
+  "VR.Character.Dexter_Ambie",
+  "VR.Character.Healey_Proctor",
+  "VR.Character.Kit_Chapman",
+  "VR.Character.Anthony_Phinder",
+]
+
+[pachangas.sc_pachanga_0181]
+zone = "ie1_raimon"
+map = "w14"
+level = 6
+captain = "VR.Character.Zane_Laughead"
+kit = "VR.Kit.Wild"
+emblem = "VR.Crest.Wild"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Alec_Dote",
+  "VR.Character.Kurt_O_Graphy",
+  "VR.Character.Zane_Laughead",
+  "VR.Character.Phil_O_Biblist",
+  "VR.Character.Norm_Drilling",
+]
+
+[pachangas.sc_pachanga_0182]
+zone = "ie1_raimon"
+map = "w10g201"
+level = 6
+captain = "VR.Character.Mark_Brent"
+kit = "VR.Kit.Brainwashing"
+emblem = "VR.Crest.Brainwashing"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Norry_Sheets",
+  "VR.Character.Shirley_Ladyman",
+  "VR.Character.Aessop_Fabel",
+  "VR.Character.Mark_Brent",
+  "VR.Character.Larry_Oldman",
+]
+
+[pachangas.sc_pachanga_0183]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Gregory_Bones"
+kit = "VR.Kit.Otaku"
+emblem = "VR.Crest.Otaku"
+members = [
+  "VR.Character.Griff_Strummer",
+  "VR.Character.Dick_Turbin",
+  "VR.Character.Gregory_Bones",
+  "VR.Character.Drew_Faxon",
+  "VR.Character.Gene_Bottle",
+]
+
+[pachangas.sc_pachanga_0184]
+zone = "ie1_raimon"
+map = "w21"
+level = 6
+captain = "VR.Character.Art_Teest"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.Shuriken"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Archie_Meades",
+  "VR.Character.Sharkey_Gobble",
+  "VR.Character.Art_Teest",
+  "VR.Character.Chaz_Anover",
+  "VR.Character.Bob_Stretcher",
+]
+
+[pachangas.sc_pachanga_0185]
+zone = "ie1_raimon"
+map = "w40"
+level = 6
+captain = "VR.Character.Cletus_Badden"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Finn_Sawyer",
+  "VR.Character.Alan_Mode",
+  "VR.Character.Dan_Vega",
+  "VR.Character.Cletus_Badden",
+  "VR.Character.Ainsley_Burns",
+]
+
+[pachangas.sc_pachanga_0186]
+zone = "ie1_raimon"
+map = "w20"
+level = 6
+captain = "VR.Character.Josh_Rogan"
+kit = "VR.Kit.Kirkwood"
+emblem = "VR.Crest.Kirkwood"
+members = [
+  "VR.Character.Phil_Fog",
+  "VR.Character.Fry_Vollity",
+  "VR.Character.Josh_Rogan",
+  "VR.Character.Sol_Stiss",
+  "VR.Character.Jack_Trumper",
+]
+
+[pachangas.sc_pachanga_0187]
+zone = "ie1_raimon"
+map = "w12"
+level = 6
+captain = "VR.Character.Daley_Switcher"
+kit = "VR.Kit.Inazuma_Kids_FC"
+emblem = "VR.Crest.Inazuma_Kids_FC"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Ben_Delimms",
+  "VR.Character.Raven_Crowe",
+  "VR.Character.Daley_Switcher",
+  "VR.Character.Alfonse_Way",
+  "VR.Character.Virgil_Lantis",
+]
+
+[pachangas.sc_pachanga_0188]
+zone = "ie1_raimon"
+map = "w18"
+level = 6
+captain = "VR.Character.Florian_Hutter"
+kit = "VR.Kit.Umbrella"
+emblem = "VR.Crest.Umbrella"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Ray_Deo",
+  "VR.Character.Pat_Shinko",
+  "VR.Character.Scot_Enguard",
+  "VR.Character.Florian_Hutter",
+  "VR.Character.Carl_Penter",
+]
+
+[pachangas.sc_pachanga_0189]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VR.Character.Patsy_Cornish"
+kit = "VR.Kit.Street_Sallys"
+emblem = "VR.Crest.Street_Sallys"
+members = [
+  "VR.Character.Pete_Grimes",
+  "VR.Character.Hugh_Marble",
+  "VR.Character.Patsy_Cornish",
+  "VR.Character.Ade_Posting",
+  "VR.Character.Jonny_Strutt",
+]
+
+[pachangas.sc_pachanga_0190]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Cam_Broadsheet"
+kit = "VR.Kit.Raimon_Veterans"
+emblem = "VR.Crest.Raimon_Veterans"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Joe_Straiter",
+  "VR.Character.Adam_Hesive",
+  "VR.Character.Cam_Broadsheet",
+  "VR.Character.Bard_Crooner",
+  "VR.Character.Grant_Slammer",
+]
+
+[pachangas.sc_pachanga_0191]
+zone = "ie1_raimon"
+map = "w10"
+level = 6
+captain = "VR.Character.Isaac_Goss"
+kit = "VR.Kit.Raimon"
+emblem = "VR.Crest.Raimon"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Pip_Skinner",
+  "VR.Character.Sayer_Lemon",
+  "VR.Character.Manny_Carbs",
+  "VR.Character.Isaac_Goss",
+  "VR.Character.Cory_Andish",
+]
+
+[pachangas.sc_pachanga_0192]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Glen_Garry"
+kit = "VR.Kit.Zeus"
+emblem = "VR.Crest.Zeus"
+members = [
+  "VR.Character.Percy_Stent",
+  "VR.Character.Bill_Aegis",
+  "VR.Character.Glen_Garry",
+  "VR.Character.Arthur_Dox",
+  "VR.Character.Pat_Maclean",
+]
+
+[pachangas.sc_pachanga_0193]
+zone = "ie1_raimon"
+map = "w10i000"
+level = 6
+captain = "VR.Character.Zin_Giber"
+kit = "VR.Kit.Occult"
+emblem = "VR.Crest.Occult"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Hugh_Dyer",
+  "VR.Character.Pascal_Blaise",
+  "VR.Character.Zin_Giber",
+  "VR.Character.Tighe_Windsor",
+  "VR.Character.Stan_Dupp",
+]
+
+[pachangas.sc_pachanga_0194]
+zone = "ie1_raimon"
+map = "w11"
+level = 6
+captain = "VR.Character.Cameron_Mann"
+kit = "VR.Kit.Wild"
+emblem = "VR.Crest.Wild"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Ike_Banner",
+  "VR.Character.Andy",
+  "VR.Character.Mario_Nette",
+  "VR.Character.Cameron_Mann",
+  "VR.Character.Herb_Ivore",
+]
+
+[pachangas.sc_pachanga_0195]
+zone = "ie1_raimon"
+map = "w15"
+level = 6
+captain = "VR.Character.Equin_Knocks"
+kit = "VR.Kit.Brainwashing"
+emblem = "VR.Crest.Brainwashing"
+members = [
+  "VR.Character.Armstrong_Peck",
+  "VR.Character.Des_Count",
+  "VR.Character.Equin_Knocks",
+  "VR.Character.Cardin_Hands",
+  "VR.Character.Cal_Cooler",
+]
+
+[pachangas.sc_pachanga_0196]
+zone = "ie1_raimon"
+map = "w13"
+level = 6
+captain = "VR.Character.Chris_Miles"
+kit = "VR.Kit.Otaku"
+emblem = "VR.Crest.Otaku"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Pay_Chance",
+  "VR.Character.Pip_Aminty",
+  "VR.Character.Chris_Miles",
+  "VR.Character.Mark_Skidfree",
+  "VR.Character.Jim_Nastick",
+]
+
+[pachangas.sc_pachanga_0197]
+zone = "ie1_raimon"
+map = "w21"
+level = 6
+captain = "VR.Character.Tim_Bergoods"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.Shuriken"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Will_Whist",
+  "VR.Character.Ringo_Stagg",
+  "VR.Character.Scot_Chopper",
+  "VR.Character.Tim_Bergoods",
+  "VR.Character.Claude_Snap",
+]
+
+[pachangas.sc_pachanga_0198]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VictoryRoadDeluxe.Character.Market_IE1_Hiroshi_Dot_Card"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
+members = [
+  "VR.Character.Roy_Plimsole",
+  "VR.Character.Buster_Clout",
+  "VictoryRoadDeluxe.Character.Market_IE1_Hiroshi_Dot_Card",
+  "VR.Character.Colin_Eager",
+  "VR.Character.Rex_Plorer",
+]
+
+[pachangas.sc_pachanga_0199]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Gore_Lyath"
+kit = "VR.Kit.Kirkwood"
+emblem = "VR.Crest.Kirkwood"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Harry_Harper",
+  "VR.Character.Bo_Ling",
+  "VR.Character.Gore_Lyath",
+  "VR.Character.Barry_Sterr",
+  "VR.Character.Barry_Straw",
+]
+
+[pachangas.sc_pachanga_0200]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Joe_Lamkin"
+kit = "VR.Kit.Inazuma_Kids_FC"
+emblem = "VR.Crest.Inazuma_Kids_FC"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Conor_Abley",
+  "VR.Character.Hans_Bigger",
+  "VR.Character.Trey_Cultivator",
+  "VR.Character.Joe_Lamkin",
+  "VR.Character.Dave_Altair",
+]
+
+[pachangas.sc_pachanga_0201]
+zone = "ie1_raimon"
+map = "w40"
+level = 6
+captain = "VR.Character.Rhys_Masher"
+kit = "VR.Kit.Umbrella"
+emblem = "VR.Crest.Umbrella"
+members = [
+  "VR.Character.Adam_Icklock",
+  "VR.Character.Stu_Perstitious",
+  "VR.Character.Rhys_Masher",
+  "VR.Character.Ricky_Charmers",
+  "VR.Character.Pike_Tucker",
+]
+
+[pachangas.sc_pachanga_0202]
+zone = "ie1_raimon"
+map = "w10g201"
+level = 6
+captain = "VR.Character.Ray_Whitehead"
+kit = "VR.Kit.Street_Sallys"
+emblem = "VR.Crest.Street_Sallys"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Urson_Brown",
+  "VR.Character.Sam_Murray",
+  "VR.Character.Ray_Whitehead",
+  "VR.Character.Rolly_Kerr",
+  "VR.Character.Moses_Pumper",
+]
+
+[pachangas.sc_pachanga_0203]
+zone = "ie1_raimon"
+map = "w20"
+level = 6
+captain = "VR.Character.Rory_Circles"
+kit = "VR.Kit.Raimon_Veterans"
+emblem = "VR.Crest.Raimon_Veterans"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Gary_Salmon",
+  "VR.Character.Ryder_Wheeling",
+  "VR.Character.Gary_Osoto",
+  "VR.Character.Rory_Circles",
+  "VR.Character.Stan_Trum",
+]
+
+[pachangas.sc_pachanga_0204]
+zone = "ie1_raimon"
+map = "w10"
+level = 6
+captain = "VR.Character.Paul_Rush"
+kit = "VR.Kit.Raimon"
+emblem = "VR.Crest.Raimon"
+members = [
+  "VR.Character.Luther_Rio",
+  "VR.Character.Dai_Hart",
+  "VR.Character.Paul_Rush",
+  "VR.Character.Horty_Courture",
+  "VR.Character.Rab_Acus",
+]
+
+[pachangas.sc_pachanga_0205]
+zone = "ie1_raimon"
+map = "w10i000"
+level = 6
+captain = "VR.Character.Webber_Poster"
+kit = "VR.Kit.Zeus"
+emblem = "VR.Crest.Zeus"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Caz_Yewell",
+  "VR.Character.Jack_Nimble",
+  "VR.Character.Webber_Poster",
+  "VR.Character.Dave_Chaucer",
+  "VR.Character.Colin_Salts",
+]
+
+[pachangas.sc_pachanga_0206]
+zone = "ie1_raimon"
+map = "w12"
+level = 6
+captain = "VR.Character.Joe_Stick"
+kit = "VR.Kit.Occult"
+emblem = "VR.Crest.Occult"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Rusty_Spoakes",
+  "VR.Character.Reid_Scarlet",
+  "VR.Character.Nick_Washing",
+  "VR.Character.Joe_Stick",
+  "VR.Character.Phil_Dippedes",
+]
+
+[pachangas.sc_pachanga_0207]
+zone = "ie1_raimon"
+map = "w18"
+level = 6
+captain = "VR.Character.Tony_Hacker"
+kit = "VR.Kit.Wild"
+emblem = "VR.Crest.Wild"
+members = [
+  "VR.Character.Ken_Sewer",
+  "VR.Character.Scout_Messenger",
+  "VR.Character.Tony_Hacker",
+  "VR.Character.Andy_Craft",
+  "VR.Character.Harley_Trotter",
+]
+
+[pachangas.sc_pachanga_0208]
+zone = "ie1_raimon"
+map = "w11"
+level = 6
+captain = "VR.Character.Des_Ainer"
+kit = "VR.Kit.Brainwashing"
+emblem = "VR.Crest.Brainwashing"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.John_Coralli",
+  "VR.Character.Jim_Reed",
+  "VR.Character.Des_Ainer",
+  "VR.Character.Skip_Sofrenic",
+  "VR.Character.Graham_Hush",
+]
+
+[pachangas.sc_pachanga_0209]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Cam_Lensman"
+kit = "VR.Kit.Otaku"
+emblem = "VR.Crest.Otaku"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Innes_Caving",
+  "VR.Character.Silas_Scrooge",
+  "VR.Character.Drew_Reiner",
+  "VR.Character.Cam_Lensman",
+  "VR.Character.Dan_Drobium",
+]
+
+[pachangas.sc_pachanga_0210]
+zone = "ie1_raimon"
+map = "w15"
+level = 6
+captain = "VR.Character.Clark_Roach"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.Shuriken"
+members = [
+  "VR.Character.Jacky_Lantern",
+  "VR.Character.Victor_Grand",
+  "VR.Character.Clark_Roach",
+  "VR.Character.Connor_Bation",
+  "VR.Character.Jay_Archer",
+]
+
+[pachangas.sc_pachanga_0211]
+zone = "ie1_raimon"
+map = "w13"
+level = 6
+captain = "VR.Character.Thomas_Ediston"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Dan_Nettles",
+  "VR.Character.Tom_Stevenson",
+  "VR.Character.Thomas_Ediston",
+  "VR.Character.Sham_Spike",
+  "VR.Character.Marty_Gras",
+]
+
+[pachangas.sc_pachanga_0212]
+zone = "ie1_raimon"
+map = "w21"
+level = 6
+captain = "VR.Character.John_Baird"
+kit = "VR.Kit.Kirkwood"
+emblem = "VR.Crest.Kirkwood"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Bobby_Yellow",
+  "VR.Character.Charlie_Shearing",
+  "VR.Character.Tim_Crochett",
+  "VR.Character.John_Baird",
+  "VR.Character.Rod_Opsin",
+]
+
+[pachangas.sc_pachanga_0213]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VR.Character.Beau_Painton"
+kit = "VR.Kit.Inazuma_Kids_FC"
+emblem = "VR.Crest.Inazuma_Kids_FC"
+members = [
+  "VR.Character.Len_Scapp",
+  "VR.Character.Marc_O_Lepsy",
+  "VR.Character.Beau_Painton",
+  "VR.Character.Nobby_Shinn",
+  "VR.Character.Ernest_Byer",
+]
+
+[pachangas.sc_pachanga_0214]
+zone = "ie1_raimon"
+map = "w14"
+level = 6
+captain = "VR.Character.Andy_Wallpole"
+kit = "VR.Kit.Umbrella"
+emblem = "VR.Crest.Umbrella"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Stu_Shiner",
+  "VR.Character.Rocky_Rollans",
+  "VR.Character.Andy_Wallpole",
+  "VR.Character.Al_Reddie",
+  "VR.Character.Wes_Abbey",
+]
+
+[pachangas.sc_pachanga_0215]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Theo_Riser"
+kit = "VR.Kit.Street_Sallys"
+emblem = "VR.Crest.Street_Sallys"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Monty_Burrows",
+  "VR.Character.Buster_Locke",
+  "VR.Character.Casey_Novak",
+  "VR.Character.Theo_Riser",
+  "VR.Character.Manny_Gerry",
+]
+
+[pachangas.sc_pachanga_0216]
+zone = "ie1_raimon"
+map = "w16"
+level = 6
+captain = "VR.Character.Ace_Bragg"
+kit = "VR.Kit.Raimon_Veterans"
+emblem = "VR.Crest.Raimon_Veterans"
+members = [
+  "VR.Character.Robin_Catching",
+  "VR.Character.Rob_Burnsides",
+  "VR.Character.Ace_Bragg",
+  "VR.Character.Lincoln_Hawking",
+  "VR.Character.Col_Lector",
+]
+
+[pachangas.sc_pachanga_0217]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Paul_Downs"
+kit = "VR.Kit.Raimon"
+emblem = "VR.Crest.Raimon"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Jack_Pott",
+  "VR.Character.Onslow_Ball",
+  "VR.Character.Paul_Downs",
+  "VR.Character.Alton_Oldhat",
+  "VR.Character.Loughrey_Mose",
+]
+
+[pachangas.sc_pachanga_0218]
+zone = "ie1_raimon"
+map = "w19"
+level = 6
+captain = "VR.Character.Bobby_Peel"
+kit = "VR.Kit.Zeus"
+emblem = "VR.Crest.Zeus"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Steve_Pinner",
+  "VR.Character.Bones_Size",
+  "VR.Character.Pete_Nokeyo",
+  "VR.Character.Bobby_Peel",
+  "VR.Character.Will_Racer",
+]
+
+[pachangas.sc_pachanga_0219]
+zone = "ie1_raimon"
+map = "w10"
+level = 6
+captain = "VR.Character.Telly_Fonbocks"
+kit = "VR.Kit.Occult"
+emblem = "VR.Crest.Occult"
+members = [
+  "VR.Character.Peyton_Pope",
+  "VR.Character.Adam_Nesiac",
+  "VR.Character.Telly_Fonbocks",
+  "VR.Character.Don_Keys",
+  "VR.Character.Iggy_Loyaller",
+]
+
+[pachangas.sc_pachanga_0220]
+zone = "ie1_raimon"
+map = "w10i000"
+level = 6
+captain = "VR.Character.Rob_Ottley"
+kit = "VR.Kit.Wild"
+emblem = "VR.Crest.Wild"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Darrel_Jeeling",
+  "VR.Character.Samuel_Peeps",
+  "VR.Character.Rob_Ottley",
+  "VR.Character.Solomon_Justice",
+  "VR.Character.Chuck_Hardy",
+]
+
+[pachangas.sc_pachanga_0221]
+zone = "ie1_raimon"
+map = "w40"
+level = 6
+captain = "VR.Character.Rush_Tooset"
+kit = "VR.Kit.Brainwashing"
+emblem = "VR.Crest.Brainwashing"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Paul_Chucker",
+  "VR.Character.Al_Mannack",
+  "VR.Character.Sly_Winker",
+  "VR.Character.Rush_Tooset",
+  "VR.Character.Bamber_Shoot",
+]
+
+[pachangas.sc_pachanga_0222]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VR.Character.Jeeves_Dropper"
+kit = "VR.Kit.Otaku"
+emblem = "VR.Crest.Otaku"
+members = [
+  "VR.Character.Archie_Tate",
+  "VR.Character.Troy_Glodight",
+  "VR.Character.Jeeves_Dropper",
+  "VR.Character.Bob_Whittle",
+  "VR.Character.Solomon_Osaka",
+]
+
+[pachangas.sc_pachanga_0223]
+zone = "ie1_raimon"
+map = "w21"
+level = 6
+captain = "VR.Character.Dan_Rhino"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.Shuriken"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Sam_Gale",
+  "VR.Character.Cal_O_Rees",
+  "VR.Character.Dan_Rhino",
+  "VR.Character.Willow_Withers",
+  "VR.Character.Bill_Mumm",
+]
+
+[pachangas.sc_pachanga_0224]
+zone = "ie1_raimon"
+map = "w11"
+level = 6
+captain = "VR.Character.Austin_Tayssus"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Crispin_Shooter",
+  "VR.Character.Knight_Reader",
+  "VR.Character.Gus_Potter",
+  "VR.Character.Austin_Tayssus",
+  "VR.Character.Percy_Verence",
+]
+
+[pachangas.sc_pachanga_0225]
+zone = "ie1_raimon"
+map = "w15"
+level = 6
+captain = "VR.Character.Owen_Greenfield"
+kit = "VR.Kit.Kirkwood"
+emblem = "VR.Crest.Kirkwood"
+members = [
+  "VR.Character.Kevin_Boardman",
+  "VR.Character.Frank_Drake@IE1",
+  "VR.Character.Owen_Greenfield",
+  "VR.Character.Derek_Terr",
+  "VR.Character.Luke_O_Cyte",
+]
+
+[pachangas.sc_pachanga_0226]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Bill_Wordsworthy"
+kit = "VR.Kit.Inazuma_Kids_FC"
+emblem = "VR.Crest.Inazuma_Kids_FC"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Jen_Quibble",
+  "VR.Character.Vaughn_Deville",
+  "VR.Character.Bill_Wordsworthy",
+  "VR.Character.Alan_Carte",
+  "VR.Character.Bud_Dahman",
+]
+
+[pachangas.sc_pachanga_0227]
+zone = "ie1_raimon"
+map = "w13"
+level = 6
+captain = "VR.Character.Dusky_Sunfield"
+kit = "VR.Kit.Umbrella"
+emblem = "VR.Crest.Umbrella"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Marv_Errick",
+  "VR.Character.Bill_Teller",
+  "VR.Character.Al_Chemmy",
+  "VR.Character.Dusky_Sunfield",
+  "VR.Character.Cass_Crocker",
+]
+
+[pachangas.sc_pachanga_0228]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Patch_Borgnine"
+kit = "VR.Kit.Street_Sallys"
+emblem = "VR.Crest.Street_Sallys"
+members = [
+  "VR.Character.Sam_Firman",
+  "VR.Character.Alf_Groundsman",
+  "VR.Character.Patch_Borgnine",
+  "VR.Character.Jim_Makegood",
+  "VR.Character.Phil_Rosey",
+]
+
+[pachangas.sc_pachanga_0229]
+zone = "ie1_raimon"
+map = "w10g201"
+level = 6
+captain = "VR.Character.Paul_Sapp"
+kit = "VR.Kit.Raimon_Veterans"
+emblem = "VR.Crest.Raimon_Veterans"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Butch_Pythons",
+  "VR.Character.Horace_Coop",
+  "VR.Character.Paul_Sapp",
+  "VR.Character.Tad_Trinket",
+  "VR.Character.Homer_Sockshell",
+]
+
+[pachangas.sc_pachanga_0230]
+zone = "ie1_raimon"
+map = "w20"
+level = 6
+captain = "VR.Character.Teddy_Kodiak"
+kit = "VR.Kit.Raimon"
+emblem = "VR.Crest.Raimon"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Michael_Angeloni",
+  "VR.Character.Chris_Talise",
+  "VR.Character.Sandy_Hope",
+  "VR.Character.Teddy_Kodiak",
+  "VR.Character.Cole_Easteroll",
+]
+
+[pachangas.sc_pachanga_0231]
+zone = "ie1_raimon"
+map = "w12"
+level = 6
+captain = "VR.Character.Carey_Bean"
+kit = "VR.Kit.Zeus"
+emblem = "VR.Crest.Zeus"
+members = [
+  "VR.Character.Aubry_Dient",
+  "VR.Character.Rudolph_Rainder",
+  "VR.Character.Carey_Bean",
+  "VR.Character.Les_Belisha",
+  "VR.Character.Kurt_Tweedy",
+]
+
+[pachangas.sc_pachanga_0232]
+zone = "ie1_raimon"
+map = "w18"
+level = 6
+captain = "VR.Character.Dave_O_Resis"
+kit = "VR.Kit.Occult"
+emblem = "VR.Crest.Occult"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Max_Hurt",
+  "VR.Character.John_Demi",
+  "VR.Character.Dave_O_Resis",
+  "VR.Character.Ted_Larkin",
+  "VR.Character.Sean_Lavender",
+]
+
+[pachangas.sc_pachanga_0233]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Sul_Tarner"
+kit = "VR.Kit.Wild"
+emblem = "VR.Crest.Wild"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Noel_Vacancies",
+  "VR.Character.David_Burnum",
+  "VR.Character.Shem_Bassey",
+  "VR.Character.Sul_Tarner",
+  "VR.Character.Larry_Helps",
+]
+
+[pachangas.sc_pachanga_0234]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VR.Character.Vinny_O_Gaines"
+kit = "VR.Kit.Brainwashing"
+emblem = "VR.Crest.Brainwashing"
+members = [
+  "VR.Character.Lux_Sidebottom",
+  "VR.Character.Lloyd_Tabb",
+  "VR.Character.Vinny_O_Gaines",
+  "VR.Character.Bear_Turnbull",
+  "VR.Character.Davy_Johns",
+]
+
+[pachangas.sc_pachanga_0235]
+zone = "ie1_raimon"
+map = "w22"
+level = 6
+captain = "VR.Character.Hal_Mullet"
+kit = "VR.Kit.Otaku"
+emblem = "VR.Crest.Otaku"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Mark_Sudor",
+  "VR.Character.Sid_Parting",
+  "VR.Character.Hal_Mullet",
+  "VR.Character.Mo_Zarella",
+  "VR.Character.Robin_Sherwood",
+]
+
+[pachangas.sc_pachanga_0236]
+zone = "ie1_raimon"
+map = "w10"
+level = 6
+captain = "VR.Character.Waite_Forrit"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.Shuriken"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Dom_Ittory",
+  "VR.Character.Andy_Roff",
+  "VR.Character.Theo_Broma",
+  "VR.Character.Waite_Forrit",
+  "VR.Character.Per_Hockside",
+]
+
+[pachangas.sc_pachanga_0237]
+zone = "ie1_raimon"
+map = "w10i000"
+level = 6
+captain = "VR.Character.Sage_Wisdom"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
+members = [
+  "VR.Character.Lou_Beigh",
+  "VR.Character.Patch_Upright",
+  "VR.Character.Sage_Wisdom",
+  "VR.Character.Errol_Lorre",
+  "VR.Character.Les_Abel",
+]
+
+[pachangas.sc_pachanga_0238]
+zone = "ie1_raimon"
+map = "w21"
+level = 6
+captain = "VR.Character.Chris_Hypogee"
+kit = "VR.Kit.Kirkwood"
+emblem = "VR.Crest.Kirkwood"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Les_Tarrant",
+  "VR.Character.Sim_Cope",
+  "VR.Character.Chris_Hypogee",
+  "VR.Character.Jess_Uplement",
+  "VR.Character.Pres_Cripton",
+]
+
+[pachangas.sc_pachanga_0239]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Ifan_Tassy"
+kit = "VR.Kit.Inazuma_Kids_FC"
+emblem = "VR.Crest.Inazuma_Kids_FC"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Attley_Hightable",
+  "VR.Character.Monty_Patten",
+  "VR.Character.Bos_Horne",
+  "VR.Character.Ifan_Tassy",
+  "VR.Character.Eaton_Rampage",
+]
+
+[pachangas.sc_pachanga_0240]
+zone = "ie1_raimon"
+map = "w14"
+level = 6
+captain = "VR.Character.Hank_Shortman"
+kit = "VR.Kit.Umbrella"
+emblem = "VR.Crest.Umbrella"
+members = [
+  "VR.Character.Oscar_Petty",
+  "VR.Character.Scean_Spector",
+  "VR.Character.Hank_Shortman",
+  "VR.Character.Mitch_Hett",
+  "VR.Character.Walter_Mendip",
+]
+
+[pachangas.sc_pachanga_0241]
+zone = "ie1_raimon"
+map = "w40"
+level = 6
+captain = "VR.Character.Ace_Irvin"
+kit = "VR.Kit.Street_Sallys"
+emblem = "VR.Crest.Street_Sallys"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Bill_Yards",
+  "VR.Character.Ronny_Knowles",
+  "VR.Character.Ace_Irvin",
+  "VR.Character.Morgan_Iser",
+  "VR.Character.Isaiah_Shutt",
+]
+
+[pachangas.sc_pachanga_0242]
+zone = "ie1_raimon"
+map = "w11"
+level = 6
+captain = "VR.Character.Clark_Rain"
+kit = "VR.Kit.Raimon_Veterans"
+emblem = "VR.Crest.Raimon_Veterans"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Don_Snow",
+  "VR.Character.Jack_Mate",
+  "VR.Character.Chris_Massey",
+  "VR.Character.Clark_Rain",
+  "VR.Character.Drew_Straws",
+]
+
+[pachangas.sc_pachanga_0243]
+zone = "ie1_raimon"
+map = "w51"
+level = 6
+captain = "VR.Character.Pete_Sadow"
+kit = "VR.Kit.Raimon"
+emblem = "VR.Crest.Raimon"
+members = [
+  "VR.Character.Noah_Gerkin",
+  "VR.Character.Dexter_Raleigh",
+  "VR.Character.Pete_Sadow",
+  "VR.Character.Macky_Valley",
+  "VR.Character.Harvey_Sweats",
+]
+
+[pachangas.sc_pachanga_0244]
+zone = "ie1_raimon"
+map = "w15"
+level = 6
+captain = "VR.Character.Dusty_Rellicks"
+kit = "VR.Kit.Zeus"
+emblem = "VR.Crest.Zeus"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Stu_Dent",
+  "VR.Character.Buddy_Goodman",
+  "VR.Character.Dusty_Rellicks",
+  "VR.Character.Ken_Broad",
+  "VR.Character.Leaf_Scarlett",
+]
+
+[pachangas.sc_pachanga_0245]
+zone = "ie1_raimon"
+map = "w13"
+level = 6
+captain = "VR.Character.Dwayne_Woo"
+kit = "VR.Kit.Occult"
+emblem = "VR.Crest.Occult"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Harry_Overton",
+  "VR.Character.John_Maggie",
+  "VR.Character.Todd_Tempole",
+  "VR.Character.Dwayne_Woo",
+  "VR.Character.Rob_Zervatory",
+]
+
+[pachangas.sc_pachanga_0246]
+zone = "ie1_raimon"
+map = "w50"
+level = 6
+captain = "VR.Character.Travis_Mcclean"
+kit = "VR.Kit.Wild"
+emblem = "VR.Crest.Wild"
+members = [
+  "VR.Character.Scamp_Shrimplin",
+  "VR.Character.Gerry_Attrick",
+  "VR.Character.Travis_Mcclean",
+  "VR.Character.Ernie_Riddell",
+  "VR.Character.Ray_Menn",
+]
+
+[pachangas.sc_pachanga_0247]
+zone = "ie1_raimon"
+map = "w10g201"
+level = 6
+captain = "VR.Character.Nick_Knack"
+kit = "VR.Kit.Brainwashing"
+emblem = "VR.Crest.Brainwashing"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Sly_O_Hands",
+  "VR.Character.Arthur_Myrddin",
+  "VR.Character.Nick_Knack",
+  "VR.Character.Harry_Redcastle",
+  "VR.Character.Derek_Longhand",
+]
+
+[pachangas.sc_pachanga_0248]
+zone = "ie1_raimon"
+map = "w20"
+level = 6
+captain = "VR.Character.Harly_Profett"
+kit = "VR.Kit.Otaku"
+emblem = "VR.Crest.Otaku"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Robin_Cruise",
+  "VR.Character.Roger_Rocket",
+  "VR.Character.Reg_Thrift",
+  "VR.Character.Harly_Profett",
+  "VR.Character.Pauly_Ontology",
+]
+
+[pachangas.sc_pachanga_0249]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VR.Character.Chops_Denton"
+kit = "VR.Kit.Shuriken"
+emblem = "VR.Crest.Shuriken"
+members = [
+  "VictoryRoadDeluxe.Character.Market_IE1_Don_Ringo_Card",
+  "VictoryRoadDeluxe.Character.Market_IE1_Ei_King_Card",
+  "VR.Character.Chops_Denton",
+  "VR.Character.Trey_Dalbum",
+  "VR.Character.Charlie_Krelborn",
+]
+
+[pachangas.sc_pachanga_0250]
+zone = "ie1_raimon"
+map = "w21"
+level = 6
+captain = "VR.Character.Vince_Bull"
+kit = "VR.Kit.Farm"
+emblem = "VR.Crest.Farm"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Vance_Bookings",
+  "VR.Character.Fred_Makepeace",
+  "VR.Character.Vince_Bull",
+  "VR.Character.Hal_Leeward",
+  "VR.Character.Gil_Rivers",
+]
+
+[pachangas.sc_pachanga_0251]
+zone = "cs_inazuma_town"
+map = "w51"
+level = 97
+captain = "VR.Character.Garreau@GO2_2"
+kit = "VR.Kit.Children_Of_The_Night"
+emblem = "VR.Crest.Children_Of_The_Night"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Thomas_Cott",
+  "VR.Character.Des_Tiny",
+  "VR.Character.Carter_Nightly",
+  "VR.Character.Garreau@GO2_2",
+  "VR.Character.Ron_Away",
+]
+
+[pachangas.sc_pachanga_0252]
+zone = "go_pinball"
+map = "w10"
+level = 84
+captain = "VR.Character.Jude_Sharp@Victory_Road"
+kit = "VR.Kit.Seagull_FC"
+emblem = "VR.Crest.Seagull_FC"
+members = [
+  "VR.Character.Tex_Tingle",
+  "VR.Character.Saul_Searcher",
+  "VR.Character.Jude_Sharp@Victory_Road",
+  "VR.Character.Brian_Presser",
+  "VR.Character.Ollie_Twister",
+]
+
+[pachangas.sc_pachanga_0253]
+zone = "go_desert"
+map = "w10i000"
+level = 86
+captain = "VR.Character.Verity_Billows@Victory_Road"
+kit = "VR.Kit.South_Cirrus_Shopkeepers"
+emblem = "VR.Crest.South_Cirrus_Shopkeepers"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Creed_Craving",
+  "VR.Character.Guy_Forker",
+  "VR.Character.Verity_Billows@Victory_Road",
+  "VR.Character.Howell_Bloomhurst",
+  "VR.Character.Ty_Priter",
+]
+
+[pachangas.sc_pachanga_0254]
+zone = "go_zenith"
+map = "w12"
+level = 89
+captain = "VR.Character.Chester_Horse_Jr@Victory_Road"
+kit = "VR.Kit.Northbright"
+emblem = "VR.Crest.Northbright"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Nick_Crew",
+  "VR.Character.Spike_Coiffs",
+  "VR.Character.Terrence_Anthem",
+  "VR.Character.Chester_Horse_Jr@Victory_Road",
+  "VR.Character.Cash_Barganier",
+]
+
+[pachangas.sc_pachanga_0255]
+zone = "go_raimon"
+map = "w18"
+level = 55
+captain = "VR.Character.Rina_Eastvale"
+kit = "VR.Kit.South_Cirrus_Baseball_Club"
+emblem = "VR.Crest.South_Cirrus_Baseball_Club"
+members = [
+  "VR.Character.Lee_Dorr",
+  "VR.Character.Dan_Dandy",
+  "VR.Character.Rina_Eastvale",
+  "VR.Character.Bully_Thrower",
+  "VR.Character.Eathan_Ringer",
+]
+
+[pachangas.sc_pachanga_0256]
+zone = "go_inazuma_town"
+map = "w50"
+level = 58
+captain = "VR.Character.Ibuto_Shinohara"
+kit = "VR.Kit.West_Manor"
+emblem = "VR.Crest.West_Manor"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Ewan_Liner",
+  "VR.Character.Ropert_Chapp",
+  "VR.Character.Ibuto_Shinohara",
+  "VR.Character.Donnie_Summerfield",
+  "VR.Character.Dylan_Swan",
+]
+
+[pachangas.sc_pachanga_0257]
+zone = "go_prodigy_grammar"
+map = "w11"
+level = 60
+captain = "VR.Character.Zaphod_Riker@GO1_2"
+kit = "VR.Kit.Ivy_Selective"
+emblem = "VR.Crest.Ivy_Selective"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Len_Stint",
+  "VR.Character.Ed_Dupee",
+  "VR.Character.Olef_Tennant",
+  "VR.Character.Zaphod_Riker@GO1_2",
+  "VR.Character.Rob_Freeby",
+]
+
+[pachangas.sc_pachanga_0258]
+zone = "go_milky_way"
+map = "w15"
+level = 65
+captain = "VR.Character.Lawton_Dappermann"
+kit = "VR.Kit.Eastwind_International"
+emblem = "VR.Crest.Eastwind_International"
+members = [
+  "VR.Character.Shaun_Staid",
+  "VR.Character.Herc_Bigsby",
+  "VR.Character.Lawton_Dappermann",
+  "VR.Character.Rufus_Judge",
+  "VR.Character.Jonah_Troutman",
+]
+
+[pachangas.sc_pachanga_0259]
+zone = "ie2_ehime"
+map = "w13"
+level = 20
+captain = "VR.Character.Rose_Bedd"
+kit = "VR.Kit.Dark_Emperors"
+emblem = "VR.Crest.Dark_Emperors"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Ches_Nutcracker",
+  "VR.Character.Sabrina_Carow",
+  "VR.Character.Rose_Bedd",
+  "VR.Character.Claire_Voyant",
+  "VR.Character.Bramley_Cox",
+]
+
+[pachangas.sc_pachanga_0260]
+zone = "ie2_okinawa"
+map = "w51"
+level = 31
+captain = "VR.Character.Lacey_Threader"
+kit = "VR.Kit.Prominence"
+emblem = "VR.Crest.Prominence"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Gill_Able",
+  "VR.Character.Will_Ramin",
+  "VR.Character.Lou_Daguerre",
+  "VR.Character.Lacey_Threader",
+  "VR.Character.Ike_Doerflinger",
+]
+
+[pachangas.sc_pachanga_0261]
+zone = "ie2_kyoto"
+map = "w40"
+level = 17
+captain = "VR.Character.Ian_Moray"
+kit = "VR.Kit.Diamond_Dust"
+emblem = "VR.Crest.Diamond_Dust"
+members = [
+  "VR.Character.Conan_Fox",
+  "VR.Character.Claire_Taker",
+  "VR.Character.Ian_Moray",
+  "VR.Character.Phil_Anthropic",
+  "VR.Character.Esau_Fagus",
+]
+
+[pachangas.sc_pachanga_0262]
+zone = "go_almighty_faith"
+map = "w17"
+level = 67
+captain = "VR.Character.Rhianna_Wardholdt"
+kit = "VR.Kit.Stormridge"
+emblem = "VR.Crest.Stormridge"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Sonny_East",
+  "VR.Character.Tara_Gaudier",
+  "VR.Character.Reed_Harpen",
+  "VR.Character.Rhianna_Wardholdt",
+  "VR.Character.Tim_Piece",
+]
+
+[pachangas.sc_pachanga_0263]
+zone = "cs_god_eden"
+map = "w21"
+level = 102
+captain = "VR.Character.Lima@GO2_2"
+kit = "VR.Kit.Inazuma_Another_National"
+emblem = "VR.Crest.Inazuma_Another_National"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Tyson_Moodey",
+  "VR.Character.Laurie_Nowlin",
+  "VR.Character.Vince_Firewall",
+  "VR.Character.Lima@GO2_2",
+  "VR.Character.Sol_Crater",
+]
+
+[pachangas.sc_pachanga_0264]
+zone = "go_royal_academy"
+map = "w23"
+level = 68
+captain = "VR.Character.Bay_Laurel@GO1_2"
+kit = "VR.Kit.Revolutionary_Raimon"
+emblem = "VR.Crest.Revolutionary_Raimon"
+members = [
+  "VR.Character.Will_Bayeux",
+  "VR.Character.Adel_Tactor",
+  "VR.Character.Bay_Laurel@GO1_2",
+  "VR.Character.Dec_O_Rator",
+  "VR.Character.Evan_Yielding",
+]
+
+[pachangas.sc_pachanga_0265]
+zone = "go_imperial_road"
+map = "w10"
+level = 71
+captain = "VR.Character.Riccardo_Di_Rigo@GO1_2"
+kit = "VR.Kit.Black_Templars"
+emblem = "VR.Crest.Black_Templars"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Mark_Perfect",
+  "VR.Character.Reg_Strimmer",
+  "VR.Character.Riccardo_Di_Rigo@GO1_2",
+  "VR.Character.Ryoma_Nishiki@GO1_2",
+  "VR.Character.Braden_Bakewell",
+]
+
+[pachangas.sc_pachanga_0266]
+zone = "go_turbine"
+map = "w10i000"
+level = 74
+captain = "VR.Character.Arion_Sherwind@GO1_3"
+kit = "VR.Kit.Universal"
+emblem = "VR.Crest.Universal"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Paddy_Prunus",
+  "VR.Character.Curtis_Croon",
+  "VR.Character.Callie_Graffy",
+  "VR.Character.Arion_Sherwind@GO1_3",
+  "VR.Character.Aidan_Model",
+]
+
+[pachangas.sc_pachanga_0267]
+zone = "go_iceberg"
+map = "w51"
+level = 77
+captain = "VR.Character.Arion_Sherwind@GO1_2"
+kit = "VR.Kit.Inazuma_Kids_FC_Go"
+emblem = "VR.Crest.Inazuma_Kids_FC_Go"
+members = [
+  "VR.Character.Bob_Baggum",
+  "VR.Character.June_Stagner",
+  "VR.Character.Arion_Sherwind@GO1_2",
+  "VR.Character.Manny_Atom",
+  "VR.Character.Vin_Fleetwood",
+]
+
+[pachangas.sc_pachanga_0268]
+zone = "go_raft"
+map = "w14"
+level = 81
+captain = "VR.Character.Arion_Sherwind@GO1_4"
+kit = "VR.Kit.Prodigy_Grammar"
+emblem = "VR.Crest.Prodigy_Grammar"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Fane_Club",
+  "VR.Character.Carrie_O_Kea",
+  "VR.Character.Arion_Sherwind@GO1_4",
+  "VR.Character.Arion_Sherwind@GO1_5",
+  "VR.Character.Jools_Iceberg",
+]
+
+[pachangas.sc_pachanga_0269]
+zone = "go_god_eden"
+map = "w50"
+level = 91
+captain = "VR.Character.Clay_Modlin"
+kit = "VR.Kit.Kirkwood"
+emblem = "VR.Crest.Kirkwood"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Joe_Nalist",
+  "VR.Character.Aitor_Cazador@GO1_2",
+  "VR.Character.Goldie_Lemmon@GO2_2",
+  "VR.Character.Katie_Forester",
+  "VR.Character.Clay_Modlin",
+]
+
+[pachangas.sc_pachanga_0270]
+zone = "cs_okinawa"
+map = "w10g201"
+level = 94
+captain = "VR.Character.Riccardo_Di_Rigo@GO2_2"
+kit = "VR.Kit.White_Deer"
+emblem = "VR.Crest.White_Deer"
+members = [
+  "VR.Character.Dylan_Magpie",
+  "VR.Character.Goldie_Lemmon@GO2_4",
+  "VR.Character.Riccardo_Di_Rigo@GO2_2",
+  "VR.Character.Eggbert_Heading",
+  "VR.Character.Bill_Moony",
+]
+
+[pachangas.sc_pachanga_0271]
+zone = "cs_tonghana"
+map = "w20"
+level = 105
+captain = "VR.Character.Arion_Sherwind@GO2_4"
+kit = "VR.Kit.Zanarks_Domain"
+emblem = "VR.Crest.Zanarks_Domain"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Randolf_Finn",
+  "VR.Character.Scott_Banyan@IE2_2",
+  "VR.Character.Arion_Sherwind@GO2_4",
+  "VR.Character.Arion_Sherwind@GO2_5",
+  "VR.Character.Shep_Shank",
+]
+
+[pachangas.sc_pachanga_0272]
+zone = "cs_nobunaga"
+map = "w16"
+level = 108
+captain = "VR.Character.Arion_Sherwind@GO2_3"
+kit = "VR.Kit.Perfect_Cascade"
+emblem = "VR.Crest.Perfect_Cascade"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Cole_Coaker",
+  "VR.Character.Hekyll_Jyde@IE1_2",
+  "VR.Character.Dorian_Lucenzo",
+  "VR.Character.Arion_Sherwind@GO2_3",
+  "VR.Character.Jack_Tradesman",
+]
+
+[pachangas.sc_pachanga_0273]
+zone = "ie3_liocott_europe"
+map = "w11"
+level = 42
+captain = "VR.Character.Olivia_Palme"
+kit = "VR.Kit.The_Kingdom"
+emblem = "VR.Crest.The_Kingdom"
+members = [
+  "VR.Character.Jack_Lumbar",
+  "VR.Character.Cutter_Shorten",
+  "VR.Character.Olivia_Palme",
+  "VR.Character.Ashley_Dale",
+  "VR.Character.Kay_Acker",
+]
+
+[pachangas.sc_pachanga_0274]
+zone = "ie3_liocott_roads"
+map = "w17"
+level = 39
+captain = "VR.Character.Virgil_Milliner"
+kit = "VR.Kit.Team_Zoolan"
+emblem = "VR.Crest.Team_Zoolan"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Nick_Savers",
+  "VR.Character.Earle_Humble",
+  "VR.Character.Virgil_Milliner",
+  "VR.Character.Stanza_Verse",
+  "VR.Character.Spike_Pitt",
+]
+
+[pachangas.sc_pachanga_0275]
+zone = "ie3_japan"
+map = "w15"
+level = 36
+captain = "VR.Character.Concordia_Choral"
+kit = "VR.Kit.Little_Gigantes"
+emblem = "VR.Crest.Little_Gigantes"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Den_Hidden",
+  "VR.Character.Monty_Tasker",
+  "VR.Character.Kev_Fiyah",
+  "VR.Character.Concordia_Choral",
+  "VictoryRoadDeluxe.Character.Was_Devoramentes_FW_Armour",
+]
+
+[pachangas.sc_pachanga_0276]
+zone = "ie3_liocott_japan"
+map = "w13"
+level = 47
+captain = "VR.Character.Jeanie_Tanner"
+kit = "VR.Kit.Apostles_From_The_Sky"
+emblem = "VR.Crest.Apostles_From_The_Sky"
+members = [
+  "VR.Character.Del_Iverryboy",
+  "VR.Character.Candy_Reviva",
+  "VR.Character.Jeanie_Tanner",
+  "VR.Character.Rion",
+  "VR.Character.Van_Maanen",
+]
+
+[pachangas.sc_pachanga_0277]
+zone = "ie3_liocott_south_america"
+map = "w51"
+level = 51
+captain = "VR.Character.Ba_Branssen"
+kit = "VR.Kit.Devil_Army_Z"
+emblem = "VR.Crest.Devil_Army_Z"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Tim_Toppel",
+  "VR.Character.Shadi_Mesmer",
+  "VR.Character.Ba_Branssen",
+  "VR.Character.Luke_Nohans",
+  "VR.Character.Claria_Leone",
+]
+
+[pachangas.sc_pachanga_0278]
+zone = "ie3_liocott_cotarl"
+map = "w21"
+level = 53
+captain = "VR.Character.Seth_Paynter"
+kit = "VR.Kit.Dark_Angels"
+emblem = "VR.Crest.Dark_Angels"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Pete_Pang",
+  "VR.Character.Wulf_Blackbean",
+  "VR.Character.Viking_Beagle",
+  "VR.Character.Seth_Paynter",
+  "VR.Character.Doyle_Coco",
+]
+
+[pachangas.sc_pachanga_0279]
+zone = "ie3_liocott_usa"
+map = "w40"
+level = 45
+captain = "VR.Character.Blagun_White"
+kit = "VR.Kit.Red_Matador"
+emblem = "VR.Crest.Red_Matador"
+members = [
+  "VR.Character.Hank_O_Chief",
+  "VR.Character.Sean_Wujing",
+  "VR.Character.Blagun_White",
+  "VR.Character.Karka_Poe",
+  "VR.Character.Jari_Baras",
+]
+
+[pachangas.sc_pachanga_0280]
+zone = "cs_france"
+map = "w50"
+level = 110
+captain = "VR.Character.Arion_Sherwind@GO2"
+kit = "VR.Kit.Knights_Of_The_Round_Table"
+emblem = "VR.Crest.Knights_Of_The_Round_Table"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Trey_Hugger",
+  "VR.Character.Serge_Major",
+  "VR.Character.Arion_Sherwind@GO2",
+  "VR.Character.Kiroh_Beira",
+  "VR.Character.Dotmar_Tricks",
+]
+
+[pachangas.sc_pachanga_0281]
+zone = "go_pinball"
+map = "w12"
+level = 84
+captain = "VR.Character.Shady_Shwartz@GO1_2"
+kit = "VR.Kit.Milky_Way"
+emblem = "VR.Crest.Milky_Way"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Madison_Cabinet",
+  "VR.Character.Boo_Spector",
+  "VR.Character.Woody_Prince",
+  "VR.Character.Shady_Shwartz@GO1_2",
+  "VR.Character.Gieve_Tik",
+]
+
+[pachangas.sc_pachanga_0282]
+zone = "go_desert"
+map = "w18"
+level = 86
+captain = "VR.Character.Tynan_Crowe@GO1_2"
+kit = "VR.Kit.Almighty_Faith"
+emblem = "VR.Crest.Almighty_Faith"
+members = [
+  "VR.Character.Aaron_Peacy",
+  "VR.Character.Isodoura_Bouquet",
+  "VR.Character.Tynan_Crowe@GO1_2",
+  "VR.Character.Uni_Sync",
+  "VR.Character.Umral_Seaslug",
+]
+
+[pachangas.sc_pachanga_0283]
+zone = "galaxy_magmavis"
+map = "w10"
+level = 132
+captain = "VR.Character.Tage_Hamley"
+kit = "VR.Kit.Big_Waves_Go_3"
+emblem = "VR.Crest.Big_Waves_Go_3"
+members = [
+  "VR.Character.Spike_Needle",
+  "VR.Character.Cole_Tivator",
+  "VR.Character.Tage_Hamley",
+  "VR.Character.Cameron_Agura",
+  "VictoryRoadDeluxe.Character.Was_Fantasy_K002050_Card",
+]
+
+[pachangas.sc_pachanga_0284]
+zone = "ie2_redux_ship"
+map = "w10i000"
+level = 23
+captain = "VR.Character.Windell_Balding"
+kit = "VR.Kit.Chaos"
+emblem = "VR.Crest.Chaos"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Dex_Territy",
+  "VR.Character.Anna_Mite",
+  "VR.Character.Buff_Bagenal",
+  "VR.Character.Windell_Balding",
+  "VR.Character.Warim_Kalkawa",
+]
+
+[pachangas.sc_pachanga_0285]
+zone = "galaxy_fertilia"
+map = "w51"
+level = 135
+captain = "VR.Character.Tri_Trot"
+kit = "VR.Kit.Shamshir"
+emblem = "VR.Crest.Shamshir"
+members = [
+  "VR.Character.Odo_Toilette",
+  "VR.Character.Rick_Shaw",
+  "VictoryRoadDeluxe.Character.Magito",
+  "VR.Character.Tri_Trot",
+  "VR.Character.Nactena_Naksey",
+]
+
+[pachangas.sc_pachanga_0286]
+zone = "ie1_raimon"
+map = "w17"
+level = 6
+captain = "VictoryRoadDeluxe.Character.Farley_Seabrook"
+kit = "VR.Kit.Inazuma_Kids_FC"
+emblem = "VR.Crest.Inazuma_Kids_FC"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Bennett_Byers",
+  "VR.Character.Roy_Ellway",
+  "VictoryRoadDeluxe.Character.Farley_Seabrook",
+  "VictoryRoadDeluxe.Character.Rayley_Seabrook",
+  "VR.Character.Nathas_Gin",
+]
+
+[pachangas.sc_pachanga_0287]
+zone = "ie3_liocott_europe"
+map = "w22"
+level = 42
+captain = "VR.Character.Silt_Deigan"
+kit = "VR.Kit.Muay_Tigers"
+emblem = "VR.Crest.Muay_Tigers"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Carl_Nivor",
+  "VR.Character.Keenan_Guru",
+  "VR.Character.Pezi_Miste",
+  "VictoryRoadDeluxe.Character.Tyron_Rock_Cross",
+  "VR.Character.Silt_Deigan",
+]
+
+[pachangas.sc_pachanga_0288]
+zone = "galaxy_falam_orbius"
+map = "w10g201"
+level = 138
+captain = "VR.Character.Zane_Gin"
+kit = "VR.Kit.Storm_Wolves"
+emblem = "VR.Crest.Storm_Wolves"
+members = [
+  "VR.Character.Ace_Fettick",
+  "VictoryRoadDeluxe.Character.Lemmy_Stretchen_Cross",
+  "VictoryRoadDeluxe.Character.Starla_Thorn_Cross",
+  "VR.Character.Zane_Gin",
+  "VR.Character.Foggara_Kanart",
+]
+
+[pachangas.sc_pachanga_0289]
+zone = "galaxy_lost_nebula"
+map = "w20"
+level = 150
+captain = "VR.Character.Luka_Aril"
+kit = "VR.Kit.Japanese_Resistance"
+emblem = "VR.Crest.Japanese_Resistance"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Ramsey_Faroe",
+  "VictoryRoadDeluxe.Character.Cade_Shelby_Cross",
+  "VictoryRoadDeluxe.Character.Ivan_Mercer_Cross",
+  "VictoryRoadDeluxe.Character.Thierry_Reyes_Cross",
+  "VR.Character.Luka_Aril",
+]
+
+[pachangas.sc_pachanga_0290]
+zone = "go_zenith"
+map = "w11"
+level = 89
+captain = "VR.Character.Hardan_Kempton"
+kit = "VR.Kit.Tactical_Royal"
+emblem = "VR.Crest.Tactical_Royal"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Rory_Polisher",
+  "VR.Character.Rudgar_Dennings",
+  "VR.Character.Cord_Ratozol",
+  "VR.Character.Hardan_Kempton",
+  "VR.Character.Tippi_Tappa",
+]
+
+[pachangas.sc_pachanga_0291]
+zone = "go_raimon"
+map = "w15"
+level = 55
+captain = "VR.Character.Dakkar_Nemo@GO1_2"
+kit = "VR.Kit.Raimon_Second_Squad"
+emblem = "VR.Crest.Raimon_Second_Squad"
+members = [
+  "VR.Character.Orson_Douvre",
+  "VR.Character.Octavus_Kraken@GO1_2",
+  "VR.Character.Dakkar_Nemo@GO1_2",
+  "VR.Character.Jomon_Dorg",
+  "VR.Character.Nomare_Lusha",
+]
+
+[pachangas.sc_pachanga_0292]
+zone = "go_inazuma_town"
+map = "w50"
+level = 58
+captain = "VictoryRoadDeluxe.Character.Destin_Billows_Cross"
+kit = "VR.Kit.Twinford"
+emblem = "VR.Crest.Twinford"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Aran_Cheeks",
+  "VR.Character.Puffet_Vearn",
+  "VictoryRoadDeluxe.Character.Cedric_Freud_Cross",
+  "VictoryRoadDeluxe.Character.Destin_Billows_Cross",
+  "VR.Character.Dervan_Yorhal",
+]
+
+[pachangas.sc_pachanga_0293]
+zone = "ie3_liocott_roads"
+map = "w21"
+level = 39
+captain = "VR.Character.Wolfe"
+kit = "VR.Kit.Fallen_Angels"
+emblem = "VR.Crest.Fallen_Angels"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Bob_Lioteck",
+  "VR.Character.Brock",
+  "VR.Character.Kagraro_Ephemera",
+  "VR.Character.Wolfe",
+  "VR.Character.Bettas_Renden",
+]
+
+[pachangas.sc_pachanga_0294]
+zone = "ie3_japan"
+map = "w13"
+level = 36
+captain = "VR.Character.Seth_Bael@Orion"
+kit = "VR.Kit.Eternal_Dancers"
+emblem = "VR.Crest.Eternal_Dancers"
+members = [
+  "VR.Character.Lance_Lotts",
+  "VR.Character.Venom_Braggard@GO2_2",
+  "VR.Character.Seth_Bael@Orion",
+  "VR.Character.Coby_Redstone",
+  "VR.Character.Slim_Lanky",
+]
+
+[pachangas.sc_pachanga_0295]
+zone = "galaxy_silice"
+map = "w51"
+level = 127
+captain = "VR.Character.Uzma_Kyallak"
+kit = "VR.Kit.Silica_Eleven"
+emblem = "VR.Crest.Silica_Eleven"
+members = [
+  "VR.Character.Rocky_Shears",
+  "VR.Character.Argus_Gin",
+  "VR.Character.Uzma_Kyallak",
+  "VR.Character.Tanky_Hanson",
+  "VR.Character.Hugaro_Tarlow",
+]
+
+[pachangas.sc_pachanga_0296]
+zone = "galaxy_naiadi"
+map = "w14"
+level = 130
+captain = "VR.Character.Crow_Icarus"
+kit = "VR.Kit.Naiadi_Eleven"
+emblem = "VR.Crest.Naiadi_Eleven"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Tabor_Drummond",
+  "VR.Character.Silva_Gin",
+  "VR.Character.Crow_Icarus",
+  "VR.Character.Shiro_Hatch",
+  "VR.Character.Unahr_Giil",
+]
+
+[pachangas.sc_pachanga_0297]
+zone = "galaxy_magmavis"
+map = "w10"
+level = 132
+captain = "VR.Character.Niall_Rugan"
+kit = "VR.Kit.Magmavia_Eleven"
+emblem = "VR.Crest.Magmavia_Eleven"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Stu_Born",
+  "VR.Character.Josina_Mary",
+  "VR.Character.Yolanda_Umick",
+  "VR.Character.Niall_Rugan",
+  "VR.Character.Edana_Naves",
+]
+
+[pachangas.sc_pachanga_0298]
+zone = "galaxy_fertilia"
+map = "w10i000"
+level = 135
+captain = "VR.Character.Terryl_Terrid"
+kit = "VR.Kit.Fertilia_Eleven"
+emblem = "VR.Crest.Fertilia_Eleven"
+members = [
+  "VR.Character.Philip_Prince",
+  "VR.Character.Ducksquiggan_Zarboyle",
+  "VR.Character.Terryl_Terrid",
+  "VR.Character.Iwers_Mogan",
+  "VR.Character.Handel_Turnon",
+]
+
+[pachangas.sc_pachanga_0299]
+zone = "galaxy_falam_orbius"
+map = "w17"
+level = 138
+captain = "VR.Character.Ducksquiggan_Carboyle"
+kit = "VR.Kit.Falam_Medius"
+emblem = "VR.Crest.Falam_Medius"
+members = [
+  "VR.Character.Ames_Shivers",
+  "VR.Character.Hika_Rabeer",
+  "VR.Character.Ducksquiggan_Carboyle",
+  "VR.Character.Manny_Armal",
+  "VR.Character.Jan_Suparo",
+]
+
+[pachangas.sc_pachanga_0300]
+zone = "galaxy_lost_nebula"
+map = "w40"
+level = 150
+captain = "VR.Character.Kudon_Kanran"
+kit = "VR.Kit.Ixar_Fleet"
+emblem = "VR.Crest.Ixar_Fleet"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Joe_Rassock",
+  "VR.Character.Croy_Roy",
+  "VR.Character.Kudon_Kanran",
+  "VR.Character.Hattar_Meppo",
+  "VR.Character.Worren_Mooram",
+]
+
+[pachangas.sc_pachanga_0301]
+zone = "galaxy_silice"
+map = "w51"
+level = 127
+captain = "VictoryRoadDeluxe.Character.Market_Galaxy_Mecha_Iriho_Card"
+kit = "VR.Kit.Big_Bang"
+emblem = "VR.Crest.Big_Bang"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Julius_Vernon",
+  "VR.Character.Solton_Benvan",
+  "VR.Character.Silas_Kaye",
+  "VictoryRoadDeluxe.Character.Market_Galaxy_Mecha_Iriho_Card",
+  "VictoryRoadDeluxe.Character.Market_Galaxy_Sugawara_Kenta_Card",
+]
+
+[pachangas.sc_pachanga_0302]
+zone = "galaxy_naiadi"
+map = "w50"
+level = 130
+captain = "VR.Character.Tog_Romack"
+kit = "VR.Kit.Supernova"
+emblem = "VR.Crest.Supernova"
+members = [
+  "VR.Character.Oscar_Esher",
+  "VR.Character.Piranu_Rajelly",
+  "VR.Character.Tog_Romack",
+  "VictoryRoadDeluxe.Character.Sena_Arata_Card",
+  "VR.Character.Lenny_Lakeman",
+]
+
+[pachangas.sc_pachanga_0303]
+zone = "galaxy_magmavis"
+map = "w12"
+level = 132
+captain = "VR.Character.Concord_Rigan"
+kit = "VR.Kit.Space_Rankers"
+emblem = "VR.Crest.Space_Rankers"
+members = [
+  "VR.Character.Lon_Grainger",
+  "VR.Character.Sylvany_Igan",
+  "VR.Character.Concord_Rigan",
+  "VR.Character.Smeba_Myko",
+  "VR.Character.Brom_Hexine",
+]
+
+[pachangas.sc_pachanga_0304]
+zone = "galaxy_fertilia"
+map = "w21"
+level = 135
+captain = "VR.Character.Consy_Gin"
+kit = "VR.Kit.Earth_Eleven"
+emblem = "VR.Crest.Earth_Eleven"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Parker_Leaper",
+  "VictoryRoadDeluxe.Character.Market_Galaxy_Kusaba_Kenta_Card",
+  "VR.Character.Consy_Gin",
+  "VR.Character.Kohen_Moak",
+  "VR.Character.Geoff_Nory",
+]
+
+[pachangas.sc_pachanga_0305]
+zone = "galaxy_falam_orbius"
+map = "w18"
+level = 138
+captain = "VR.Character.Elu_Suay"
+kit = "VR.Kit.Fire_Dragon_Go_3"
+emblem = "VR.Crest.Fire_Dragon_Go_3"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Hal_Lebutt",
+  "VR.Character.Silica_Gel",
+  "VR.Character.Nico_Burz",
+  "VR.Character.Elu_Suay",
+  "VR.Character.Gomara_Raccamere",
+]
+
+[pachangas.sc_pachanga_0306]
+zone = "galaxy_lost_nebula"
+map = "w11"
+level = 150
+captain = "VR.Character.Casey_Gin"
+kit = "VR.Kit.Big_Waves_Go_3"
+emblem = "VR.Crest.Big_Waves_Go_3"
+members = [
+  "VR.Character.Nick_Swagg",
+  "VR.Character.Micah_Gin",
+  "VR.Character.Casey_Gin",
+  "VR.Character.Colin_Gin",
+  "VR.Character.Rich_Cave",
+]
+
+[pachangas.sc_pachanga_0307]
+zone = "galaxy_silice"
+map = "w15"
+level = 127
+captain = "VR.Character.Doro_Might"
+kit = "VR.Kit.Shamshir"
+emblem = "VR.Crest.Shamshir"
+members = [
+  "VR.Character.Django_Keyes",
+  "VR.Character.Hanam_Gurry",
+  "VR.Character.Doro_Might",
+  "VR.Character.Men_Pukk",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_109x_Card",
+]
+
+[pachangas.sc_pachanga_0308]
+zone = "galaxy_naiadi"
+map = "w13"
+level = 130
+captain = "VR.Character.Hector_See"
+kit = "VR.Kit.Muay_Tigers"
+emblem = "VR.Crest.Muay_Tigers"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Hank_O_Buff",
+  "VR.Character.Iyer_Zuck",
+  "VR.Character.Hector_See",
+  "VR.Character.Shari_Gin",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_110x_Card",
+]
+
+[pachangas.sc_pachanga_0309]
+zone = "galaxy_magmavis"
+map = "w51"
+level = 132
+captain = "VR.Character.Alec_Sarker"
+kit = "VR.Kit.Storm_Wolves"
+emblem = "VR.Crest.Storm_Wolves"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Buster_Chopps",
+  "VR.Character.Ducksquiggan_Tarboyle",
+  "VR.Character.Mendry_Charbeau",
+  "VR.Character.Alec_Sarker",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_019_Card",
+]
+
+[pachangas.sc_pachanga_0310]
+zone = "galaxy_fertilia"
+map = "w17"
+level = 135
+captain = "VR.Character.Sofu_Tokrim"
+kit = "VR.Kit.Japanese_Resistance"
+emblem = "VR.Crest.Japanese_Resistance"
+members = [
+  "VR.Character.Mo_Eisner",
+  "VR.Character.Cherrie_Menjikko",
+  "VR.Character.Sofu_Tokrim",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_27_Card",
+  "VR.Character.Horace_Nelson",
+]
+
+[pachangas.sc_pachanga_0311]
+zone = "galaxy_falam_orbius"
+map = "w10g201"
+level = 138
+captain = "VR.Character.Hannah_Jarrow"
+kit = "VR.Kit.Silica_Eleven"
+emblem = "VR.Crest.Silica_Eleven"
+members = [
+  "VR.Character.Mick_Thatcher",
+  "VR.Character.Mony_Tarling",
+  "VR.Character.Hannah_Jarrow",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_423_Card",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_111x_Card",
+]
+
+[pachangas.sc_pachanga_0312]
+zone = "galaxy_lost_nebula"
+map = "w10"
+level = 150
+captain = "VR.Character.Korum_Jintal"
+kit = "VR.Kit.Naiadi_Eleven"
+emblem = "VR.Crest.Naiadi_Eleven"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Walker_Sleep",
+  "VR.Character.Maxter_Gin",
+  "VR.Character.Korum_Jintal",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_422_Card",
+  "VR.Character.Keenan_Mustard",
+]
+
+[pachangas.sc_pachanga_0313]
+zone = "ie1_raimon"
+map = "w10i000"
+level = 6
+captain = "VR.Character.Jude_Sharp@IE3"
+kit = "VR.Kit.Umbrella"
+emblem = "VR.Crest.Umbrella"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Doug_Walker",
+  "VR.Character.Ilka_Rugar",
+  "VR.Character.Tsum_Jicker",
+  "VR.Character.Jude_Sharp@IE3",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_08_Card",
+]
+
+[pachangas.sc_pachanga_0314]
+zone = "cs_three_kingdoms"
+map = "w20"
+level = 113
+captain = "VR.Character.Desmodus_Drakul@GO2_3"
+kit = "VR.Kit.Zan"
+emblem = "VR.Crest.Zan"
+members = [
+  "VR.Character.Sam_Fitspire",
+  "VR.Character.Ares_Zumish",
+  "VR.Character.Desmodus_Drakul@GO2_3",
+  "VR.Character.Johnny_Kato",
+  "VR.Character.Bill_Tardy",
+]
+
+[pachangas.sc_pachanga_0315]
+zone = "cs_edo_kyoto"
+map = "w50"
+level = 116
+captain = "VR.Character.Dave_Walker@GO2_2"
+kit = "VR.Kit.Gihl"
+emblem = "VR.Crest.Gihl"
+members = [
+  "VR.Character.Ted_Fast",
+  "VR.Character.Tech_Nobit",
+  "VR.Character.Dave_Walker@GO2_2",
+  "VR.Character.Choen_Ryo",
+  "VR.Character.Phil_English",
+]
+
+[pachangas.sc_pachanga_0316]
+zone = "cs_camelot"
+map = "w40"
+level = 119
+captain = "VR.Character.Sting_Xiang@GO2_2"
+kit = "VR.Kit.Gahl"
+emblem = "VR.Crest.Gahl"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Stu_Helmsley",
+  "VR.Character.Holsten_Leebrook",
+  "VR.Character.Sting_Xiang@GO2_2",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_018_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_20_Card",
+]
+
+[pachangas.sc_pachanga_0317]
+zone = "ie3_liocott_japan"
+map = "w21"
+level = 47
+captain = "VR.Character.Veles"
+kit = "VR.Kit.Arabian_Firebirds"
+emblem = "VR.Crest.Arabian_Firebirds"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Brendan_Branch",
+  "VR.Character.Gupas_Melaka",
+  "VR.Character.Wacke_Koshra",
+  "VR.Character.Veles",
+  "VR.Character.Kocho_Kyo",
+]
+
+[pachangas.sc_pachanga_0318]
+zone = "go_prodigy_grammar"
+map = "w51"
+level = 60
+captain = "VR.Character.Destin_Billows@Victory_Road_2"
+kit = "VR.Kit.Crosswind_Fauxshore"
+emblem = "VR.Crest.Crosswind_Fauxshore"
+members = [
+  "VR.Character.Will_Noble",
+  "VictoryRoadDeluxe.Character.Market_Galaxy_Tetchan_Card",
+  "VR.Character.Destin_Billows@Victory_Road_2",
+  "VR.Character.Fanqs_Kamagen",
+  "VR.Character.Dan_Carpenter",
+]
+
+[pachangas.sc_pachanga_0319]
+zone = "cs_el_dorado"
+map = "w19"
+level = 122
+captain = "VictoryRoadDeluxe.Character.Unused_Faces_Face_28_Card"
+kit = "VR.Kit.Polestar"
+emblem = "VR.Crest.Polestar"
+members = [
+  "VR.Character.Rod_Headstock",
+  "VR.Character.Mozun_Yarne",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_28_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_17_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_24_Card",
+]
+
+[pachangas.sc_pachanga_0320]
+zone = "cs_ragnarok"
+map = "w14"
+level = 124
+captain = "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_012_Card"
+kit = "VR.Kit.Orchid_Academy"
+emblem = "VR.Crest.Orchid_Academy"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Hank_Halberd",
+  "VR.Character.Mikala_Datasby",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_012_Card",
+  "VR.Character.Graham_Awn",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_04_Card",
+]
+
+[pachangas.sc_pachanga_0321]
+zone = "cs_raimon"
+map = "w17"
+level = 100
+captain = "VictoryRoadDeluxe.Character.Market_Cs_Fb_108x_Card"
+kit = "VR.Kit.Ragnah"
+emblem = "VR.Crest.Ragnah"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Nester_Damus",
+  "VR.Character.Eas_Tarmo",
+  "VR.Character.Bunash_Magee",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_108x_Card",
+  "VR.Character.Crester_Lipp",
+]
+
+[pachangas.sc_pachanga_0322]
+zone = "cs_inazuma_town"
+map = "w11"
+level = 97
+captain = "VictoryRoadDeluxe.Character.Market_Cs_Fb_105x_Card"
+kit = "VR.Kit.Inazuma_Legend_National"
+emblem = "VR.Crest.Inazuma_Legend_National"
+members = [
+  "VR.Character.Goldus_Janque@GO2_2",
+  "VR.Character.Mitchi_Osha",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_105x_Card",
+  "VR.Character.Chaa_Mehn",
+  "VR.Character.Ducksquiggan_Garboyle",
+]
+
+[pachangas.sc_pachanga_0323]
+zone = "cs_god_eden"
+map = "w15"
+level = 102
+captain = "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_002_Card"
+kit = "VR.Kit.Back_Alley_Kickers"
+emblem = "VR.Crest.Back_Alley_Kickers"
+members = [
+  "VR.Character.Nathanos_Hoshten",
+  "VR.Character.Shawby_Ehan",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_002_Card",
+  "VR.Character.Wade_Posey",
+  "VR.Character.Brick_Deville",
+]
+
+[pachangas.sc_pachanga_0324]
+zone = "cs_okinawa"
+map = "w13"
+level = 94
+captain = "VR.Character.Arenite_Serka"
+kit = "VR.Kit.Solaria_Zeus"
+emblem = "VR.Crest.Solaria_Zeus"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Hugh_Semburn",
+  "VR.Character.Arenite_Serka",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_23_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_015_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_010_Card",
+]
+
+[pachangas.sc_pachanga_0325]
+zone = "cs_tonghana"
+map = "w50"
+level = 105
+captain = "VR.Character.Cade_Shelby@Victory_Road_2"
+kit = "VR.Kit.Noble_Insight_Institute"
+emblem = "VR.Crest.Noble_Insight_Institute"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Mantiska_Markiry",
+  "VR.Character.Cade_Shelby@Victory_Road_2",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_017_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_16_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_32_Card",
+]
+
+[pachangas.sc_pachanga_0326]
+zone = "cs_nobunaga"
+map = "w51"
+level = 108
+captain = "VR.Character.Ryuun_Cho"
+kit = "VR.Kit.Lawcrest"
+emblem = "VR.Crest.Lawcrest"
+members = [
+  "VR.Character.Kazar_Kibane",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_103x_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_19_Card",
+  "VR.Character.Ryuun_Cho",
+  "VR.Character.Jabhat_Graffias",
+]
+
+[pachangas.sc_pachanga_0327]
+zone = "cs_france"
+map = "w10"
+level = 110
+captain = "VR.Character.Sloan_Hinge"
+kit = "VR.Kit.Ai_Academy"
+emblem = "VR.Crest.Ai_Academy"
+members = [
+  "VR.Character.Sierra_Mone",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_09_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_007_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_12_Card",
+  "VR.Character.Sloan_Hinge",
+]
+
+[pachangas.sc_pachanga_0328]
+zone = "cs_three_kingdoms"
+map = "w10i000"
+level = 113
+captain = "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_020_Card"
+kit = "VR.Kit.Lunar_Prime"
+emblem = "VR.Crest.Lunar_Prime"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Minack_Sargo",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_102x_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_020_Card",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_106x_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_06_Card",
+]
+
+[pachangas.sc_pachanga_0329]
+zone = "cs_edo_kyoto"
+map = "w12"
+level = 116
+captain = "VictoryRoadDeluxe.Character.Market_Cs_Fb_107x_Card"
+kit = "VR.Kit.The_Despairadoes"
+emblem = "VR.Crest.The_Despairadoes"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Kaven_Mirae",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_104x_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_412_Card",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_107x_Card",
+  "VR.Character.Rick_Warwick",
+]
+
+[pachangas.sc_pachanga_0330]
+zone = "cs_camelot"
+map = "w18"
+level = 119
+captain = "VictoryRoadDeluxe.Character.Market_Cs_Sina_Yuis_Card"
+kit = "VR.Kit.Lunar_Howl"
+emblem = "VR.Crest.Lunar_Howl"
+members = [
+  "VR.Character.Luvy_Duvy",
+  "VR.Character.Suzy_Stamp",
+  "VictoryRoadDeluxe.Character.Market_Cs_Sina_Yuis_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_424_Card",
+  "VR.Character.Ezra_Gin",
+]
+
+[pachangas.sc_pachanga_0331]
+zone = "cs_el_dorado"
+map = "w21"
+level = 122
+captain = "VR.Character.Shuse_Keylor"
+kit = "VR.Kit.Alpine_V"
+emblem = "VR.Crest.Alpine_V"
+members = [
+  "VR.Character.Shuse_Keylor",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_21_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_11_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_03_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_411_Card",
+]
+
+[pachangas.sc_pachanga_0332]
+zone = "cs_ragnarok"
+map = "w10g201"
+level = 124
+captain = "VR.Character.Dry_Karwack"
+kit = "VR.Kit.Platos"
+emblem = "VR.Crest.Platos"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Dry_Karwack",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_14_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_22_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_420_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_427_Card",
+]
+
+[pachangas.sc_pachanga_0333]
+zone = "cs_raimon"
+map = "w20"
+level = 100
+captain = "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_413_Card"
+kit = "VR.Kit.Destroyers"
+emblem = "VR.Crest.Destroyers"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Durmali_Altos",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_005_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_022_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_413_Card",
+  "VR.Character.Munetsugu_Niseya",
+]
+
+[pachangas.sc_pachanga_0334]
+zone = "cs_inazuma_town"
+map = "w17"
+level = 97
+captain = "VR.Character.Nenban_Slate"
+kit = "VR.Kit.Gatekeepers"
+emblem = "VR.Crest.Gatekeepers"
+members = [
+  "VR.Character.Tobiah_Bragg",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_006_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_418_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_426_Card",
+  "VR.Character.Nenban_Slate",
+]
+
+[pachangas.sc_pachanga_0335]
+zone = "cs_god_eden"
+map = "w51"
+level = 102
+captain = "VR.Character.Stan_Proud"
+kit = "VR.Kit.Zanarks_Outsiders"
+emblem = "VR.Crest.Zanarks_Outsiders"
+members = [
+  "VR.Character.Res_Ord",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_421_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_07_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_30_Card",
+  "VR.Character.Stan_Proud",
+]
+
+[pachangas.sc_pachanga_0336]
+zone = "cs_okinawa"
+map = "w40"
+level = 94
+captain = "VR.Character.Stran_Linemont"
+kit = "VR.Kit.Tearing_Tempest"
+emblem = "VR.Crest.Tearing_Tempest"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Oggris_Roya",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_011_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_02_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_008_Card",
+  "VR.Character.Stran_Linemont",
+]
+
+[pachangas.sc_pachanga_0337]
+zone = "cs_tonghana"
+map = "w50"
+level = 105
+captain = "VR.Character.Rynor_Rushenfort"
+kit = "VR.Kit.Leaf_Lacerators"
+emblem = "VR.Crest.Leaf_Lacerators"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Norritz_Ranhatch",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_25_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_05_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_425_Card",
+  "VR.Character.Rynor_Rushenfort",
+]
+
+[pachangas.sc_pachanga_0338]
+zone = "cs_nobunaga"
+map = "w16"
+level = 108
+captain = "VR.Character.Njord_Snio@GO1_2"
+kit = "VR.Kit.Stone_Smashers"
+emblem = "VR.Crest.Stone_Smashers"
+members = [
+  "VR.Character.Thor_Nado",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_428_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_10_Card",
+  "VR.Character.Njord_Snio@GO1_2",
+  "VR.Character.Perrick_Ambin",
+]
+
+[pachangas.sc_pachanga_0339]
+zone = "cs_france"
+map = "w22"
+level = 110
+captain = "VR.Character.Peachy_Keen"
+kit = "VR.Kit.Molten_Maelstrom"
+emblem = "VR.Crest.Molten_Maelstrom"
+members = [
+  "VR.Character.Ricky_Regomen",
+  "VR.Character.Peachy_Keen",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_417_Card",
+  "VictoryRoadDeluxe.Character.Market_IE2_C02023390_Card",
+  "VR.Character.Aster@GO2_2",
+]
+
+[pachangas.sc_pachanga_0340]
+zone = "cs_three_kingdoms"
+map = "w11"
+level = 113
+captain = "VR.Character.Saul_Premiere"
+kit = "VR.Kit.Nosfanatica"
+emblem = "VR.Crest.Nosfanatica"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Jigo_Jetok",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_414_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_13_Card",
+  "VR.Character.Saul_Premiere",
+  "VictoryRoadDeluxe.Character.Was00380_Card",
+]
+
+[pachangas.sc_pachanga_0341]
+zone = "cs_edo_kyoto"
+map = "w15"
+level = 116
+captain = "VictoryRoadDeluxe.Character.Unused_Faces_Face_31_Card"
+kit = "VR.Kit.Backwater_Raimon"
+emblem = "VR.Crest.Backwater_Raimon"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_15_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_18_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_001_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_31_Card",
+  "VR.Character.Flora@GO2_2",
+]
+
+[pachangas.sc_pachanga_0342]
+zone = "cs_camelot"
+map = "w13"
+level = 119
+captain = "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_003_Card"
+kit = "VR.Kit.Children_Of_The_Night"
+emblem = "VR.Crest.Children_Of_The_Night"
+members = [
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_021_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_415_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_003_Card",
+  "VR.Character.Gentian@GO2_3",
+  "VictoryRoadDeluxe.Character.Market_Cs_Fb_101x_Card",
+]
+
+[pachangas.sc_pachanga_0343]
+zone = "cs_el_dorado"
+map = "w10"
+level = 122
+captain = "VR.Character.Gentian@GO2_2"
+kit = "VR.Kit.Raimon_Kings"
+emblem = "VR.Crest.Raimon_Kings"
+members = [
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_33_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_29_Card",
+  "VictoryRoadDeluxe.Character.Unused_Faces_Face_01_Card",
+  "VR.Character.Gentian@GO2_2",
+  "VR.Character.Flora@GO2_3",
+]
+
+[pachangas.sc_pachanga_0344]
+zone = "go_milky_way"
+map = "w10i000"
+level = 65
+captain = "VR.Character.Hyperion_Wise@GO1_2"
+kit = "VR.Kit.Pirates_Cove"
+emblem = "VR.Crest.Pirates_Cove"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Breeze_Skyler",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_430_Card",
+  "VR.Character.Hyperion_Wise@GO1_2",
+  "VR.Character.Rae_Godmother@GO1_2",
+  "VR.Character.Vladimir_Blade@GO2_2",
+]
+
+[pachangas.sc_pachanga_0345]
+zone = "go_almighty_faith"
+map = "w51"
+level = 67
+captain = "VR.Character.Cronus_Fourseasons@GO1_2"
+kit = "VR.Kit.Golden_Oldies"
+emblem = "VR.Crest.Golden_Oldies"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Kyohi_Sho",
+  "VR.Character.Konano_Futsuno",
+  "VR.Character.Vic_Longboat",
+  "VR.Character.Cronus_Fourseasons@GO1_2",
+  "VR.Character.Fei_Rune@GO2_2",
+]
+
+[pachangas.sc_pachanga_0346]
+zone = "go_royal_academy"
+map = "w21"
+level = 68
+captain = "VR.Character.Marcol_Leapstone"
+kit = "VR.Kit.South_Cirrus"
+emblem = "VR.Crest.South_Cirrus"
+members = [
+  "VR.Character.Giv_R_Trupal",
+  "VR.Character.Jeku_Hydia",
+  "VR.Character.Marcol_Leapstone",
+  "VR.Character.Fei_Rune@GO2_5",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_004_Card",
+]
+
+[pachangas.sc_pachanga_0347]
+zone = "go_imperial_road"
+map = "w17"
+level = 71
+captain = "VR.Character.Margot_Napier"
+kit = "VR.Kit.Seagull_FC"
+emblem = "VR.Crest.Seagull_FC"
+members = [
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_419_Card",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_416_Card",
+  "VR.Character.Margot_Napier",
+  "VR.Character.Fei_Rune@GO2_3",
+  "VR.Character.Aye_Nort@GO2_2",
+]
+
+[pachangas.sc_pachanga_0348]
+zone = "go_turbine"
+map = "w50"
+level = 74
+captain = "VR.Character.Crag_Bolderin"
+kit = "VR.Kit.South_Cirrus_Shopkeepers"
+emblem = "VR.Crest.South_Cirrus_Shopkeepers"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_429_Card",
+  "VR.Character.Lacie_Pawford",
+  "VR.Character.Crag_Bolderin",
+  "VR.Character.Zed_Kyu@GO2_4",
+  "VR.Character.Ough_Cee@GO2_4",
+]
+
+[pachangas.sc_pachanga_0349]
+zone = "go_iceberg"
+map = "w14"
+level = 77
+captain = "VR.Character.Bob_Sled@GO1_3"
+kit = "VR.Kit.Lunar_Sea"
+emblem = "VR.Crest.Lunar_Sea"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Taiji_Kinetsuki",
+  "VR.Character.Fergus_Lougdon",
+  "VR.Character.Brannon_Chalant",
+  "VR.Character.Bob_Sled@GO1_3",
+  "VR.Character.Ji_Tenn@GO2_2",
+]
+
+[pachangas.sc_pachanga_0350]
+zone = "go_raft"
+map = "w12"
+level = 81
+captain = "VR.Character.Bob_Sled@GO1_2"
+kit = "VR.Kit.Alpine_Go"
+emblem = "VR.Crest.Alpine_Go"
+members = [
+  "VR.Character.Grub_Munsch",
+  "VR.Character.Jeremy_Yung",
+  "VR.Character.Bob_Sled@GO1_2",
+  "VR.Character.Em_Tee@GO2_2",
+  "VictoryRoadDeluxe.Character.Npc_Faces_Npc_Face_009_Card",
+]
+
+[pachangas.sc_pachanga_0351]
+zone = "cs_ragnarok"
+map = "w51"
+level = 124
+captain = "VR.Character.Ar_Ecks@GO2_2"
+kit = "VR.Kit.Inazuma_Another_National"
+emblem = "VR.Crest.Inazuma_Another_National"
+members = [
+  "VR.Character.Sami_Wampovich",
+  "VR.Character.Huxley_Tagg",
+  "VR.Character.Ar_Ecks@GO2_2",
+  "VR.Character.Em_Tee@GO2_4",
+  "VR.Character.Ough_Cee@GO2_2",
+]
+
+[pachangas.sc_pachanga_0352]
+zone = "cs_raimon"
+map = "w18"
+level = 100
+captain = "VR.Character.Wun_Ell@GO2_4"
+kit = "VR.Kit.White_Deer"
+emblem = "VR.Crest.White_Deer"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Bowie_Buffoon",
+  "VR.Character.Iggie_Loo@GO1_2",
+  "VR.Character.Wun_Ell@GO2_4",
+  "VR.Character.Cee_Eff@GO2_4",
+  "VR.Character.Aye_Nort@GO2_4",
+]
+
+[pachangas.sc_pachanga_0353]
+zone = "cs_inazuma_town"
+map = "w10g201"
+level = 97
+captain = "VR.Character.Kay_Zirro@GO2_2"
+kit = "VR.Kit.Zanarks_Domain"
+emblem = "VR.Crest.Zanarks_Domain"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Lotus@GO2_2",
+  "VR.Character.Tulip@GO2_2",
+  "VR.Character.Dee_Vee@GO2_2",
+  "VR.Character.Kay_Zirro@GO2_2",
+  "VR.Character.Wolfram_Vulpeen@GO2_2",
+]
+
+[pachangas.sc_pachanga_0354]
+zone = "cs_god_eden"
+map = "w20"
+level = 102
+captain = "VR.Character.Tu_Eigh@GO2_4"
+kit = "VR.Kit.Perfect_Cascade"
+emblem = "VR.Crest.Perfect_Cascade"
+members = [
+  "VR.Character.Vee_Wai@GO2_2",
+  "VR.Character.Ayt_Bee@GO2_4",
+  "VR.Character.Tu_Eigh@GO2_4",
+  "VR.Character.Terri_Ann_Thrope@GO2_2",
+  "VR.Character.Jay_Yuu@GO2_4",
+]
+
+[pachangas.sc_pachanga_0355]
+zone = "cs_okinawa"
+map = "w40"
+level = 94
+captain = "VR.Character.Kay_Zirro@GO2_4"
+kit = "VR.Kit.Knights_Of_The_Round_Table"
+emblem = "VR.Crest.Knights_Of_The_Round_Table"
+members = [
+  "VR.Character.Vee_Wai@GO2_4",
+  "VR.Character.Faiv_Ess@GO2_2",
+  "VR.Character.Kay_Zirro@GO2_4",
+  "VR.Character.Luke_Kayon@GO2_2",
+  "VR.Character.Wolfram_Vulpeen@GO2_3",
+]
+
+[pachangas.sc_pachanga_0356]
+zone = "cs_tonghana"
+map = "w11"
+level = 105
+captain = "VR.Character.Tu_Eigh@GO2_2"
+kit = "VR.Kit.Zan"
+emblem = "VR.Crest.Zan"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation"
+members = [
+  "VR.Character.Jay_Yuu@GO2_2",
+  "VR.Character.En_Sicks@GO2_2",
+  "VR.Character.Tu_Eigh@GO2_2",
+  "VR.Character.Cee_Eff@GO2_2",
+  "VR.Character.Taian_Inaba@GO2_2",
+]
+
+[pachangas.sc_pachanga_0357]
+zone = "cs_nobunaga"
+map = "w15"
+level = 108
+captain = "VR.Character.Wun_Ell@GO2_2"
+kit = "VR.Kit.Gihl"
+emblem = "VR.Crest.Gihl"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Roc_Nasr",
+  "VR.Character.En_Sicks@GO2_4",
+  "VR.Character.Faiv_Ess@GO2_4",
+  "VR.Character.Wun_Ell@GO2_2",
+  "VR.Character.David_Quintola@GO1_2",
+]
+
+[pachangas.sc_pachanga_0358]
+zone = "cs_france"
+map = "w13"
+level = 110
+captain = "VR.Character.Ar_Ecks@GO2_4"
+kit = "VR.Kit.Gahl"
+emblem = "VR.Crest.Gahl"
+members = [
+  "VR.Character.Lee_Canthrup@GO2_2",
+  "VR.Character.Gerald_Fuss@GO2_2",
+  "VR.Character.Ar_Ecks@GO2_4",
+  "VR.Character.Quinque_Flores@GO1_2",
+  "VR.Character.Quentin_Cinquedea@GO1_2",
+]
+
+[pachangas.sc_pachanga_0359]
+zone = "cs_three_kingdoms"
+map = "w10"
+level = 113
+captain = "VR.Character.Zed_Kyu@GO2_2"
+kit = "VR.Kit.Ragnah"
+emblem = "VR.Crest.Ragnah"
+members = [
+  "VR.Character.Norimaru_Gazen@GO2_2",
+  "VR.Character.Ayt_Bee@GO2_2",
+  "VR.Character.Zed_Kyu@GO2_2",
+  "VR.Character.Jacques_Cinquini@GO1_2",
+  "VR.Character.Erik_Pentona@GO1_2",
+]
+
+[pachangas.sc_pachanga_0360]
+zone = "go_god_eden"
+map = "w10i000"
+level = 91
+captain = "VR.Character.Fivier_Saviola@GO1_2"
+kit = "VR.Kit.Kirkwood_Go"
+emblem = "VR.Crest.Kirkwood_Go"
+members = [
+  "VictoryRoadDeluxe.Character.Wak00390_Card",
+  "VR.Character.Aime_Quintet@GO1_2",
+  "VR.Character.Fivier_Saviola@GO1_2",
+  "VR.Character.William_Glass@IE1_2",
+  "VictoryRoadDeluxe.Character.Wak_Devoramentes_GK_Armour",
+]
+
+[pachangas.sc_pachanga_0361]
+zone = "ie2_nara"
+map = "w21"
+level = 9
+captain = "VR.Character.Dean_Rush"
+kit = "VR.Kit.Barcelona_Orb"
+emblem = "VR.Crest.Barcelona_Orb"
+formation = "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation"
+members = [
+  "VR.Character.Rolland_Bowlby",
+  "VR.Character.Dee_Vee@GO2_4",
+  "VR.Character.Kym_Errer@GO2_2",
+  "VR.Character.Dean_Rush",
+  "VR.Character.Kevin_Dragonfly@IE1_2",
+]
+
+[pachangas.sc_pachanga_0362]
+zone = "go_pinball"
+map = "w17"
+level = 84
+captain = "VR.Character.Ferdinand_Delafunfe@GO1_2"
+kit = "VR.Kit.Mirage"
+emblem = "VR.Crest.Mirage"
+members = [
+  "VR.Character.Mark_Evans@IE1_3",
+  "VR.Character.Sor@GO2_2",
+  "VR.Character.Ferdinand_Delafunfe@GO1_2",
+  "VR.Character.Shawn_Froste@IE2_4",
+  "VR.Character.Mark_Evans@IE1_2",
+]
+
+[pachangas.sc_pachanga_0363]
+zone = "go_desert"
+map = "w50"
+level = 86
+captain = "VR.Character.Federigo_Cinco@GO1_3"
+kit = "VR.Kit.Revolutionaries"
+emblem = "VR.Crest.Revolutionaries"
+members = [
+  "VR.Character.Daisy_Fields@IE2_2",
+  "VictoryRoadDeluxe.Character.Wad02040_Card",
+  "VR.Character.Federigo_Cinco@GO1_3",
+  "VR.Character.Axel_Blaze@IE1_2",
+  "VR.Character.Cross_Word_Cryptix@GO2",
+]
+
+[pachangas.sc_pachanga_0364]
+zone = "go_zenith"
+map = "w51"
+level = 89
+captain = "VR.Character.Pentra_Chek@GO1_2"
+kit = "VR.Kit.Mount_Olympus"
+emblem = "VR.Crest.Mount_Olympus"
+members = [
+  "VictoryRoadDeluxe.Character.Was02020_Card",
+  "VR.Character.Pentra_Chek@GO1_2",
+  "VR.Character.Federigo_Cinco@GO1_2",
+  "VictoryRoadDeluxe.Character.Was_Fantasy_K002060_Card",
+  "VictoryRoadDeluxe.Character.Was_Fantasy_K002010_Card",
+  { card = "VR.Character.Nathan_Adams", slot = 11 },
+]

@@ -1,0 +1,40 @@
+type = "VRFW.Menu"
+
+# The screen «Change stadium», victoryroaddeluxe_stadium_menu (its script is the graft of that name beside this folder;
+# docs/internal/types/stadium.md §10), opened by the block STADIUM of the team dock. A list screen (preset
+# VRFW.list_screen): every cell, photo, mark, tab and box is a plate, every text a text line. A page of 75 cells takes 225
+# plates (the cell, its photo, its mark), the frame, the cursor, the scroll bar and the name box 5, the tabs the rest.
+[[VRFW.MenuScreen]]
+name = "victoryroaddeluxe_stadium_menu"
+preset = "VRFW.list_screen"
+script = "victoryroaddeluxe_stadium_menu.lua"   # the graft's whole script, placed here by vrfw build
+
+[VRFW.MenuScreen.rows]
+pools = [
+    { layer = "victoryroaddeluxe_stadium_plate", object = "vrfw_pc_plate", count = 250 },
+    { layer = "victoryroaddeluxe_stadium_text", object = "save01_02_list_item", count = 12 },
+]
+# The arrows choose a stadium, Accept makes it the team's, L1 / R1 change the season, FUNC1 hides the ones the player does
+# not have, FUNC2 changes the order, Back / right click leave.
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.home_stadium_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.home_stadium_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.home_stadium_left", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.home_stadium_right", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.home_stadium_season_before", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.home_stadium_season_after", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.home_stadium_filter", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.home_stadium_sort", flag = 1 },
+]
+# the plain shapes, the header, the cells, the season icons, the game's cursor and tick; the photos load with their cells
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+    "#/menu/220_img/vrfw_honeycomb/vrfw_honeycomb.g4tx",
+    "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx",
+    "#/menu/20_cmn/cmn05/cmn05_01/cmn05_01.g4tx",
+    "#/menu/107_vs/vs01/vs01_43/vs01_43.g4tx",
+]

@@ -1,5 +1,4 @@
 type = "VRFW.Sound"
-read_order = "SDSeries"
 # Freeze Punch: its move sound effect follows the four shots of Animations/freeze_punch/freeze_punch.toml (the SD move's shots). Each
 # shot plays a stretch of Despeje de fuego's save (ev63_00030_1: c0100 = frames 0-96, c0200 = 97-147, c0301 =
 # 148-194), so each piece of its track starts with its shot: shot A (c0100 44-95), shot B (c0200 0-29), shot C (c0200
@@ -9,7 +8,13 @@ read_order = "SDSeries"
 kind = "sfx"
 id = "ev63_80030_me"
 from = "ev63_00030_1_me"
-segments = [[44, 95], [97, 126], [114, 145], [152, 194], { silence = 19 }]
+mix = [
+  { from = 44, to = 96 },
+  { at = 52, from = 97, to = 127 },
+  { at = 82, from = 114, to = 146 },
+  { at = 114, from = 152, to = 195 },
+]
+length = 176
 
 # The miss: Despeje de fuego's miss (ev63_00030_2: c0100 = 0-96, c0200 = 97-147, c0302 = 148-210): shots A, B, C as
 # the save's, shot D its c0302 frames 4-62.
@@ -17,4 +22,9 @@ segments = [[44, 95], [97, 126], [114, 145], [152, 194], { silence = 19 }]
 kind = "sfx"
 id = "ev63_80031_me"
 from = "ev63_00030_2_me"
-segments = [[44, 95], [97, 126], [114, 145], [152, 210]]
+mix = [
+  { from = 44, to = 96 },
+  { at = 52, from = 97, to = 127 },
+  { at = 82, from = 114, to = 146 },
+  { at = 114, from = 152, to = 211 },
+]

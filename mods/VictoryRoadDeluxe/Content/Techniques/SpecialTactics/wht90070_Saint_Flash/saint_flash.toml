@@ -1,0 +1,20 @@
+type = "VRFW.Game.TableEdit"
+# Saint Flash (Inazuma Eleven GO Galaxy, tactic 14): a new special tactic,
+# a copy of Cavalry Advance (wht20120: a team boost with no conditions): ten seconds of speed, as in the original.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90070"
+from = "wht20120"
+
+[add.cells]
+key = "wht90070"
+name_text = 0x5D758906  # wht90070_name_text (texts.toml)
+desc_text = 0xADA909EC  # wht90070_desc_text
+event_start = "ev65_80914"  # saint_flash.animations.toml
+duration = 10  # seconds
+REF_EFFECT = { set = [
+  { effect = 0xAB416E5E, add_status = 20 },  # movement speed +20 %
+  { effect = 0x842FD0B3, add_status = 50 },  # stamina spent sprinting -50 %
+] }

@@ -1,0 +1,20 @@
+type = "VRFW.Game.TableEdit"
+# Offside Trap (Inazuma Eleven GO Galaxy, tactic 11): a new special tactic,
+# a copy of Caucus Race (wht20110: a defensive tactic with no conditions) that makes the rivals miss their passes and
+# weakens their shot moves.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90050"
+from = "wht20110"
+
+[add.cells]
+key = "wht90050"
+name_text = 0xB14E1799  # wht90050_name_text (texts.toml)
+desc_text = 0x41929773  # wht90050_desc_text
+event_start = "ev65_80911"  # offside_trap.animations.toml
+REF_EFFECT = { set = [
+  { effect = 0x4479F4C1, add_status = 0xDB269035 },  # the rivals tend to miss their passes
+  { effect = 0xBDB72C9E, add_status = 20 },  # power of the shot moves of the rivals -20 %
+] }

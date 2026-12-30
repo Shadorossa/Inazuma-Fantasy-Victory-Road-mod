@@ -25,55 +25,17 @@ add = [
 [[VRFW.MenuLayout]]
 file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
 from = "common/menu/102_team/team00/team00_21/team00_21.g4pkm"
-joint = "_pos_base01"
-recompute = true
-
-# the icon (and its shadow) at 112 inside the bar's left end, centred on the bar (the retail 184 rose above the bar)
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
-joint = "_icon_item_dmy01"
-translate = [-436.0, 135.0, 0.0]
-scale = [112.0, 112.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
-joint = "_icon_item_dmy02"
-translate = [-424.0, 123.0, 0.0]
-scale = [112.0, 112.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
-joint = "_icon_item_town_dmy01"
-translate = [-458.0, 157.0, 0.0]
-scale = [156.0, 156.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
-joint = "_icon_item_town_dmy02"
-translate = [-446.0, 145.0, 0.0]
-scale = [156.0, 156.0, 1.0]
-
-# the name beside the icon
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
-joint = "_text_item01"
-translate = [-312.0, 75.0, 0.0]
-
-# the grey zone: the category line, then the description (the balloon text box; its balloon picture out of the screen)
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
-joint = "_text_cate01"
-parent = "_pos_base01"
-translate = [-424.0, 14.0, 0.0]
-scale = [846.0, 30.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
-joint = "_text_detail01"
-translate = [11.0, -31.0, 0.0]
-scale = [846.0, 58.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/102_team/team00/victoryroaddeluxe_result_item_detail/victoryroaddeluxe_result_item_detail.g4pkm"
-joint = "_flavor_balloon01"
-offset = [20000.0, 0.0, 0.0]
+joints = [
+  { joint = "_pos_base01", recompute = true },
+  # the icon (and its shadow) at 112 inside the bar's left end, centred on the bar (the retail 184 rose above the bar)
+  { joint = "_icon_item_dmy01", translate = [-436.0, 135.0, 0.0], scale = [112.0, 112.0, 1.0] },
+  { joint = "_icon_item_dmy02", translate = [-424.0, 123.0, 0.0], scale = [112.0, 112.0, 1.0] },
+  { joint = "_icon_item_town_dmy01", translate = [-458.0, 157.0, 0.0], scale = [156.0, 156.0, 1.0] },
+  { joint = "_icon_item_town_dmy02", translate = [-446.0, 145.0, 0.0], scale = [156.0, 156.0, 1.0] },
+  # the name beside the icon
+  { joint = "_text_item01", translate = [-312.0, 75.0, 0.0] },
+  # the grey zone: the category line, then the description (the balloon text box; its balloon picture out of the screen)
+  { joint = "_text_cate01", parent = "_pos_base01", translate = [-424.0, 14.0, 0.0], scale = [846.0, 30.0, 1.0] },
+  { joint = "_text_detail01", translate = [11.0, -31.0, 0.0], scale = [846.0, 58.0, 1.0] },
+  { joint = "_flavor_balloon01", offset = [20000.0, 0.0, 0.0] },
+]

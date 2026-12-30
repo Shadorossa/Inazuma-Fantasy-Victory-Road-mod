@@ -327,6 +327,14 @@ local function index_players(pool)
   pool.by = by
 end
 
+-- The session's drafts take their players from `players` (a filtered or whole pool) from now on.
+local function use_players(r, players)
+  if r.pool.players ~= players then
+    r.pool.players = players
+    index_players(r.pool)
+  end
+end
+
 -- the person of card `param` (VRFW.persons), the card itself when it has no character
 local function person_of(param)
   return static_tables().keys[param] or param
@@ -346,3 +354,4 @@ Shared.staff_from = staff_from
 Shared.static_tables = static_tables
 Shared.left_out = left_out
 Shared.index_players = index_players
+Shared.use_players = use_players

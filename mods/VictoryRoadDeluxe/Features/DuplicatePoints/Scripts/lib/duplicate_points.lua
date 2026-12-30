@@ -29,7 +29,9 @@ function M.table_of(cfg)
   for id, base in pairs(cfg.rarity) do
     if type(base) ~= "number" or base < 0 then return nil, "[config.duplicate_points.rarity] " .. tostring(id) .. " is not a number >= 0" end
   end
-  return { currencies = currencies, shares = shares, per_level = cfg.per_level, other = cfg.other, rarity = cfg.rarity }
+  local page = cfg.page
+  if type(page) ~= "number" or page < 1 or page ~= math.floor(page) then return nil, "[config.duplicate_points] page is not a whole number >= 1" end
+  return { currencies = currencies, shares = shares, per_level = cfg.per_level, other = cfg.other, rarity = cfg.rarity, page = page }
 end
 
 --- The points copy `line` ({ rarity_key, level }) pays in the `i`-th currency of table `t`: (base of its rarity, `other`

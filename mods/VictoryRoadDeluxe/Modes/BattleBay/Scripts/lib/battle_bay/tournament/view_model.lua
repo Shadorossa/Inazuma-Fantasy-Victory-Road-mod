@@ -428,9 +428,47 @@ function V.results_page(run, page)
   return v
 end
 
--- the view of page `page` (-1 = the first page of the list)
 local results_view = V.results_page
 
+-- The open matches of the current round the player may watch: { a, b (team ids), group, index } each; none while a match
+-- is lent, and none with a team that is no team of the game now.
+function V.watchable(run)
+  local out = {}
+  for _, open in ipairs(not run.loaded and T.open_matches(run) or {}) do
+    local a, b = run.teams[open.m.a], run.teams[open.m.b]
+    if not T.team_gone(a) and not T.team_gone(b) then
+      out[#out + 1] = { a = a, b = b, group = open.group, index = open.index }
+    end
+  end
+  return out
+end
+
+-- The page that shows match `open` (a row of T.open_matches): the League's matchday, the group tables or the tree.
+function V.open_page(run, open)
+  if open.stage == "groups" then
+    return V.GROUPS
+  elseif open.stage ~= "league" then
+    return V.TREE
+  end
+  for position, m in ipairs(V.round_matches(run, open.stage, open.round)) do
+    if m == open.m then
+      return V.calendar_page(open.round) + floor((position - 1) / V.RESULTS_MAX)
+    end
+  end
+  return V.calendar_page(open.round)
+end
+
+-- the results page with the player's own match (the first one when he plays none of the round)
+local function results_home(run)
+  for t, m in ipairs(V.round_matches(run, run.last.stage, run.last.round)) do
+    if m.a == run.player or m.b == run.player then
+      return V.RESULTS + floor((t - 1) / V.RESULTS_MAX)
+    end
+  end
+  return V.RESULTS
+end
+
+-- the view of page `page` (-1 = the round's results with the player's match, else the first page of the list)
 function V.build(run, page)
   local pages = V.pages(run, page)
   if #pages == 0 then
@@ -443,7 +481,7 @@ function V.build(run, page)
     end
   end
   if not found then
-    page = pages[1]
+    page = pages[1] == V.RESULTS and results_home(run) or pages[1]
   end
   local v
   if run.fmt == "league" and page == V.HUB then
@@ -477,6 +515,7 @@ function V.build(run, page)
   end
   v.outcome = run.outcome or ""
   v.watching = run.outcome == "out" and run.stage ~= "over"
+  v.watch = V.watchable(run)
   v.place = run.place or false
   if v.place and v.place.stage == "ko" then
     v.place.from_end = T.round_from_end(run, v.place.round)

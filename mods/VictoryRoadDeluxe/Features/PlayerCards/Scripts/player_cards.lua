@@ -131,6 +131,11 @@ end
 -- Each kick-off: the scout the match may drop, armed; none (the rule disarmed) when the rival's season has no scout
 -- left (owner 2026-12-06: never one of another season).
 VRFW.on("script:signal:VRFW.match_kickoff", function()
+  if VRFW.match.watched.on() then
+    pcall(VRFW.spirit_drop.disarm)
+    info("kick-off of a match the player only watches: no card")
+    return nil
+  end
   if not club_slot() then
     pcall(VRFW.spirit_drop.disarm)
     info("kick-off outside a club slot (the locked slot or a mode's own slot): no card")

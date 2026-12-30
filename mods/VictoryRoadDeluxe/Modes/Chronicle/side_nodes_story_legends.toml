@@ -127,19 +127,12 @@ OwnLevel = 41  # its VictoryRoadDeluxe level there
 
 # Player spirits: the rival roster only (no extra players).
 [[VRFW.GameDrops]]
-Game = "vrfw_node_ie3_brocken_brigade"
-SpiritChara = "0"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_node_ie3_rose_griffons"
-SpiritChara = "0"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_node_ie3_cape_crusaders"
-SpiritChara = "0"
-
-[[VRFW.GameDrops]]
-Game = "vrfw_node_ie2_young_inazuma"
+Games = [
+  "vrfw_node_ie3_brocken_brigade",
+  "vrfw_node_ie3_rose_griffons",
+  "vrfw_node_ie3_cape_crusaders",
+  "vrfw_node_ie2_young_inazuma",
+]
 SpiritChara = "0"
 
 # What these matches give besides what every match of the Chronicle does. Their heroic battle gave no crest and no kit until 2026-12-12 (owner): every
@@ -158,5 +151,5 @@ heroic = { win_if_missing = ["rival_crest", "rival_kit"] }
 
 [[rewards]]
 match = "VictoryRoadDeluxe.Match.Young_Inazuma"
-normal = { first_win_if_missing = ["rival_crest", "VictoryRoadDeluxe.Kit.TM_Tutorial_002"] }
-heroic = { win_if_missing = ["rival_crest", "VictoryRoadDeluxe.Kit.TM_Tutorial_002"] }
+normal = { first_win_if_missing = ["rival_crest", "VictoryRoadDeluxe.Kit.Young_Inazuma"] }
+heroic = { win_if_missing = ["rival_crest", "VictoryRoadDeluxe.Kit.Young_Inazuma"] }

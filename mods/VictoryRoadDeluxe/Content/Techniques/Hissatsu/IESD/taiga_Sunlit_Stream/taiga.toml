@@ -8,10 +8,9 @@ read_order = "SDSeries"
 
 # The effect object of Sunlit Stream (Hissatsu/taiga.toml): ev62860300, the Inazuma Eleven SD Taiga pieces (171304900:
 # the mountains, the sky, the sun, the river and the skyline streaks, with their own SD materials and curves; the
-# mountain, sky and river pieces mirrored sideways and the sun scaled to fill the wide screen) with one clip per shot, a
+# mountain, sky and river pieces mirrored sideways and the sun scaled to fill the wide screen) staged on the shots of ev62_01550, one clip per shot, a
 # frozen built asset beside this file listed in `_frozen_assets.tsv` beside the files (family `taiga`) (scratch side:
-# D:/agents/taiga/build/build_sunrise.py, make_object.py and D:/agents/taiga/widescreen.json, owner-approved preview).
-# Photon Crash's own object is hidden in every shot.
+# D:/agents/taiga/build/build_sunrise.py, make_object.py and D:/agents/taiga/widescreen.json for the pieces).
 [[add]]
 id = "Taiga"
 series = "VictoryRoadDeluxe.Series.IESD"
@@ -43,10 +42,11 @@ description = {
   zh_hant = "在群山之間喚出大河，\n讓陽光下的激流捲走球。",
 }
 
-# It plays in the three shots, attached like Photon Crash's object.
+# It plays in the six shots, one clip each, on the point the cut-in's effects hang on (6 m up the field).
 [[add.event_effect]]
 event = "ev62_86030"
 object = "effect/event/ev62/ev62860300/ev62860300.objbin"
 actor = "ev62860300"
-cuts = ["c0010", "c0020", "c0030"]
+cuts = ["c0010", "c0020", "c0030", "c0040", "c0050", "c0060"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0300", c0040 = "c0400", c0050 = "c0500", c0060 = "c0600" }
 attach = { point = "point_eff", locator = "evp_eff01" }

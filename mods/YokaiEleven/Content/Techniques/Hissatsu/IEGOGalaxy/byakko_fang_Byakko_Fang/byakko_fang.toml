@@ -1,0 +1,58 @@
+type = "VRFW.Hissatsu"
+# Byakko Totem: a new wind totem, Byakko (Celestial) of Yo-kai Watch 4++ on its OWN Yo-kai Watch 4
+# skeleton (model a900050, Content/Techniques/Hypertechniques/Soul/wss_fantasy_a900050_Byakko/Models, row Content/Characters/move_models.toml), moved by motion made for it.
+# It plays in the events of the Lion totem (wss000050, model a000050): the summon cut of ev83_00010
+# and its move's cut-in ev60_02710
+# (c0200 it lands and runs the ball down; c0300 it rises behind the ball and takes it between its paws; c0400 the bite that shoots it),
+# framed for the event's own cameras, ball and players (owner 2026-12-23; folders
+# Content/Techniques/Hypertechniques/Soul/wss_fantasy_a900050_Byakko/Event/ev83_00010, Content/Techniques/Hissatsu/IEGOGalaxy/byakko_fang_Byakko_Fang/Event/ev60_02710). The model was built by tools/InazumaFantasy/yw4/celestial_totems.py of the scratch
+# repo (outputs frozen: `_frozen_assets.tsv` beside the files (family `release_assets`)). Owner to confirm: element, the move and its names, shooting totem.
+
+[[add]]
+id = "Byakko_Fang"
+series = "YokaiEleven.Series.IEYokaiWatch"
+base = "VR.Technique.Lion_Assault"  # the Lion totem's move: the same cut-in, power and TP
+barrier_damage = 25
+growth_type = "plus_z"
+users = 1
+element = "wind"
+name = {
+  en = "Byakko Fang",
+  es = "Colmillo de Byakko",
+  fr = "Croc de Byakko",
+  de = "Byakko-Reißzahn",
+  it = "Zanna di Byakko",
+  pt = "Presa de Byakko",
+  ja = "ビャッコ・ファング",
+  zh_hans = "白虎之牙",
+  zh_hant = "白虎之牙",
+}
+description = {
+  en = "Byakko leaps like a gale\nand drives its fang at the goal.",
+  es = "Byakko salta como un vendaval\ny lanza su colmillo contra la portería.",
+  fr = "Byakko bondit comme une bourrasque\net plante son croc vers le but.",
+  de = "Byakko springt wie ein Sturmwind\nund schlägt seinen Reißzahn aufs Tor.",
+  it = "Byakko balza come una raffica\ne scaglia la sua zanna verso la porta.",
+  pt = "Byakko salta como um vendaval\ne crava a sua presa rumo ao gol.",
+  ja = "ビャッコが疾風のごとく跳び\nキバをゴールへたたきこむ！",
+  zh_hans = "白虎如疾风般跃起，\n将利牙射向球门。",
+  zh_hant = "白虎如疾風般躍起，\n將利牙射向球門。",
+}
+  # The whole cut-in with Byakko's packs (`assigned`) and its own banner.
+[add.animation]
+from = "ev60_02710"
+id = "ev60_92710"
+telop = "byakko_fang"  # its own banner (Telops/byakko_fang.toml)
+assigned = ["a900050"]
+
+# The cut-in's totem is the performer's own Byakko, whose packs the event ships; its cries are the Lion
+# totem's sounds (the game's sound groups name a sound set per totem model, and a900050 has none of its own).
+[[VRFW.HissatsuEventEnv]]
+event = "ev60_92710"
+tag_words = { set = { a900050 = "a900050" } }
+snd_tag_words = { set = { a900050 = "a000050" } }
+
+# The totem summon (ev83_00010_1): a900050 plays its own pack (Content/Techniques/Hypertechniques/Soul/wss_fantasy_a900050_Byakko/Event/ev83_00010); its sounds as above.
+[[VRFW.HissatsuEventEnv]]
+event = "ev83_00010_1"
+snd_tag_words = { set = { a900050 = "a000050" } }

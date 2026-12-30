@@ -1,0 +1,25 @@
+type = "VRFW.Game.TableEdit"
+# The super tactics that gave the save («Parada») give defence instead. «Invincible Keeper» forced it without the roll
+# that no_breach_or_save.toml closes. Their texts: Texts/no_save_item_text.toml.
+game_path = "common/gamedata/skill/super_tactics_config"
+list = "SUPER_TACTICS_INFO"
+
+[[edit]]
+id = 0xA6131963  # Super Barrier: defence +100 % and save rate +20 % -> defence +120 %
+cells = { REF_EFFECT = { set = [
+  { effect = 0x5873C8BF, param_1 = 120 },
+] } }
+
+[[edit]]
+id = 0x38778CC0  # Lucky Fever: save rate +10 % -> defence +10 %
+cells = { REF_EFFECT = { set = [
+  { effect = 0x5F1E0CA6, param_1 = 0xC4DC849A },  # item drops
+  { effect = 0x5873C8BF, param_1 = 10 },
+  { effect = 0xDF0C6C5D, param_1 = 10 },  # rival breach rate
+] } }
+
+[[edit]]
+id = 0x4F70BC56  # Invincible Keeper: the next shot is always saved -> defence +100 %
+cells = { REF_EFFECT = { set = [
+  { effect = 0x5873C8BF, param_1 = 100 },
+] } }

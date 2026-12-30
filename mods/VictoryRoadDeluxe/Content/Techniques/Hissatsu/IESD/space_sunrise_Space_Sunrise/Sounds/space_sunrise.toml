@@ -1,12 +1,15 @@
 type = "VRFW.Sound"
-read_order = "SDSeries"
-# Space Sunrise: its move sound effect follows the three shots of Animations/space_sunrise/space_sunrise.toml. Each shot plays a stretch of Photon
-# Crash's event (ev62_00290: c0100 = frames 0-228, c0200 = 229-333) slowed to a longer cut, so each piece of Photon
-# Crash's track starts with its shot and the rest of the shot is silent: shot A (frames 70-84 shown for 90 frames),
-# shot B (150-228 shown for 190 frames), shot C (c0200 40-104 = 269-333, the end of the event).
+# Space Sunrise: its move sound effect follows the shots of Animations/space_sunrise/space_sunrise.toml (615 frames), made of pieces of Photon
+# Crash's track: the strike on the ground (frame 80), the ground opening to the rival (187), the scenery shot (334)
+# and the steal (533).
 
 [[add]]
 kind = "sfx"
 id = "ev62_86029_me"
 from = "ev62_00290_me"
-segments = [[70, 84], { silence = 75 }, [150, 228], { silence = 111 }, [269, 333]]
+mix = [
+  { at = 80, from = 70, to = 85 },
+  { at = 187, from = 85, to = 150 },
+  { at = 334, from = 150, to = 229 },
+  { at = 533, from = 269, to = 334 },
+]

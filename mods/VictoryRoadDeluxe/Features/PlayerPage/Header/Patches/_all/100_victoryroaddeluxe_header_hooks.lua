@@ -31,7 +31,7 @@ if type(rawget(_ENV, "UpdateCharaStatusPlateInfoByCharaStHdl")) == "function" th
   local stem = type(script) == "string" and script:gsub("_%d+%.%d+%.%d+[%.%d]*$", "") or nil
   if type(stem) == "string" and type(host) == "table" and type(host.on) == "function" then
     for _, point in ipairs({"OnSetupLayer", "OnOpenLayer"}) do
-      pcall(host.on, stem, point, {id = "VictoryRoadDeluxe.header_title_" .. point, phase = "before",
+      pcall(host.on, stem, point, {hosted_only = true, id = "VictoryRoadDeluxe.header_title_" .. point, phase = "before",
         fn = function(layer, inst)
           pcall(VictoryRoadDeluxe.header.opened, layer, inst)
         end})

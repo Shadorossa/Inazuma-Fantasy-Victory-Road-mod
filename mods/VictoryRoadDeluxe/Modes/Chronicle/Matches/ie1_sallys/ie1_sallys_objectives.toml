@@ -1,0 +1,27 @@
+type = "VRFW.Game.Table"
+game_path = "gamedata/soccer/game_quest_config"
+# The objective list of the Chronicle battle against the Street Sally's; ie1_sallys_match.toml opens and completes its lines.
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/game_quest_info"
+
+[[VRFW.Game.TableKeyed.add]]
+key = "VictoryRoadDeluxe.Quest.IE1_Sallys"
+
+[VRFW.Game.TableKeyed.add.cells]
+titleTextId = 1658634875      # the title of the game's own Chronicle lists
+gameQuestType = 0
+gameQuestFlagNum = 240        # the list's «done» bit in the save: the game uses 1-151 and 252-255
+exGameSettingId = 1817029232  # the special rules of the match's row (those of VR.Match.Street_Sallys)
+gameIdArray = { set = [{ difficultyType = 1 }] }
+
+[VRFW.Game.TableKeyed.add.cells.questData]
+# openPhase: 1 = shown from the first kick-off, 0 = the match script opens it
+set = [
+  { explainTextId = "0xFB33FBBD", condCount = 3, questFlagNum = -1, openPhase = 1 },  # 3 consecutive passes
+  { explainTextId = "VictoryRoadDeluxe.Objective.focus_samantha", condCount = 1, questFlagNum = -1, openPhase = 0 },
+  { explainTextId = "0xE78FD632", condCount = 1, questFlagNum = -1, openPhase = 0 },  # shoot with Kevin Dragonfly
+  { explainTextId = "VictoryRoadDeluxe.Objective.stop_shot_mark", condCount = 1, questFlagNum = -1, openPhase = 0 },
+  { explainTextId = "VictoryRoadDeluxe.Objective.score_dragon_tornado", condCount = 1, questFlagNum = -1, openPhase = 0 },
+  { explainTextId = "0x6A160C51", condCount = 1, questFlagNum = -1, openPhase = 1 },  # win the match
+]

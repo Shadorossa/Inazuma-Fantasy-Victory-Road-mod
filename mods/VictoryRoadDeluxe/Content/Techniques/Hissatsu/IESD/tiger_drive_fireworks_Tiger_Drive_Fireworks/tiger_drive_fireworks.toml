@@ -1,0 +1,46 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Tiger Drive Fireworks (Inazuma Eleven SD, タイガードライブ[花火], SD move 171125500): Remate del tigre (whs00960):
+# the tiger's cut-in at night with the SD move's fireworks.
+# Its numbers (power, TP, recast, growth) are its base's; its element is the SD move's (mountain) and its series
+# (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop
+# (Content/Items/Shops/technique_shop.toml).
+
+# The effect object ev60860960 is the base's ev60009600 with the SD move's meshes, pictures and curves: a frozen built asset
+# beside this file, listed in `_frozen_assets.tsv` (family `tiger_drive_fireworks`).
+[[add]]
+id = "Tiger_Drive_Fireworks"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Tiger_Drive"
+growth_type = "infinity_z"
+manual = true
+element = "mountain"
+event = "VictoryRoadDeluxe.Technique.Tiger_Drive_Fireworks"
+name = {
+  en = "Tiger Drive (Fireworks)",
+  es = "Remate del tigre (Fuegos artificiales)",
+  fr = "Frappe du tigre (Feu d'artifice)",
+  de = "Jadetiger (Feuerwerk)",
+  it = "Ruggito della Tigre (Fuochi d'artificio)",
+  pt = "Ataque do Tigre (Fogos)",
+  ja = "タイガードライブ[花火]",
+  zh_hans = "猛虎驱动（烟花）",
+  zh_hant = "猛虎勁馳（煙火）",
+}
+description = {
+  en = "Strike with a tiger's fury and light up\nthe night sky with fireworks.",
+  es = "Golpea con la furia de un tigre\ne ilumina la noche con fuegos artificiales.",
+  fr = "Frappe avec la fureur du tigre\net illumine la nuit de feux d'artifice.",
+  de = "Schieß mit der Wut eines Tigers\nund erhelle die Nacht mit Feuerwerk.",
+  it = "Colpisci con la furia di una tigre\ne illumina la notte con i fuochi d'artificio.",
+  pt = "Chuta com a fúria de um tigre\ne ilumina a noite com fogos de artifício.",
+  ja = "虎の猛威でボールを撃ちだし、\n夜空に大輪の花火を咲かせる！",
+  zh_hans = "以猛虎之势踢出足球，\n在夜空中绽放绚烂烟花。",
+  zh_hant = "以猛虎之勢踢出足球，\n在夜空中綻放絢爛煙火。",
+}
+
+# The event loads it in place of the base's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60009600"]
+set = ["ev60009600", "common/effect/event/ev60/ev60860960/ev60860960.objbin"]

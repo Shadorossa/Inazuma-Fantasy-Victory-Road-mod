@@ -57,14 +57,15 @@ function VictoryRoadDeluxe.battle_bay_personal_before_turn(d, mode)
   return d
 end
 
--- Opens the section on page 1 with one page per tile count of offered templates (one page while a saved Campaign plays a tile).
+-- Opens the section on page 1 with as many pages as the offered templates need on the tiles no running run plays.
 function VictoryRoadDeluxe.battle_bay_personal_pages_open()
   local B = VictoryRoadDeluxe.battle_bay_active_team
-  VictoryRoadDeluxe.battle_bay_personal_run_hold("grid opened")
+  VictoryRoadDeluxe.battle_bay_personal_runs_hold("grid opened")
   B.page = 0
   local tiles = VictoryRoadDeluxe.battle_bay_personal_docks_sync("grid opened")
   local count = B.offered ~= nil and #B.offered or nil
-  B.pages = (count ~= nil and B.run == nil and B.docks ~= nil and #B.docks > 0) and math.max(1, math.ceil(count / #B.docks)) or 1
+  local free = VictoryRoadDeluxe.battle_bay_personal_free_tiles()
+  B.pages = (count ~= nil and free > 0) and math.max(1, math.ceil(count / free)) or 1
   if B.pages > 1 then
     VRFW.battle_bay_pages.set_before_turn(VictoryRoadDeluxe.battle_bay_personal_before_turn)
   end
@@ -81,23 +82,43 @@ Wrap("VictoryRoadDeluxe.battle_bay_active_team", "OnInit", { around = function(i
   return init(...)
 end })
 
--- A picked Personal Teams tile plays its template; a template that cannot be lined up is not selectable.
+-- Puts the team of the picked tile `team` in play; false when it is refused. A Personal Teams tile plays its template, and
+-- the players wear that team's sets on the player's side only (a player has one set of them, on both sides of a match).
+function VictoryRoadDeluxe.battle_bay_tile_picked(team, rival)
+  local B = VictoryRoadDeluxe.battle_bay_active_team
+  local tile = B.dock_data ~= nil and B.dock_data[team] or nil
+  if tile ~= nil then
+    local ok, picked = pcall(VictoryRoadDeluxe.battle_bay_personal_pick, team, rival)
+    if not ok then
+      VictoryRoadDeluxe.battle_bay_active_team_log("pick error", tostring(picked))
+    end
+    if not ok or picked ~= true then
+      return false
+    end
+  end
+  if not rival and tile ~= nil then
+    VictoryRoadDeluxe.battle_bay_play_sets(tile.set, "battle bay tile")
+  elseif not rival and team == B.TEAM then
+    VictoryRoadDeluxe.battle_bay_play_sets(nil, "battle bay active team tile")
+  end
+  return true
+end
+
+-- A picked tile's team is put in play first. The free match grid only asks here (TILE_SIDE): the tile is then decided by
+-- TILE_DECIDE; the Campaign's grid goes on as the game does.
 Wrap("VictoryRoadDeluxe.battle_bay_active_team", "OnDecideFocus", { around = function(decide, a1, a2, ...)
   local B = VictoryRoadDeluxe.battle_bay_active_team
-  if a1 == B.GRID and B.tile_template ~= nil then
+  if a1 == B.GRID then
+    local side = VRFW.host.command(B.TILE_SIDE)
     local team = VRFW.host.command(B.PAGE_SLOT, a2)
-    if type(team) == "number" and B.dock_data ~= nil and B.dock_data[team] ~= nil then
-      local ok, picked = pcall(VictoryRoadDeluxe.battle_bay_personal_pick, team)
-      if not ok then
-        VictoryRoadDeluxe.battle_bay_active_team_log("pick error", tostring(picked))
-        return
+    if type(team) == "number" and not VictoryRoadDeluxe.battle_bay_tile_picked(team, side == B.SIDE_RIVAL) then
+      return
+    end
+    if type(side) == "number" and side ~= B.SIDE_NONE then
+      if VRFW.host.command(B.TILE_DECIDE) ~= true then
+        VictoryRoadDeluxe.battle_bay_active_team_log("the picked tile was not decided")
       end
-      if picked ~= true then
-        return
-      end
-      VictoryRoadDeluxe.battle_bay_play_sets(B.dock_data[team].set, "battle bay tile")
-    elseif team == B.TEAM then
-      VictoryRoadDeluxe.battle_bay_play_sets(nil, "battle bay active team tile")
+      return
     end
   end
   return decide(a1, a2, ...)

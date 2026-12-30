@@ -1,0 +1,14 @@
+type = "VRFW.Game.Code"
+# Who can use a miximax, a mode change or an awakening that needs an ideal miximax (Scripts/aura_users.lua).
+
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_"
+handlers = "VictoryRoadDeluxe.AuraUsers"
+list = [
+  # (aura command[, character]) -> own model, "user:form[:partner:count],…"[, the entry he is]: the «Habilidades» Mix-Max, Mode change and Awakening tabs
+  { name = "AURA_USERS", handler = "Of" },
+
+  # (mode change, its user, the player the Mix picker picks for or 0) -> n, move1..moveN: the moves he plays with it in
+  # a match, for the «Mode Change Moveset» box of the «Habilidades» screen and the picker
+  { name = "MODE_CHANGE_MOVES", handler = "ModeChangeMoves" },
+]

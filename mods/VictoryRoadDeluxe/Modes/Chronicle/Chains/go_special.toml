@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "go_special"` in chain_go_special_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "go_special"
@@ -9,6 +7,7 @@ difficulty = 4
 single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasFirst"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "GO Special Tournaments",
@@ -23,7 +22,6 @@ title = {
 }
 board = { layout = "hex", cols = 21, rows = 7 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -211,15 +209,12 @@ drops = {
   "VR.Technique.Inazuma_Break" = 10,  # «Inazuma Break» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "s2c00"
 kind = "chest"
 at = [3, 3]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Keshin.Atlanticus" },  # a spirit no Chronicle match drops (owner 2026-11-25: those go into chests)
 ]
 
 [[add.tile]]
@@ -243,10 +238,8 @@ id = "s2c22"
 kind = "chest"
 at = [4, 1]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Review" },  # the original chest's «Repaso»
 ]
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 # 1: Nobles A (go_04, original level 42; new team)
 [[add.tile]]
@@ -453,15 +446,13 @@ drops = {
   "VR.Technique.Wormhole" = 15,  # «Wormhole» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "gs_c08"
 kind = "chest"
 at = [15, 3]
 links = ["gs_m07"]
 rewards = [
-  { item = "VR.Equipment.Pendant_Of_Youth" },  # stand-in for «accesorio»
+  { item = "VR.Equipment.Bracelet_Of_Hope" },  # the original chest's «Pulsera de fe»
 ]
 
 [[add.tile]]
@@ -478,8 +469,7 @@ id = "gs_c19"
 kind = "chest"
 at = [20, 5]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Keshin.Las_Vega" },  # the original chest's «Vega», a spirit no Chronicle match drops
 ]
 
 [[add.tile]]
@@ -496,8 +486,7 @@ kind = "chest"
 at = [9, 4]
 links = ["vl_m01"]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Twin_Wings" },  # super tactic of Chrono Crisis; no other source gives it
 ]
 
 [[add.tile]]
@@ -506,11 +495,8 @@ kind = "chest"
 at = [13, 6]
 links = ["vl_m03"]  # no two chests linked in a row (owner 2026-11-24)
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Keshin.The_Stationer" },  # a spirit no Chronicle match drops (owner 2026-11-25: those go into chests)
 ]
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 # 1: Trinidad Raimon (go_06, original level 40; new team)
 [[add.tile]]
@@ -716,16 +702,13 @@ drops = {
   "VR.Item.Energy_Drink" = 20,  # «Energy Drink» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "vl_c07"
 kind = "chest"
 at = [8, 4]
 links = ["vl_m04"]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Diamond_Defence" },  # super tactic of The Bottle Blondes; no other source gives it
   { item = "VR.Currency.Victory_Star", count = 3 },  # was chest vl_c03 beside the fork of vl_m01: one chest per match (owner 2026-12-01); stand-in for «coleccionable»
 ]
 
@@ -744,7 +727,7 @@ kind = "chest"
 at = [10, 6]
 links = ["vl_m05", "vl_m06"]
 rewards = [
-  { item = "VR.Currency.Victory_Star", count = 3 },  # stand-in for «uniforme»
+  { item = "VR.Currency.Victory_Star", count = 3 },  # the original chest's «Refinado» kit
 ]
 
 [[add.tile]]
@@ -761,7 +744,7 @@ id = "vl_c16"
 kind = "chest"
 at = [1, 3]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Elemental_Charge" },  # the original chest's «Carga elemental»
 ]
 
 [[add.tile]]
@@ -770,7 +753,7 @@ kind = "chest"
 at = [5, 6]
 links = ["vl_m09", "vl_m10"]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Recovery" },  # the original chest's «Recobro»
 ]
 
 # a rank S lock before the road's last chest `vl_c16` (owner 2026-12-01: rank S guards a road's last chest only)

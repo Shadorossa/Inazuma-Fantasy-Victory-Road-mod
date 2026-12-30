@@ -1,18 +1,17 @@
 type = "VRFW.Hissatsu"
 read_order = "SDSeries"
 # Blossom Burst (Inazuma Eleven SD, 激華, SD move 171204800): a dribble on the numbers of Guided Collide (who00960, the
-# source of its effect object's container) with the SD move's cut-in, a spinning leap through a storm of petals
-# (Animations/gekika/gekika.toml, Effects/gekika.toml). Its names are the game's own leftover names of the move (skill_text).
+# source of its effect object's container) with a cut-in of its own on an unused dribble event, a spinning leap through
+# a storm of cherry petals (Animations/gekika/gekika.toml). Its names are the game's own leftover names of the move
+# (skill_text).
 # Its numbers (power, TP, recast, growth) are its base's after the rebalance; its element is fire, the SD move's
 # attribute; its series (Inazuma Eleven SD) is its own. Nobody learns it: it is sold in the Special Moves shop
 # (Content/Items/Shops/technique_shop.toml).
 
-# The effect object of Blossom Burst (Hissatsu/gekika.toml): ev61860310, the Inazuma Eleven SD Gekika pieces (171204800:
-# the 40 petals, the besieging trails, the emblem and its glow, the ground attack and the dark ground of the first shot,
-# with their own SD materials and curves) in the container of Guided Collide's object ev61009600, one clip per shot, the
-# dark ground widened for the wide screen, a frozen built asset beside this file listed in
-# `_frozen_assets.tsv` beside the files (family `gekika`) (scratch side: D:/agents/taiga/gekika/build/build_sunrise.py,
-# make_object.py and D:/agents/taiga/gekika/widescreen.json, owner-approved preview).
+# Its two effect objects, frozen built assets listed in `_frozen_assets.tsv` (family `gekika`), one clip per shot each:
+# - ev61860310: the Inazuma Eleven SD Gekika pieces (171204800: petals, besieging trails, emblem and its glow, ground
+#   attack, dark ground) in the container of Guided Collide's object ev61009600, staged on the event's five shots;
+# - ev61860320: the sakura storm, the 800 petal cards of Whirlwind Force (Sakura)'s ev62860500 on paths of their own.
 [[add]]
 id = "Gekika"
 series = "VictoryRoadDeluxe.Series.IESD"
@@ -44,10 +43,20 @@ description = {
   zh_hant = "在花瓣風暴中旋轉騰空，\n讓對手倒在地上。",
 }
 
-# It plays in the four shots, attached at the event's effect point.
+# The SD pieces play in the five shots, attached at the event's effect point.
 [[add.event_effect]]
 event = "ev61_86031"
 object = "effect/event/ev61/ev61860310/ev61860310.objbin"
 actor = "ev61860310"
-cuts = ["c0010", "c0020", "c0030", "c0040"]
+cuts = ["c0010", "c0020", "c0030", "c0040", "c0050"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0300", c0040 = "c0400", c0050 = "c0500" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# The sakura storm, in the same five shots.
+[[add.event_effect]]
+event = "ev61_86031"
+object = "effect/event/ev61/ev61860320/ev61860320.objbin"
+actor = "ev61860320"
+cuts = ["c0010", "c0020", "c0030", "c0040", "c0050"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0300", c0040 = "c0400", c0050 = "c0500" }
 attach = { point = "point_eff", locator = "evp_eff01" }

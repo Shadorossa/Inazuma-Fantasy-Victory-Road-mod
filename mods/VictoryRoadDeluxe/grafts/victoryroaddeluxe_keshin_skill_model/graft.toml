@@ -1,6 +1,7 @@
-# The «Habilidades» screen (ability_list_menu): on every tab, and on the skill board's picker (the same menu's second
-# script, ability_list_menu_on_bluebg), the list is drawn narrow (aura_list_layout.lua) with the 18 rows of its layout
-# (Keshin/Menus/ability_list_rows.toml); on the aura tabs the move card goes to the bottom of the right side
+# The «Habilidades» screen (ability_list_menu): on every tab, and on the skill board's picker (the same menu and
+# script), the list is drawn narrow (aura_list_layout.lua) with the 18 rows of its layout (Keshin/Menus/ability_list_rows.toml);
+# not on the title list of «Equipamiento», the menu's other script (ability_list_menu_on_bluebg), which keeps the
+# game's screen. On the aura tabs the move card goes to the bottom of the right side
 # (card_place.lua) and the focused aura's model stands in the middle, fitted whole to the box left of the card, playing the menu loop a mod declares for it
 # (VRFW.menu_loop), else its stand clip. Layer
 # victoryroaddeluxe_keshin_skill_model (Keshin/Menus/skill_model.toml); kinds and place in keshin_skill_model.toml.
@@ -10,9 +11,10 @@
 # «Supertécnica» box for every hyper kind (card_place.lua, top_card.lua).
 # On the plain move card (the move tabs) the move panel (skill_panel.lua, [panel]; owner 2026-12-08, option B): right
 # of the list a top row with the move's preview picture (the preview key in its corner) and the plain card scaled as
-# one piece beside it on a dark description box, under it the move's passive or its technique passive rules in a
-# one-line matte band and a row of level cells, each the level's evolution mark, what that level gives the move and the
-# item that gives it, the player's level outlined in gold on the skill board's move pickers (level_box.lua, [levels]);
+# one piece beside it on a dark description box, under it what each level of the move gives, a table on a matte band
+# (skill_table.lua, [panel.table]; a move whose levels give nothing: its passive on one line), and a row of level cells,
+# each the level's evolution mark and the item that gives it, the player's level outlined in the menus' contrast colour
+# on the skill board's move pickers (level_box.lua, [levels]);
 # on a move of a technique family the description box is shorter and a «Familia» box under it shows the family's move
 # cards, L2 / R2 turning its pages (family_box.lua, family_box.toml).
 # The Awakening tab's player (its holder, else the captain) wears the awakening's coloured flames (the match's look).
@@ -25,17 +27,24 @@
 # on the skill board's Keshin picker the picked-for player in the keshin's armour shows first, Y the keshin alone.
 # The skill board's pickers (VictoryRoadDeluxe.board_pick) show the same card, place, top card, box and model (owner
 # 2026-12-08); a Mix create entry keeps its stripped retail card and no model (owner 2026-12-07). Wrappers only; no engine call at chunk load.
+# The item shops (shop_menu_buy) draw the same list, model, card and boxes while the option shop_3d is on (owner 2026-12-28).
 name = "victoryroaddeluxe_keshin_skill_model"
 mod = "VictoryRoadDeluxe"
 order = 976
 module = "lua_bridge"
 requires = []
 conflicts = []
-wraps = ["OnInit", "UpdateSkillDetailWindow", "UpdateAuraSkillDetailInfo", "OnChangeFocus", "OnAfterReceiveFilterParam", "OnBack", "Step", "OnFunction", "UpdateButtonGuide"]
-description = "«Habilidades»: the narrow 18-row list on every tab, the move card at the bottom right and the focused aura's 3D model in the middle on the aura tabs (an awakening's player with its flames), the keshin's passive or the totem's reel slots under its card, one page per card, the description line and one «Supertécnica» box under the name band, the move panel around the plain move card (preview picture and key, the card on a description box, passive or rules, level cells, the move's family cards), the «Efectos del despertar» box over the awakening card"
+wraps = ["OnInit", "UpdateSkillDetailWindow", "UpdateAuraSkillDetailInfo", "OnChangeFocus", "OnAfterReceiveFilterParam", "OnBack", "Step", "OnFunction", "UpdateButtonGuide", "UpdateSelectItemInfo", "ChangeFocusTokenItem", "SetupGrayout", "OnSetupLayer"]
+description = "«Habilidades»: the narrow 18-row list on every tab, the move card at the bottom right and the focused aura's 3D model in the middle on the aura tabs (an awakening's player with its flames), the keshin's passive or the totem's reel slots under its card, one page per card, the description line and one «Supertécnica» box under the name band, the move panel around the plain move card (preview picture and key, the card on a description box, what each level gives or the passive, level cells, the move's family cards, the banner the match shows for it), an awakening's panels (its effects, its description or the faces of the players who can use it)"
 
 [[files]]
 stem = "ability_list_menu"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "skill_screen.lua"
+  marker = "victoryroaddeluxe_skill_screen"
+  tables = { "@SCREEN@" = "skill_screen.toml#ability_list" }
 
   [[files.ops]]
   type = "append_block"
@@ -48,6 +57,13 @@ stem = "ability_list_menu"
   source = "aura_list_layout.lua"
   marker = "victoryroaddeluxe_aura_list_layout"
   tables = { "@LAYOUT@" = "keshin_skill_model.toml#layout" }
+
+  # the players who can use a miximax or a mode change (before card_place.lua and keshin_skill_model.lua, which ask it)
+  [[files.ops]]
+  type = "append_block"
+  source = "skill_users.lua"
+  marker = "victoryroaddeluxe_skill_users"
+  tables = { "@USERS@" = "keshin_skill_model.toml#card.users" }
 
   [[files.ops]]
   type = "append_block"
@@ -79,12 +95,33 @@ stem = "ability_list_menu"
   marker = "victoryroaddeluxe_level_box"
   tables = { "@LEVELS@" = "keshin_skill_model.toml#levels", "@CELLS@" = "keshin_skill_model.toml#passive.cells", "@CARD@" = "keshin_skill_model.toml#card" }
 
+  # what a panel of the screen draws itself on, then the table of a move's levels (before skill_panel.lua and
+  # awakening_panel.lua, which draw with them)
+  [[files.ops]]
+  type = "append_block"
+  source = "panel_draw.lua"
+  marker = "victoryroaddeluxe_panel_draw"
+  tables = { "@DRAW@" = "keshin_skill_model.toml#draw" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "skill_table.lua"
+  marker = "victoryroaddeluxe_skill_table"
+  tables = { "@TABLE@" = "keshin_skill_model.toml#panel.table" }
+
   # the panel's «Familia» section (before skill_panel.lua, which lays it out)
   [[files.ops]]
   type = "append_block"
   source = "family_box.lua"
   marker = "victoryroaddeluxe_skill_family"
   tables = { "@FAMILY@" = "family_box.toml#family", "@CARD@" = "keshin_skill_model.toml#card" }
+
+  # the banner the match shows for the move (before skill_panel.lua, which lays it out)
+  [[files.ops]]
+  type = "append_block"
+  source = "banner_box.lua"
+  marker = "victoryroaddeluxe_telop_box"
+  tables = { "@TELOP@" = "keshin_skill_model.toml#panel.telop" }
 
   [[files.ops]]
   type = "append_block"
@@ -106,6 +143,14 @@ stem = "ability_list_menu"
   marker = "victoryroaddeluxe_skill_top_card"
   tables = { "@CARD@" = "keshin_skill_model.toml#card" }
 
+  # an awakening's panels: its effects, its description or the players who can use it (after skill_users.lua,
+  # card_place.lua and passive_box.lua; effects_box.lua gives it the effects)
+  [[files.ops]]
+  type = "append_block"
+  source = "awakening_panel.lua"
+  marker = "victoryroaddeluxe_awakening_panel"
+  tables = { "@CARD@" = "keshin_skill_model.toml#card" }
+
   [[files.ops]]
   type = "append_block"
   source = "effects_box.lua"
@@ -118,11 +163,90 @@ stem = "ability_list_menu"
   marker = "victoryroaddeluxe_model_viewer"
   tables = { "@VIEWER@" = "keshin_skill_model.toml#viewer" }
 
+# The item shops: the same list, model, card and boxes (skill_screen.toml [shop]); without the move panel, the level cells,
+# the family cards and the model viewer. shop_fill.lua gives them the card fill they wrap, shop_screen.lua adds the shop's own.
 [[files]]
-stem = "ability_list_menu_on_bluebg"
+stem = "shop_menu_buy"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "skill_screen.lua"
+  marker = "victoryroaddeluxe_skill_screen"
+  tables = { "@SCREEN@" = "skill_screen.toml#shop" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "shop_fill.lua"
+  marker = "victoryroaddeluxe_shop_fill"
+
+  [[files.ops]]
+  type = "append_block"
+  source = "skill_info.lua"
+  marker = "victoryroaddeluxe_skill_info"
+  tables = { "@INFO@" = "keshin_skill_model.toml#skill_info" }
 
   [[files.ops]]
   type = "append_block"
   source = "aura_list_layout.lua"
   marker = "victoryroaddeluxe_aura_list_layout"
   tables = { "@LAYOUT@" = "keshin_skill_model.toml#layout" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "skill_users.lua"
+  marker = "victoryroaddeluxe_skill_users"
+  tables = { "@USERS@" = "keshin_skill_model.toml#card.users" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "card_place.lua"
+  marker = "victoryroaddeluxe_skill_card_place"
+  tables = { "@CARD@" = "keshin_skill_model.toml#card" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "keshin_skill_model.lua"
+  marker = "victoryroaddeluxe_keshin_skill_model"
+  tables = { "@MODEL@" = "keshin_skill_model.toml#model" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "passive_box.lua"
+  marker = "victoryroaddeluxe_keshin_passive_box"
+  tables = { "@PASSIVE@" = "keshin_skill_model.toml#passive", "@CARD@" = "keshin_skill_model.toml#card" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "totem_cells.lua"
+  marker = "victoryroaddeluxe_totem_cells"
+  tables = { "@CELLS@" = "keshin_skill_model.toml#passive.cells", "@PASSIVE@" = "keshin_skill_model.toml#passive", "@CARD@" = "keshin_skill_model.toml#card" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "panel_draw.lua"
+  marker = "victoryroaddeluxe_panel_draw"
+  tables = { "@DRAW@" = "keshin_skill_model.toml#draw" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "top_card.lua"
+  marker = "victoryroaddeluxe_skill_top_card"
+  tables = { "@CARD@" = "keshin_skill_model.toml#card" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "awakening_panel.lua"
+  marker = "victoryroaddeluxe_awakening_panel"
+  tables = { "@CARD@" = "keshin_skill_model.toml#card" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "effects_box.lua"
+  marker = "victoryroaddeluxe_awakening_effects"
+  tables = { "@CARD@" = "keshin_skill_model.toml#card" }
+
+  [[files.ops]]
+  type = "append_block"
+  source = "shop_screen.lua"
+  marker = "victoryroaddeluxe_shop_screen"
+  tables = { "@SHOP@" = "shop_screen.toml" }

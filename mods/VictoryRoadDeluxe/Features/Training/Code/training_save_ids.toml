@@ -1,0 +1,11 @@
+type = "VRFW.Game.Code"
+
+# The places of this mod's per-save documents that hold 32-bit ids: a read of a slot gives them the new number of
+# a key whose number moved (docs/framework/save-id-map.md §4c).
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.TrainingIds"
+file = "training.json"
+ids = [
+  { at = "chars.*.param_id", space = "chara", form = "number" },
+]

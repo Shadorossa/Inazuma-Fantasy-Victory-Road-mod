@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "gx_earth_space"` in chain_gx_earth_space_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "gx_earth_space"
@@ -23,7 +21,6 @@ title = {
 }
 board = { layout = "hex", cols = 21, rows = 6 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -230,6 +227,13 @@ drops = {
   "VR.Technique.Criss_Cross" = 15,  # «Criss-Cross» (original drop)
   "VR.Technique.God_Hand_X" = 10,  # «God Hand X» (drop of a team not on the board)
 }
+# a team with a kit of its own: its kit at A, its crest at S, as the legend tiles (owner 2026-12-27). Only this match gives the Volcano kit.
+[[add.tile.rank_reward]]
+rank = "A"
+item = "VictoryRoadDeluxe.Kit.Volcano"  # by name: they wear it with its two sides swapped, so `rival = "kit"` finds no item
+[[add.tile.rank_reward]]
+rank = "S"
+rival = "emblem"
 
 # 13: Academia Alius (gx_05, original level 53; new team)
 [[add.tile]]
@@ -343,8 +347,6 @@ drops = {
   "VR.Technique.Ball_Lightning" = 15,  # «Ball Lightning» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "l19"
 kind = "lock"
@@ -371,7 +373,7 @@ id = "s4c09"
 kind = "chest"
 at = [7, 5]
 rewards = [
-  { item = "VR.Equipment.Pendant_Of_Youth" },  # stand-in for «accesorio»
+  { item = "VR.Equipment.Travelers_Bracelet" },  # the original chest's «Pulsera exótica»
 ]
 
 [[add.tile]]
@@ -455,7 +457,7 @@ id = "s7c21"
 kind = "chest"
 at = [12, 4]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Spirit_Breaker" },  # the original chest's «Supraespíritu»
 ]
 
 [[add.tile]]
@@ -463,7 +465,7 @@ id = "s8c11"
 kind = "chest"
 at = [6, 5]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Anti_Spirit" },  # the original chest's «Antiespíritu»
 ]
 
 [[add.tile]]

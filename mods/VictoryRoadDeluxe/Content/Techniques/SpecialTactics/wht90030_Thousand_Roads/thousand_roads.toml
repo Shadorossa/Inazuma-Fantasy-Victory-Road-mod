@@ -1,0 +1,20 @@
+type = "VRFW.Game.TableEdit"
+# Thousand Roads (Inazuma Eleven GO Galaxy, tactic 9): a new special tactic,
+# a copy of Twin Wings (wht30160: the team takes the formation and advances) with a faster sprint instead of fewer
+# fouls.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90030"
+from = "wht30160"
+
+[add.cells]
+key = "wht90030"
+name_text = 0x5E73B279  # wht90030_name_text (texts.toml)
+desc_text = 0xAEAF3293  # wht90030_desc_text
+event_start = "ev65_80909"  # thousand_roads.animations.toml
+REF_EFFECT = { set = [
+  { effect = 0x9A6BE718 },  # takes the base's formation and advances
+  { effect = 0x9DDC403D, add_status = 30, formation = 0xC4DC849A, param_1 = 0xC4DC849A },  # sprint speed +30 %
+] }

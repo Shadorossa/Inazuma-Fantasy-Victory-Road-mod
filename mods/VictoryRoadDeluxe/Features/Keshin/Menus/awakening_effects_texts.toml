@@ -1,6 +1,6 @@
 type = "VRFW.Game.Text"
 
-# «Efectos del despertar» over the awakening card (graft TOML [card.effects]): its title, the names of the effects the
+# «Efectos del despertar» (graft TOML [card.awakening] and [card.effects]): its title, the names of the effects the
 # game has no text for (the stat and move kind names are the game's own), the value and duration forms ({value} = the
 # signed number). Awakening = the game's «Despertar» (menu_text 0xE3EAB1C4).
 [[add]]
@@ -132,29 +132,64 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.AwakeningEffectPercent"
 text = {
-  en = "{value}%",
+  all = "{value}%",
   es = "{value} %",
   fr = "{value} %",
   de = "{value} %",
-  it = "{value}%",
-  pt = "{value}%",
   ja = "{value}％",
-  zh_hans = "{value}%",
-  zh_hant = "{value}%",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.AwakeningEffectSeconds"
 text = {
-  en = "{value} s",
-  es = "{value} s",
-  fr = "{value} s",
-  de = "{value} s",
-  it = "{value} s",
-  pt = "{value} s",
+  all = "{value} s",
   ja = "{value}秒",
-  zh_hans = "{value}秒",
-  zh_hant = "{value}秒",
+  zh = "{value}秒",
+}
+
+# The panels of an awakening for anyone with a miximax of his own (graft TOML [card.awakening]): the line under its effects,
+# how many players can use it ({1}) and who the shown one's miximax is with ({1}); Mix 'n' Match = the game's own name of a
+# miximax in each language (menu_text 0xE28F25C6).
+[[add]]
+id = "VictoryRoadDeluxe.AwakeningUserMiximaxNote"
+text = {
+  en = "+ One of his Mix 'n' Matches when it starts",
+  es = "+ Uno de sus Miximax trans al activarse",
+  fr = "+ Une de ses transformations Miximax à l'activation",
+  de = "+ Einer seiner Miximorphs beim Auslösen",
+  it = "+ Uno dei suoi Miximax Trans all'attivazione",
+  pt = "+ Uma das suas Fusões Miximax ao ativar",
+  ja = "+ 発動時、自分のミキシトランスのひとつになる",
+  zh_hans = "+ 发动时变为自己的一种合体变身",
+  zh_hant = "+ 發動時變為自己的一種合體變身",
+}
+
+[[add]]
+id = "VictoryRoadDeluxe.AwakeningUserCount"
+text = {
+  en = "{1} players",
+  es = "{1} jugadores",
+  fr = "{1} joueurs",
+  de = "{1} Spieler",
+  it = "{1} giocatori",
+  pt = "{1} jogadores",
+  ja = "{1}人",
+  zh_hans = "{1}名球员",
+  zh_hant = "{1}名球員",
+}
+
+[[add]]
+id = "VictoryRoadDeluxe.AwakeningUserMiximax"
+text = {
+  en = "Mix 'n' Match: {1}",
+  es = "Miximax trans: {1}",
+  fr = "Transformation Miximax : {1}",
+  de = "Miximorph: {1}",
+  it = "Miximax Trans: {1}",
+  pt = "Fusão Miximax: {1}",
+  ja = "ミキシトランス：{1}",
+  zh_hans = "合体变身：{1}",
+  zh_hant = "合體變身：{1}",
 }
 
 # «Efectos del Miximax» over the miximax card (owner 2026-12-09): its title and the name of its max PE line (the graft
@@ -176,13 +211,11 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.MiximaxEffectMaxPe"
 text = {
+  all = "最大GP",
   en = "Max PE",
   es = "PE máximos",
   fr = "PE max",
   de = "Max. GP",
   it = "PE massimi",
   pt = "PE máximos",
-  ja = "最大GP",
-  zh_hans = "最大GP",
-  zh_hant = "最大GP",
 }

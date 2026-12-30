@@ -1,0 +1,14 @@
+type = "VRFW.Menu"
+if_mod = "BasicQOL"
+# The «Diario» card beside BasicQOL's centred cards (its Features/TitleFooter/title_info_card.toml: advent button,
+# roadmap card, news card, key square). In the layout title02_06 the news card's key square ends at x 556.2; the card's
+# body (210 wide) starts 28 px (the gap between the others) further on, so its centre is 556.2 + 28 + 105 = 689.2, and its
+# own key square ends at 861.4.
+[[VRFW.MenuLayout]]
+file = "common/menu/50_title/title02/title02_06/title02_06.g4pkm"
+joints = [
+  { joint = "_pos_daily_card01", parent = "_pos_base01", translate = [689.2, -105.0, 0.0], scale = [0.7, 0.7, 1.0] },
+  # The whole group, from the advent button's key (-779.4) to this card's (861.4), centred again: BasicQOL puts its own
+  # at 1071.6, the group's place is 960 - (861.4 - 779.4) / 2 = 919.
+  { joint = "_pos_base01", offset = [-152.6, 0.0, 0.0] },
+]

@@ -2,7 +2,6 @@ type = "VRFW.Game.Text"
 # The Draft screen and the squad viewer of the Estadio BB grids (graft victoryroaddeluxe_battle_bay_draft): the places'
 # positions, the pack rounds' titles, the loadout's texts, the guide lines, the quit question, the filter panel and the
 # viewer's hints (menu_text rows, 9 languages).
-# The game's text table these rows go into.
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_pos_0"
@@ -91,11 +90,9 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_pos_6"
 text = {
-  en = "Manager",
+  all = "Manager",
   es = "Gerente",
-  fr = "Manager",
   de = "Managerin",
-  it = "Manager",
   pt = "Gerente",
   ja = "マネージャー",
   zh_hans = "经理",
@@ -189,15 +186,15 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_quit_ask"
 text = {
-  en = "Do you want to abandon the draft?\\nYour picks will be lost.",
-  es = "¿Quieres abandonar el draft?\\nSe perderán tus elecciones.",
-  fr = "Veux-tu abandonner le draft ?\\nTes choix seront perdus.",
-  de = "Möchtest du den Draft abbrechen?\\nDeine Auswahl geht verloren.",
-  it = "Vuoi abbandonare il draft?\\nLe tue scelte andranno perse.",
-  pt = "Quer abandonar o draft?\\nAs suas escolhas serão perdidas.",
-  ja = "ドラフトを中断しますか？\\n選んだ選手は失われます。",
-  zh_hans = "要放弃选秀吗？\\n已选的球员将会丢失。",
-  zh_hant = "要放棄選秀嗎？\\n已選的球員將會遺失。",
+  en = "Leave the draft?\\nYour picks are kept and the draft goes on where you left it.",
+  es = "¿Quieres salir del draft?\\nTus elecciones se guardan y podrás seguir donde lo dejaste.",
+  fr = "Veux-tu quitter le draft ?\\nTes choix sont conservés et tu pourras reprendre où tu en étais.",
+  de = "Möchtest du den Draft verlassen?\\nDeine Auswahl bleibt erhalten und du kannst später weitermachen.",
+  it = "Vuoi uscire dal draft?\\nLe tue scelte restano salvate e potrai riprendere da dove eri rimasto.",
+  pt = "Quer sair do draft?\\nAs suas escolhas ficam guardadas e pode continuar onde parou.",
+  ja = "ドラフトを離れますか？\\n選んだ選手は保存され、続きから再開できます。",
+  zh_hans = "要离开选秀吗？\\n已选的球员会保留，之后可以继续。",
+  zh_hant = "要離開選秀嗎？\\n已選的球員會保留，之後可以繼續。",
 }
 
 [[add]]
@@ -230,17 +227,7 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_roster"
-text = {
-  en = "Squad",
-  es = "Plantilla",
-  fr = "Effectif",
-  de = "Kader",
-  it = "Rosa",
-  pt = "Elenco",
-  ja = "メンバー",
-  zh_hans = "阵容",
-  zh_hant = "陣容",
-}
+text = "VRFW.Common.Squad"
 
 # the «Música» row of the Campaign grid's settings: a track drawn for each match (run_settings.lua)
 [[add]]
@@ -274,12 +261,9 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_filter_scouts"
 text = {
-  en = "Scouts: {1}",
-  es = "Scouts: {1}",
+  all = "Scouts: {1}",
   fr = "Scouts : {1}",
-  de = "Scouts: {1}",
   it = "Scout: {1}",
-  pt = "Scouts: {1}",
   ja = "スカウト：{1}",
   zh_hans = "球探球员：{1}",
   zh_hant = "球探球員：{1}",
@@ -329,73 +313,23 @@ text = {
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_filter_yes"
-text = {
-  en = "Yes",
-  es = "Sí",
-  fr = "Oui",
-  de = "Ja",
-  it = "Sì",
-  pt = "Sim",
-  ja = "はい",
-  zh_hans = "是",
-  zh_hant = "是",
-}
+text = "VRFW.Common.Yes"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_filter_no"
-text = {
-  en = "No",
-  es = "No",
-  fr = "Non",
-  de = "Nein",
-  it = "No",
-  pt = "Não",
-  ja = "いいえ",
-  zh_hans = "否",
-  zh_hant = "否",
-}
+text = "VRFW.Common.No"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_filter_gender_0"
-text = {
-  en = "All",
-  es = "Todos",
-  fr = "Tous",
-  de = "Alle",
-  it = "Tutti",
-  pt = "Todos",
-  ja = "すべて",
-  zh_hans = "全部",
-  zh_hant = "全部",
-}
+text = "VRFW.Common.AllMasculine"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_filter_gender_1"
-text = {
-  en = "Male",
-  es = "Masculino",
-  fr = "Masculin",
-  de = "Männlich",
-  it = "Maschile",
-  pt = "Masculino",
-  ja = "男性",
-  zh_hans = "男",
-  zh_hant = "男",
-}
+text = "VRFW.Common.Male"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_filter_gender_2"
-text = {
-  en = "Female",
-  es = "Femenino",
-  fr = "Féminin",
-  de = "Weiblich",
-  it = "Femminile",
-  pt = "Feminino",
-  ja = "女性",
-  zh_hans = "女",
-  zh_hant = "女",
-}
+text = "VRFW.Common.Female"
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_filter_start"
@@ -538,6 +472,20 @@ text = {
 }
 
 [[add]]
+id = "VictoryRoadDeluxe.battle_bay_draft_pick_captain"
+text = {
+  en = "Choose your captain",
+  es = "Elige a tu capitán",
+  fr = "Choisis ton capitaine",
+  de = "Wähle deinen Kapitän",
+  it = "Scegli il capitano",
+  pt = "Escolha o capitão",
+  ja = "キャプテンを選ぼう",
+  zh_hans = "选择队长",
+  zh_hant = "選擇隊長",
+}
+
+[[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_tactics_later"
 text = {
   en = "Draft every player first",
@@ -626,10 +574,8 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_side_formation"
 text = {
-  en = "FORMATION",
+  all = "FORMATION",
   es = "FORMACIÓN",
-  fr = "FORMATION",
-  de = "FORMATION",
   it = "FORMAZIONE",
   pt = "FORMAÇÃO",
   ja = "フォーメーション",
@@ -682,181 +628,146 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_side_empty"
 text = {
-  en = "?",
-  es = "?",
-  fr = "?",
-  de = "?",
-  it = "?",
-  pt = "?",
+  all = "?",
   ja = "？",
-  zh_hans = "？",
-  zh_hant = "？",
+  zh = "？",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_gk"
 text = {
-  en = "GK",
+  all = "GK",
   es = "PT",
   fr = "G",
   de = "TW",
   it = "POR",
   pt = "GR",
-  ja = "GK",
-  zh_hans = "GK",
-  zh_hant = "GK",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_cb"
 text = {
-  en = "CB",
+  all = "CB",
   es = "DFC",
   fr = "DC",
   de = "IV",
   it = "DC",
   pt = "DC",
-  ja = "CB",
-  zh_hans = "CB",
-  zh_hant = "CB",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_lb"
 text = {
-  en = "LB",
+  all = "LB",
   es = "LI",
   fr = "DG",
   de = "LV",
   it = "TS",
   pt = "DE",
   ja = "LSB",
-  zh_hans = "LB",
-  zh_hant = "LB",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_rb"
 text = {
-  en = "RB",
+  all = "RB",
   es = "LD",
   fr = "DD",
   de = "RV",
   it = "TD",
   pt = "DD",
   ja = "RSB",
-  zh_hans = "RB",
-  zh_hant = "RB",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_am"
 text = {
-  en = "CAM",
+  all = "CAM",
   es = "MP",
   fr = "MOC",
   de = "ZOM",
   it = "TRQ",
   pt = "MO",
   ja = "OMF",
-  zh_hans = "CAM",
-  zh_hant = "CAM",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_dm"
 text = {
-  en = "CDM",
+  all = "CDM",
   es = "MCD",
   fr = "MDC",
   de = "ZDM",
   it = "CDC",
   pt = "MDC",
   ja = "DMF",
-  zh_hans = "CDM",
-  zh_hant = "CDM",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_cm"
 text = {
-  en = "CM",
+  all = "CM",
   es = "MC",
   fr = "MC",
   de = "ZM",
   it = "CC",
   pt = "MC",
   ja = "CMF",
-  zh_hans = "CM",
-  zh_hant = "CM",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_lm"
 text = {
-  en = "LM",
+  all = "LM",
   es = "MI",
   fr = "MG",
-  de = "LM",
   it = "ES",
   pt = "ME",
   ja = "LMF",
-  zh_hans = "LM",
-  zh_hant = "LM",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_rm"
 text = {
-  en = "RM",
+  all = "RM",
   es = "MD",
   fr = "MD",
-  de = "RM",
   it = "ED",
   pt = "MD",
   ja = "RMF",
-  zh_hans = "RM",
-  zh_hant = "RM",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_st"
 text = {
-  en = "ST",
+  all = "ST",
   es = "DL",
   fr = "BU",
-  de = "ST",
   it = "ATT",
   pt = "PL",
   ja = "FW",
-  zh_hans = "ST",
-  zh_hant = "ST",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_lw"
 text = {
-  en = "LW",
+  all = "LW",
   es = "EI",
   fr = "AG",
   de = "LA",
   it = "AS",
   pt = "EE",
   ja = "LWG",
-  zh_hans = "LW",
-  zh_hant = "LW",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.battle_bay_draft_role_rw"
 text = {
-  en = "RW",
+  all = "RW",
   es = "ED",
   fr = "AD",
   de = "RA",
   it = "AD",
   pt = "ED",
   ja = "RWG",
-  zh_hans = "RW",
-  zh_hant = "RW",
 }

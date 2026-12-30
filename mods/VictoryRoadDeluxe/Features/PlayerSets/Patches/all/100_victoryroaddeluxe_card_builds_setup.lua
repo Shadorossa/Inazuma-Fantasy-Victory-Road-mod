@@ -83,7 +83,8 @@ if VictoryRoadDeluxe.card_builds_setup == nil then
     TL.delete_watcher(miximax_delete)
     local ok, why = TL.field(S.FIELD, { collect = field_call("collect"), collect_many = field_call("collect_many"),
       apply = field_call("apply"), default = field_call("default"), leave = field_call("leave"),
-      begin = field_call("begin"), finish = field_call("finish") })
+      begin = field_call("begin"), finish = field_call("finish"),
+      unfinished = field_call("unfinished"), undressed = field_call("undressed"), holds = field_call("holds") })
     if not ok then VictoryRoadDeluxe.card_builds.log("team loadout field not registered:", tostring(why)) end
   end
 

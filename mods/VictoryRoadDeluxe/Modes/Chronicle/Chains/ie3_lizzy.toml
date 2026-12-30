@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "ie3_lizzy"` in chain_ie3_lizzy_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "ie3_lizzy"
@@ -10,6 +8,7 @@ single_ranked = true  # one difficulty per tile, the ranked one at the tile's le
 allow_adjacent_chests = true  # the 3DS original's clear chest beside its S chest at the end of each road, kept (owner 2026-11-25: as it was before)
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasFirst"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "Lucia's Ultimate Tournament",
@@ -24,7 +23,6 @@ title = {
 }
 board = { layout = "hex", cols = 7, rows = 3 }  # the honeycomb of the GO boards (owner 2026-11-25: every board isometric like GO), one page; a third row for chest lz_s_chest_1 behind its lock (owner 2026-12-01)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -73,7 +71,7 @@ at = [4, 1]
 links = ["lz_liquid_footba"]
 team = "VictoryRoadDeluxe.Team.Ct_Wk_Ikemen_Sparks"
 level = 140
-challenge = "VictoryRoadDeluxe.GirlsOnly"  # IE3 Team Ogre board condition (ClearCondition 5): girls only
+challenge = "VictoryRoadDeluxe.OnlyGirls"  # IE3 Team Ogre board condition (ClearCondition 5): girls only
 drops = {
   "VR.Technique.Dragon_Tornado" = 20,  # «Dragon Tornado» (original drop)
   "VR.Technique.Majin_The_Hand" = 15,  # «Majin the Hand» (a move this team plays)
@@ -139,7 +137,7 @@ at = [7, 2]
 links = ["lz_2010_champs"]
 team = "VictoryRoadDeluxe.Team.Ct_Wk_Oiroke_Bombers"
 level = 154
-challenge = "VictoryRoadDeluxe.BoysOnly"  # IE3 Team Ogre board condition (ClearCondition 6): boys only
+challenge = "VictoryRoadDeluxe.OnlyBoys"  # IE3 Team Ogre board condition (ClearCondition 6): boys only
 drops = {
   "VR.Technique.Claw_Slash" = 15,  # «Claw Slash» (a move this team plays)
   "VR.Technique.Table_Turner" = 15,  # «Table-Turner» (a move this team plays)
@@ -197,14 +195,13 @@ drops = {
   "VR.Technique.Heavy_Mettle" = 15,  # «Heavy Mettle» (a move this team plays)
 }
 
-# chest: IE3 reward «Vagueza» (no VR item: empty)
-# filled: «Mejora de supertécnica» (the IE3 chest has no VR twin; owner 2026-11-30: no coach medal)
+# chest: IE3 reward «Vagueza»
 [[add.tile]]
 id = "lz_chest_1"
 kind = "chest"
 at = [3, 2]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # «Mejora de supertécnica» (owner 2026-11-30: no coach medal)
+  { item = "VictoryRoadDeluxe.Technique.Slacker" },  # the original chest's «Vagueza»
 ]
 
 # the S chest (every match of its branch won with rank S): IE3 reward «Mano espiritual»

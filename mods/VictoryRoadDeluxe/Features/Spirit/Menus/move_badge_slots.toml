@@ -18,16 +18,14 @@ add = [
 
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_badge_slot2_move_row", object = "vrfw_badge_slot2_plate", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_badge_slot3_move_row", object = "vrfw_badge_slot3_plate", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_move_row", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_badge_slot2_move_row" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "victoryroaddeluxe_badge_slot2_move_row", object = "vrfw_badge_slot2_plate", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] }
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_badge_slot2_move_row", object = "vrfw_badge_slot2_plate", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] } },
+  { add_layer = { name = "victoryroaddeluxe_badge_slot3_move_row", object = "vrfw_badge_slot3_plate", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_move_row", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_badge_slot2_move_row" }] } },
+]
 
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "victoryroaddeluxe_badge_slot3_move_row", object = "vrfw_badge_slot3_plate", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_move_row", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_badge_slot2_move_row" }] }
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_badge_slot2_move_row", object = "vrfw_badge_slot2_plate", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] } },
+  { add_layer = { name = "victoryroaddeluxe_badge_slot3_move_row", object = "vrfw_badge_slot3_plate", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_move_row", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_badge_slot2_move_row" }] } },
+]

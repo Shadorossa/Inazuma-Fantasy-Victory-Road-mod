@@ -1,0 +1,12 @@
+type = "VRFW.Game.Table"
+game_path = "gamedata/movie/movie_playing_config"
+
+# The prologue's row of the game's movie table: its movie step names it (Sequences/south_cirrus_prologue.toml).
+[[VRFW.Game.TableKeyed]]
+list = "m_MoviePlayingInfoList"
+key_columns = ["movieId"]
+
+[[VRFW.Game.TableKeyed.add]]
+key = "south_cirrus_prologue"
+from = "ev90_00100"
+cells = { moviePath = "common/movie/south_cirrus_prologue.usm", bgmName = "" }

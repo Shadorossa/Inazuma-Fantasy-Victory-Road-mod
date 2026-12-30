@@ -1,0 +1,14 @@
+type = "VRFW.Match.CutinTint"
+switch = "keshin_tint"
+# Keshin tint (owner 2026-12-29; docs/framework/cutin-tint.md, docs/mods/victoryroaddeluxe-keshin-tint.md): a player whose
+# keshin is out wears the purple body of the game's Fire Tornado (V meteor shot, ev60_10160) in every special move.
+
+[[add]]
+id = "keshin_tint"
+# the body aura of ev60_10160 (effect_status_define)
+aura = "body_aura_ev090412500600"
+kinds = ["keshin"]
+# an armour is a keshin that is no longer out: his own look stays
+not_with = ["armour"]
+# the special move cut-ins: shots, dribbles, blocks, keepers
+events = ["ev60", "ev61", "ev62", "ev63"]

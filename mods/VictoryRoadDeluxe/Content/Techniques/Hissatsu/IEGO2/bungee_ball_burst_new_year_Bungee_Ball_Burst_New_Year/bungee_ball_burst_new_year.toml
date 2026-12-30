@@ -1,0 +1,44 @@
+type = "VRFW.Hissatsu"
+read_order = "CrossSeries"
+
+# Bungee Ball Burst (New Year) (Inazuma Eleven Cross, New Year update of 2026-12-28, ev61_91003, バンジースラスト(正月)): Cross's
+# event is the retail ev61_00990 with three textures of its effect object changed and its own sparks, petals and speed
+# lines, so the cut-in is a copy of the base's (the .animations.toml), the object is recoloured here and the rest is
+# an own effect object (Effects/, frozen; scratch side F:/IEVR/Agents/Scratch/cxny/fx). Fire, as in Cross. Numbers, growth,
+# description, banner and sound are the base's.
+[[add]]
+id = "Bungee_Ball_Burst_New_Year"
+series = "VictoryRoadDeluxe.Series.IECross"
+base = "VR.Technique.Bungee_Ball_Burst"
+growth_type = "plus_y"
+order = 45
+manual = true
+event = "VictoryRoadDeluxe.Technique.Bungee_Ball_Burst_New_Year"
+description_text = "base"
+element = "fire"
+name = {
+  en = "Bungee Ball Burst (New Year)",
+  es = "Salto explosivo (Año Nuevo)",
+  fr = "Attaque explosive (Nouvel An)",
+  de = "Bungee-Brecher (Neujahr)",
+  it = "Salto Esplosivo (Capodanno)",
+  pt = "Ataque do Elástico (Ano Novo)",
+  ja = "バンジースラスト（正月）",
+  zh_hans = "弹跳突进（新年）",
+  zh_hant = "彈跳突進（新年）",
+}
+
+# the base's object with Cross's background and hit pictures (Effects/textures/who0035_ef_10, _20, _21)
+[add.effect]
+object = "ev61009900"
+
+# as Cross plays it: its ink rings are solid black (the game's keep a fifth of the picture behind them)
+[add.effect.colors]
+rings = { alpha_times = 1.25, draw_priority = 36, pieces = ["Effect_T1M1Rim_01", "Effect_T1M1Rim_02"] }
+
+# the copy's cuts are c0010, c0020, c0030; the object keeps the base's clip names
+[[add.event_effect]]
+event = "bungee_ball_burst_new_year"
+object = "Effects/ev61951301/ev61951301.objbin"
+cuts = ["c0010", "c0020", "c0030"]
+clips = { c0010 = "c0100", c0020 = "c0200", c0030 = "c0300" }

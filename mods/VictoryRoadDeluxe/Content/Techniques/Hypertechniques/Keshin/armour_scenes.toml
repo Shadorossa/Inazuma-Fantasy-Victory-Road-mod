@@ -1,0 +1,25 @@
+type = "VRFW.Hissatsu"
+read_order = "Spirit"
+# The armour cut-ins of the keshins the game gives no armour: its scenes ship no pack of them, so without their own they stand in
+# their bind pose (owner 2026-12-22). Each one's pack is Event/ev81_000N0/ in its keshin folder; the tag word names it. The game
+# has no armour sound of theirs either: each takes the one of a keshin of its element. One entry per event.
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev81_00020"  # wind: Devoramentes DF, Victoria, Victoria Shadow of Triumph, Centaur, Zha'vok
+tag_words = { set = { me000010 = "me000010", k002010 = "k002010", k002011 = "k002011", kx000010 = "kx000010", mx000010 = "mx000010" } }
+snd_tag_words = { set = { me000010 = "k000720", k002010 = "k000290", k002011 = "k000290", kx000010 = "k000320", mx000010 = "k000160" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev81_00030"  # forest: Devoramentes GK, Entertainer, Sir Rabby
+tag_words = { set = { me000010 = "me000010", k002030 = "k002030", k002050 = "k002050" } }
+snd_tag_words = { set = { me000010 = "k000720", k002030 = "k000140", k002050 = "k000220" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev81_00040"  # fire: Devoramentes FW, Clearbunny, Victory Genie
+tag_words = { set = { me000010 = "me000010", k002020 = "k002020", k002060 = "k002060" } }
+snd_tag_words = { set = { me000010 = "k000720", k002020 = "k000100", k002060 = "k000100" } }
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev81_00050"  # mountain: Devoramentes MF, Warborg
+tag_words = { set = { me000010 = "me000010", k002040 = "k002040" } }
+snd_tag_words = { set = { me000010 = "k000720", k002040 = "k000110" } }

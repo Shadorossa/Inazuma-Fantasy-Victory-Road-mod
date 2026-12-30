@@ -25,7 +25,7 @@ local info, warn = VRFW.logger("friendlies")
 
 local Memory = VRFW.memory
 local read_memory, write_memory, game_global = Memory.read, Memory.write, VRFW.game.global
--- an empty member record: every byte zero, as the framework's dock store empties one (vrfw_saves::team_docks::empty_places)
+-- an emptied member record's bytes (its position is written back: clear_member)
 local EMPTY_MEMBER = string.rep("\0", MEMBER_STRIDE)
 
 local function int(v, def)
@@ -96,15 +96,18 @@ local function set_bit(member_addr, l, on)
   return ok
 end
 
--- Empties member record k of team t, its whole record (a record left with its number, place and third word came back
--- after the recount: the same players were removed again on every mirror), and the team fields that named him; his handle.
+-- Empties member record k of team t, and the team fields that named him; his handle. Only its position stays: a team's
+-- places hold every position once, empty ones too (a record left with its number and third word came back after the
+-- recount: the same players were removed again on every mirror).
 local function clear_member(addr, t, k)
   local m = addr + member_off(t, k)
   local h = read_memory("u32", m) or 0
+  local position = read_memory("u8", m + MEMBER_POSITION)
   local emptied, why = Memory.write_bytes(m, EMPTY_MEMBER)
   if not emptied then
     warn(string.format("member record 0x%X not emptied: %s", m, tostring(why)))
   end
+  if position then write_memory("u8", m + MEMBER_POSITION, position) end
   if h ~= 0 then
     local base = addr + t * TEAM_SIZE
     for o = TEAM_FIELDS_FROM, TEAM_FIELDS_TO - 4, 4 do
@@ -333,10 +336,22 @@ function Friendlies.Mirror(set, formation)
   for k = 0, MEMBERS - 1 do
     if e[k].h == 0 then free[#free + 1] = e[k] end
   end
+  -- entry x takes position p, and the place that held p takes the one x leaves (every position stays held once)
+  local function take_position(x, p)
+    for k = 0, MEMBERS - 1 do
+      local other = e[k]
+      if other ~= x and other.pos == p then
+        write_memory("u8", other.at + MEMBER_POSITION, x.pos)
+        other.pos = x.pos
+        break
+      end
+    end
+    write_memory("u8", x.at + MEMBER_POSITION, p)
+    x.pos = p
+  end
   local function place(c, p)
     if c.entry then
-      write_memory("u8", c.entry.at + MEMBER_POSITION, p)
-      c.entry.pos = p
+      take_position(c.entry, p)
       taken[p] = c.entry
       moved = moved + 1
       return true
@@ -344,8 +359,8 @@ function Friendlies.Mirror(set, formation)
     local x = table.remove(free, 1)
     if not x then return false end
     for o = 0, MEMBER_STRIDE - 4, 4 do write_memory("u32", x.at + o, read_memory("u32", c.src.at + o) or 0) end
-    write_memory("u8", x.at + MEMBER_POSITION, p)
-    x.h, x.pos = c.h, p
+    take_position(x, p)
+    x.h = c.h
     taken[p] = x
     added[#added + 1] = c.h
     return true

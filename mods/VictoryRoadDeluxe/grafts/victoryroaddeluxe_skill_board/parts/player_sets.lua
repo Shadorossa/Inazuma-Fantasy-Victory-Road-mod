@@ -12,8 +12,6 @@ local function player_sets_part()
   local CMD = {
     STORE_STATE = @crc:CMND_VRFW_TEAM_LOADOUT_STATE@,
     MATCH = @crc:CMND_VICTORYROADDELUXE_PLAYER_SET_MATCH@,
-    MIGRATION_PACK = @crc:CMND_VICTORYROADDELUXE_PLAYER_SET_MIGRATION_PACK@,
-    MIGRATION_DONE = @crc:CMND_VICTORYROADDELUXE_PLAYER_SET_MIGRATION_DONE@,
     EXPORT = @crc:CMND_VICTORYROADDELUXE_PLAYER_SET_EXPORT@,
     PAGES = @crc:CMND_VICTORYROADDELUXE_PLAYER_SET_PAGES@,
     AREA = @crc:CMND_VICTORYROADDELUXE_PLAYER_SET_AREA@,
@@ -60,7 +58,7 @@ local function player_sets_part()
   -- The patch files build it after this chunk has run, so it is read at each use, never while the chunk loads (a
   -- nil index here stops the whole screen script).
   local Builds = setmetatable({}, {__index = function(_, key) return VictoryRoadDeluxe.card_builds[key] end})
-  local P = {list = nil, migrated = false}
+  local P = {list = nil}
 
   local function call(command, ...)
     local answer = table.pack(pcall(VRFW.host.command, command, ...))
@@ -99,26 +97,9 @@ local function player_sets_part()
     return call(CMD.STORE_STATE) == true
   end
 
-  -- The old per-player file's sets go into the store once per visit, as soon as a team is active.
-  local function migrate_old_sets()
-    if P.migrated or not usable() then
-      return
-    end
-    P.migrated = true
-    local pack, count = call(CMD.MIGRATION_PACK)
-    if type(pack) ~= "string" or pack == "" then
-      return
-    end
-    local written, kept, saved = call(Builds.store().IMPORT, pack)
-    local marked = call(CMD.MIGRATION_DONE, saved == true, tonumber(written) or 0, tonumber(kept) or 0)
-    Board.log("old player sets:", tostring(count), "line(s),", tostring(written), "written,", tostring(kept), "kept, marked",
-      tostring(marked))
-  end
-
   -- Saved set `index` of the shown player (his card's build, or his set in the active team) and its stored text; nil
   -- when the slot is empty.
   local function read(index)
-    migrate_old_sets()
     return Builds.build(chara, index)
   end
 
@@ -143,7 +124,6 @@ local function player_sets_part()
 
   -- Saves `set` named `name` as slot `index`; true when kept.
   local function write(index, set, name)
-    migrate_old_sets()
     local stored, match = Builds.encode(chara, set, name)
     if stored == nil then
       Board.log("player set", index, "not encoded")
@@ -227,7 +207,7 @@ local function player_sets_part()
   local function load(set)
     local skipped = {}
     local function skip(reason, kind, value)
-      if not (kind == "move" and reason == "notown") then
+      if not (kind == "move" and reason == "notown") and kind ~= Builds.LOOK then
         skipped[#skipped + 1] = skip_text(reason, kind, value)
       end
     end
@@ -637,7 +617,7 @@ local function player_sets_part()
       return
     end
     if cell.set.vanilla then
-      Builds.vanilla(chara)
+      Builds.copy_vanilla(chara)
       Board.sound("DECIDE")
     else
       load(cell.set)

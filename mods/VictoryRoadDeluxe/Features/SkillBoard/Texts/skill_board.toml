@@ -1,6 +1,5 @@
 type = "VRFW.Game.Text"
 # The skill board texts (menu_text rows, 9 languages): the rows, the guide lines, the footer entries and the training button.
-# The game's text table these rows go into.
 
 # The screen's title in the hub's header (graft victoryroaddeluxe_skill_board, skill_board_layout.toml [header]).
 [[add]]
@@ -34,30 +33,15 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.SkillBoardMixHalf"
 text = {
-  en = "Mix: {1}",
-  es = "Mix: {1}",
+  all = "Mix: {1}",
   fr = "Mix : {1}",
-  de = "Mix: {1}",
-  it = "Mix: {1}",
-  pt = "Mix: {1}",
   ja = "ミックス：{1}",
-  zh_hans = "融合：{1}",
-  zh_hant = "融合：{1}",
+  zh = "融合：{1}",
 }
 
 [[add]]
 id = "VictoryRoadDeluxe.SkillBoardEmptyHalf"
-text = {
-  en = "—",
-  es = "—",
-  fr = "—",
-  de = "—",
-  it = "—",
-  pt = "—",
-  ja = "—",
-  zh_hans = "—",
-  zh_hant = "—",
-}
+text = "—"
 
 [[add]]
 id = "VictoryRoadDeluxe.SkillBoardMoveGuide"
@@ -72,6 +56,25 @@ text = {
   zh_hans = "选择此栏位在比赛中使用的必杀技。",
   zh_hant = "選擇此欄位在比賽中使用的必殺技。",
 }
+
+[[add]]
+id = "VictoryRoadDeluxe.SkillBoardShout"
+text = {
+  en = "Hear voice",
+  es = "Oír voz",
+  fr = "Écouter la voix",
+  de = "Stimme anhören",
+  it = "Ascolta la voce",
+  pt = "Ouvir voz",
+  ja = "ボイスを聞く",
+  zh_hans = "播放语音",
+  zh_hant = "播放語音",
+}
+
+# the footer glyph of the key above (CMD_FUNC6: R3 on a pad, N on the keyboard)
+[[add]]
+id = "VictoryRoadDeluxe.SkillBoardShoutKey"
+text = "<CMD_FUNC6>"
 
 [[add]]
 id = "VictoryRoadDeluxe.SkillBoardLockedGuide"
@@ -388,15 +391,9 @@ text = {
 [[add]]
 id = "VictoryRoadDeluxe.SkillBoardBestMatch"
 text = {
-  en = "Best Match",
-  es = "Best Match",
-  fr = "Best Match",
-  de = "Best Match",
-  it = "Best Match",
-  pt = "Best Match",
+  all = "Best Match",
   ja = "ベストマッチ",
-  zh_hans = "最佳匹配",
-  zh_hant = "最佳匹配",
+  zh = "最佳匹配",
 }
 
 # a miximax made while the player wore his own card: a new set of his holds it (owner 2026-12-15)

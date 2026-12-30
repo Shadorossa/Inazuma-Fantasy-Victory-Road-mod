@@ -101,6 +101,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   -- the model is the chosen form's (CMND_VRFW_FORM_MODEL(hdl, form) for this request, CMND_VRFW_FORM_CLEAR once loaded),
   -- posed as the dock's view: 立ち1L + CMND_UPDATE_CHARA_MODEL_POSE(3459069566), again once loaded
   local FORM_MODEL, FORM_CLEAR = @crc:CMND_VRFW_FORM_MODEL@, @crc:CMND_VRFW_FORM_CLEAR@
+  local PAIR_READY = @crc:CMND_VRFW_FORM_PAIR_READY@
   local POSE_UPD, POSE_UPD_ARG = @crc:CMND_UPDATE_CHARA_MODEL_POSE@, 3459069566
   -- game commands whose names are not known: (layer, idx, mesh, model key): the mesh shows the model's render texture;
   -- (chara, look flags, uniform) -> has, the staff costume; (layer, idx, slot, camera): the camera a model is captured with
@@ -356,6 +357,22 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       return id
     end
     return c
+  end
+
+  -- The pick of a miximax partner in the bank (VRFW.bank_pick PAIR_BASE, docs/framework/bank-pick.md): the base card,
+  -- shown with the miximax of the plate's card `hdl` instead of that card, so the player sees the pair before he makes
+  -- it. nil outside such a pick, on the base's own card and on a card no look can be built with (M.no_pair).
+  M.MIXIMAX_FORM = 1
+  function M.pair_base(hdl)
+    local base = VRFW.bank_pick ~= nil and VRFW.param.get(VRFW.bank_pick.PAIR_BASE) or nil
+    if type(base) ~= "number" or base == 0 or hdl == base or hdl == M.no_pair or type(hdl) ~= "number" or hdl == 0 then
+      return nil
+    end
+    return base
+  end
+  -- The character the model shows for the plate's card `hdl`.
+  local function ShownChara(hdl)
+    return CharaOf(M.pair_base(hdl) or hdl)
   end
 
   -- the kit: a team member named through VRFW.plate_member wears his own team's kit (src "member"); else as the team dock's view: the page's team (SetShowTeamDockNo), else the
@@ -727,14 +744,35 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return true
   end
 
+  -- The base of a miximax pick with the look of the pair (M.pair_base); answers his handle, false when the pair has no
+  -- look (the card's own model is shown then).
+  local function pair_model(card, base)
+    M.fhdl, M.forms, M.fidx, M.locked_forms = card, {0}, 1, 0     -- no form cycle on a preview
+    M.form_changed("forms")
+    local v = VRFW.host.command(FORM_MODEL, base, M.MIXIMAX_FORM, 0, card)
+    local made = type(v) == "number" and v ~= 0
+    M.line("PageModel miximax preview", "base", base, "partner", card, "model", v)
+    if not made then
+      M.no_pair, M.fhdl = card, nil
+    end
+    return made and base or false
+  end
+
+  -- Builds the model of the plate's card; answers the character built.
   local function Build(chara)
     local hdl = M.want
-    if type(hdl) == "number" and M.fhdl ~= hdl then   -- another player: his forms, Normal chosen
+    local base = M.pair_base(hdl)
+    local pair = base ~= nil and pair_model(hdl, base)
+    if base ~= nil and not pair then
+      chara = CharaOf(hdl)
+    end
+    hdl = pair or hdl
+    if not pair and type(hdl) == "number" and M.fhdl ~= hdl then   -- another player: his forms, Normal chosen
       M.load_forms(hdl)
     end
     local f = M.current_form()
     local m = 0
-    if type(hdl) == "number" then
+    if not pair and type(hdl) == "number" then
       local v = VRFW.host.command(FORM_MODEL, hdl, f)
       m = type(v) == "number" and v or 0
     end
@@ -781,6 +819,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     pcall(M.cap_swap, "build")
     M.framing()
     Vis(false)
+    return chara
   end
   M.build = Build
 
@@ -1006,7 +1045,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
         M.phase = "rest"
         return
       end
-      local c = CharaOf(M.want)
+      local c = ShownChara(M.want)
       if c == 0 then
         if M.built ~= nil then
           Clear()
@@ -1021,8 +1060,14 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
         M.phase, M.n = "wait", M.n + 1
         return
       end
-      Build(c)
-      M.built, M.chara, M.phase, M.n = M.want, c, "load", 0
+      -- a pair nobody has seen yet: its head texture is built off the game thread, the menu goes on meanwhile
+      local base = M.pair_base(M.want)
+      if base ~= nil and VRFW.host.command(PAIR_READY, base, M.want) == false then
+        M.phase = "wait"
+        return
+      end
+      M.chara = Build(c)
+      M.built, M.phase, M.n = M.want, "load", 0
       return
     end
     if M.phase == "load" then
@@ -1138,17 +1183,19 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   -- zooming out backs away from the body's centre. The offset (CMND 284729675) takes the world move through
   -- MV.OFFSET_AXES, as the retail visual check's __UpdateMenuCharaCamera writes it.
   -- M.zoom is the metres moved toward the head from the page framing (below 0 = back); it is kept while the same player
-  -- / form stays built. Limits and speed: options.toml [config.player_page] zoom_near, zoom_far, zoom_speed, zoom_head.
+  -- / form stays built. Limits, speed and aim: options.toml [config.player_page] zoom_near, zoom_far, zoom_speed,
+  -- zoom_face, zoom_head.
   -- VictoryRoadDeluxe.PAGE_MODEL_STICK_ZOOM = false turns the zoom off. loader.log "PageModel zoom <metres>".
   M.zoom = 0
   -- The zoom limits from options.toml [config.player_page] through CMND_VICTORYROADDELUXE_PAGE_ZOOM_CONFIG, kept once answered;
   -- nil while the command does not answer.
   function M.zoom_settings()
     if M.zoomCfg == nil then
-      local near, far, speed, head = VRFW.host.command(@crc:CMND_VICTORYROADDELUXE_PAGE_ZOOM_CONFIG@)
-      if type(near) == "number" and type(far) == "number" and type(speed) == "number" and type(head) == "number" then
-        M.zoomCfg = {near = near, far = far, speed = speed, head = head}
-        M.line("PageModel zoom config", "near", near, "far", far, "speed", speed, "head", head)
+      local near, far, speed, head, face = VRFW.host.command(@crc:CMND_VICTORYROADDELUXE_PAGE_ZOOM_CONFIG@)
+      if type(near) == "number" and type(far) == "number" and type(speed) == "number" and type(head) == "number"
+        and type(face) == "number" then
+        M.zoomCfg = {near = near, far = far, speed = speed, head = head, face = face}
+        M.line("PageModel zoom config", "near", near, "far", far, "speed", speed, "head", head, "face", face)
       end
     end
     return M.zoomCfg
@@ -1164,11 +1211,26 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     local v, a = z > 0 and p.step_in or p.step_out, MV.OFFSET_AXES
     return {(c[1] or 0) + a[1] * v[1] * z, (c[2] or 0) + a[2] * v[2] * z, (c[3] or 0) + a[3] * v[3] * z}
   end
+  -- The height of the built model's face: from the head's joint toward the joint of its fringe (zoom_face of the way),
+  -- as the model stands now. A body's height is its kind's, not the model's: a small one of the mods (Hovernyan) counts
+  -- 1.45 m, so a share of it aimed over its head. A model without those joints takes that share (zoom_head).
+  M.HEAD_JOINT, M.FRINGE_JOINT = @crc:c_head_1_0@, @crc:c_hir1_1_0@
+  function M.face_height(mh, base, h, cfg)
+    local head, _, hy = Lc(@crc:CMND_GET_SCN_CHARA_POS@, mh, M.HEAD_JOINT)
+    if head ~= true or type(hy) ~= "number" then
+      return base + h * cfg.head, "share"
+    end
+    local fringe, _, fy = Lc(@crc:CMND_GET_SCN_CHARA_POS@, mh, M.FRINGE_JOINT)
+    if fringe == true and type(fy) == "number" and fy > hy then
+      hy = hy + (fy - hy) * cfg.face
+    end
+    return hy, "joint"
+  end
   -- The zoom path from the page framing (camera eye 2225733338 and model place 798245126, as the retail visual check
-  -- reads them; the head at zoom_head of the shown height, the body's centre at half of it): the eye's world move per
+  -- reads them; the head where the built model has it, the body's centre at half of the shown height): the eye's world move per
   -- zoom metre in (along the eye-to-centre line plus the centre-to-head rise spread over the range) and out (back along
   -- that line), and the zoom range in metres; nil while the model or the camera does not answer.
-  function M.zoom_path()
+  function M.zoom_path()   -- one per build, at the first zoom
     local mh = Cmd(VRFW.commands.MODEL_HANDLE, M.LAYER, 0, 0)
     if type(mh) ~= "number" or mh == 0 then
       return nil
@@ -1187,7 +1249,8 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       return nil
     end
     local base = (my or 0)
-    local centre, head = base + h * 0.5, base + h * cfg.head
+    local centre = base + h * 0.5
+    local head, from = M.face_height(mh, base, h, cfg)
     local dx, dy, dz = mx - ex, centre - (ey or 0), (mz or 0) - (ez or 0)
     local len = math.sqrt(dx * dx + dy * dy + dz * dz)
     if len <= 0 then
@@ -1196,7 +1259,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     local ux, uy, uz = dx / len, dy / len, dz / len
     local closer, far = math.max(0, len - cfg.near), cfg.far
     local rise = closer > 0 and (head - centre) / closer or 0
-    M.line("PageModel zoom path", M.chara, "eye", ex, ey, ez, "centre", centre, "head", head, "in", closer, "out", far)
+    M.line("PageModel zoom path", M.chara, "eye", ex, ey, ez, "centre", centre, "head", head, from, "in", closer, "out", far)
     return {step_in = {ux, uy + rise, uz}, step_out = {ux, uy, uz}, closer = closer, far = far, speed = cfg.speed}
   end
   -- Writes the zoomed camera offset and keeps it as this script's last write.
@@ -1265,7 +1328,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
         elseif M.chara ~= 0 then
           -- the same handle now holds another player (the players-universe page re-creates its temporary member on
           -- the freed handle: SetPersonalPlateUniverseCharaParamId): rebuilt as a player change, with his own forms
-          local c = CharaOf(a3)
+          local c = ShownChara(a3)
           if c ~= 0 and c ~= M.chara then
             M.fhdl = nil
             M.n = 0

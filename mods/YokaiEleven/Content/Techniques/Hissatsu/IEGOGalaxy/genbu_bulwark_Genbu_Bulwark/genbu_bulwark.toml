@@ -1,0 +1,57 @@
+type = "VRFW.Hissatsu"
+# Genbu Totem: a new mountain totem, Genbu (Celestial) of Yo-kai Watch 4++ on its OWN Yo-kai Watch 4
+# skeleton (model a900030, Content/Techniques/Hypertechniques/Soul/wso_fantasy_a900030_Genbu/Models, row Content/Characters/move_models.toml), moved by motion made for it.
+# It plays in the events of the Grizzly totem (wso000150, model a000150): the summon cut of ev83_00010
+# and its move's cut-in ev61_01350
+# (c0100 it rises and bellows; c0200 it walks after the rival; c0300 it comes down over the rival),
+# framed for the event's own cameras, ball and players (owner 2026-12-23; folders
+# Content/Techniques/Hypertechniques/Soul/wso_fantasy_a900030_Genbu/Event/ev83_00010, Content/Techniques/Hissatsu/IEGOGalaxy/genbu_bulwark_Genbu_Bulwark/Event/ev61_01350). The model was built by tools/InazumaFantasy/yw4/celestial_totems.py of the scratch
+# repo (outputs frozen: `_frozen_assets.tsv` beside the files (family `release_assets`)). Owner to confirm: element, the move and its names, offensive totem.
+
+[[add]]
+id = "Genbu_Bulwark"
+series = "YokaiEleven.Series.IEYokaiWatch"
+base = "VR.Technique.Grizzly_Smash"  # the Grizzly totem's move: the same cut-in, power and TP
+growth_type = "infinity_a"
+users = 1
+element = "mountain"
+name = {
+  en = "Genbu Bulwark",
+  es = "Muralla de Genbu",
+  fr = "Rempart de Genbu",
+  de = "Genbu-Bollwerk",
+  it = "Baluardo di Genbu",
+  pt = "Baluarte de Genbu",
+  ja = "ゲンブ・ブルワーク",
+  zh_hans = "玄武壁垒",
+  zh_hant = "玄武壁壘",
+}
+description = {
+  en = "Genbu plants its feet in the earth\nand nothing can move it from its place.",
+  es = "Genbu planta sus patas en la tierra\ny nada puede moverlo de su sitio.",
+  fr = "Genbu ancre ses pattes dans la terre\net rien ne peut le faire bouger.",
+  de = "Genbu stemmt seine Beine in die Erde\nund nichts kann es von der Stelle rücken.",
+  it = "Genbu pianta le zampe nella terra\ne niente può spostarlo.",
+  pt = "Genbu finca as patas na terra\ne nada o consegue mover.",
+  ja = "ゲンブが大地に足をふんばり\nなにものにも動かされない！",
+  zh_hans = "玄武四足扎根大地，\n任何力量都无法撼动它。",
+  zh_hant = "玄武四足紮根大地，\n任何力量都無法撼動它。",
+}
+  # The whole cut-in with Genbu's packs (`assigned`) and its own banner.
+[add.animation]
+from = "ev61_01350"
+id = "ev61_91350"
+telop = "genbu_bulwark"  # its own banner (Telops/genbu_bulwark.toml)
+assigned = ["a900030"]
+
+# The cut-in's totem is the performer's own Genbu, whose packs the event ships; its cries are the Grizzly
+# totem's sounds (the game's sound groups name a sound set per totem model, and a900030 has none of its own).
+[[VRFW.HissatsuEventEnv]]
+event = "ev61_91350"
+tag_words = { set = { a900030 = "a900030" } }
+snd_tag_words = { set = { a900030 = "a000150" } }
+
+# The totem summon (ev83_00010_1): a900030 plays its own pack (Content/Techniques/Hypertechniques/Soul/wso_fantasy_a900030_Genbu/Event/ev83_00010); its sounds as above.
+[[VRFW.HissatsuEventEnv]]
+event = "ev83_00010_1"
+snd_tag_words = { set = { a900030 = "a000150" } }

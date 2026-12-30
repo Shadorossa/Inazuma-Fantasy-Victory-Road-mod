@@ -31,6 +31,8 @@ names = [
   "set_command",
   "set_icons",
   "ball_atlas",
+  "tall",
+  "balloon",
 ]
 
 # ---- the paged player page of personal_plate_menu
@@ -45,7 +47,7 @@ universe = true                             # its formation include defines IsUn
 menu = "personal_plate_menu"      # its close state stops the page's drawing
 # The block's own layers on this screen: in its layer group with the default flags (the screen opens and closes them),
 # each hidden at its setup until the block first draws it (player_page.lua, VRFW.paint.hidden / show).
-screen_layers = ["victoryroaddeluxe_page_band", "victoryroaddeluxe_page_slant", "victoryroaddeluxe_page_archetype", "victoryroaddeluxe_page_stat_bar", "victoryroaddeluxe_page_dots", "victoryroaddeluxe_page_type_tag", "victoryroaddeluxe_page_type_icon", "victoryroaddeluxe_page_form_badge", "victoryroaddeluxe_page_form_key_glyph", "victoryroaddeluxe_own_passive_card", "victoryroaddeluxe_own_passive_card_face", "victoryroaddeluxe_own_passive_card_value", "victoryroaddeluxe_own_passive_card_level_tile", "victoryroaddeluxe_own_passive_card_level_text", "victoryroaddeluxe_own_passive_card_trait_tile", "victoryroaddeluxe_own_passive_card_trait_text"]
+screen_layers = ["victoryroaddeluxe_page_band", "victoryroaddeluxe_page_slant", "victoryroaddeluxe_page_archetype", "victoryroaddeluxe_page_stat_bar", "victoryroaddeluxe_page_dots", "victoryroaddeluxe_page_type_tag", "victoryroaddeluxe_page_type_icon", "victoryroaddeluxe_page_form_badge", "victoryroaddeluxe_page_form_key_glyph", "victoryroaddeluxe_own_passive_card", "victoryroaddeluxe_own_passive_card_face", "victoryroaddeluxe_own_passive_card_value", "victoryroaddeluxe_own_passive_card_level_tile", "victoryroaddeluxe_own_passive_card_level_text", "victoryroaddeluxe_own_passive_card_trait_tile", "victoryroaddeluxe_own_passive_card_trait_text", "victoryroaddeluxe_page_zoom_tag", "victoryroaddeluxe_page_zoom_tag_text"]
 # The Luck label layer's attach rows on the status base, which the retail OnSetupStatusBaseLayer never sets: they are set
 # like the radar base's rows it does set (the rpg pair on plate type rpg_plate_type, the soccer pair on any other type),
 # so Suerte's label and number sit on the same row baseline as its gauge and the other seven rows.
@@ -89,6 +91,21 @@ gap = 6                                     # gap between them (screen px)
 key_scale = 0.7                             # the key glyph's scale
 key_offset = [0, 0]                         # the key glyph's nudge in its plate (screen px; y < 0 = up)
 
+# The tag of PERFIL's description (Patches/all/101_player_page_part_zoom_tag.lua): zooming the model slides the box out to
+# the right and this tag comes in from there; back at the page framing the box comes out of it. Screen px, y down.
+[plate.zoom_tag]
+text = "VictoryRoadDeluxe.player_page_zoom_tag"
+at = [1632, 849, 252, 44]                   # left, top, width, height
+edge = 5                                    # the coloured edge left of the plate
+pad = 16                                    # the text's box from the plate's sides
+style = "fs_28_w_cc_2d0_001_sclw"
+box_x = -474                                # the description box's place in its layer (Menus/layout.toml _flavor_plate01)
+text_x = -929                               # its text's (Menus/layout.toml _text_explain01)
+box_out = 960                               # how far the box goes: past the right edge of 16:9
+tag_out = 300                               # how far right of its place the tag starts
+box_ms = 260                                # the box's way out, or back
+tag_ms = 200                                # the tag's, after the box's
+
 # The own passive card on the sixth sense page (Patches/all/101_player_page_part_own_passive_card.lua; layers and art in the OwnPassives part of
 # VictoryRoadDeluxe). Window units: x right, y up from the window's local origin; screen units: 1920 x 1080 px, y down.
 [plate.own_passive_card]
@@ -101,6 +118,7 @@ face_size = 182                             # the face's side: the bust on the c
 elements = 4                                # elements with a band of their own (1 wind .. 4 mountain); any other the neutral band 0
 default_frame = 1                           # the card face drawn when the atlas has no face for a card frame
 crest_alpha = 1.0                           # the crest's opacity
+crest_wait_frames = 60                      # the card waits this long at most for its crest, to come up whole
 min_priority = 322                          # the window's lowest draw priority
 over_page = 2                               # the window this far over the page; the face one more
 value_at = [257, 30]                        # the value line's centre (window units): under the effect text (y 130..34)
@@ -343,34 +361,54 @@ no_player = true
 relayout = false                            # the card stays as the game draws it
 rows = false
 text_on_icons = true                        # the pages' texts on the icon layer; the card's own text line off
-stat_page = true                            # first page: the stat changes ([icon] name +N / -N)
+stat_page = true                            # first section: the stat changes ([icon] name +N / -N)
 prio_above_card = true                      # the icon layer's draw priority from the card's own
 base = "_pos_base01"
 card_h = 130
 text_x = 56
 paged = { first_row = 30, row_pitch = 50, bottom = 20, max_rows = 2 }
-effect_at = { row1 = 30, row2 = 86, left = 20, split = 440, right = 858, passive_w = 270, affinity_w = 240 }
-set_icons_at = { instances = 44, page_instances = 44, row_cy = 82, margin = 30 }
 
-# The card's place per screen kind: its layer, its rect, the page dots at the body's bottom, the guide pill's shift and
-# whether its body is dark (the pages' texts in the light style).
+# The card's place per screen kind: its layer, its rect, where its sections draw and whether its body is dark (the texts
+# in the light style). A place with `stack` shows every section at once; one with `pager` a page each, with the page dots
+# at the body's bottom and the guide pill's shift.
 [item_detail_places.inventory]
 layer = "team00_20_item_detail_l"
 rect = [984, 739, 1862, 869]
-pager = { at = [1423, 858], style = "ycycle" }
 light_text = false
+effect_at = { stat_row = 29, row1 = 28, row2 = 84, title_y = 22, left = 20, split = 440, right = 858, passive_w = 270, affinity_w = 240 }
+set_icons_at = { page_instances = 110, row_cy = 61, margin = 30 }
+
+# Every section at once (owner 2026-12-29): the height of each (`effect_one` = the effect without its set tiers), the
+# line between two, and the px the game's card grows upwards when they do not fit its body (`tall`, the taller picture
+# of Features/Equipment/Images/ItemCard). `balloon_y` = where the game's card has its balloon.
+[item_detail_places.inventory.stack]
+extra = 140
+stats = 60
+effect = 110
+effect_one = 56
+set = 94
+line = [820, 2]
+body_mesh = "_win_item01"
+balloon = "_pos_flavor01"
+balloon_y = -117
+bodies = [
+    { layer = "team00_20_item_detail_l", atlas = "#/menu/102_team/team00/team00_20/<LG>/team00_20.g4tx", sprite = "win_item01", tall = "victoryroaddeluxe_item_card_body_inventory", size = [924, 444] },
+    { layer = "shop01_05_item_info", atlas = "#/menu/150_shop/shop01/shop01_05/<LG>/shop01_05.g4tx", sprite = "win_item01", tall = "victoryroaddeluxe_item_card_body_shop", size = [924, 552] },
+]
 
 [item_detail_places.received]
 layer = "team00_21b_item_detail"
 rect = [520, 751, 1398, 881]
 pager = { at = [959, 870], style = "ycycle", pill_shift = [-464, -12] }
 light_text = true
+effect_at = { row1 = 30, row2 = 86, left = 20, split = 440, right = 858, passive_w = 270, affinity_w = 240 }
+set_icons_at = { row_cy = 82, margin = 30 }
 
 # ---- the item card's shared spec
 [item_card]
 page_command = "CMND_VICTORYROADDELUXE_ITEM_PAGE"   # (item, charaStHdl) -> {passive, affinity, tiers, page_names}
 set_command = "CMND_VICTORYROADDELUXE_ITEM_SET"     # (item, charaStHdl) -> {name, count, members, worn, also, title, title_any}
-icon_instances_max = 92                     # the most instances an added item card layer has (equip_menu's icon layer)
+icon_instances_max = 110                    # the most instances an added item card layer has (equip_menu's icon layer)
 stat_change_max = 9999                      # a stat change read beyond this is a bad read, shown as none
 item_param_category = 2                     # the category field of CMND_GET_ITEM_PARAM
 plus_colour = "[CG]"                        # font colour tags of a raise / a lowering ([C] ends them)

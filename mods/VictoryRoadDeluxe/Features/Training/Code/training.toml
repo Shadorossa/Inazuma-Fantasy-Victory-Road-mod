@@ -3,71 +3,44 @@ type = "VRFW.Game.Code"
 
 # ------------------------------------------------------------------------------------------------ commands
 
-# (handle, fresh) -> true, free points, available, level, position, dirty, rule | false, reason
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_INFO"
-handler = "VictoryRoadDeluxe.Training.Info"
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_TRAINING_"
+handlers = "VictoryRoadDeluxe.Training"
 needs = ["Chara.HumanGetLevel"]
+list = [
+  # (handle, fresh) -> true, free points, available, level, position, dirty, rule | false, reason
+  "INFO",
 
-# (handle, stat) -> true, value, base, bonus, delta, committed, min, max, partner 1, partner 2 | false, reason
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_STAT"
-handler = "VictoryRoadDeluxe.Training.Stat"
-needs = ["Chara.HumanGetLevel"]
+  # (handle, stat) -> true, value, base, bonus, delta, committed, min, max, partner 1, partner 2 | false, reason
+  "STAT",
 
-# (handle, stat, target) -> reached, stop word, delta, available, deltas 0..8 | false, reason
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_SET"
-handler = "VictoryRoadDeluxe.Training.Set"
-needs = ["Chara.HumanGetLevel"]
+  # (handle, stat, target) -> reached, stop word, delta, available, deltas 0..8 | false, reason
+  "SET",
 
-# (handle) -> true | false, reason
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_COMMIT"
-handler = "VictoryRoadDeluxe.Training.Commit"
-needs = ["Chara.HumanGetLevel"]
+  # (handle) -> true | false, reason
+  "COMMIT",
 
-# (handle, 0 = every player) -> true
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_CANCEL"
-handler = "VictoryRoadDeluxe.Training.Cancel"
-needs = ["Chara.HumanGetLevel"]
+  # (handle, 0 = every player) -> true
+  "CANCEL",
 
-# (handle) -> true, available | false, reason
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_RESET"
-handler = "VictoryRoadDeluxe.Training.Reset"
-needs = ["Chara.HumanGetLevel"]
+  # (handle) -> true, available | false, reason
+  "RESET",
 
-# (handle) -> true, chosen, main, sub, trained, next allowed, previous allowed (0 = none) | false, reason
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_POSITION"
-handler = "VictoryRoadDeluxe.Training.Position"
-needs = ["Chara.HumanGetLevel"]
+  # (handle) -> true, chosen, main, sub, trained, next allowed, previous allowed (0 = none) | false, reason
+  "POSITION",
 
-# (handle, position) -> true, available | false, reason
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_SET_POSITION"
-handler = "VictoryRoadDeluxe.Training.SetPosition"
-needs = ["Chara.HumanGetLevel"]
+  # (handle, position) -> true, available | false, reason
+  "SET_POSITION",
 
-# (handle) -> true, committed split "d0,...,d8", chosen position (0 = his main) | false, reason
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_POINTS"
-handler = "VictoryRoadDeluxe.Training.Points"
-needs = ["Chara.HumanGetLevel"]
+  # (handle) -> true, committed split "d0,...,d8", chosen position (0 = his main) | false, reason
+  "POINTS",
 
-# (handle, split "d0,...,d8", position | 0) -> true | false, reason: committed as the training does; a split the card cannot hold now is fitted to him first
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_WRITE"
-handler = "VictoryRoadDeluxe.Training.Write"
-needs = ["Chara.HumanGetLevel"]
+  # (handle, split "d0,...,d8", position | 0) -> true | false, reason: committed as the training does; a split the card cannot hold now is fitted to him first
+  "WRITE",
 
-# (handle) -> the committed luck delta (0 = none)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_TRAINING_LUCK_DELTA"
-handler = "VictoryRoadDeluxe.Training.LuckDelta"
-needs = ["Chara.HumanGetLevel"]
+  # (handle) -> the committed luck delta (0 = none)
+  "LUCK_DELTA",
+]
 
 # ------------------------------------------------------------------------------------------------ the match copy
 
@@ -109,10 +82,3 @@ kind = "function"
 phase = "post"
 value = "if(args[2] < 8, if((ret == 0) + (ret > 2147483647), 1, ret), ret)"
 write = "ret"
-
-# ------------------------------------------------------------------------------------------------ luck in a match
-
-# The i32 percent the keeper's critical catch roll starts from (Features/Training/Scripts/stat_effects.lua writes it at match start).
-[[VRFW.Global]]
-name = "Shot.CriticalCatchPercent"
-game = "Shot.CriticalCatchPercent"

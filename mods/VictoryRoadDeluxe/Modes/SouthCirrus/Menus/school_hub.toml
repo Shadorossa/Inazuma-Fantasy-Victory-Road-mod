@@ -27,6 +27,8 @@ walk_fade_seconds = 0.25
 # through the reset, the title and the load, with no grey engine clear between them, until the field fades in.
 walk_entry_fade_seconds = 0.25
 remember_position = true
+# the story's prologue, played by the first entry of a save slot before the walk (Stories/prologue)
+entry_story = "south_cirrus_prologue"
 # The walk maps are every retail story map (docs/plans/mods/school-walk-all-maps.md): the [[VRFW.Menu.SceneWalkMap]]
 # rows of school_hub_maps.toml, generated from the game data (the South Cirrus town, its rooms and roads, the Raimon
 # junior high and the Odaiba lodging town). Every retail door between them stays open; the football club room is the
@@ -149,12 +151,9 @@ type = "VRFW.Game.Text"
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.SchoolHubTabOnline"
 text = {
-  en = "Online",
+  all = "Online",
   es = "En línea",
   fr = "En ligne",
-  de = "Online",
-  it = "Online",
-  pt = "Online",
   ja = "オンライン",
   zh_hans = "在线",
   zh_hant = "線上",

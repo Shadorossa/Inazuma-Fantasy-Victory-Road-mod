@@ -1,12 +1,19 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the VictoryRoadDeluxe.Rogue.Avatar type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Avatar"
 version = 2
+kind_folder = "Modes/InaRogue/Rogue/Avatars"
 
 [add.entry.Tier]
-doc = "what an avatar of a tier costs, and the phase a run must have reached to buy it"
+label = {
+  en = "Tier",
+  es = "Categoría de avatar",
+}
+doc = {
+  en = "what an avatar of a tier costs, and the phase a run must have reached to buy it",
+  es = "lo que cuesta un avatar de la categoría y la fase que hay que haber alcanzado",
+}
 entry_table = "tier"
 tier = { type = "int", required = true }
 price = { type = "int", required = true }
@@ -14,7 +21,14 @@ captain_price = { type = "int", required = true }
 best_phase = { type = "int", required = true }
 
 [add.entry.Avatar]
-doc = "a team of the shop with its avatars, in the shop's order"
+label = {
+  en = "Avatar",
+  es = "Avatares de un equipo",
+}
+doc = {
+  en = "a team of the shop with its avatars, in the shop's order",
+  es = "un equipo de la tienda con sus avatares, en su orden",
+}
 entry_table = "team"
 id = { type = "int", required = true, doc = "the team's number: the saves hold it in its avatars' ids. 0: the players without a team" }
 name = { type = "string", required = true }

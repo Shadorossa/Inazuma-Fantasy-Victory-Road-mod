@@ -1,0 +1,25 @@
+type = "VRFW.Image"
+# The stadium photos of the cells of the screen «Change stadium» (Graft/victoryroaddeluxe_stadium_menu), made when the game
+# starts from the photos of the player's own game and of the mods that add stadiums (docs/internal/types/image.md §2.1c):
+# the middle of the photo, the first 1080 rows of its picture, cut to the inside of a cell of VRFW.honeycomb. The `off`
+# ones are the grey, dark ones of the stadiums the player does not have.
+
+[[VRFW.ImageCopy]]
+of = "#/menu/220_img/stadium/img_room_*.g4tx"
+atlas = "#/menu/220_img/stadium/img_cell_*.g4tx"
+ops = [
+  { op = "crop", box = [364, 0, 1556, 1080] },
+  { op = "resize", size = [304, 272] },
+  { op = "hexagon", lean = 75, radius = 26 },
+]
+
+[[VRFW.ImageCopy]]
+of = "#/menu/220_img/stadium/img_room_*.g4tx"
+atlas = "#/menu/220_img/stadium/img_cell_off_*.g4tx"
+ops = [
+  { op = "crop", box = [364, 0, 1556, 1080] },
+  { op = "resize", size = [304, 272] },
+  { op = "saturate", factor = 0.0 },
+  { op = "dim", opacity = 0.65 },
+  { op = "hexagon", lean = 75, radius = 26 },
+]

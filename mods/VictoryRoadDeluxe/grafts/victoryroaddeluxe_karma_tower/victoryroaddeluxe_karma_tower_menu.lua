@@ -861,7 +861,7 @@ local function DrawFloorBackground()
     return
   end
   local locked = floor.state == Tower.FLOOR.locked or not Available(shown.tower)
-  Kit.textured_quad(L.floor_background, 0, texture, VRFW.ids.crc32(sprite), 960, 540, 1920, 1080)
+  Kit.textured_quad(L.floor_background, 0, texture, VRFW.ids.crc32(sprite), 960, 540, VRFW.screen_space.cover())
   Kit.colour(L.floor_background, 0, locked and layout.colour_floor_locked or WHITE)
 end
 

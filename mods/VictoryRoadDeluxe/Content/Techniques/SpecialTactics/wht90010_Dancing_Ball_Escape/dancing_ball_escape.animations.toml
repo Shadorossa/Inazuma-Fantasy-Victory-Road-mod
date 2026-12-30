@@ -1,0 +1,15 @@
+type = "VRFW.Animation"
+owner = "match"
+# The opening of Dancing Ball Escape: Bounce and Trounce's (three short bounces, then a long ball) with its own banner
+# and its colours (Effects/dancing_ball_escape.toml).
+
+[[add]]
+id = "dancing_ball_escape"
+base = "VictoryRoadDeluxe.bounce_and_trounce_opening"
+game_id = "ev65_86010"
+telop = "wht90010"
+cuts = [{ cut = "c0010", effects = false }]  # the effect file plays its pass lines in new colours
+
+[[VRFW.AnimationEventName]]
+id = "bounce_and_trounce_opening"
+event = "ev65_30110"

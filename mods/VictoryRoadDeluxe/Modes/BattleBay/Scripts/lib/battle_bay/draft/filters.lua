@@ -17,7 +17,7 @@ local DECL = Shared.DECL
 local formation_places = Shared.formation_places
 local slot_specs = Shared.slot_specs
 local pool_from = Shared.pool_from
-local index_players = Shared.index_players
+local use_players = Shared.use_players
 local person_of = Shared.person_of
 local persons_by_pos = Shared.persons_by_pos
 local validate = Shared.validate
@@ -38,6 +38,19 @@ local function locked_of(src, pending)
   return out
 end
 
+-- The cards of `players` play the loadout they have in the whole pool: a card of several squads keeps its moves whichever
+-- squads are open, so a squad restored later plays the same ones.
+local function whole_pool_loadouts(players, all)
+  local loadouts = {}
+  for _, p in ipairs(all) do
+    loadouts[p.param] = p.loadout
+  end
+  for _, p in ipairs(players) do
+    p.loadout = loadouts[p.param]
+  end
+end
+
+-- The pool of the teams unlocked now on session `r`; what it holds is logged when the locked teams change.
 local function open_pool(r)
   local src = r.src
   if not src then
@@ -72,28 +85,32 @@ local function open_pool(r)
           end
         end
         lists[#lists + 1] = src.free
-        local pl = nshut == 0 and src.all or pool_from(lists, src.params, src.keys)
+        local pl = src.all
+        if nshut > 0 then
+          pl = pool_from(lists, src.params, src.keys)
+          whole_pool_loadouts(pl, src.all)
+        end
         o = { key = key, players = pl, squads = #lists, shut = nshut,
           bad = validate({ team = r.pool.team, slots = r.pool.slots, players = pl, staff = r.pool.staff }) }
         src.open = o
+        if o.bad then
+          warn(string.format("without the %d locked squad(s) the pool cannot fill the draft (%s): every squad is used",
+            o.shut, o.bad))
+        else
+          info(string.format("open pool: %d players from %d squads and the persons in no squad (%d squad(s) of teams "
+            .. "still locked left out)", #o.players, o.squads - 1, o.shut))
+        end
       end
       if not o.bad then
-        info(string.format("pool of this draft: %d players from %d squads and the persons in no squad (%d squad(s) of "
-          .. "teams still locked left out)", #o.players, o.squads - 1, o.shut))
         players = o.players
-      else
-        warn(string.format("without the %d locked squad(s) the pool cannot fill the draft (%s): every squad is used",
-          o.shut, o.bad))
       end
-    else
+    elseif not src.unevaluated then
+      src.unevaluated = true
       warn("the unlock conditions cannot be evaluated: every squad is used")
     end
   end
   src.base = players
-  if r.pool.players ~= players then
-    r.pool.players = players
-    index_players(r.pool)
-  end
+  use_players(r, players)
 end
 
 local function filters_load()
@@ -113,8 +130,13 @@ local function filters_load()
   end
 end
 
+-- The store keeps the document it is given: a copy, so a slot change that resets FILTERS does not empty it.
 local function filters_save()
-  local ok, why = Shared.FILTER_STORE:put(FILTERS)
+  local doc = {}
+  for _, k in ipairs(FILTER_ROWS) do
+    doc[k] = FILTERS[k]
+  end
+  local ok, why = Shared.FILTER_STORE:put(doc)
   if not ok then
     warn(FILTER_BLOB .. " not written: " .. tostring(why))
   end
@@ -160,13 +182,14 @@ local function filter_step(key, dir)
   end
 end
 
-local function filtered_players(src)
-  local scouts = FILTERS.scouts ~= 0 and {} or scout_bases()
+-- the players of the open pool that the rows of `filters` (scouts, gender) let in
+local function filtered_players(src, filters)
+  local scouts = filters.scouts ~= 0 and {} or scout_bases()
   local out = {}
   for _, p in ipairs(src.base or src.all) do
     local inf = src.params[p.param]
     local person = inf and (inf.gender == GENDER_MALE or inf.gender == GENDER_FEMALE)
-    if person and (FILTERS.gender == GENDER_ALL or inf.gender == FILTERS.gender) and not scouts[inf.base] then
+    if person and (filters.gender == GENDER_ALL or inf.gender == filters.gender) and not scouts[inf.base] then
       out[#out + 1] = p
     end
   end

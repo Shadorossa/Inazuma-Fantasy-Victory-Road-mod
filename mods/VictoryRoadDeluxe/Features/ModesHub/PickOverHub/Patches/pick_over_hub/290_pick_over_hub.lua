@@ -7,7 +7,6 @@
 --   the difficulty, the reservation) are noted in the script VM (CMND_VICTORYROADDELUXE_PICK_NOTE) and the screen
 --   closes as after its own yes; the hub hands over. The yes's encounter fade goes to plain black instead: the hand-over
 --   resets the game, so its loading picture would be cut by the reset's black and shown again after it.
---   A screen with a cover of its own (config <script>.cover) shows it.
 -- * Opened straight by the Competition menu after that hand-over (a match noted): the encounter fade and its loading
 --   picture cover the screen (the only loading picture of the match start) and it plays the noted calls as the game's yes does, the Competition menu's match flag
 --   first, then closes.
@@ -97,39 +96,6 @@ do
       end)
     end
     return table.unpack(r, 1, r.n)
-  end)
-
-  -- The screen's own cover (config <script>.cover, optional: the free-match list's grey background, Menus/
-  -- free_match_cover.toml) shows only over the stadium, fading in from the screen's open in <script>.cover_seconds
-  -- while the camera still flies (one alpha write a frame during the fade, none after); in the Competition menu the
-  -- menu under the screen has its own grey, so it stays hidden.
-  local function cover_step()
-    local f = K.fade
-    local now = tonumber(VRFW.host.command(VRFW.commands.VRFW_CLOCK_MS)) or f.start
-    local a = f.seconds > 0 and math.min(1, math.max(0, (now - f.start) / (f.seconds * 1000))) or 1
-    funcLuaMenuCommand(VRFW.commands.SET_LAYER_MODEL_ALPHA, f.layer, f.instance, 0, a)
-    if a >= 1 then K.fade = nil end
-  end
-
-  VRFW.host.wrap_once("OnOpenLayer", "VictoryRoadDeluxe.pick_over_hub.cover", function(nxt, layer, instance, ...)
-    local r = table.pack(nxt(layer, instance, ...))
-    if K.cover == nil then
-      local name = VRFW.host.config_optional(K.MOD, K.CONFIG .. script .. ".cover", "string")
-      K.cover = name ~= nil and VRFW.crc32(name) or false
-    end
-    if K.cover and layer == K.cover then
-      funcLuaMenuCommand(VRFW.commands.SET_LAYER_VISIBLE, layer, instance, K.over)
-      if K.over then
-        K.fade = { layer = layer, instance = instance, seconds = config(script .. ".cover_seconds", "number") or 0,
-          start = tonumber(VRFW.host.command(VRFW.commands.VRFW_CLOCK_MS)) or 0 }
-        cover_step()
-      end
-    end
-    return table.unpack(r, 1, r.n)
-  end)
-  VRFW.host.wrap_once("Step", "VictoryRoadDeluxe.pick_over_hub.cover_fade", function(step, ...)
-    if K.fade ~= nil then cover_step() end
-    return step(...)
   end)
 
   -- Over the stadium the yes's encounter fade (BrightFadeAllMenu) is a fade to black: the match loads only after the

@@ -521,5 +521,5 @@ Shared.give_moves = give
 Shared.moves_doc = moves_doc
 Shared.moves_from_doc = moves_from_doc
 
--- «Chaos mode» beyond the moves: the element, position, passives and spirit of each drafted player in his matches
+-- «Chaos mode» beyond the moves: the element and the spirit of each drafted player in his matches
 require "lib/battle_bay/draft/chaos"

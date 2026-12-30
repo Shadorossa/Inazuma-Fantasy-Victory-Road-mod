@@ -492,21 +492,6 @@ do
     })
   end
 
-  function PT.starters(set)
-    local c = 0
-    for i = 0, 4 do
-      local ok, idx = funcLuaCommand(VRFW.commands.TEAM_POSITION_MEMBER, set, 1, i)
-      if not ok or type(idx) ~= "number" then
-        idx = i
-      end
-      local ok2, h = funcLuaCommand(@crc:CMND_REJECT_ALIGN_HUMAN@, set, 1, idx, 0)
-      if ok2 and type(h) == "number" and h ~= 0 then
-        c = c + 1
-      end
-    end
-    return c
-  end
-
   -- Makes the teams both the active ones (the active pachanga team is the VS dock's pair).
   function PT.set_active()
     if n4 == n5 then
@@ -521,10 +506,9 @@ do
       funcLuaCommand(PT.SOUND, PT.SE_NG)
       return
     end
-    local starters = PT.starters(n5)
     local code = funcLuaCommand(VRFW.commands.TEAM_MEMBER_CHECK, n5, 1, false)
-    if starters < 5 or (type(code) == "number" and code > 0 and code < 11) then
-      PT.log("not complete", n5, "starters", starters, "code", tostring(code))
+    if type(code) == "number" and code > 0 and code < 11 then
+      PT.log("not complete", n5, "code", code)
       funcLuaCommand(PT.SOUND, PT.SE_NG)
       PT.message(PT.text("NEED5"))
       return

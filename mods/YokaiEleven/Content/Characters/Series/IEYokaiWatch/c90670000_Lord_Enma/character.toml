@@ -1,0 +1,120 @@
+type = "VRFW.Character"
+
+# Lord Enma: midfielder, neutral (no element, like the retail spirit tokens), on the retail tall c000301 skeleton, wearing his own outfit (Content/Characters/Series/IEYokaiWatch/c90670000_Lord_Enma/Kits/enma_outfit.toml; force_kit 1: no team kit replaces it).
+# Authored stats, inside the range of the 12 midfielder cards of this mod: control and intelligence in their upper half, the rest in their lower half.
+# Yo-kai Watch 4 Ukiukipedia No. 153 (Yo-kai list)
+[[add]]
+id = "Enma"
+template = "VR.Character.Luke_Triton"
+
+[add.base]
+name = {
+  all = "Lord Enma",
+  fr = "Seigneur Enma",
+  pt = "Lorde Enma",
+  ja = "エンマ",
+  zh_hans = "阎魔",
+  zh_hant = "閻魔",
+}
+upper = {
+  all = "LORD ENMA",
+  fr = "SEIGNEUR ENMA",
+  pt = "LORDE ENMA",
+  ja = "ENMA",
+  zh = "ENMA",
+}
+description = {
+  en = """
+The great king who rules the Yo-kai
+world, young lord of all Yo-kai.""",
+  es = """
+El gran rey que gobierna el mundo
+yo-kai, joven señor de todos los yo-kai.""",
+  fr = """
+Le grand roi qui règne sur le monde
+yo-kai, jeune seigneur de tous les yo-kai.""",
+  de = """
+Der große König der Yo-kai-Welt,
+junger Herrscher aller Yo-kai.""",
+  it = """
+Il grande re che governa il mondo
+yo-kai, giovane signore di tutti gli yo-kai.""",
+  pt = """
+O grande rei que governa o mundo
+yo-kai, jovem senhor de todos os yo-kai.""",
+  ja = """
+[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]。
+[若/わか]き[妖怪/ようかい]の[王/おう]。""",
+  zh_hans = """
+统治妖魔界的大王，
+年轻的妖怪之王。""",
+  zh_hant = """
+統治妖魔界的大王，
+年輕的妖怪之王。""",
+}
+team = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"
+list_after = "YokaiEleven.Character.Yasha_Enma"
+
+[add.model]
+from = "c05029720"
+body = "c90670000_body"
+clothes = "YokaiEleven.Kit.Enma_Outfit"
+skin = "#C86652"
+shoes = 0
+force_kit = 1
+
+[add.param]
+from = "VR.Character.Luke_Triton"
+element = "neutral"
+position = "mf"
+rank = 3
+growth = "normal"
+stats = { kick = 250, control = 266, technique = 248, pressure = 192, physical = 177, intelligence = 281, agility = 161, stamina = 207, luck = 202, freedom = 139 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Pyroclastic" = 1,
+  "VR.Technique.Supernatural_Strike" = 20,
+  "VR.Technique.Magmire" = 38,
+  "VR.Technique.Last_Resort" = 60,
+}
+
+# Lord Enma: King of the Yo-kai — in the 2nd half, Kick and Control +3 % for the Yo-kai of his team, him included
+[add.passive]
+name = {
+  en = "King of the Yo-kai",
+  es = "Rey de los yokai",
+  fr = "Roi des Yo-kai",
+  de = "König der Yo-kai",
+  it = "Re degli Yo-kai",
+  pt = "Rei dos Yo-kai",
+  ja = "妖怪の王",
+  zh_hans = "妖怪之王",
+  zh_hant = "妖怪之王",
+}
+effects = { stats = { value = "+3%", of = ["kick", "control"] }, if = { half = 2 }, to = "yokai" }
+
+[add.motion]
+menu_pose = "YokaiEleven.Pose.Enma"
+
+[[add.embed]]
+type = "VRFW.Passive"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.VRFW.CharacterTags]]
+tags = ["divine", "captain"]
+
+# His pale yellow hair is the hair colour, his red skin the face and body skin, and the yellow iris his iris.
+# The dark brows and lashes are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#FCF19C"
+face = "#C86652"
+iris = "#F7CB00"
+skin = "#C86652"
+# The painted zones of his head: the eyes on the face atlas (his skin is painted on the head texture too, so it keeps its colour), the pale yellow hair on the head texture.
+zones = { face = "c90670000_face.png", hair = "c90670000_hair.png" }

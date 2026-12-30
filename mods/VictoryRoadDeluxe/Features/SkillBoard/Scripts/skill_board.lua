@@ -1,11 +1,13 @@
 -- vrfw: budget = 5000000, memory_kb = 32768
 -- The skill board's runtime (Features/SkillBoard/Features_skill_board.toml): each player's six match moves, kept in the slot's
 -- skill_board.json through the framework's card moves book, and his Spirit and Mix rows, kept by the Spirit part's slot
--- store (Features/Spirit/Scripts/spirit_slots.lua); the retail board is never read or written.
+-- store (Features/Spirit/Scripts/spirit_slots.lua). The retail board is never written; the moves placed on it are taken
+-- once, when a player the book never held is started (a save made without the mod).
 
 local Rules = require "lib/board_rules"
 local Uses = require "lib/club_uses"
 local Learnable = require "lib/miximax_learnable"
+local ChangedMoves = require "lib/changed_set_moves"
 
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.SkillBoard = VictoryRoadDeluxe.SkillBoard or {}
@@ -16,8 +18,9 @@ local u32, hex = VRFW.ids.unsigned, VRFW.ids.hex_text
 
 --- The save document of the board inside the slot's VictoryRoadDeluxe folder.
 local DOCUMENT = "skill_board.json"
---- The version of the board's entry rules: version 2 keeps every set move a player has learned in his entry (his slots and learned moves); version 1 entries had the set moves of open empty slots derived at run time.
-local ENTRY_VERSION = 2
+--- The version of the board's entry rules: version 2 keeps every set move a player has learned in his entry (his slots and learned moves); version 1 entries had the set moves of open empty slots derived at run time. Version 3 entries hold the moves their card learns in place of the ones that gave way (VictoryRoadDeluxe.ChangedSetMove).
+local ENTRY_VERSION = 3
+local SET_MOVES_IN_ENTRY = 2
 
 -- The learn list entries a Spirit / Mix row's default comes from (his Hyper entry is usually 9, sometimes 7 or 8).
 local ROW_DEFAULT_ENTRIES = 9
@@ -56,21 +59,68 @@ local function seed_rows(hdl, card)
   end
 end
 
--- a player's start state (his recruit): every set move of his learn list's slots 1-6 on its own slot, those his level
--- has reached as learned (Rules.recruit_moves), and his Spirit and Mix rows (seed_rows); nil while his learn list cannot
--- be read, so a later read starts him
-local function start(hdl, card, level)
-  local moves, learned = Rules.recruit_moves(card, level, hdl)
-  if moves then seed_rows(hdl, card) end
-  return moves, learned
+local BOOK  -- the board's book of moves, opened below
+
+-- The six slots saved player `hdl`, who has no entry, starts with, the moves he has learned by his level and, when the
+-- player gave him moves in the game before the book held any of his (a save made without the mod), the auras among them
+-- (nil when he was given none): his recruit moves (`recruit`, `learned` when the caller has them), with the chosen moves
+-- in place (Rules.chosen_moves). nil while his learn list cannot be read. Nothing is written.
+local function start_of(hdl, card, level, recruit, learned)
+  if recruit == nil then recruit, learned = Rules.recruit_moves(card, level, hdl) end
+  local list = recruit ~= nil and BOOK:game_moves(hdl) or nil
+  if list == nil then return recruit, learned end
+  local moves, auras = Rules.chosen_moves(card, hdl, recruit, list)
+  if moves == nil then return recruit, learned end
+  return moves, learned, auras
 end
 
--- The one-time upgrade of a version 1 entry: each set move his level has reached goes on its slot when empty (the move
--- version 1 played there) and is learned, so his entry holds what he played.
+-- The entry row of a player who started with moves the player had given him in the game (start): the first team slot
+-- without a set he enters keeps them as his set (Board.TakeChosen).
+local CHOSEN_ROW = "chosen_in_game"
+
+-- a player's start state (his recruit): every set move of his learn list's slots 1-6 on its own slot, those his level
+-- has reached as learned, the moves he was given in the game (start_of), and his Spirit and Mix rows: the auras he was
+-- given there on the row that takes them, then seed_rows; nil while his learn list cannot be read, so a later read
+-- starts him
+local function start(hdl, card, level)
+  local moves, learned, auras = start_of(hdl, card, level)
+  if moves == nil then return nil end
+  local Slots = Rules.slots()
+  for _, move in ipairs(Slots and auras or {}) do
+    for _, row in ipairs({ "spirit", "mix" }) do
+      if (Slots.Get(row, hdl) or 0) == 0 and Slots.AcceptsFor(row, hdl, move) and Slots.Put(row, hdl, move) then break end
+    end
+  end
+  seed_rows(hdl, card)
+  return moves, learned, auras and { [CHOSEN_ROW] = 1 } or nil
+end
+-- the game's own learn lists serve the walk of a load alone
+VRFW.on("menu:open:post", Rules.forget_game_lists)
+
+-- The set moves of entry `e` that gave way to others in the learn list of card `card`: the new ones take their slots and
+-- are learned in their place. Answers whether his slots changed. The learn list is read only for an entry that holds one.
+local function take_changed_moves(card, e)
+  local holds = false
+  for _, list in ipairs({ e.moves, e.learned }) do
+    for _, move in pairs(list) do holds = holds or ChangedMoves.is_before(move) end
+  end
+  if not holds then return false end
+  local changed = ChangedMoves.of(card)
+  if changed == nil then error("the learn list cannot be read") end
+  if not changed then return false end
+  ChangedMoves.in_list(changed, e.learned)
+  return ChangedMoves.in_list(changed, e.moves)
+end
+
+-- The one-time upgrade of an older entry. All: the set moves that gave way to others (take_changed_moves). Version 1: each
+-- set move his level has reached goes on its slot when empty (the move version 1 played there) and is learned, so his
+-- entry holds what he played.
 local function upgrade(hdl, card, level, e)
+  local took = take_changed_moves(card, e)
+  if e.version >= SET_MOVES_IN_ENTRY then return took end
   local moves, learned = Rules.learn_set_moves(card, level, e.moves, e.learned, hdl)
   if not moves then error("the learn list cannot be read") end
-  local changed = false
+  local changed = took
   for slot = 1, Rules.MOVE_SLOTS do
     if moves[slot] ~= u32(e.moves[slot] or 0) then changed = true end
   end
@@ -97,7 +147,7 @@ local function entry_stored(hdl, e)
   end
 end
 
-local BOOK = VRFW.card_moves.book.open(DOCUMENT, { start = start, upgrade = upgrade, version = ENTRY_VERSION, log = "skill board",
+BOOK = VRFW.card_moves.book.open(DOCUMENT, { start = start, upgrade = upgrade, version = ENTRY_VERSION, log = "skill board",
   changed = entry_stored, read = function() BOOK_USES, BUILDING_USES = nil, nil end })
 
 local function handle_arg(v) return u32(VRFW.value.number(v, 0)) end
@@ -125,12 +175,12 @@ local function known(hdl, card, level)
 end
 
 -- The six moves of player `hdl` (card `card`, level `level`) on his board: a saved player's entry, else the start his
--- entry will get (Rules.recruit_moves); any other character the set moves his level has reached (Rules.start_moves).
+-- entry will get (start_of); any other character the set moves his level has reached (Rules.start_moves).
 -- The one source of a player's six moves, read without writing anything.
 local function current_moves(hdl, card, level)
   local e = BOOK:entry(hdl)
   if e then return e.moves end
-  if BOOK:saved(hdl) then return Rules.recruit_moves(card, level, hdl) or {} end
+  if BOOK:saved(hdl) then return start_of(hdl, card, level) or {} end
   return Rules.start_moves(card, level, hdl) or {}
 end
 
@@ -389,14 +439,16 @@ local function other_holders(move, me)
 end
 
 -- The copy count of move `move` on board slot `slot` for saved player `hdl` of card `card` and level `level`
--- (Rules.free_copy), nil when the club's copies of it are not limited.
+-- (Rules.free_copy), nil when nothing is counted: his own move (the whole club would be read for nothing, 40 ms at each
+-- team dock opened, owner log 2026-12-22) or one whose copies are not limited.
 local function copy_of(hdl, card, level, slot, move)
   if move == 0 then return nil end
-  local copies = club_copies(move)
-  if copies < 0 then return nil end
   local own
   if Rules.ROW_OF_SLOT[slot] then own = Rules.own_move(card, move, hdl) else own = Rules.knows(known(hdl, card, level), move) end
-  return { copies = copies, others = other_holders(move, VRFW.card_moves.book.saved_handle(hdl)), own = own }
+  if own then return nil end
+  local copies = club_copies(move)
+  if copies < 0 then return nil end
+  return { copies = copies, others = other_holders(move, VRFW.card_moves.book.saved_handle(hdl)) }
 end
 
 -- the limit a refusal names (the Talent limit, the club's copies of the move), 0 for every other reason
@@ -530,6 +582,17 @@ function Board.Reset(handle, slot)
   return Board.Place(hdl, slot, move)
 end
 
+--- CMND_VICTORYROADDELUXE_BOARD_TAKE_CHOSEN(handle) -> true once for a player who started with moves he was given in the
+--- game before the mod (start), false from then on and for any other: the sets ask it when he enters a team slot that
+--- plays no set (Features/PlayerSets).
+function Board.TakeChosen(handle)
+  local hdl = handle_arg(handle)
+  local e = BOOK:saved(hdl) and BOOK:entry(hdl) or nil
+  if not e or e.rows[CHOSEN_ROW] == nil then return false end
+  e.rows[CHOSEN_ROW] = nil
+  return (BOOK:put(hdl, e)) == true
+end
+
 --- CMND_VICTORYROADDELUXE_BOARD_ROW_DEFAULTS(handle) -> true, Spirit, Mix | false, reason: the Spirit and Mix rows any
 --- character with a record starts with, as the rows store them (a recruit's seed: row_default, the Mix row past the
 --- Spirit one), for the screens that show a player the user does not own (album, scout, rivals). Nothing is written.
@@ -550,7 +613,7 @@ end
 --- The skill set provider of the framework (VRFW.skill_set.provide): the saved player's Spirit and Mix rows and his six
 --- board moves, nil for any other character. The Spirit and Mix rows live in the Spirit part's store, so they are
 --- answered whether or not the book holds an entry of his current card; without one, his six moves are the start his
---- entry will get, never the game's list of his card. A move on a slot not open at his level is no match move yet.
+--- entry will get. A move on a slot not open at his level is no match move yet.
 --- Nothing is written.
 function Board.SkillSet(handle)
   local hdl = handle_arg(handle)
@@ -579,6 +642,11 @@ function Board.Moves(handle)
   return current_moves(hdl, card, level)
 end
 
+--- The six set moves of card `card` (a chara_param id), for a player who is not in the club; 0 = an empty slot.
+function Board.CardMoves(card)
+  return Rules.recruit_moves(u32(card or 0), 0) or {}
+end
+
 --- Board.Moves of saved player `handle` with the slots his level has opened: { moves = {6}, open = { [slot] = bool } }
 --- (both empty for any other character): the Spirit part's miximax partner teaches only a move on an open slot.
 function Board.MovesAndOpen(handle)
@@ -591,8 +659,8 @@ end
 
 --- Board.Moves of every saved player of `handles`, in the same order, in one call (Board.Teachers reads a whole bank at
 --- once): the cards, levels and entries come from one read of the saved players (Book:entries_of), never a
---- record read per player, and the start moves of players without an entry are worked out once per card, level and
---- board (they depend on nothing else), so a bank of thousands costs about one learn list read per player without one. Answers the lists, the u32 handles
+--- record read per player, and the recruit moves of players without an entry are worked out once per card, level and
+--- board (they depend on nothing else; the moves a player was given in the game are his own, start_of), so a bank of thousands costs about one learn list read per player without one. Answers the lists, the u32 handles
 --- and the saved players by handle ({ card, level }).
 function Board.MovesOf(handles)
   local list = {}
@@ -611,10 +679,10 @@ function Board.MovesOf(handles)
       local key = string.format("%08X:%d:%08X", p[1], p[2], u32(board or 0))
       local moves = starts[key]
       if moves == nil then
-        moves = Rules.recruit_moves(p[1], p[2], hdl) or {}
+        moves = Rules.recruit_moves(p[1], p[2], hdl) or false
         starts[key] = moves
       end
-      out[i] = moves
+      out[i] = moves and start_of(hdl, p[1], p[2], moves) or {}
     end
   end
   return out, list, present
@@ -810,15 +878,18 @@ end)
 -- club moves back (his own moves stay in his entry). With `absent_only` only the players who left are walked, and the
 -- entries of the players here are not even read: the slot load's walk took the missing moves off every entry already
 -- (until 2026-11-25 the save's walk read and cleaned all 3608 again: 61 ms and 1.3 MB over the script's memory limit).
--- One notice when a missing move was taken off. Answers true when the entries were walked (false on a slot the book
+-- One notice when a missing move was taken off a player who is here, once per move (PartnerGone.QueueMovesRemoved). Answers true when the entries were walked (false on a slot the book
 -- does not write or while the game holds no saved player).
 local function sweep(when, leavers, absent_only)
   if not BOOK:writable() then return false end
-  local missing, returned, left = 0, 0, 0
+  local missing, returned, left, new = 0, 0, 0, {}
   local changed = BOOK:walk(function(_, e, here)
-    local gone, back, any = Rules.clean_slots(e, leavers and not here, Rules.exists)
+    local gone, back, any, untold = Rules.clean_slots(e, leavers and not here, Rules.exists)
     if not any then return false end
     missing, returned = missing + gone, returned + back
+    if here then
+      for _, m in ipairs(untold) do new[#new + 1] = string.format("%08X", m) end
+    end
     if leavers and not here then left = left + 1 end
     return true
   end, { absent = absent_only })
@@ -827,8 +898,8 @@ local function sweep(when, leavers, absent_only)
   if changed == 0 then return true end
   info(string.format("%s: %d entr(ies) cleaned: %d missing move(s) put away, %d back, %d player(s) who left gave their club moves back",
     when, changed, missing, returned, left))
-  if missing > 0 then
-    local ok, why = pcall(VRFW.call_script, "VictoryRoadDeluxe.PartnerGone.QueueMovesRemoved")
+  if #new > 0 then
+    local ok, why = pcall(VRFW.call_script, "VictoryRoadDeluxe.PartnerGone.QueueMovesRemoved", table.concat(new, ";"))
     if not ok then warn("missing moves notice not queued (" .. tostring(why) .. ")") end
   end
   return true
@@ -902,6 +973,8 @@ VRFW.on("save:before", function()
   if ok then
     leavers_due = false
     if walked and not cleaned then swept_reads = BOOK:reads() end
+    -- the book's own save handler ran before this one: what the sweep changed goes into this save too
+    if walked then BOOK:flush() end
   else
     warn("sweep failed: " .. tostring(walked))
   end

@@ -1,0 +1,149 @@
+type = "VRFW.Framework.Migration"
+# The Taisen Route chests give what their matches cannot (owner 2026-12-27, docs/plans/mods/vrd-chronicle-ie-chains.md
+# «Real chest rewards»): super tactics, Keshin, Talents and gear in place of stand-ins. A save that already opened one of
+# those chests has its tile in the board's `paid` list, so the new reward would never come. This migration takes those
+# marks out: the runtime then finds the chest opened and unpaid and pays it once (030_chain.lua `CH.unpaid` / `CH.pay`).
+# A chest that was empty has no mark and needs no step. A reward of these chests that did not change comes once more.
+# `chests_due` tells «Plantilla de equipo» to pay every opened chest and say what the player received
+# (VRFW Features/Chronicle/Patches/soccer_team_dock_menu/160_chest_rewards.lua); it clears the value itself.
+number = 5101
+id = "VictoryRoadDeluxe.real_chest_rewards"
+description = "Opened Taisen Route chests give their new rewards once, with a message in the team menu"
+phase = "saves"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ares_legend"
+part = "paid"
+separator = ";"
+items = [
+  "c_new1", "c_new1/*", "c_new2", "c_new2/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "paid"
+separator = ";"
+items = [
+  "c23", "c23/*", "c32", "c32/*", "tr_c13", "tr_c13/*", "tr_c20", "tr_c20/*", "tr_c27", "tr_c27/*", "tr_c29",
+  "tr_c29/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "paid"
+separator = ";"
+items = [
+  "ls_c01", "ls_c01/*", "ls_c17", "ls_c17/*", "ls_c22", "ls_c22/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.go_maddie"
+part = "paid"
+separator = ";"
+items = [
+  "c14", "c14/*", "c15", "c15/*", "c17", "c17/*", "c23", "c23/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.go_special"
+part = "paid"
+separator = ";"
+items = [
+  "s2c00", "s2c00/*", "s2c22", "s2c22/*", "gs_c08", "gs_c08/*", "gs_c19", "gs_c19/*", "gs_c22", "gs_c22/*",
+  "gs_c23", "gs_c23/*", "vl_c07", "vl_c07/*", "vl_c11", "vl_c11/*", "vl_c16", "vl_c16/*", "vl_c19", "vl_c19/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.go_special_2"
+part = "paid"
+separator = ";"
+items = [
+  "sn_c06", "sn_c06/*", "sn_c15", "sn_c15/*", "sn_c18", "sn_c18/*", "sn_c20", "sn_c20/*", "sn_c21", "sn_c21/*",
+  "ar_c05", "ar_c05/*", "ar_c14", "ar_c14/*", "ar_c22", "ar_c22/*", "ar_s2c10", "ar_s2c10/*", "ar_s3c12",
+  "ar_s3c12/*", "ar_s3c18", "ar_s3c18/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "paid"
+separator = ";"
+items = [
+  "s4c09", "s4c09/*", "s7c21", "s7c21/*", "s8c11", "s8c11/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.gx_managers"
+part = "paid"
+separator = ";"
+items = [
+  "c05", "c05/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie3_david"
+part = "paid"
+separator = ";"
+items = [
+  "dv_chest_1", "dv_chest_1/*", "dv_s_chest_1", "dv_s_chest_1/*", "dv_chest_2", "dv_chest_2/*", "dv_s_chest_2",
+  "dv_s_chest_2/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie3_lizzy"
+part = "paid"
+separator = ";"
+items = [
+  "lz_chest_1", "lz_chest_1/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "paid"
+separator = ";"
+items = [
+  "c_new1", "c_new1/*", "c_new2", "c_new2/*", "jl_c_new1", "jl_c_new1/*", "jl_c_new3", "jl_c_new3/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.ie3_ultimate_2"
+part = "paid"
+separator = ";"
+items = [
+  "dr_c_new1", "dr_c_new1/*", "sn_c_new1", "sn_c_new1/*", "sn_c_new2", "sn_c_new2/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.orion_legend"
+part = "paid"
+separator = ";"
+items = [
+  "c_new1", "c_new1/*", "c_new2", "c_new2/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_items"
+chain = "VictoryRoadDeluxe.vr_legend"
+part = "paid"
+separator = ";"
+items = [
+  "c_new1", "c_new1/*", "c_new2", "c_new2/*"
+]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "set_value"
+files = ["{saves}/slot*/VRFW.json"]
+key = "data.chests_due"
+value = 1

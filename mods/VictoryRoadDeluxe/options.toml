@@ -23,14 +23,108 @@ fit_reference = 1.7
 fit_exponent = 0.35
 medium_body_height = 1.6
 # The right stick zoom on PERFIL: closest metres from the head, farthest metres behind the page framing, metres per
-# frame at full tilt and the share of the body height where the head is (zooming in slides the aim from the body's
-# centre to it, so the face ends centred).
+# frame at full tilt. Zooming in slides the aim from the body's centre to the face, so the face ends centred: its height
+# is read from the built model, zoom_face of the way from the head's joint to the fringe's; a model without those joints
+# takes zoom_head of the body height.
 zoom_near = 1.8
 zoom_far = 4.0
 zoom_speed = 0.12
+zoom_face = 0.6
 zoom_head = 0.9
 # The size factor of the type tag right of the header's rarity title.
 type_tag_scale = 1.5
+
+# ---------------------------------------------------------------- the manager on the touchline (Features/TouchlineManager)
+# Read at start. Where each side's coach stands: metres outside the touchline with the bench (bench_side.toml) and from
+# the halfway line, on his team's side of it at the kick-off.
+[config.touchline_manager]
+margin = 1.8
+from_halfway = 8.0
+# Seconds between two orders in open play, drawn between the two.
+order_min_s = 12.0
+order_max_s = 30.0
+# Seconds one clip goes over into the next.
+blend_s = 0.25
+# A shot that went out counts as missed when the goal kick comes within these seconds.
+miss_s = 6.0
+
+# The clips of each moment (Features/TouchlineManager/Animations/touchline.toml, without «touchline_»): one is drawn, not
+# the last one again.
+[config.touchline_manager.clips]
+idle = ["idle_chin", "idle_hands_back", "idle_hips", "idle_think"]
+order_attack = [
+  "order_long_ball", "order_possession", "order_counter", "order_back_joins", "order_move_over", "order_call",
+  "order_kick", "order_calm",
+]
+order_defend = [
+  "order_press", "order_press_high", "order_line_up", "order_together", "order_together_2", "order_shape",
+  "order_move_over", "order_hurry", "order_call",
+]
+goal = ["goal_calm", "goal_calm_2", "goal_wild", "goal_wild_2", "goal_fists", "goal_fists_2", "goal_clap"]
+conceded = ["conceded_calm", "conceded_angry", "conceded", "conceded_2", "conceded_3"]
+miss = ["miss_calm", "miss_calm_2", "miss_wild", "miss_wild_2", "miss", "miss_2"]
+relief = ["relief", "goal_clap"]
+foul = ["foul", "foul_wild"]
+no_foul = ["no_foul", "no_foul_wild", "no_foul_2"]
+card = ["card", "card_wild"]
+offside = ["offside", "offside_wild"]
+win = ["end_win", "end_win_calm"]
+draw = ["end_draw"]
+loss = ["end_loss"]
+
+# How long each clip lasts, in seconds.
+[config.touchline_manager.seconds]
+idle_chin = 5.17
+idle_hands_back = 4.07
+idle_hips = 4.13
+idle_think = 11.23
+order_press = 3.9
+order_press_high = 3.9
+order_long_ball = 4.63
+order_possession = 5.93
+order_counter = 4.9
+order_line_up = 5.5
+order_back_joins = 6.57
+order_together = 7.23
+order_together_2 = 6.13
+order_shape = 5.27
+order_move_over = 7.4
+order_call = 7.13
+order_hurry = 5.87
+order_kick = 7.67
+order_calm = 14.47
+goal_calm = 6.5
+goal_calm_2 = 9.43
+goal_wild = 6.33
+goal_wild_2 = 10.27
+goal_fists = 11.03
+goal_fists_2 = 6.53
+goal_clap = 5.53
+conceded_calm = 4.73
+conceded_angry = 12.7
+conceded = 6.13
+conceded_2 = 9.43
+conceded_3 = 8.5
+miss_calm = 4.53
+miss_calm_2 = 6.47
+miss_wild = 8.13
+miss_wild_2 = 7.17
+miss = 10.0
+miss_2 = 7.77
+relief = 3.1
+foul = 7.9
+foul_wild = 7.4
+no_foul = 6.37
+no_foul_wild = 8.23
+no_foul_2 = 6.37
+card = 8.3
+card_wild = 6.77
+offside = 3.57
+offside_wild = 3.8
+end_win = 5.93
+end_win_calm = 10.5
+end_draw = 8.8
+end_loss = 8.83
 
 # ---------------------------------------------------------------- player training (Features/Training/Scripts/training.lua)
 # Read at start; restart the game after a change.
@@ -93,10 +187,6 @@ keeper_clear = 40
 
 # ---------------------------------------------------------------- what luck does in a match, [config.fumble] is Control's (Features/Training/Scripts/stat_effects.lua)
 [config.stat_effects]
-# A keeper's critical catch rate in percent: base + luck x per_luck, at most cap.
-critical_catch_base_percent = 1
-critical_catch_per_luck = 0.02
-critical_catch_cap_percent = 25
 # A special move's critical chance points from luck, as in Inazuma Eleven GO Chrono Stone: luck x per_luck, at most
 # [config.critical] luck_cap (the base, the power multiplier and the overall cap are [config.critical]'s).
 move_critical_per_luck = 0.04
@@ -113,9 +203,6 @@ families = { shot = ["shoot", "long_shoot", "chain_shoot"], dribble = ["dribble"
 # when a use of each family counts (owner 2026-11-16): "performed" (the move is performed, whatever happens next) or
 # "won" (the move wins its duel); a move of no family never counts
 count_on = { shot = "performed", dribble = "won", defence = "won", block = "performed", keeper = "performed" }
-# the recast of a move without `grades` grows this fraction per grade (0.025 = +2.5 % per grade); with `grades`, only what
-# they say changes it
-recast_per_grade = 0.025
 # the level-up banner in the match (the move title followed by "levels up to Lv.N")
 banner = true
 # seconds a level-up waits for its banner, and the most level-ups that wait at once
@@ -130,8 +217,7 @@ last_grade_item = "VictoryRoadDeluxe.Item.Ultimate_Evolution_Manual"
 # apply); strictly increasing, at most 8
 power_choices = [40, 50, 60, 75, 90, 120, 150, 250]
 # the recast of a move with a chosen power (owner 2026-12-17), by its tension cost: [from this tension on, seconds], the
-# ones every move of the power tiers has (docs/plans/mods/victoryroaddeluxe-power-tiers.md); it grows with the grades as
-# the move's own recast does
+# ones every move of the power tiers has (docs/plans/mods/victoryroaddeluxe-power-tiers.md)
 power_recast = [[10, 30], [50, 60], [90, 90], [150, 120]]
 # how a chosen power grows, as the game grows a move's table power (skill_config power_min to power_max, in a straight
 # line by the player's level, then each grade): at power_full_level it is power_growth times the number (the game's own
@@ -162,6 +248,9 @@ skill_id_column = "skill_id"
 slots = 999
 sets_per_page = 5
 export_area = "vrmod/characters"
+# The modes' own games ([[VRFW.SaveSlot]] names) whose players take the role of their team slot too, as in the player's
+# games: a coach or manager card on the pitch plays as a player. In any other mode's game the roles stay as they are.
+role_games = ["VictoryRoadDeluxe.Nuzlocke.SaveSlot"]
 
 # ---------------------------------------------------------------- spirits into points (Content/Removed.toml, migration 1401)
 [config.spirit_conversion]
@@ -188,6 +277,8 @@ shares = [1.0, 1.0]
 per_level = 0.1
 # the base of a look rarity with no row below (a mod's own rarity)
 other = 1
+# how many released copies one call counts (a club can release thousands: more in one call would use up its CPU budget)
+page = 500
 # The slot store keys the Lua writes (<key>.paid.<currency>, <key>.shown: the last released copy paid / shown).
 key = "duplicates_converted"
 
@@ -225,6 +316,11 @@ other = 300
 "7" = 1200   # hero
 "8" = 1200   # fabled
 "9" = 1200   # seasonal
+
+# ---------------------------------------------------------------- the South Cirrus story mode (Features/ModesHub/Menus/south_cirrus_title_row.toml)
+[config.south_cirrus]
+# the main menu's button opens the mode; false = the button is locked (the mode is not released yet)
+open = false
 
 # ---------------------------------------------------------------- the «Game modes» scene (graft victoryroaddeluxe_modes_hub, docs/framework/modes-hub.md)
 [config.modes_hub]
@@ -270,10 +366,7 @@ lock_line = true
 # the focus frame on the focused card: a white line round the card's slanted shape, frame_width x frame_height px (the
 # card's shape plus the 4 px line on every side), centred on the card's picture and drawn by the card's own window, so
 # it keeps the picture's slant and size (docs/framework/modes-hub.md §51), tinted with the menus' contrast colour when
-# the scene opens (§59): the served theme's palette key frame_colour_key (CMND_VRFW_THEME_COLOR), else the value of the
-# row frame_colour_row (VRFW «Contrast colour», the colour the dark theme is built with)
-frame_colour_key = "accent"
-frame_colour_row = "theme_engine.ui_accent"
+# the scene opens (§59, VRFW.ui_palette.contrast)
 # the name bar behind a card's name (owner pick 2026-12-05, sketch C; docs/framework/modes-hub.md §60): the retail
 # mode-name label of the title menu (Menus/card_name_bar.toml) sized to the name by the game, its bar the white twin
 # name_bar_sprite tinted with the same contrast colour as the frame; its middle name_bar_lift px over the bottom of the
@@ -290,7 +383,7 @@ frame_height = 184
 stack_frame_sprite = "#/menu/220_img/victoryroaddeluxe_mode_wide_card/victoryroaddeluxe_mode_wide_card.g4tx:victoryroaddeluxe_card_focus_frame_compact"
 stack_frame_height = 96
 # the game's green cursor of the focused card: cursor_gap px left of the card's left edge (outside the slanted picture)
-cursor_gap = 40
+cursor_gap = 2
 # the size of a card without the focus against the focused one (the focused card is full size and bright, the others
 # smaller and dimmed, as the slot screen's carousel; the game's green cursor marks the focused one)
 card_off_scale = 0.94
@@ -302,12 +395,13 @@ choice_pitch = 84
 choice_width = 360
 choice_scale = 1.0
 choice_style = "fs_32_w_cc_2d0_001"
-# the question stands in front of everything: a dark veil over the cards (the choice_veil_sprite plate tinted black at
-# choice_veil_alpha, choice_veil_width x choice_veil_height px about the pictures' centre, more than the screen), the
-# options drawn over it; over a card of a column the options are centred on the column. Veil and options fade in over
-# choice_fade_frames frames (PC-tuned: short)
+# the question stands in front of everything: a veil over the cards (the choice_veil_sprite plate tinted with VRFW's UI
+# palette role choice_veil_role, dark with the dark theme, at choice_veil_alpha, choice_veil_width x choice_veil_height
+# px about the pictures' centre, more than the screen), the options drawn over it; over a card of a column the options
+# are centred on the column. Veil and options fade in over choice_fade_frames frames (PC-tuned: short)
 choice_fade_frames = 6
 choice_veil_sprite = "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx:vrfw_plain_square"
+choice_veil_role = "veil"
 choice_veil_alpha = 0.6
 choice_veil_width = 3840
 choice_veil_height = 2160
@@ -401,23 +495,6 @@ start_frames = 10
 free_match_my_teams = "soccer_vs_mydock_menu"
 free_match_cpu = "soccer_vs_cpu_list_menu"
 
-# per screen: duel = the stadium's face-off (Menus/modes_hub_stadium.toml) sent as the card starts ("" = none: the team
-# pick sends its own with the rival's captain); open_seconds = how far into the camera's move the screen opens (0 = at
-# once; the list takes about 0.25 s to come up, so it shows during the flight); cover = the screen's own grey layer,
-# shown only over the stadium, fading in from the screen's open in cover_seconds (0 = no fade); hub_cover = the hub
-# layer that fades out in cover_seconds on the way back, while the camera comes back to the cards
-[config.modes_hub.pick_over_hub.soccer_vs_mydock_menu]
-duel = ""
-hub_cover = "mainmenu90_00_background"
-cover_seconds = 0
-
-[config.modes_hub.pick_over_hub.soccer_vs_cpu_list_menu]
-duel = "free_match"
-open_seconds = 0
-cover = "victoryroaddeluxe_pick_cover"
-cover_seconds = 0.5
-hub_cover = "mainmenu90_00_background"
-
 [config.modes_hub_card_icon]
 # The white icon each mode's card shows, by the mode's id: a sprite of VictoryRoadDeluxe's
 # Features/ModesHub/Images/victoryroaddeluxe_mode_card_icons (the retail icon of the mode's row, whitened at build).
@@ -449,6 +526,7 @@ icon_btn03 = 1.825
 icon_btn07 = 1.825  # title00_07 icon_btn07, 292 x 160: the Achievements card (Modes/game_modes.toml)
 header_logo_bb01 = 2.3125
 icon_list_tab_token01 = 1.5
+nuzlocke_logo = 1.1508  # 580 x 504: the Nuzlocke card (Modes/Nuzlocke)
 # the cards' icons ([config.modes_hub_card_icon], Features/ModesHub/Images/victoryroaddeluxe_mode_card_icons) and the locked
 # modes' own icons (icon_list_tab: 144 x 96)
 victoryroaddeluxe_card_icon_free_match_cpu = 1.4792
@@ -465,6 +543,8 @@ victoryroaddeluxe_card_icon_minigames = 1.5
 icon_list_tab_vroad01 = 1.5
 icon_list_tab_sp_area10 = 1.5
 icon_list_tab_search01 = 1.5
+# InaRogue's card icon (Modes/InaRogue/Images/rogue_slot: 100 x 68)
+rogue_slot_icon_rogue_s = 1.4706
 # the carousel's arrows (VRFW's Features/MenuEngine/Images/vrfw_plain: 64 x 64)
 vrfw_plain_arrow_l = 1.0
 vrfw_plain_arrow_r = 1.0
@@ -682,6 +762,37 @@ help = {
 }
 default = 0
 restart = false
+
+# Keshin tint (owner 2026-12-29): Features/KeshinTint uses switch = "keshin_tint", read when a cut-in starts, so a change
+# acts from the next special move.
+[[add]]
+id = "keshin_tint"
+category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_keshin"
+label = {
+  en = "Purple glow with a keshin",
+  es = "Brillo morado con keshin",
+  fr = "Lueur violette avec un keshin",
+  de = "Violettes Leuchten mit Keshin",
+  it = "Bagliore viola con un keshin",
+  pt = "Brilho roxo com keshin",
+  ja = "化身発動中の紫の光",
+  zh_hans = "化身发动时的紫光",
+  zh_hant = "化身發動時的紫光",
+}
+help = {
+  en = "On: a player with his keshin out glows purple in his special moves. Off: he looks as in the game.",
+  es = "Activado: un jugador con su keshin fuera brilla en morado en sus supertécnicas. Desactivado: se ve como en el juego.",
+  fr = "Activé : un joueur dont le keshin est sorti brille en violet dans ses techniques spéciales. Désactivé : comme dans le jeu.",
+  de = "An: Ein Spieler mit beschworenem Keshin leuchtet in seinen Spezialtechniken violett. Aus: Er sieht aus wie im Spiel.",
+  it = "Attivo: un giocatore con il keshin evocato brilla di viola nelle sue tecniche speciali. Disattivo: come nel gioco.",
+  pt = "Ligado: um jogador com o keshin invocado brilha em roxo nas suas Técnicas Especiais. Desligado: como no jogo.",
+  ja = "オン：化身を出している選手が必殺技の演出で紫に光る。オフ：ゲーム通り。",
+  zh_hans = "开启：已召唤化身的球员在必杀技演出中发出紫光。关闭：与原版相同。",
+  zh_hant = "開啟：已召喚化身的球員在必殺技演出中發出紫光。關閉：與原版相同。",
+}
+default = 1
+live_switch = true
 
 [[add]]
 id = "totem_points"
@@ -1059,7 +1170,8 @@ original = 0
 order = 232
 restart = false
 
-# Switches the Furor folders (`<kind>/Furor/`).
+# A live switch (docs/framework/hot-reload.md §8b) named by the files of Features/Furor/ that act in a match. Its menus,
+# pictures and effects are always loaded: nothing shows them while it is off. A room of two PCs plays with the host's.
 [[add]]
 id = "furor"
 category_key = "mod_options.category_gameplay"
@@ -1089,7 +1201,8 @@ help = {
 default = 1
 original = 0
 order = 310
-restart = true
+restart = false
+live_switch = true
 
 # Team orders with the D-pad (owner 2026-12-15): Features/TeamOrders/, docs/framework/team-orders.md. Numbers in
 # [config.team_orders]. Offline matches only.
@@ -1583,6 +1696,7 @@ help = {
 }
 default = 1
 order = 390
+visual = true
 restart = true
 
 # Injuries (Features/Injuries, docs/mods/victoryroaddeluxe-injuries.md): hard contacts (tackles, knockdowns, strong
@@ -1790,45 +1904,74 @@ help = {
 default = 1
 order = 400
 
-# Free and unlocked shops (cheat, owner 2026-12-08: «Tiendas gratis» and «Desbloquear todo en tienda» in one row,
-# migration 2401): while this row is on, every price is 0 and every shop row can be bought.
-# Free: the framework hook free_prices (docs/framework/free-prices.md) sets the count of every shop row's cost
-# (Shop.RowCost: every retail shop and every [[VRFW.Shop]] shop of any mod) and of the menus' own purchases
-# (VRFW.recruit.price, VRFW.price) to 0.
-# Unlocked: every row of every shop can be bought, whatever it waits for: the game's own row conditions (story chapter,
-# Chronicle and match clears, flags) and every lock of every mod, the rows of Content/Items/Shops/Locks/earned_rows.toml
-# included (the [[VRFW.Shop.UnlockAll]] of Content/Items/Shops/Locks/unlock_all.toml, docs/framework/shop-locks.md
-# «Unlock everything»); read each time a shop builds its rows. No restart. Offline only.
+# Unlock all in shops (cheat): while this row is on, every row of every shop can be bought, whatever it waits for: the
+# game's own row conditions (story chapter, Chronicle and match clears, flags) and every lock of every mod, the rows of
+# Content/Items/Shops/Locks/earned_rows.toml included (the [[VRFW.Shop.UnlockAll]] of
+# Content/Items/Shops/Locks/unlock_all.toml, docs/framework/shop-locks.md «Unlock everything»). The prices stay: free
+# shops are the row below (one row from 2026-12-08 to 2026-12-24, owner; migration 4901). Read each time a shop builds
+# its rows: no restart. Offline only.
 [[add]]
 id = "unlock_all_shop"
 category_key = "mod_options.category_cheats"
-hook = "free_prices"
 label = {
-  en = "Free and unlocked shops",
-  es = "Tiendas gratis y desbloqueadas",
-  fr = "Boutiques gratuites et débloquées",
-  de = "Kostenlose, freigeschaltete Läden",
-  it = "Negozi gratuiti e sbloccati",
-  pt = "Lojas grátis e desbloqueadas",
-  ja = "ショップ無料・全解放",
-  zh_hans = "商店免费且全部解锁",
-  zh_hant = "商店免費且全部解鎖",
+  en = "Unlock all in shops",
+  es = "Desbloquear todo en tienda",
+  fr = "Tout débloquer en boutique",
+  de = "Alles in Läden freischalten",
+  it = "Sblocca tutto nei negozi",
+  pt = "Desbloquear tudo nas lojas",
+  ja = "ショップの品をすべて解放",
+  zh_hans = "解锁商店全部商品",
+  zh_hant = "解鎖商店全部商品",
 }
 help = {
-  en = "On: everything in every shop is free and unlocked (card skins, album signings, gacha and InaRogue too). Spirit prices stay. Not online.",
-  es = "Activado: todo en las tiendas es gratis y está desbloqueado (también aspectos, fichajes del álbum, gacha e InaRogue). Espíritus no. No en línea.",
-  fr = "Activé : tout en boutique est gratuit et débloqué (aussi apparences, recrutements de l'album, gacha et InaRogue). Pas les esprits. Hors ligne.",
-  de = "An: Alles in den Läden ist kostenlos und freigeschaltet (auch Skins, Album-Verpflichtungen, Gacha, InaRogue). Geister-Preise bleiben. Nicht online.",
-  it = "Attivo: tutto nei negozi è gratis e sbloccato (anche aspetti, ingaggi dell'album, gacha e InaRogue). Gli spiriti no. Non online.",
-  pt = "Ativado: tudo nas lojas é grátis e desbloqueado (também visuais, contratações do álbum, gacha e InaRogue). Os espíritos não. Não online.",
-  ja = "オン：ショップの品がすべて無料・解放（カードスキン・アルバム獲得・ガチャ・InaRogueも）。スピリット払いは除く。オンライン不可。",
-  zh_hans = "开启：商店所有商品免费且全部解锁（含卡牌外观、图鉴招募、扭蛋和InaRogue）。灵魂支付除外。联机时无效。",
-  zh_hant = "開啟：商店所有商品免費且全部解鎖（含卡牌外觀、圖鑑招募、扭蛋和InaRogue）。靈魂支付除外。連線時無效。",
+  en = "On: every shop row can be bought. Off: a move, Talent, Hyper Move, synergy or tactic unlocks once you get it in Chronicle or the Taisen Route.",
+  es = "Activado: se puede comprar todo. Desactivado: técnicas, talentos, hipertécnicas, sinergias y tácticas se desbloquean al lograrlas en Crónica o la Ruta Taisen.",
+  fr = "Activé : tout s'achète. Désactivé : techniques, talents, hyper techniques, synergies et tactiques à obtenir d'abord en Chronique ou sur la Route Taisen.",
+  de = "An: Alles ist kaufbar. Aus: Techniken, Talente, Hyper-Techniken, Synergien und Taktiken erst nach Erhalt in Chronik oder auf der Taisen-Route.",
+  it = "Attivo: tutto si compra. Disattivo: tecniche, talenti, ipertecniche, sinergie e tattiche si sbloccano ottenendole nelle Cronache o nel Percorso Taisen.",
+  pt = "Ativado: tudo se compra. Desativado: técnicas, talentos, hipertécnicas, sinergias e táticas desbloqueiam ao obtê-las na Crônica ou na Rota Taisen.",
+  ja = "オン：ショップの品をすべて購入可。オフ：技・タレント・超次元技・シナジー・タクティクスはクロニクルか対戦ルートで入手後に解放。",
+  zh_hans = "开启：所有商品都能购买。关闭：招式、天赋、超次元技能、协同和战术在编年史或对战路线中获得后才解锁。",
+  zh_hant = "開啟：所有商品都能購買。關閉：招式、天賦、超次元技、協同和戰術在編年史或對戰路線中獲得後才解鎖。",
+}
+default = 0
+order = 900
+
+# Free shops (cheat): while this row is on, every price is 0; what is locked stays locked (the row above). The framework
+# hook free_prices (docs/framework/free-prices.md) sets the count of every shop row's cost (Shop.RowCost: every retail
+# shop and every [[VRFW.Shop]] shop of any mod) and of the menus' own purchases (VRFW.recruit.price, VRFW.price) to 0.
+# No restart. Offline only. Its id is not the former free_shops, which migration 2401 removes from the store.
+[[add]]
+id = "free_shop_prices"
+category_key = "mod_options.category_cheats"
+hook = "free_prices"
+label = {
+  en = "Free shops",
+  es = "Tiendas gratis",
+  fr = "Boutiques gratuites",
+  de = "Kostenlose Läden",
+  it = "Negozi gratuiti",
+  pt = "Lojas grátis",
+  ja = "ショップ無料",
+  zh_hans = "商店免费",
+  zh_hant = "商店免費",
+}
+help = {
+  en = "On: everything you buy costs 0: shops, album signings, the gacha and the InaRogue shop. Card looks and spirit prices stay. Not online.",
+  es = "Activado: todo lo que compras cuesta 0: tiendas, fichajes del álbum, gacha y tienda de InaRogue. Aspectos de carta y espíritus no. No en línea.",
+  fr = "Activé : tout achat coûte 0 : boutiques, recrutements de l'album, gacha et boutique d'InaRogue. Pas les apparences ni les esprits. Hors ligne.",
+  de = "An: Alles kostet 0: Läden, Album-Verpflichtungen, Gacha und InaRogue-Laden. Kartenskins und Geister-Preise bleiben. Nicht online.",
+  it = "Attivo: tutto costa 0: negozi, ingaggi dell'album, gacha e negozio di InaRogue. Aspetti delle carte e spiriti no. Non online.",
+  pt = "Ligado: tudo custa 0: lojas, contratações do álbum, gacha e loja do InaRogue. Visuais de carta e espíritos não. Não online.",
+  ja = "オン：ショップ・アルバム獲得・ガチャ・InaRogueのショップがすべて0。カードスキンとスピリット払いは除く。オンライン不可。",
+  zh_hans = "开启：商店、图鉴招募、扭蛋和InaRogue商店全部免费。卡牌外观和灵魂支付除外。联机时无效。",
+  zh_hant = "開啟：商店、圖鑑招募、扭蛋和InaRogue商店全部免費。卡牌外觀和靈魂支付除外。連線時無效。",
 }
 default = 0
 # listed in the player album's quick settings panel (R3 / N; docs/framework/quick-settings.md)
 screens = ["album"]
-order = 900
+order = 910
 
 # Train any position (cheat, CharacterReforged's unlock_all_positions): while this row is on, the training's position
 # pick (skill board training mode) offers every position [config.training.pairs] has, not only the
@@ -1894,6 +2037,37 @@ help = {
 default = 1
 # listed in the player album's quick settings panel (R3 / N; docs/framework/quick-settings.md)
 screens = ["album"]
+
+# The item shops drawn as «Habilidades» (owner 2026-12-28): Features/Keshin/Menus/shop_3d.toml and its patch (`if_option`),
+# the graft victoryroaddeluxe_keshin_skill_model on shop_menu_buy.
+[[add]]
+id = "shop_3d"
+category_key = "mod_options.category_interface"
+section_key = "mod_options.section_menus"
+label = {
+  en = "Shops with 3D models",
+  es = "Tiendas con modelos 3D",
+  fr = "Boutiques avec modèles 3D",
+  de = "Läden mit 3D-Modellen",
+  it = "Negozi con modelli 3D",
+  pt = "Lojas com modelos 3D",
+  ja = "3Dモデル付きショップ",
+  zh_hans = "带3D模型的商店",
+  zh_hant = "附3D模型的商店",
+}
+help = {
+  en = "On: shops look like the special moves menu, with a narrow list and the 3D model of what you select. Off: the game's shops. Applies after restarting the game.",
+  es = "Activado: las tiendas se ven como el menú de supertécnicas, con una lista estrecha y el modelo 3D de lo que eliges. Desactivado: las tiendas del juego. Se aplica al reiniciar el juego.",
+  fr = "Activé : les boutiques ressemblent au menu des techniques spéciales, avec une liste étroite et le modèle 3D de la sélection. Désactivé : les boutiques du jeu. Appliqué au redémarrage du jeu.",
+  de = "An: Läden sehen aus wie das Menü der Spezialtechniken, mit schmaler Liste und 3D-Modell der Auswahl. Aus: die Läden des Spiels. Gilt nach einem Neustart des Spiels.",
+  it = "Attivo: i negozi hanno l'aspetto del menu delle tecniche speciali, con un elenco stretto e il modello 3D di ciò che scegli. Disattivo: i negozi del gioco. Si applica al riavvio del gioco.",
+  pt = "Ligado: as lojas ficam como o menu de técnicas especiais, com uma lista estreita e o modelo 3D do que você seleciona. Desligado: as lojas do jogo. Vale ao reiniciar o jogo.",
+  ja = "オン：ショップが必殺技メニューと同じ見た目になり、細いリストと選んだものの3Dモデルが出る。オフ：ゲームのショップ。ゲーム再起動後に反映。",
+  zh_hans = "开启：商店与必杀技菜单外观相同，显示窄列表和所选项目的3D模型。关闭：游戏原本的商店。重启游戏后生效。",
+  zh_hant = "開啟：商店與必殺技選單外觀相同，顯示窄列表和所選項目的3D模型。關閉：遊戲原本的商店。重啟遊戲後生效。",
+}
+default = 1
+restart = true
 
 # The stat bar colours (owner 2026-11-30, design A): one source for the training card's segmented bar
 # (Features/Training/Images/training_mode.toml) and the player page's ATRIBUTOS bars (Features/PlayerPage/Images/
@@ -2013,6 +2187,18 @@ mountain = { confident = 0.2, keeper = 0.1 }
 void = { mysterious = 0.4 }
 
 
+[config.native_online]
+# The [config] groups of this mod that only say how this PC shows or logs things: a native online room does not compare
+# them (docs/framework/online.md §2). Every other group that differs is told to both players.
+local_groups = [
+  "pass_flight_log", "discord_presence", "modes_hub", "modes_hub_card_icon", "modes_hub_icon_keep_colours", "modes_hub_icon_aspect",
+  "move_badges", "album_signing", "pe_plate", "tired_motion", "hud_hidden_layers", "skill_move_prompt",
+  "kit_dirt", "totem_reel", "totem_level_pop", "aura_border", "board_node_badge", "chain_overlay",
+  "row_art", "deluxe_fold", "rival_difficulty_icon", "furor_banner",
+]
+# The restart rows whose feature is off in every online match: a guest may play with another value than the host's.
+local_rows = ["team_orders", "touchline_manager"]
+
 # Beta passing's file-only settings: the pass flight log (Features/MatchAi/pass_flight_log.toml, knob PassFlightLog).
 
 # The pass flight log: one game-log line per pass with its launch and its ball speed samples, to compare the ball's
@@ -2120,6 +2306,11 @@ end_follows_level = true
 keshin_points_default = 200
 # milliseconds between two PE steps of the script
 step_ms = 100
+
+# The player page names a miximax by its partner only: what stands before the first of these in its name is left out
+# (Features/PlayerPage/Patches/all/103_short_miximax_names.lua).
+[config.short_miximax_names]
+separators = [": ", "：", "・", "·"]
 
 # The tired run of a player at low PE.
 [config.pe_plate]
@@ -2410,8 +2601,9 @@ max_chance = 60
 events = { knockdown = 4.0, keeper_duel = 2.0, block_battle = 3.0, tackle = 1.5 }
 # who a tackle may hurt for each ruling of match:tackle (carrier keeps the ball, opponent takes it, both fall, a dash wins)
 tackle_victims = { carrier = [], opponent = ["carrier"], both = ["carrier", "opponent"], dash = ["carrier"] }
-# a move's power (skill table power_min) multiplies the chance by 1 + power_weight x power / power_reference
-power_reference = 600
+# a move's power (skill table power_min, its power at level 1: the game's own moves go from 30 to about 120, a sixth of
+# the power the game shows at the top level) multiplies the chance by 1 + power_weight x power / power_reference
+power_reference = 100
 power_weight = 1.0
 # each point of physical stat the attacker has over the victim adds this to the factor (a weaker attacker takes it
 # off), never under physique_min_factor
@@ -2586,9 +2778,32 @@ levels = ["rival_difficulty_novice", "rival_difficulty_amateur", "rival_difficul
 game_index = [0, 1, 2, 3, 3, 3]
 default = "rival_difficulty_professional"
 
+# The «Multi local» button of the Campaign and free match grids (Graft/victoryroaddeluxe_battle_bay_draft/local_sides.lua).
+# scale = the size the header in use draws the settings button at (the copy hangs from no header). dx = how far right of
+# the settings button's middle its own middle sits (px of the 1920 x 1080 screen). compact_* = under BasicQOL's header
+# (plates 230 px wide), retail_* = under the game's own (418 px).
+[config.battle_bay_local_sides]
+# false: the button is greyed and opens nothing (owner 2026-12-25: local multiplayer waits for a later version)
+available = false
+compact_scale = 0.55
+compact_dx = 250
+retail_scale = 1.0
+retail_dx = 430
+
 # The level every player of a Battle Bay match plays at, both teams (Framework/LevelSync/battle_bay.toml).
 [config.level_sync]
 level = 40
+
+# Avatars saved as players (docs/mods/victoryroaddeluxe-avatar-players.md).
+[config.avatar_players]
+# the reserved players of each element and position (Content/Characters/Series/IEVictoryRoad/avatar_players.toml)
+per_kind = 8
+# the level a player made from an avatar joins at (the option «Signings at the team's average level» wins)
+level = 1
+# real seconds the save waits for the editor to write its parts into the saved entry
+parts_write_seconds = 3
+# real seconds a slot load waits for the game's texts before it gives up on the names
+texts_seconds = 30
 
 # The Active team and Personal Teams tiles (Scripts/battle_bay_active_team.lua, Teams/Tiles).
 [config.active_team]
@@ -2620,6 +2835,8 @@ exclude_aura_types = ["armour"]
 # Select on the pitch («pick the remaining players automatically?»): which candidate of each open place's normal offer
 # is taken: "random" (one of the five at random)
 auto_pick = "random"
+# the first pack offers the captain: five players of any position, the chosen one plays on a starter place of his own
+captain_first = true
 # where the Draft tile can be played: "campaign" (the Campaign grid) and "free_match" (the 1 vs 1 grid)
 modes = ["campaign", "free_match"]
 # the pointer selects (hover) and confirms (left click) on the Draft screen; false = keys and pad only
@@ -2844,6 +3061,12 @@ goals = 1.3
 strength_weight = 0.035
 penalty_score = 0.75
 penalty_kicks = 5
+# a team's strength is its starters' stats: their mean stat total (seven stats, stamina left out) over `squad_reference`,
+# one point per `squad_points_per_strength` (0 = every team equal); every team plays at one level ([config.level_sync])
+squad_reference = 1475
+squad_points_per_strength = 20
+# the goals a team loses by when it cannot play (its mod was removed) or leaves the match from the pause menu
+walkover_goals = 3
 # the rulebook of the player's knockout matches (Rules/battle_bay_knockout.toml)
 knockout_rules = "battle_bay_knockout"
 # the rulebook of the final; "" = the knockout rulebook
@@ -3618,6 +3841,136 @@ action = "leave"
 # (height, pitch, fov, rise_seconds, cursor_speed, ring_radius) replaces its value. The ring's colour (0-255):
 ring_colour = [80, 200, 255]
 
+[config.team_ball]
+# The square «Ball» of the team dock (Features/TeamBall): px of an item icon (it leaves a margin round its ball) and of
+# the game's own ball in it, the centre of the square, and the size and top of its title (240 x 72 px of texture, over the
+# square on the line of the title STADIUM), all in the layout units of the CONF. DE EQUIPO button.
+icon = 52
+normal_icon = 40
+centre_x = -96
+centre_y = -95
+title_width = 124.6
+title_height = 37.4
+title_y = -24.1
+# the frames the ball screen may take to appear
+open_wait = 60
+
+[config.home_stadium]
+# the frames the screen «Change stadium» may take to appear
+open_wait = 60
+
+[config.home_stadium.screen]
+# The screen «Change stadium» (Features/HomeStadium/Graft/victoryroaddeluxe_stadium_menu), px of a 1920 x 1080 screen, y
+# down.
+text_scale = 0.95
+text_node_x = 226
+text_box = 596
+char_w = 15
+line_h = 38
+least_scale = 0.82
+priority_panel = 862
+priority_cell = 864
+priority_icon = 866
+priority_mark = 868
+priority_cursor = 870
+priority_text = 871
+# the honeycomb: the first cell's centre and the steps to the next column and row (an odd column is half a step lower)
+columns = 15
+rows = 5
+cells = [141, 227, 117, 130]
+cell = [139, 125]
+focus = [144, 130]
+# the size of a photo in a cell, cut to its shape (Images/stadium_cells)
+photo = [128, 114]
+# from a cell's centre: the tick of the stadium in use, the cursor, the padlock and the sign of «none» (then their size)
+tick = [38, 3, 31, 24]
+cursor = [-76, 0, 34, 40]
+lock = [0, 0, 20, 24]
+none = [0, 0, 34, 34]
+# the scroll bar: its left top corner and its size
+scroll = [1868, 172, 8, 704]
+# the season tabs: the middle of their bar, the most it may be wide and its height; the step between two tabs, the room at
+# each end of the bar and how far from the end the key of that side stands; the plate of the chosen one; an icon
+tabs = [960, 110, 1800, 64]
+tab_pitch = 102
+tab_ends = 70
+tab_key = 34
+tab_plate = [102, 58]
+tab_icon = [78, 52]
+key_scale = 0.8
+plate_alpha = 0.85
+# the box with the name of the focused stadium: its middle, the least it is wide and its height, the margin at both sides
+# of the name and the most room the name has
+name_box = [960, 943, 395, 57]
+name_pad = 36
+name_room = 900
+name_scale = 1.1
+sound_move = "sy0000"
+sound_pick = "sy0080"
+sound_back = "sy0006"
+sound_refused = "sy0003"
+
+[config.team_ball.screen]
+# The screen «Change ball» (Features/TeamBall/Graft/victoryroaddeluxe_ball_menu), px of a 1920 x 1080 screen, y down.
+text_scale = 0.95
+text_node_x = 226
+text_box = 596
+char_w = 15
+line_h = 38
+least_scale = 0.82
+priority_panel = 862
+priority_cell = 864
+priority_icon = 866
+priority_mark = 868
+priority_cursor = 870
+priority_text = 871
+# the honeycomb: the first cell's centre and the steps to the next column and row (an odd column is half a step lower)
+columns = 6
+rows = 4
+cells = [140, 219, 139.2, 157.4]
+cell = [165, 149]
+focus = [165, 149]
+# px of an item icon and of the game's own ball in a cell, and how much of a ball the player does not have shows
+icon = 118
+normal_icon = 92
+missing_alpha = 0.35
+# from a cell's centre: the tick of the ball in use and the cursor (then their size)
+tick = [59, 2, 44, 34]
+cursor = [-80, 0, 54, 64]
+# a centre and a size: the big word, the ball, its shadow
+word = [1464, 290, 780, 218]
+ball = [1464, 578, 400, 400]
+shadow = [1464, 800, 380, 95]
+plate = [1066, 837, 797, 123]
+bar_w = 6
+plate_alpha = 0.6
+# in the plate: the margin at both sides, the centre lines of the name and the description, the room between the name and
+# the note of a ball the player does not have
+plate_pad = 28
+name_y = 34
+description_y = 86
+name_gap = 20
+name_scale = 1.15
+description_scale = 0.85
+# frames the focus rests on a ball before its 3D model is asked, and at most to free the model when the screen closes
+model_wait = 8
+close_wait = 60
+sound_move = "sy0000"
+sound_pick = "sy0080"
+sound_back = "sy0006"
+sound_refused = "sy0003"
+
+[config.team_ball.view]
+# The 3D ball: the camera of its layer (height of the eye in m, px of a metre at the model, the screen point it looks
+# at), the radius of a ball in m, and the degrees per frame it turns by itself and with L2 / R2 or the right stick.
+eye_height = 1.5
+px_per_metre = 291.7
+centre_x = 960
+centre_y = 540
+ball_radius = 0.14
+spin = 0.5
+turn_speed = 3
+
 # The rows and settings of OwnPassives.
 # The switch of the folded part OwnPassives (2026-11-26, migration 1202 moves the stored choice of its old key
 # VictoryRoadDeluxe.OwnPassives): the same section, texts, default and place in the Mods screen as the row the part made.
@@ -3712,6 +4065,7 @@ help = {
 }
 values = [{ value = 0, name = "percy_hurst_head_vanilla", text = "Vanilla" }, { value = 1, name = "percy_hurst_head_new", text = "New" }]
 default = 1
+visual = true
 restart = true
 
 # Every effect of the mod's spirits (VRFW.Keshin, docs/framework/mod-layout-v2.md section 9l) is read while this row is on.
@@ -3858,7 +4212,7 @@ luck_cap = 25
 archetype_build = 0
 # the skill table category of the keepers' moves (keeper_levels / keeper_per_rank apply to them)
 keeper_move_category = 4
-# The build's rank is the game's: +1 every 15 s without a team critical or «Parada», -4 on each one (team_build_config).
+# The build's rank is the game's: +1 every 15 s without a team critical, -4 on each one (team_build_config).
 # per rank 1-5: the team's critical chance × (1 + this %)
 levels = [0, 10, 20, 30, 40]
 # per rank 1-5: its keepers' moves, the chance × (1 + this %) more
@@ -4387,10 +4741,11 @@ Text = "chronicle_deluxe_rank_help_b"
 # the map art or on another piece along its road to the nearest free point (docs/framework/route-board.md §11).
 # The chain boards the layout rules (VRFW [defaults.team.chain]) only report on (owner 2026-11-25): the Grandfather's
 # Taisen Route (hand-made; the owner keeps it as it is) and Sonny's premium route (perfect as it is, per the owner).
-# The GO Special Tournaments II board follows the rules again (owner 2026-12-01).
+# The GO Special Tournaments II board follows the rules again (owner 2026-12-01). Crazy Rules keeps its seven pages, one
+# per series, and its road ends in a match (owner 2026-12-22).
 [defaults.team.chain]
 # Super Victory Road's and the Tower of Karma's boards are `line` boards (Modes/*/Chains): no board rules apply to them.
-layout_exempt = ["VictoryRoadDeluxe.cs_grandfather", "VictoryRoadDeluxe.ie1_sonny"]
+layout_exempt = ["VictoryRoadDeluxe.cs_grandfather", "VictoryRoadDeluxe.ie1_sonny", "VictoryRoadDeluxe.crazy_rules"]
 
 [defaults.team.route_node_styles.chain]
 fit = true
@@ -4498,6 +4853,9 @@ midfielders = 0.3
 defenders = 0.3
 max = 0.9
 speed_mult = 0.345
+# the goal side cover plays at Destin Must Lose only
+lead_s = { values = [0, 0, 0, 0, 0, 1.0] }
+cover = { values = [0, 0, 0, 0, 0, 1] }
 
 [config.destin_must_lose_levels.from.destin_must_lose.offside_trap]
 defenders = 1.2
@@ -4553,6 +4911,12 @@ wall_guards_extra = 0.6
 
 [config.destin_must_lose_levels.from.destin_must_lose.moves]
 best_move_chance = 0.3
+# the kept keeper bar, the duel bet and the pass before the shot play at Destin Must Lose only
+power_aware_keeper_keep_bar = { values = [0, 0, 0, 0, 0, 0.15] }
+power_aware_duel_gamble = { values = [0, 0, 0, 0, 0, 0.5] }
+
+[config.destin_must_lose_levels.from.destin_must_lose.passing]
+pass_before_shot_max_passes = { values = [0, 0, 0, 0, 0, 1] }
 
 [config.destin_must_lose_levels.from.destin_must_lose.reads]
 stick_react_s = { values = [0.18, 0.16, 0.14, 0.12, 0.0, 0.0] }
@@ -4679,7 +5043,7 @@ passFarDistBase = "retail"
 passFarDistMax = "retail"
 passExpectetdFarDistMax = "retail"
 passTrgDirDistExpectedRateRatio = "retail"
-throuthPassTargetLengthAdjustRate = "retail"
+throuthPassTargetLengthAdjustRate = { values = [2.15, 2.32, 2.49, 2.66, 2.83, 2.0] }
 
 [config.destin_must_lose_levels.from.destin_must_lose.retail_ai.field_range]
 canDefenseActionLen2_mult = 0.075
@@ -4720,7 +5084,7 @@ passFarDistBase = "retail"
 passFarDistMax = "retail"
 passExpectetdFarDistMax = "retail"
 passTrgDirDistExpectedRateRatio = "retail"
-throuthPassTargetLengthAdjustRate = "retail"
+throuthPassTargetLengthAdjustRate = { values = [2.15, 2.32, 2.49, 2.66, 2.83, 2.0] }
 positioningOffenseDirPosOffsetDist = "retail"
 offensePosOffsetDistRateOffense = "retail"
 dashLineDashLotteryIntervalMin = "retail"
@@ -4740,7 +5104,7 @@ passPotentialToGoal = "retail"
 passFarDistBase = "retail"
 passFarDistMax = "retail"
 passExpectetdFarDistMax = "retail"
-throuthPassTargetLengthAdjustRate = "retail"
+throuthPassTargetLengthAdjustRate = { values = [2.15, 2.32, 2.49, 2.66, 2.83, 2.0] }
 
 [config.destin_must_lose_levels.from.destin_must_lose.situations.own_carrier_pressed_within]
 passLotteryIntervalMin = "retail"
@@ -5025,6 +5389,14 @@ max = 3
 speed_mult = 1.15
 # a chaser keeps the job unless another player is this much nearer (m); default 3
 keep_m = 3
+# its chasers run to where your carrier will be this much later (s, 0..2; 0 = where he is now); default 1.0
+lead_s = 1.0
+# of them, players who close your carrier's way to goal instead of chasing him (players); default 1
+cover = 1
+# how far in front of your carrier they stand, on his line to goal (m); default 8
+cover_m = 8
+# 1 = the players nearest to that point take the job, 0 = the next nearest to your carrier (0 / 1); default 1
+cover_nearest = 1
 # nobody chases your keeper while he holds the ball in his hands, as the game's own press (true / false); default true
 respect_keeper_hold = true
 # it presses right after a kick-off too (the game pauses the press for 3 s; yours keeps the pause) (true / false); default true
@@ -5264,10 +5636,10 @@ outlet_m = -1
 [config.destin_must_lose.passing]
 # in its zone a teammate's shot score must be the carrier's x this to pass first; default 1.4
 pass_before_shot_margin = 1.4
-# most passes before the shot per zone (0 = none: in its zone only a chain passes the ball); default 0
-pass_before_shot_max_passes = 0
-# longest the carrier holds the shot for a pass (s): past it he shoots at once (2 pass rolls of passLotteryIntervalMax); default 0.2
-pass_before_shot_max_hold_s = 0.2
+# most passes before the shot per zone (0 = none: in its zone only a chain passes the ball); default 1
+pass_before_shot_max_passes = 1
+# longest the carrier holds the shot for a pass (s): past it he shoots at once (6 pass rolls of passLotteryIntervalMax); default 0.6
+pass_before_shot_max_hold_s = 0.6
 # a teammate this far from his nearest marker counts as free (m); default 3
 pass_before_shot_free_m = 3
 # teammates within this of the goal are scored (m); default 30
@@ -5316,6 +5688,10 @@ power_aware_save_tension = 1
 power_aware_force = 1
 # when your keeper stops every shot, it shoots with the affordable move nearest to beating him, not a plain kick: the shot's power wears his bar (1 = on, 0 = off); default 1
 power_aware_strongest_shot_when_stopped = 1
+# its keeper takes the cheapest save that leaves this share of his full bar, when he has one (0..1; 0 = always the cheapest save); default 0.15
+power_aware_keeper_keep_bar = 0.15
+# the chance its defender plays a move in a duel he cannot surely win, while you have not chosen yours (0..1; 0 = never); default 0.5
+power_aware_duel_gamble = 0.5
 # an aura choice takes the aura whose element beats most of your players (true / false); default true
 aura_element_counter = true
 
@@ -5587,8 +5963,8 @@ passFarDistMax = 45
 passExpectetdFarDistMax = 35
 # weight of the forward distance a pass gains in its expected value (0..10); default 1.0
 passTrgDirDistExpectedRateRatio = 1.0
-# lead of a through-ball into the receiver's space (x his run) (0..10); default 3.0
-throuthPassTargetLengthAdjustRate = 3.0
+# lead of a through-ball into the receiver's space (x his run) (0..10); default 2.0
+throuthPassTargetLengthAdjustRate = 2.0
 
 # ------------------------------------------------------------------------------------------------ both teams: the game's defensive action range
 [config.destin_must_lose.retail_ai.field_range]
@@ -5699,8 +6075,8 @@ passFarDistMax = 50
 passExpectetdFarDistMax = 40
 # weight of the forward distance a pass gains in its expected value (0..10); default 1.0
 passTrgDirDistExpectedRateRatio = 1.0
-# lead of a through-ball into the receiver's space (x his run) (0..10); default 3.0
-throuthPassTargetLengthAdjustRate = 3.0
+# lead of a through-ball into the receiver's space (x his run) (0..10); default 2.0
+throuthPassTargetLengthAdjustRate = 2.0
 # metres a player's position moves toward the attack while his side holds the ball (0..30); default 8
 positioningOffenseDirPosOffsetDist = 8
 # multiplier of that forward move for attacking players (0..10); default 2.0
@@ -5750,8 +6126,8 @@ passFarDistBase = 18
 passFarDistMax = 50
 # pass length (m) up to which a longer pass gains expected value (0..150); default 40
 passExpectetdFarDistMax = 40
-# lead of a through-ball into the receiver's space (x his run) (0..10); default 3.0
-throuthPassTargetLengthAdjustRate = 3.0
+# lead of a through-ball into the receiver's space (x his run) (0..10); default 2.0
+throuthPassTargetLengthAdjustRate = 2.0
 
 # ------------------------------------------------------------------------------------------------ situation own_carrier_pressed_within
 # A situation of the rival (the side holds the ball in play and an outfield player of the other side stands within Value metres of its carrier (his real distance, whatever order he runs); once on it holds until nobody is within Value + exit_margin. Checked every frame: the layer switches at once (a fast release under pressure)): while it holds, these values replace the ones above.
@@ -5852,7 +6228,7 @@ play_mode = 1
 [config.career.teams]
 sources = ["VictoryRoadDeluxe"]
 # the Lua pattern of the team keys of the source mods that are clubs (the Battle Bay teams, wherever their files sit);
-# empty = every team of a source mod; a team a record of Modes/CareerMode/Careers/clubs.toml names is a club too
+# empty = every team of a source mod; a team a club record of Modes/CareerMode/Careers/Clubs names is a club too
 source_key_pattern = "^battlebaydeluxe_"
 level = 40
 require = ["series"]
@@ -5905,7 +6281,8 @@ merge_overlap = 0.3
 strength_column = "rank"
 home_own_game_first = true
 free_need_team = true
-max_players = 21
+# the most players of a club; above [config.career.match] squad_size the player picks who goes to the match («Call-up»)
+max_players = 24
 exclude_no_face = true
 exclude_aura_types = ["miximax"]
 exclude_variant_looks = true
@@ -6162,7 +6539,7 @@ ledger_size = 40
 sponsor_share = 0.40
 ticket_share = 0.25
 tv_share = 0.15
-ticket_by_competition = { superliga = 1.0, league = 1.2, frontier = 1.6, final = 2.5, club_world_cup = 1.8 }
+ticket_by_competition = { superliga = 1.0, league = 1.2, frontier = 1.6, final = 2.5 }
 
 # The gate of a home match: the club's usual tickets x a gate factor.
 [config.career.economy.gate]
@@ -6174,7 +6551,7 @@ table_min_played = 3
 
 [config.career.economy.merch]
 shirt_price = 60
-club_share = 0.35
+club_share = 0.26
 base_by_level = { 50 = 5, 60 = 20, 70 = 80, 80 = 300, 85 = 900, 90 = 1800, 94 = 3000, 99 = 5000 }
 fame_by_reputation = [[0.0, 0.6], [0.5, 1.0], [1.0, 1.6]]
 played_weight = 0.6
@@ -6188,11 +6565,10 @@ max_per_player = 20000
 
 [config.career.economy.wages]
 enabled = true
-share_of_value = 0.0105
-min_wage = 2000
+# a month's wage: [the player's value, share of it]
+share_by_value = [[600000, 0.0079], [1500000, 0.0113], [5000000, 0.015]]
+min_wage = 1500
 signing_premium = 1.15
-youth_wage = 3000
-youth_until_level = 70
 
 [config.career.economy.forecast]
 prior_months = 2
@@ -6205,7 +6581,10 @@ frontier_by_league_place = [[0.0, 0.97], [0.3, 0.7], [0.5, 0.45], [1.0, 0.05]]
 reward_probability = { -6 = 0.97, 0 = 0.6, 3 = 0.2, 6 = 0.03 }
 
 [config.career.economy.costs]
-running_share = 0.3
+# the season's running costs: [the club's place by strength (0 = the best), share of its expected revenue]
+running_by_stature = [[0.0, 0.5], [0.5, 0.4], [0.8, 0.3]]
+# what keeping money costs a month: [cash per season's expected revenue, share of the cash]
+savings_by_revenue = [[1.8, 0.0], [2.5, 0.015], [4.0, 0.0375], [7.0, 0.06]]
 
 [config.career.economy.debt]
 rating_penalty = 0.05
@@ -6290,6 +6669,8 @@ late_share = 0.75
 per_signing = 2
 max_signing_objectives = 6
 sack_days = 90
+# days in the red zone at which the board warns again
+remind_days = [30, 60]
 sponsor_penalty_must = 2
 priorities = [
     { id = "must", text = "ObjPrioMust", tint = "loss", weight = 1.0, on_track = 0.004, off_track = -0.006, met_now = 0.02, missed_now = -0.04 },
@@ -6298,7 +6679,7 @@ priorities = [
 ]
 
 [config.career.calendar]
-competition_colours = { superliga = "navy", league = "direct", frontier = "orange", worldcup = "loss", window = "cut", club_world_cup = "gold" }
+competition_colours = { superliga = "navy", league = "direct", frontier = "orange", worldcup = "loss", window = "cut" }
 first_year = 2026
 season_start = "08-01"
 first_match = { month = 8, weekday = "sat", nth = -1 }
@@ -6364,7 +6745,7 @@ injury_news_min_level = 80
 superliga = 0.55
 league = 0.55
 frontier = 0.6
-club_world_cup = 0.6
+tournament = 0.6
 
 [[config.career.fitness.injury]]
 id = "knock"
@@ -6415,23 +6796,74 @@ trophy_signal = "VRFW.trophy"
 squad_size = 16
 keepers = 2
 called_up = 16
-level_base = 0
+# the level of the match row above (`game`, `difficulty`): the game plays both teams at it plus each player's level offset,
+# so a player's offset is his career level less this
+level_base = 1
 
 # Game scenes the hub plays over its menus, in order, when a competition of the player's club starts (VRFW.event_scene):
-# `start` for every competition, unless [config.career.scenes.start_of] names its own list (superliga, frontier, worldcup,
-# club_world_cup; an empty list = none). `start_wait`: the most seconds a scene may take to load; past them it is left out.
+# `start` for every competition, unless [config.career.scenes.start_of] names its own list (superliga, frontier, worldcup;
+# a tournament has `scenes` in its record; an empty list = none). `start_wait`: the most seconds a scene may take to load; past them it is left out.
 # `stadium`: true = the scenes of `stadium_scenes` play over the Football Frontier Stadium, with some seconds more of black
-# before and after (its map: Modes/CareerMode/Menus/career_stadium.toml); false = over nothing, as the others. A stadium
-# that does not load leaves the scene to play without it.
+# before and after (the map the story has under them: Modes/CareerMode/Menus/career_stadium.toml); false = over nothing,
+# as the others. A stadium that does not load leaves the scene to play without it.
 [config.career.scenes]
-start = ["ev04_03200", "ev72_04010"]
+start = ["ev04_03200"]
 start_wait = 40
 stadium = true
-stadium_scenes = ["ev07_02310"]
+stadium_scenes = ["ev04_03200", "ev07_02310"]
+# The career's moments with a scene (the scenes themselves are records VictoryRoadDeluxe.Career.Scene; a moment without one
+# shows nothing). `queue`: the most that wait for the hub at once; `keep_days`: a scene not shown by then is dropped.
+queue = 2
+keep_days = 7
+# a signing is a star's when fewer than this many players of the club are as good as he is, a good one's below the second
+star_signing_places = 1
+good_signing_places = 5
+# a win or a loss by this many goals is a big one; this many goals of a player are a hat trick
+big_margin = 4
+hat_trick = 3
+# a first start counts as one once the club's players have this many matches; every so many times the best of a match, a
+# player is in form
+first_start_after = 5
+good_form_stars = 3
+# a derby from this heat on (1 mild, 2 strong, 3 fierce) is a big match, as a semifinal and a final are
+big_derby = 3
 
-# The Football Frontier has the parade of its eight teams (ev07_02310) between the opening ceremony and the presentation.
+# How often each moment shows its scene. After a match only one shows: the first that applies, in the order of
+# Scripts/career/moments.lua; a moment that does not come up leaves its turn to the next. A
+# negotiation (a contract, a transfer, a loan) is not here: it always has its scenes, when it opens and when it ends.
+[config.career.scenes.moments]
+first_day = "100%"
+signing = "50%"
+signing_good = "100%"
+signing_star = "100%"
+sale = "40%"
+before_big_match = "100%"
+before_key_match = "60%"
+before_match = "10%"
+title = "100%"
+awards = "100%"
+hat_trick_won = "100%"
+hat_trick_lost = "100%"
+red_card_won = "70%"
+red_card_lost = "70%"
+injury_won = "70%"
+injury_lost = "70%"
+shootout_won = "80%"
+shootout_lost = "80%"
+big_win = "70%"
+big_loss = "70%"
+first_start = "60%"
+good_form = "60%"
+player_of_match_won = "25%"
+player_of_match_lost = "25%"
+win = "20%"
+draw = "20%"
+loss = "20%"
+training_done = "25%"
+
+# The Football Frontier has the parade of its eight teams (ev07_02310) after the opening ceremony.
 [config.career.scenes.start_of]
-frontier = ["ev04_03200", "ev07_02310", "ev72_04010"]
+frontier = ["ev04_03200", "ev07_02310"]
 
 # The scenes the player's club takes part in: the actors (their names in the event) its people play. The goalkeeper, the
 # other players in lineup order (the first places are the ones seen closest), the coach. Places left over stay empty.
@@ -6439,6 +6871,14 @@ frontier = ["ev04_03200", "ev07_02310", "ev72_04010"]
 keeper = "c11010030"
 players = ["c11010020", "c11010050", "c11010060", "c11010070", "c11010040", "c11030010", "c11030020", "c00000100", "c00000101", "c00000102", "c00000103", "c00000104"]
 coach = "c11010010"
+
+# The press conference after a final of the player's club: its coach and captain answer a reporter over the press room
+# still (a run-time cast talk, Content/talk_templates), first of the scenes the hub plays next. `after_final` false:
+# none. `win` / `loss`: the template of each result.
+[config.career.press]
+after_final = true
+win = "VictoryRoadDeluxe.career_press_win"
+loss = "VictoryRoadDeluxe.career_press_loss"
 
 # Club families: the team names of this language tell two versions of one club apart («… A» / «… B»)
 [config.career.family]
@@ -6492,8 +6932,8 @@ save = true
 # and of the shortcut row, right-aligned at x 1892 (it reaches the block past 8 shortcuts).
 centre_x = 960
 zones = [
-    { parts = 3, tint = "loss", sacks = true },
-    { parts = 1, tint = "gold" },
+    { parts = 2, tint = "loss", sacks = true },
+    { parts = 2, tint = "gold" },
     { parts = 3, tint = "win" },
 ]
 
@@ -6512,8 +6952,8 @@ pot_card_fade_seconds = 0.2
 # The most the hub waits for its 3D model: before it fades in without it, and before it closes with it.
 model_open_seconds = 1.5
 model_release_seconds = 2.0
-# The most the hub stays black over a scene's stadium with no scene to play before it goes back without it.
-stadium_idle_seconds = 10.0
+# The most the hub stays black over a scene's place with no scene to play before it goes back without it.
+place_idle_seconds = 10.0
 
 [config.career.hub]
 # tabs: `text` = the tab bar's short label (at most 8 letters, 4 wide characters: with more than 8 tabs the bar drops the icons).
@@ -6523,7 +6963,7 @@ tabs = [
     { id = "calendar", text = "TabBarCalendar", icon = "icon_list_tab_history01" },
     { id = "competition", text = "TabBarCompetition", icon = "icon_list_tab_vroad01" },
     { id = "squad", text = "TabBarSquad", icon = "icon_list_tab_uniform01" },
-    { id = "training", text = "TabBarTraining", icon = "icon_list_tab_coach01" },
+    { id = "training", text = "TabBarTraining", icon = "icon_list_tab_coach01", phases = ["superliga", "pots", "league", "frontier", "worldcup", "over"] },
     { id = "market", text = "TabBarMarket", icon = "icon_list_tab_ticket01", phases = ["superliga", "pots", "league", "frontier"], market = true },
     { id = "office", text = "TabBarOffice", icon = "icon_list_tab_datafile02" },
     { id = "settings", text = "TabBarSettings", icon = "icon_list_tab_option01" },
@@ -6540,6 +6980,8 @@ celebrate = ["p250:Bイベガンダレス喜び飛び跳ね1L", "p030:戦1ゴー
 let_down = ["p030:戦1ゴール後その場がっかり1L", "p250:Bイベ落胆小1L", "p060:NPCうなだれ立ち1L"]
 proud = ["p250:Bイベガンダレス喜びガッツ1L", "p030:戦1ゴール後その場喜び2L", "p400:キズナエモート飛び跳ね1L", "p030:戦1ゴール後その場喜び1L", "p010:ステータスポーズ豪快1L"]
 stand = ["p400:キズナエモート応援立ち1L", "p010:ステータスポーズ陽気1L", "p010:VS画面ポーズ1L"]
+signing = ["p250:Bイベガンダレス喜び飛び跳ね1L", "p030:戦1ゴール後その場喜び2L", "p400:キズナエモート飛び跳ね1L", "p250:Bイベゴール後その場喜び2L", "p030:戦1ゴール後その場喜び1L", "p010:VS画面ポーズ1L"]
+training = ["p250:Bイベガンダレス喜びガッツ1L", "p030:戦1ゴール後その場喜び2L", "p400:キズナエモート飛び跳ね1L", "p030:戦1ゴール後その場喜び1L", "p010:ステータスポーズ豪快1L"]
 
 [config.career.news.picture]
 static = true
@@ -6681,12 +7123,6 @@ tint = "loss"
 rule = "worldcup_champion"
 counted = false
 
-[[config.career.honours.trophy]]
-id = "club_world_cup"
-text = "TrophyClubWorldCup"
-tint = "gold"
-rule = "club_world_cup_champion"
-
 [[config.career.honours.award]]
 id = "top_scorer"
 text = "AwardTopScorer"
@@ -6750,8 +7186,6 @@ text = "PalmaresColMvp"
 
 # Club facilities (Scripts/lib/facilities.lua; levels and costs in Careers/facilities.toml).
 [config.career.facilities]
-# starting level by the club's stature (0 = the strongest): [up to this stature, level]
-start_level_by_rank = [[0.1, 4], [0.4, 3], [1.0, 2]]
 # the player's works are refused when they leave less cash than this x the season's expected revenue
 min_cash_after_share = 0.10
 # chance of an AI club looking for a project when a season starts
@@ -6793,7 +7227,9 @@ loan_back = "offer"
 
 # Player contracts (design: docs\game\mods\career-wave2.md section 1).
 [config.career.contracts]
-renew_from = "window:2"
+# From this transfer window on the clubs look at the next season: pre-contracts, the mails about contracts that end, and
+# signings that count from next season. The club renews its own players on any day (owner 2026-12-22).
+season_end_from = "window:2"
 # The chance per AI club and window day of trying one pre-contract.
 ai_precontract_chance = 0.15
 ai_precontract_tries = 3
@@ -6801,6 +7237,10 @@ ai_precontracts_per_club = 2
 wage_premium_per_year = 0.04
 ask_by_morale = { 0 = 1.4, 45 = 1.15, 70 = 1.0, 101 = 0.95 }
 refuse_below_morale = 20
+# days until a player who broke off his contract talks listens again
+retry_days = 30
+# a club in debt signs free players for nothing while its squad is under this size
+debt_free_squad = 18
 signing_bonus_share = 0.5
 free_outside_window = true
 
@@ -6886,50 +7326,6 @@ trophy_size = 1.2
 bonus_chance = 0.5
 fallback_deal = "safe"
 
-# The Mundialito (design: docs\game\mods\career-wave2.md section 9).
-# A season without qualifiers (the first one) is filled by club strength and never holds the player's club.
-[config.career.club_world_cup]
-first_season = 1
-every = 1
-
-[[config.career.club_world_cup.entry]]
-rule = "league_place"
-places = [1, 1]
-
-[[config.career.club_world_cup.entry]]
-rule = "superliga_place"
-places = [1, 1]
-top_seed = true
-
-[[config.career.club_world_cup.entry]]
-rule = "frontier"
-reached = "champion"
-top_seed = true
-
-[[config.career.club_world_cup.fill]]
-rule = "frontier"
-reached = "final"
-
-[[config.career.club_world_cup.fill]]
-rule = "league_place"
-places = [2, 2]
-order = "points_per_match"
-
-[config.career.club_world_cup.format]
-groups = 2
-group_size = 4
-legs = 2
-advance = 2
-
-# group_size must be even, so that every club plays every group day.
-# Times the reference revenue. A knockout round pays the key named after it when it is reached.
-[config.career.club_world_cup.prizes]
-group_win = 0.010
-group_draw = 0.004
-semi = 0.05
-final = 0.08
-champion = 0.15
-
 # The mailbox (design: docs\game\mods\career-seasons-mail-palmares.md section M1).
 [config.career.mail]
 # The newest mails the home page shows under the news.
@@ -6944,6 +7340,13 @@ window_lead_days = 30
 cooldown_days = 45
 expected_played_share = 0.8
 months_per_year = 12
+
+# The manager's choices (Scripts/career/choices.lua); what each answer does is in Careers/mails.toml.
+[config.career.choices]
+weekly = true
+# 1 = Monday
+weekly_day = 1
+preseason = true
 
 # Player morale (design: docs\game\mods\career-seasons-mail-palmares.md section M2).
 [config.career.morale]
@@ -7014,7 +7417,6 @@ sacked = -15
 
 [config.career.jobs.reputation_from.trophy]
 frontier = 12
-club_world_cup = 10
 league = 6
 superliga = 4
 
@@ -7054,7 +7456,7 @@ per_goal = 1
 goals_counted_at_most = 3
 clean_sheet = 2
 cup_factor = 1.5
-cup_phases = ["frontier", "club_world_cup"]
+cup_phases = ["frontier", "tournament"]
 objective_bonus = 10
 season_grant_by_facility = [40, 50, 60, 75, 90]
 cap_by_facility = [150, 200, 260, 330, 400]
@@ -7146,12 +7548,9 @@ banner_s = 2.5
 # The rows and settings of InaRogue.
 # INAROGUE's tunables (docs/mods/victoryroaddeluxe-game-modes.md): read by its scripts under `inarogue.*`; none is a visible row.
 
-[config.inarogue.save_slots]
-# the slot INAROGUE asks for; the framework moves a mod's slot that is a player slot (1..[flag.slots] count) to the
-# first free slot after the player slots, with its save
-slot = 11
-
 [config.inarogue]
+# the games the rivals and the players come from (`VR.Series.IE2`, …); an empty list: every game
+series = ["VR.Series.IE"]
 grant_without_role = true
 # highest tier the Fichaje / rival recruits / Tienda offer, by phase: [from_phase, tier]
 recruit_tiers = [[1, 2], [3, 3], [6, 4], [9, 5]]
@@ -7248,8 +7647,45 @@ tgap = 13
 # the advance of the title's digit sprites rogue_map_title_d0 .. d9
 title_advance = [29, 23, 29, 29, 30, 29, 29, 29, 29, 29]
 
+# The challenges screen (inarogue_challenges_menu, Modes/InaRogue/Menus/challenges), shown before a run starts. As the
+# items screen below: heading = the line over the rows (its middle); heat = the box of the heat and what it pays; row = the
+# first challenge, row_step apart, the weekly run weekly_gap px further; detail = the box of the focused one; rank = its
+# first rank, rank_step apart; start = the button that starts the run; hint = the line at the bottom.
+[config.inarogue.challenges_screen]
+text_scale = 0.95
+text_node_x = 226
+text_box = 596
+char_w = 15
+line_h = 38
+least_scale = 0.82
+priority_panel = 862
+priority_row = 864
+priority_part = 866
+priority_mark = 868
+priority_text = 871
+veil_y = 70
+veil_h = 916
+heading = [40, 184, 820]
+heat = [976, 160, 880, 116]
+row = [0, 220, 884, 50]
+row_step = 55
+weekly_gap = 12
+focus_shift = 34
+detail = [976, 290, 880, 516]
+rank = [1004, 426, 824, 114]
+rank_step = 122
+start = [976, 820, 880, 84]
+hint = [0, 926, 1180, 52]
+sound_move = "sy0000"
+sound_rank = "sy0080"
+sound_start = "sy0080"
+sound_back = "sy0006"
+sound_refused = "sy0003"
+# the frames the screen may take to appear
+open_wait = 60
+
 # The items screen (inarogue_items_menu, Modes/InaRogue/Menus/items), over the route map. Screen px of a 1920 x 1080
-# screen, y down; a box is [left, top, width, height]. veil = what covers the map between the header and the footer;
+# screen, y down; a box is [left, top, width, height]. veil_y, veil_h = the band that covers the map between the header and the footer, edge to edge;
 # heading = the line over the rows (its middle); row = the first row, row_step apart, rows_shown in sight, the focused one
 # focus_shift px longer; detail = the box of the focused item; hint = the line under them. text_scale = the text lines'
 # size; text_node_x = how far right of its origin the save list item draws its text; text_box = the width of that text
@@ -7269,7 +7705,8 @@ priority_row = 864
 priority_part = 866
 priority_mark = 868
 priority_text = 871
-veil = [-400, 70, 2720, 916]
+veil_y = 70
+veil_h = 916
 heading = [40, 178, 820]
 coins = [1530, 92, 310, 62]
 row = [0, 232, 884, 102]
@@ -7306,15 +7743,6 @@ enabled = true
 [config.inarogue.bosses]
 enabled = true
 
-[config.inarogue.points]
-enabled = true
-item = "VictoryRoadDeluxe.InaRogue.rogue_points"
-win = [3, 5, 8, 15, 10, 25]
-phase_step = 3
-boss_per_phase = 2
-run_end_per_phase = 2
-abandon_pct = 50
-
 [config.inarogue.spirits]
 tiers = [5, 10, 20, 35]
 floor = 1
@@ -7348,6 +7776,10 @@ above_cost = 1.5
 
 # What a run's effects multiply goes first into the match's stats and, past what they hold, into the power itself.
 [config.inarogue.run.power]
+# up to soft_from times all of the total counts; past it only the power `soft` (0..1) of the rest: each further item gives
+# less (1 = all of it, 0 = nothing)
+soft_from = 1.5
+soft = 0.2
 # a stat of the match holds at most this times its own value, and this much added (the game's own top is 9999)
 stat_times = 4.0
 stat_plus = 4000
@@ -7374,13 +7806,17 @@ content_nodes = [2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5]
 content_lines = [1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]
 rival_levels = [[1, 6], [2, 13], [3, 20], [4, 27], [5, 35], [6, 43], [7, 51], [8, 60], [9, 69], [10, 78], [11, 87], [20, 130], [50, 250], [100, 999]]
 over_cap_stat_per_level = 0.01
+# the lost matches a run lets you play again; the next one ends it
+lives = 1
 elite_bonus = 3
 boss_bonus = 4
 final_boss_bonus = 6
 big_boss_every = 5
 big_boss_levels = 3
 big_boss_coin_mult = 2.0
-endless_scaling = [[10, 1.0], [15, 1.15], [20, 1.35], [30, 1.8], [50, 3.0], [100, 6.0]]
+# how many times their own stats the rivals have: [stage, times], straight lines between the rows, past the last stage too
+# (the endless run). It answers what the items multiply the team by ([config.inarogue.run.power])
+rival_scaling = [[2, 1.0], [3, 1.4], [4, 2.2], [5, 3.8], [6, 4.8], [7, 6.2], [8, 8.2], [9, 11.0], [10, 14.5], [20, 35.0], [50, 40.0]]
 start_coins = 15
 coins_win = [8, 12, 20, 30, 20, 25]
 coins_per_stage = 2
@@ -7398,7 +7834,8 @@ item_rival_drop = 3
 slot_bet = 10
 slot_odds = [50, 35, 12, 3]
 rogue_points_won = 50
-rogue_points_per_ascension = 10
+# Rogue points a cleared stage pays for each heat of the challenges chosen for the run (Rogue/challenges.toml)
+heat_points = 1
 weekly_challenges = 2
 # starter budget points added per won run (PokeRogue starter points; [rogue] budget_max caps the total)
 budget_per_win = 2
@@ -7427,7 +7864,7 @@ final_boss_bonus = 6
 big_boss_every = 0
 big_boss_levels = 0
 big_boss_coin_mult = 1.0
-endless_scaling = [[1, 1.0]]
+rival_scaling = [[1, 1.0]]
 over_cap_stat_per_level = 0.0
 
 [config.inarogue.run.talent_weights]
@@ -7481,8 +7918,17 @@ emblematic = [
   "inarogue_chronicle_cro07_130",   # Moonlight Academy
   "inarogue_chronicle_cro08_120",   # Orion's top team
 ]
-# Eras of the rivals (INAROGUE unlock rule beat_era): era -> fragments of the inarogue_* row name, i.e.
-eras = { ie1 = ["_cro01_"], ie2 = ["_cro02_"], ie3 = ["_cro03_"], go = ["_cro04_"], cs = ["_cro05_"], galaxy = ["_cro06_"], ares = ["_cro07_"], orion = ["_cro08_"] }
+# The eras of the rivals: a rival is of the one its tags name (Teams/ie1_rivals.toml) or whose fragment its row name has.
+# Its `series` says whether it is in play ([config.inarogue] series).
+[config.inarogue.rivals.eras]
+ie1 = { series = "VR.Series.IE", rows = ["_cro01_"] }
+ie2 = { series = "VR.Series.IE2", rows = ["_cro02_"] }
+ie3 = { series = "VR.Series.IE3", rows = ["_cro03_"] }
+go = { series = "VR.Series.IEGO", rows = ["_cro04_"] }
+cs = { series = "VR.Series.IEGO2", rows = ["_cro05_"] }
+galaxy = { series = "VR.Series.IEGOGalaxy", rows = ["_cro06_"] }
+ares = { series = "VR.Series.IEAres", rows = ["_cro07_"] }
+orion = { series = "VR.Series.IEOrion", rows = ["_cro08_"] }
 
 [[config.inarogue.rivals.guest]]
 rival = "inarogue_chronicle_cro03_110"  # Orpheus (a row name)
@@ -7617,16 +8063,62 @@ lv200_factor_fast = 1.25
 "Ángel Oscuro" = "inarogue_boss_dark_angel"
 "Épsilon" = "inarogue_chronicle_cro02_070"
 
-# The party's character banks INAROGUE lists (lib/rogue/svc_misc.lua), in CGDDPartyStatus (the global rl_party of
-# Code/rogue.toml): [offset of the bank's handles, its handle capacity]; bank 0 the character bank, bank 1 the RPG one.
-[config.inarogue.party]
-banks = [[0x9F70, 5302], [0xF24C, 700]]
-
 # The item blocks during a match (lib/rogue/svc_blocks.lua).
 [config.inarogue.blocks]
 # a move's charge is spent once per player and move within this many milliseconds (the game asks a move's power more
 # than once per use)
 charge_window_ms = 8000
+
+# The settings of the Nuzlocke mode (Modes/Nuzlocke; docs/mods/victoryroaddeluxe-game-modes.md), read by
+# Scripts/nuzlocke.lua: no visible row.
+[config.nuzlocke]
+# one card draw in this many holds a legendary card
+legendary_one_in = 40
+# the players to choose a signing from
+candidates = 5
+# the board's match difficulty a rival on turn is played at (10 = the Deluxe battle)
+difficulty = 10
+# the board's save slots from this one on are friendlies: they are on turn only where the road has nothing else
+friendly_slot = 271
+# the team a run starts with
+first_team = "bb_01_team_raimon"
+# the managers of that team, in the order of their places
+managers = ["VR.Character.Silvia_Woods@IE1#1", "VR.Character.Celia_Hills@IE1#1", "VR.Character.Nelly_Raimon@IE1#1"]
+# the level of the players of the squad
+level = 100
+
+# The home screen, in pixels of the 1920 x 1080 menu, as INAROGUE's challenges screen above: row = the first row,
+# row_step apart, a group group_gap px further; detail = what the focused row is; recap = the run or the last one, its lines
+# recap_step apart.
+[config.nuzlocke.home_screen]
+text_scale = 0.95
+text_node_x = 226
+text_box = 596
+char_w = 15
+line_h = 38
+least_scale = 0.82
+priority_panel = 862
+priority_row = 864
+priority_part = 866
+priority_mark = 868
+priority_text = 871
+veil_y = 70
+veil_h = 916
+heading = [40, 184, 820]
+row = [0, 226, 884, 50]
+row_step = 58
+group_gap = 22
+focus_shift = 34
+detail = [976, 160, 880, 370]
+recap = [976, 556, 880, 350]
+recap_step = 48
+sound_move = "sy0000"
+sound_change = "sy0080"
+sound_accept = "sy0080"
+sound_back = "sy0006"
+sound_refused = "sy0003"
+# the frames the screen may take to appear
+open_wait = 60
 
 # The rows and settings of KarmaTower.
 # Tower of Karma's tunables (docs/mods/victoryroaddeluxe-game-modes.md): no visible row besides the mode's switch (the mod's options.toml);
@@ -8229,6 +8721,23 @@ side = "defence"
 line = { tension = "+", on = "VR.Event.Foul_Suffered" }
 id = "vrd_synergy_fouled_tension"
 
+[[defaults.synergy.effect]]
+line = { save_power = "+%", if = { keeper_energy = { max = 50 } } }
+id = "vrd_synergy_keeper_low_energy_save"
+side = "defence"
+
+[[defaults.synergy.effect]]
+line = { stamina_now = "+%", on = "VR.Event.Duel_Won" }
+id = "vrd_synergy_duel_won_stamina"
+
+[[defaults.synergy.effect]]
+line = { technique_power = "+%", per = { goals_conceded = true, max = 3 } }
+id = "vrd_synergy_conceded_technique_power"
+
+[[defaults.synergy.effect]]
+line = { block_and_dribble_power = "+%", if = { self = ["VR.Character.Xavi_Casals", "VR.Character.Carles_Ripoll"], on_pitch = { who = ["VR.Character.Xavi_Casals", "VR.Character.Carles_Ripoll"], metres = 15 } } }
+id = "vrd_synergy_near_xavi_ripoll"
+
 # ------------------------------------------------------------------------------------------------ the referee (owner 2026-12-15)
 [config.referee]
 # the card chance after a called foul x this, per value of the row «Referee» (Normal keeps the game's 0.2):
@@ -8254,6 +8763,8 @@ folded_x_beside = 286
 open_x = 410
 # height of the centre, folded and open (px); default 890
 centre_y = 890
+# the same while the panels of a local multiplayer match take the corner (their top is at 876) (px); default 750
+centre_y_panels = 750
 # size of the plates: 1 = 326 x 52; default 0.82
 plate_scale = 0.82
 # the left and right plates stand this far from the centre (px); default 198
@@ -8724,3 +9235,90 @@ range_m = 40
 mark_zone_m = 12
 # nearest players who go at the carrier (players); default 1
 press = 1
+
+# ---------------------------------------------------------------- Inazuma town
+# The screen of Inazuma town (victoryroaddeluxe_town_menu, Modes/InazumaTown/Menus/town; docs/mods/victoryroaddeluxe-inazuma-town.md). Screen px
+# of a 1920 x 1080 screen, boxes [left, top, width, height]. text_*, char_w, line_h, least_scale as in VRFW's
+# [config.daily_board]. unit = px per unit of the maps: the camera of Inazuma Eleven 3. walker = the side of a sprite, foot =
+# how far under its middle the feet are (part of the side). mark_over = how far over the feet the mark of a neighbour is.
+# speed in units a second; reach = how near a talk needs him, touch = how near the player gets to a neighbour, in units;
+# height_follow = how fast the drawn height follows the ground, per second. stick_dead = the part of the stick that is no
+# walk. The walkers take the draw priorities from priority_people on, two each. glint_reach = how near a treasure shows, in
+# units; stroll_* = who strolls: units a second, how far from his place, the seconds of a stroll and of a rest. text_style = the
+# letters (Modes/InazumaTown/Menus/Fonts). place = the plate of the place, goal = the text of the band at the foot, goal_alpha = how
+# dark the band is; title = the plate of a page. row_first = the middle of the first row of a window under its top, row_step = from
+# row to row (menu_step in the menu), page_rows = the rows of a page. board_zoom = px per px of the contacts map (960 x 720), board_tile = the side of a
+# contact, board_face = his portrait, board_frame = the corners round him; board_way = how broad a way is, in px of the map.
+[config.inazuma_town]
+text_style = "fs_vrd_town"
+text_scale = 0.95
+text_node_x = 226
+text_box = 596
+char_w = 15
+line_h = 38
+least_scale = 0.82
+priority_veil = 778
+priority_ground = 779
+priority_people = 780
+priority_mark = 880
+priority_chrome = 881
+priority_panel = 882
+priority_part = 883
+priority_face = 884
+priority_text = 885
+unit = 135
+walker = 180
+foot = 0.44
+mark = 72
+mark_over = 205
+speed = 7
+reach = 1.8
+touch = 0.8
+see_through = 0.45
+height_follow = 14
+stick_dead = 0.35
+longest_frame_ms = 100
+fade_seconds = 0.3
+talk = [280, 740, 1360, 230]
+talk_name = [500, 752, 560, 60]
+talk_face = [296, 762, 190, 190]
+glint_reach = 4
+stroll_speed = 2.2
+stroll_reach = 2
+stroll_seconds = 1.6
+stroll_rest = 3
+place = [24, 30, 520, 76]
+goal = [60, 944, 1800, 60]
+goal_alpha = 0.8
+points = [1400, 772, 480, 148]
+title = [0, 26, 520, 80]
+menu = [70, 160, 512, 732]
+page = [40, 160, 1200, 732]
+row_first = 96
+row_step = 80
+menu_step = 70
+page_rows = 8
+city = [1270, 160, 608, 328]
+next = [1270, 516, 608, 376]
+board_zoom = 2.7
+board_tile = 76
+board_face = 56
+board_frame = 92
+board_way = 16
+details = [1244, 516, 636, 240]
+chain_zoom = 3.5
+chain_top = 116
+chain_title = [0, 26, 960, 80]
+chain_details = [64, 796, 1792, 196]
+record_step = 71
+card_seconds = 4
+book = [40, 116, 1840, 892]
+heart = [0, 0, 34, 34]
+heart_colour = [0.96, 0.35, 0.47]
+veil_colour = [0.07, 0.09, 0.13]
+sound_talk = "sy0080"
+sound_page = "sy0000"
+sound_pick = "sy0080"
+sound_back = "sy0006"
+sound_find = "sy0080"
+sound_way = "sy0000"

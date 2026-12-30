@@ -1,0 +1,15 @@
+type = "VRFW.Story.Sequence"
+# The prologue of the South Cirrus story mode (docs/plans/south-cirrus-mode.md section 12): Destin wakes up in the
+# Galaxy train and wonders where he is. Played by the mode's entry (entry_story of Menus/school_hub.toml) until it is
+# finished in the save slot. Never reorder released steps: append.
+
+[[add]]
+id = "south_cirrus_prologue"
+
+  [[add.step]]
+  kind = "movie"
+  movie = "south_cirrus_prologue"
+
+  [[add.step]]
+  kind = "talk"
+  talk = "south_cirrus_prologue_wake"

@@ -9,16 +9,9 @@ type = "VRFW.Menu"
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_page_band", object = "victoryroaddeluxe_page_band", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team11_01_personal_plate", groups = [{ group = "common", after = "team11_01_personal_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_page_slant", object = "victoryroaddeluxe_page_slant", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_band", groups = [{ group = "common", after = "victoryroaddeluxe_page_band" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_page_archetype", object = "victoryroaddeluxe_page_archetype", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_slant", groups = [{ group = "common", after = "victoryroaddeluxe_page_slant" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-resources = ["#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx"]
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_page_band", object = "victoryroaddeluxe_page_band", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team11_01_personal_plate", groups = [{ group = "common", after = "team11_01_personal_plate" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_slant", object = "victoryroaddeluxe_page_slant", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_band", groups = [{ group = "common", after = "victoryroaddeluxe_page_band" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_archetype", object = "victoryroaddeluxe_page_archetype", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_slant", groups = [{ group = "common", after = "victoryroaddeluxe_page_slant" }] } },
+  { resources = ["#/menu/102_team/team11/victoryroaddeluxe_page/victoryroaddeluxe_page.g4tx"] },
+]

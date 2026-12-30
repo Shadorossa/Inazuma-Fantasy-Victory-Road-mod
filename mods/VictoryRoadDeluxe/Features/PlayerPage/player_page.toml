@@ -1,38 +1,25 @@
 type = "VRFW.Game.Code"
 # The player page's commands (Features/PlayerPage/Scripts/player_page.lua; docs in docs/plans/mods/victoryroaddeluxe-player-pages.md).
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PAGE_CAPTURE_CONFIG"
-handler = "VictoryRoadDeluxe.PlayerPage.CaptureConfig"
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_PAGE_"
+handlers = "VictoryRoadDeluxe.PlayerPage"
+list = [
+  "CAPTURE_CONFIG",
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PAGE_CAPTURE_LIVE"
-handler = "VictoryRoadDeluxe.PlayerPage.CaptureLive"
+  "CAPTURE_LIVE",
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PAGE_CAPTURE_DRAWN"
-handler = "VictoryRoadDeluxe.PlayerPage.CaptureDrawn"
+  "CAPTURE_DRAWN",
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PAGE_CAPTURE_BIND"
-handler = "VictoryRoadDeluxe.PlayerPage.CaptureBind"
+  "CAPTURE_BIND",
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PAGE_CAPTURE_BOUND"
-handler = "VictoryRoadDeluxe.PlayerPage.CaptureBound"
+  "CAPTURE_BOUND",
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PAGE_MODEL_CONFIG"
-handler = "VictoryRoadDeluxe.PlayerPage.ModelConfig"
+  "MODEL_CONFIG",
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PAGE_ZOOM_CONFIG"
-handler = "VictoryRoadDeluxe.PlayerPage.ZoomConfig"
+  "ZOOM_CONFIG",
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PAGE_TYPE_TAG_SCALE"
-handler = "VictoryRoadDeluxe.PlayerPage.TypeTagScale"
+  "TYPE_TAG_SCALE",
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_PAGE_LUCK"
-handler = "VictoryRoadDeluxe.PlayerPage.Luck"
+  "LUCK",
+]

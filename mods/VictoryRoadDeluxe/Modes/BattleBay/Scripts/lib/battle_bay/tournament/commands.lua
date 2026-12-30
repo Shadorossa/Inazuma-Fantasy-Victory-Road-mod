@@ -1,8 +1,9 @@
 -- Victory Road Deluxe, Battle Bay part: the Tournament's run commands: the final's rules and venue, info, arm, sync, step,
--- sim, prepare, abandon and the path.
+-- sim, prepare and the path.
 local Shared = require "lib/battle_bay/tournament/context"
 local U = require "lib/battle_bay/tournament/util"
 local T = require "lib/battle_bay/tournament/rules"
+local V = require "lib/battle_bay/tournament/view_model"
 local Grid = require "lib/battle_bay/grid"
 local LS = require "lib/battle_bay/league_squad"
 local Block = require "lib/battle_bay/campaign_block"
@@ -20,7 +21,6 @@ local drop = Shared.drop
 local block_is_run = Shared.block_is_run
 local write_block = Shared.write_block
 local CAMP_BLOB = Shared.CAMP_BLOB
-local campaign_copy_off = Shared.campaign_copy_off
 local offered_sizes = Shared.offered_sizes
 local trial_record = Shared.trial_record
 local played_score = Shared.played_score
@@ -41,14 +41,24 @@ local function report_end(run)
   end
 end
 
--- the player's next match is the tournament's final
+-- The match of `run` the game plays next: the one of other teams it lent to be watched, else the player's own. Answers it
+-- with its stage and round; nil when none.
+local function game_match(run)
+  local open = Shared.watched_match(run)
+  if open then
+    return open.m, open.stage, open.round
+  end
+  return T.pending(run)
+end
+
+-- the match the game plays next is the tournament's final
 local function final_next(run)
-  local m, stage, round = T.pending(run)
+  local m, stage, round = game_match(run)
   return m ~= nil and stage == "ko" and T.round_from_end(run, round) == 1
 end
 
 local function rules_of(run)
-  local m, stage = T.pending(run)
+  local m, stage = game_match(run)
   if m and stage == "ko" then
     if final_next(run) and CFG.final_rules ~= "" then
       return CFG.final_rules
@@ -78,11 +88,12 @@ end
 
 -- a league match is played at the home side's stadium.
 local function home_venue(run)
-  local m, stage = T.pending(run)
-  if not m or stage ~= "league" or m.a ~= run.player then
+  -- the request takes the rival's stadium by itself: only the user's side at home asks for its own
+  local m, stage = game_match(run)
+  if not m or stage ~= "league" or (m.a ~= run.player and not run.watch) then
     return nil
   end
-  local team = run.teams[run.player] or 0
+  local team = run.teams[m.a] or 0
   local row = Grid.enjoy_row(team)
   local map = row and U.get(VRFW.memory.struct("BattleBayEnjoyRow", row), "Stadium") or 0
   if map ~= 0 then
@@ -96,10 +107,11 @@ end
 -- The native table the match request reads the venue of the next Battle Bay match from (Features\battle_bay_tournament.toml).
 local FINAL_TABLE = "VictoryRoadDeluxe.BattleBayFinalStadium"
 Shared.final_request = function(run)
-  local map = run and not run.outcome and final_next(run) and final_stadium(run) or ""
+  local playing = run ~= nil and (not run.outcome or run.watch ~= nil)
+  local map = playing and final_next(run) and final_stadium(run) or ""
   local id = map ~= "" and VRFW.crc32(map) or nil
   local why = "final stadium " .. map
-  if not id and run and not run.outcome then
+  if not id and playing then
     local hv, src = home_venue(run)
     if hv then
       id, why = hv, "league home match, " .. src
@@ -112,6 +124,31 @@ Shared.final_request = function(run)
     info(string.format("venue request: 0x%08X (%s) for the next Battle Bay match", id, why))
   end
 end
+
+-- Puts the player's team of `run` on its member rows as it plays: any other line-up is taken off, then the Draft's
+-- drafted squad (Tn.before_match), then the order and formation the player left in the League's team dock.
+function Tn.put_team(run)
+  local ok, why = pcall(function()
+    LS.ensure(nil)
+    Tn.before_match(run)
+    if run.fmt == "league" and run.lineup then
+      LS.ensure(run.lineup)
+    end
+  end)
+  if not ok then
+    warn("the run's team not put on its rows: " .. tostring(why))
+  end
+end
+
+-- A match of another mode is about to be loaded: the League's line-up is no team's own order.
+VRFW.on("match:start_request", function()
+  Shared.select_loaded()
+  local run = load()
+  if not (run and run.loaded) then
+    pcall(LS.ensure, nil)
+  end
+  return nil
+end)
 
 -- (format: 0 knockout / 1 groups / 2 league, none = the selected mode) True while that mode has a running run: the
 -- Modes hub's Tournament and League cards ask Continue / New game, each over its own mode's run.
@@ -127,16 +164,33 @@ function VictoryRoadDeluxe.BattleBayTournamentSelect(fmt)
     return false
   end
   Shared.select(Shared.kind_of(name))
+  local run = load()
+  if run and not run.outcome then
+    -- the run's screens show its team as it plays
+    Tn.put_team(run)
+  end
   return true
 end
 
+-- The next match of `run`: { stage, round (a matchday, or the round counted from the final), rival }; nil when none.
+local function next_match(run)
+  local m, stage, round = T.pending(run)
+  if not m then
+    return nil
+  end
+  local opponent = T.opponent(run)
+  return { stage = stage, round = T.round_robin(stage) and round or T.round_from_end(run, round),
+    rival = opponent ~= 0 and run.teams[opponent] or 0 }
+end
+
 function VictoryRoadDeluxe.BattleBayTournamentInfo()
-  local run = load()
+  -- while a new run is armed the saved one is not answered: it stays until the new one starts
+  local run = Shared.ARMED == nil and load() or nil
   local b = Block.read()
   local t = {
-    active = run ~= nil and not run.outcome, ended = run ~= nil and run.outcome ~= false, armed = Shared.ARMED ~= nil,
+    active = run ~= nil and (not run.outcome or Shared.lent(run)), ended = run ~= nil and run.outcome ~= false, armed = Shared.ARMED ~= nil,
     configured = Shared.ARMED ~= nil and Shared.ARMED.configured == true, pending = Shared.PENDING ~= nil, failed = Shared.FAILED,
-    campaign = false,
+    campaign = false, starts = Shared.starts,
     defaults = { fmt = fmt_id(CFG.fmt), size = CFG.size, filter = CFG.filter and 1 or 0,
       league_size = CFG.league_size, double = CFG.league_double and 1 or 0,
       no_national = CFG.league_no_national and 1 or 0 },
@@ -154,12 +208,10 @@ function VictoryRoadDeluxe.BattleBayTournamentInfo()
     if map ~= "" then
       t.final_stadium = { map = map, id = VRFW.crc32(map) }
     end
-    local opp = T.opponent(run)
-    t.rival = opp ~= 0 and run.teams[opp] or 0
-    local m, stage, round = T.pending(run)
-    if m then
-      t.next_stage = stage
-      t.next_round = T.round_robin(stage) and round or T.round_from_end(run, round)
+    local match = next_match(run)
+    t.rival = match and match.rival or 0
+    if match then
+      t.next_stage, t.next_round = match.stage, match.round
     end
   end
   if Shared.ARMED and Shared.ARMED.configured and b then
@@ -175,12 +227,12 @@ function VictoryRoadDeluxe.BattleBayTournamentInfo()
     t.double = Shared.ARMED.double and 1 or 0
     t.no_national = Shared.ARMED.no_national and 1 or 0
   end
-  if run and not run.outcome then
+  if run and t.active then
     t.loaded = run.loaded == true
     t.ends_run = Shared.PLAYED ~= nil and Shared.PLAYED.ends_run == true
     local first, len = Tn.path_window(run)
     t.path = Tn.path_len(run)
-    t.ci1 = run.k - first + (Shared.PLAYED and 1 or 0)
+    t.ci1 = Tn.path_played(run)
     t.ci3 = {}
     for k = 1, math.max(len, T.MAX_PLAYER_MATCHES) do
       t.ci3[k] = Tn.rival_of(run, first + k)
@@ -210,26 +262,26 @@ end
 
 -- (format, -1 = the selected mode) -> { text, rival } or false: the line «NEXT: ... vs <rival>» of the run's next match and
 -- the rival's team id, which the Estadio BB badge and the Modes hub's cards both draw. false when no run is in progress.
+-- The selected mode stays selected.
 function VictoryRoadDeluxe.BattleBayTournamentNextLine(fmt)
-  if fmt ~= nil and fmt_name(fmt) ~= nil then
-    Shared.select(Shared.kind_of(fmt_name(fmt)))
-  end
-  local info = VictoryRoadDeluxe.BattleBayTournamentInfo()
-  local key = NEXT_LINE_KEYS[info.next_stage or ""]
-  if not info.active or key == nil then
+  local name_of = fmt_name(fmt)
+  local run = Shared.run_of(name_of ~= nil and Shared.kind_of(name_of) or Shared.KIND)
+  local match = run and next_match(run)
+  local key = match and NEXT_LINE_KEYS[match.stage]
+  if key == nil then
     return false
   end
   local function text(name)
     local ok, s = pcall(VRFW.text, "VictoryRoadDeluxe.battle_bay_tournament_" .. name)
     return ok and s or ""
   end
-  local rival = info.rival or 0
+  local rival = match.rival
   local name = rival ~= 0 and shown_team_name(rival) or ""
   if name == "" then
     name = text("sched_rival_tbd")
   end
-  local round = info.next_stage == "ko" and text("round_" .. tostring(info.next_round or 1)) or ""
-  local line = VRFW.text_fold.fill_template(text(key), name, info.next_round or 0, round)
+  local round = match.stage == "ko" and text("round_" .. tostring(match.round)) or ""
+  local line = VRFW.text_fold.fill_template(text(key), name, match.round, round)
   return { text = line, rival = rival }
 end
 
@@ -243,15 +295,13 @@ function VictoryRoadDeluxe.BattleBayTournamentArm(fmt, size, configured, filter,
     return false, "format not offered"
   end
   Shared.select(Shared.kind_of(fmt))
-  if load() and not Shared.RUN.outcome then
-    return false, "a tournament is running"
-  end
   if not VRFW.is_on("BattleBayDecide") then
-    warn("not armed: the BattleBayDecide hook is off on this build (Features\battle_bay_campaign.toml)")
+    warn("not armed: the BattleBayDecide hook is off on this build (Features\\battle_bay_campaign.toml)")
     return false, "the Decide hook is off"
   end
   local fl = U.int(filter, -1)
   local dbl = U.int(double, -1)
+  local kept_block = Shared.ARMED ~= nil and Shared.ARMED.snap == true
   Shared.ARMED = { fmt = fmt, size = size, configured = U.int(configured, 0) == 1, filter = fl == 1 or (fl == -1 and CFG.filter),
     double = fmt == "league" and (dbl == 1 or (dbl == -1 and CFG.league_double)) }
   Shared.ARMED.custom = fl == 2
@@ -259,10 +309,9 @@ function VictoryRoadDeluxe.BattleBayTournamentArm(fmt, size, configured, filter,
   local nn = U.int(no_national, -1)
   Shared.ARMED.no_national = fmt == "league" and (nn == 1 or (nn == -1 and CFG.league_no_national))
   Shared.PENDING, Shared.PENDING_DIFF, Shared.PENDING_SETTINGS = nil, nil, nil
-  if Shared.ARMED.configured and not (Shared.RUN and Shared.RUN.loaded) then
-    if Block.snapshot(CAMP_BLOB) then
-      Shared.ARMED.snap = true
-    end
+  -- the block is kept once: after a failed start, or a match not synced yet, it no longer holds the Campaign
+  if Shared.ARMED.configured then
+    Shared.ARMED.snap = kept_block or Block.has_snapshot(CAMP_BLOB) or Block.snapshot(CAMP_BLOB) or nil
   end
   info(string.format("armed: %s / %d teams%s%s%s", fmt, size, Shared.ARMED.custom and (Shared.ARMED.ordered and ", teams picked by hand (pick order)" or ", teams picked by hand (shuffled)")
     or (Shared.ARMED.filter and ", minor teams filtered" or ""),
@@ -275,15 +324,30 @@ function VictoryRoadDeluxe.BattleBayTournamentDisarm()
     info("disarmed")
   end
   if Shared.ARMED and Shared.ARMED.snap then
-    campaign_copy_off()
+    -- the grid may have written its own Campaign since
+    Block.restore(CAMP_BLOB)
   end
   Shared.ARMED, Shared.PENDING, Shared.PENDING_DIFF, Shared.PENDING_SETTINGS = nil, nil, nil, nil
   return true
 end
 
+-- A match left before its full time is a defeat: by the walkover score, or by the score it had when that was worse.
+local function left_match_result(goals_for, goals_against)
+  local walkover = goals_against - goals_for < CFG.walkover_goals
+  if walkover then
+    goals_for, goals_against = 0, CFG.walkover_goals
+    Shared.PLAYED.sc = false
+  end
+  info(string.format("player's match left before its end: a %d-%d defeat", goals_for, goals_against))
+  return { gf = goals_for, ga = goals_against, pf = 0, pa = 0, et = false, outcome = "loss" }
+end
+
 local function player_match_result(st, fix)
   local goals_for, goals_against = played_score()
   local source = Shared.PLAYED and Shared.PLAYED.native and "framework's match result" or "match events"
+  if Shared.PLAYED and Shared.PLAYED.left then
+    return left_match_result(goals_for or 0, goals_against or 0)
+  end
   if not goals_for then
     if not st.ok then
       return false
@@ -315,8 +379,9 @@ local function result_of(run, b, st)
     end
     return r
   end
+  local seen = Shared.PLAYED ~= nil and (Shared.PLAYED.native or Shared.PLAYED.left)
   local mine = b and block_is_run(b, run)
-  local touched = b and (((b.rivals[1] or 0) == 0) or (mine and b.index ~= 0))
+  local touched = seen or b and (((b.rivals[1] or 0) == 0) or (mine and b.index ~= 0))
   if not touched then
     return nil
   end
@@ -324,12 +389,51 @@ local function result_of(run, b, st)
 end
 
 local function note_league_scorers(run, round, live_sc)
+  -- `live_sc` false: the player's match was a walkover, no one scored in it
   if run.fmt == "league" then
     local oks, es = pcall(Tn.league_scorers, run, round, live_sc)
     if not oks then
       warn("top scorers of matchday " .. tostring(round) .. " not recorded: " .. tostring(es))
     end
   end
+end
+
+-- Takes the lent match back from the game with nothing recorded.
+local function take_back(run)
+  if run.watch then
+    VRFW.match.watched.set(false)
+  end
+  run.loaded, run.watch = false, nil
+end
+
+-- Records the watched match the game gave back: `b` = the block as the match left it, `st` = the rule engine's state. A
+-- match not played to its end changes nothing: it stays open and can be watched again.
+local function sync_watched(run, b, st)
+  local open = Shared.watched_match(run)
+  local left = Shared.PLAYED ~= nil and Shared.PLAYED.left == true
+  local res = not left and result_of(run, b, st) or nil
+  local scorers = Shared.PLAYED and Shared.PLAYED.sc or nil
+  Shared.PLAYED = nil
+  take_back(run)
+  Shared.final_request(nil)
+  Block.restore(CAMP_BLOB)
+  if not res or not open then
+    info("the watched match was not played to its end: it stays open")
+  else
+    local winner = (res.outcome == "win" and "a") or (res.outcome == "loss" and "b") or nil
+    local done, why = T.record_open(run, open, res.gf, res.ga, res.pf, res.pa, res.et, winner)
+    if done then
+      -- the League's top scorers take them when the matchday is complete
+      done.sc = run.fmt == "league" and scorers or nil
+      info(string.format("watched match recorded: %d-%d (%s round %d)", res.gf, res.ga, open.stage, open.round))
+    else
+      warn("watched match not recorded: " .. tostring(why))
+    end
+  end
+  save()
+  -- a match never played (a cancelled load, a restart) opens no screen, except an ended run's: they would be lost
+  local show = res ~= nil or left or run.outcome ~= false and run.outcome ~= nil
+  return { event = "watched", show = show, page = open and V.open_page(run, open) or nil }
 end
 
 local function sync_run(phase, rules, gf, ga, pf, pa, winner, et)
@@ -344,7 +448,7 @@ local function sync_run(phase, rules, gf, ga, pf, pa, winner, et)
     Shared.PLAYED = nil
     return { event = "none" }
   end
-  if run.outcome then
+  if run.outcome and not Shared.lent(run) then
     return { event = "ended", show = true }
   end
   local b = Block.read()
@@ -355,10 +459,14 @@ local function sync_run(phase, rules, gf, ga, pf, pa, winner, et)
     Shared.PLAYED = nil
     return { event = "none", show = false }
   end
+  if run.watch then
+    return sync_watched(run, b, st)
+  end
   local res = result_of(run, b, st)
   local live_sc = Shared.PLAYED and Shared.PLAYED.sc
   Shared.PLAYED = nil
   run.loaded = false
+  Shared.final_request(nil)
   Block.restore(CAMP_BLOB)
   if res == false then
     save()
@@ -427,10 +535,16 @@ function VictoryRoadDeluxe.BattleBayTournamentStep()
   return { event = "step" }
 end
 
+-- Whether the rival of the run's next match is no team of the game now (its mod was removed): the match is a walkover.
+local function rival_gone(run)
+  local opponent = T.opponent(run)
+  return opponent ~= 0 and Tn.team_gone(run.teams[opponent])
+end
+
 function VictoryRoadDeluxe.BattleBayTournamentSim()
   local run = load()
-  if not run or run.fmt ~= "league" or run.outcome or run.loaded then
-    return { ok = false, why = "no league match to simulate" }
+  if not run or run.outcome or run.loaded or (run.fmt ~= "league" and not rival_gone(run)) then
+    return { ok = false, why = "no match to simulate" }
   end
   local cfg = CFG.model
   local done, gf, ga = T.sim_player(run, cfg, mk)
@@ -444,32 +558,28 @@ function VictoryRoadDeluxe.BattleBayTournamentSim()
   return { ok = true, event = run.outcome and (run.outcome == "champion" and "champion" or "out") or "result", gf = gf, ga = ga }
 end
 
-function VictoryRoadDeluxe.BattleBayTournamentPrepare()
-  local run = load()
-  if not run or run.outcome or T.opponent(run) == 0 then
-    return { ok = false }
+-- Whether the player's team can play its next match: a team of the game, with 11 starters when it is a Personal Teams tile.
+local function player_ready(run)
+  if Tn.team_gone(run.player_team) then
+    warn("next match: the player's team " .. VRFW.ids.hex_text(run.player_team) .. " is no team of the game now")
+    return false
   end
-  if not Block.read() then
-    return { ok = false }
+  local asked, ready = pcall(VRFW.call_script, "VictoryRoadDeluxe.BattleBayTileReady", run.player_team)
+  if not asked then
+    warn("next match: the tile's starters not asked: " .. tostring(ready))
   end
-  if Tn.before_match then
-    local okb, e = pcall(Tn.before_match, run)
-    if not okb then
-      warn("before the match: " .. tostring(e))
+  return not asked or ready ~= false
+end
+
+-- Lends the match `run` plays next (run.watch, else the player's own) to the game: the Campaign's fields are kept, then
+-- hold it. Answers what PREPARE answers.
+local function lend(run)
+  local kept = run.loaded or Block.snapshot(CAMP_BLOB)
+  if not kept or not write_block(run) then
+    if kept then
+      Block.restore(CAMP_BLOB)
     end
-  end
-  -- the league team plays the order the player left in the team dock (league_squad.lua)
-  local okl, el = pcall(LS.ensure, run.fmt == "league" and run.lineup or nil)
-  if not okl then
-    warn("league lineup: " .. tostring(el))
-  end
-  if not run.loaded then
-    if not Block.snapshot(CAMP_BLOB) then
-      return { ok = false }
-    end
-  end
-  if not write_block(run) then
-    Block.restore(CAMP_BLOB)
+    run.watch = nil
     return { ok = false }
   end
   run.loaded = true
@@ -478,27 +588,81 @@ function VictoryRoadDeluxe.BattleBayTournamentPrepare()
   return { ok = true, rules = rules_of(run), settings = run.settings }
 end
 
+-- Lends the open match `index` of group `group` (0 = the knockout round), between two other teams, to be watched.
+local function prepare_watched(run, group, index)
+  if run.loaded then
+    return { ok = false, why = "a match is lent" }
+  end
+  for _, open in ipairs(V.watchable(run)) do
+    if open.group == group and open.index == index then
+      run.watch = { group = group, index = index, player = open.a, rival = open.b }
+      if not VRFW.match.watched.set(true) then
+        run.watch = nil
+        warn("the match to watch is not marked: not started")
+        return { ok = false }
+      end
+      local prepared = lend(run)
+      if not prepared.ok then
+        VRFW.match.watched.set(false)
+      end
+      return prepared
+    end
+  end
+  return { ok = false, why = "the match is not open" }
+end
+
+-- ([group, index]: an open match of other teams, from the view's `watch`; none = the player's next match)
+-- -> { ok, rules, settings }, or { ok = false, why }: "walkover" (the rival is no team of the game now:
+-- CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SIM records it) or "lineup" (the player's team cannot play now).
+function VictoryRoadDeluxe.BattleBayTournamentPrepare(group, index)
+  local run = load()
+  if not run or not Block.read() then
+    return { ok = false }
+  end
+  if index ~= nil then
+    return prepare_watched(run, U.int(group, 0), U.int(index, 0))
+  end
+  if run.outcome or T.opponent(run) == 0 then
+    return { ok = false }
+  end
+  if run.watch then
+    -- a match to watch that never started
+    take_back(run)
+    Block.restore(CAMP_BLOB)
+  end
+  if rival_gone(run) then
+    return { ok = false, why = "walkover" }
+  end
+  if not player_ready(run) then
+    return { ok = false, why = "lineup" }
+  end
+  Tn.put_team(run)
+  return lend(run)
+end
+
 function VictoryRoadDeluxe.BattleBayTournamentUnload()
   Shared.select_loaded()
   local run = load()
   Shared.final_request(nil)
   if run then
-    run.loaded = false
+    take_back(run)
     save()
   end
   Block.restore(CAMP_BLOB)
   return true
 end
 
-function VictoryRoadDeluxe.BattleBayTournamentAbandon()
-  load()
-  if Shared.RUN then
-    Shared.RUN.loaded = false
+-- Ends the running run of mode `kind`; the selected mode stays selected.
+function Tn.abandon(kind)
+  local selected = Shared.KIND
+  Shared.select(kind)
+  local run = load()
+  if run then
+    take_back(run)
     Block.restore(CAMP_BLOB)
     drop("abandoned")
   end
-  Shared.ARMED = nil
-  return true
+  Shared.select(selected)
 end
 
 function VictoryRoadDeluxe.BattleBayTournamentClose()
@@ -511,8 +675,12 @@ end
 
 function VictoryRoadDeluxe.BattleBayTournamentStillIn()
   local run = load()
-  if not run or not run.loaded or run.outcome then
+  if not Shared.lent(run) then
     return false
+  end
+  if run.watch then
+    info("game over after a match of other teams: it is no defeat, the telop is closed unseen")
+    return true
   end
   local _, stage = T.pending(run)
   if stage == "league" then
@@ -535,14 +703,18 @@ function VictoryRoadDeluxe.BattleBayTournamentStillIn()
 end
 
 function Tn.path_len(run)
-  if run and not run.outcome and run.loaded then
+  if Shared.lent(run) then
     local _, len = Tn.path_window(run)
     return len
   end
   return Grid.RIVALS
 end
 
+-- The first match of `run` on the loading path (0 = the first one) and how many it shows; a watched match is alone on it.
 function Tn.path_window(run)
+  if run.watch then
+    return 0, 1
+  end
   local total = T.run_matches(run)
   if run.fmt ~= "league" or total <= Grid.RIVALS then
     return 0, total
@@ -552,25 +724,27 @@ function Tn.path_window(run)
   return first, len
 end
 
+-- The matches of the loading path already played.
+function Tn.path_played(run)
+  local first = Tn.path_window(run)
+  return (run.watch and 0 or run.k - first) + (Shared.PLAYED and 1 or 0)
+end
+
 function VictoryRoadDeluxe.BattleBayTournamentCampaignInfo(sub, i)
   Shared.select_loaded()
   local run = Shared.RUN_SLOT == Shared.run_key() and Shared.RUN or load()
   if U.int(sub, -1) == 4 then
     return true, Tn.path_len(run)
   end
-  if not run or run.outcome then
-    return false
-  end
-  if not run.loaded then
+  if not Shared.lent(run) then
     return false
   end
   sub = U.int(sub, -1)
-  local first = Tn.path_window(run)
   if sub == 1 then
-    return true, run.k - first + (Shared.PLAYED and 1 or 0)
+    return true, Tn.path_played(run)
   elseif sub == 3 then
     i = U.int(i, 0)
-    return true, Tn.rival_of(run, first + i + 1)
+    return true, Tn.rival_of(run, Tn.path_window(run) + i + 1)
   end
   return false
 end

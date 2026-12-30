@@ -11,12 +11,13 @@ game = "MatchActor"
 name = "MatchUnit"
 game = "MatchUnit"
 
-# (actor) -> ok, cur, max, active, armour, applies, source, totem: the pool of the form he runs now
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_POINTS_PEG"
-handler = "VictoryRoadDeluxe.Points.Peg"
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_POINTS_"
+handlers = "VictoryRoadDeluxe.Points"
+list = [
+  # (actor) -> ok, cur, max, active, armour, applies, source, totem: the pool of the form he runs now
+  "PEG",
 
-# (aura) -> ok, kind (1 PEG, 2 SP), max, own move cost, armour moves free
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_POINTS_PEG_INFO"
-handler = "VictoryRoadDeluxe.Points.PegInfo"
+  # (aura) -> ok, kind (1 PEG, 2 SP), max, own move cost, armour moves free
+  "PEG_INFO",
+]

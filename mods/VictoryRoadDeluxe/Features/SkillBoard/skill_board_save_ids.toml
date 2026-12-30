@@ -1,0 +1,15 @@
+type = "VRFW.Game.Code"
+
+# The places of this mod's per-save documents that hold 32-bit ids: a read of a slot gives them the new number of
+# a key whose number moved (docs/framework/save-id-map.md §4c).
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.SkillBoardIds"
+file = "skill_board.json"
+ids = [
+  { at = "players.*.card", space = "chara", form = "number" },
+  { at = "players.*.moves.*", space = "skill", form = "number" },
+  { at = "players.*.rows.*", space = "skill", form = "number" },
+  { at = "players.*.learned.*", space = "skill", form = "number" },
+  { at = "players.*.set.*", space = "skill", form = "number" },
+]

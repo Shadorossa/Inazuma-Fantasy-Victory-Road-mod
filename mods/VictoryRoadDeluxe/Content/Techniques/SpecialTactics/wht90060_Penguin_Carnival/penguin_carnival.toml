@@ -1,0 +1,19 @@
+type = "VRFW.Game.TableEdit"
+# Penguin Carnival (Inazuma Eleven GO Galaxy, tactic 12): a new special tactic,
+# a copy of Ghost Lock (wht30010: the rivals near the ball cannot act) that also drains the tension of the rivals.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90060"
+from = "wht30010"
+
+[add.cells]
+key = "wht90060"
+name_text = 0xC6D0C569  # wht90060_name_text (texts.toml)
+desc_text = 0x360C4583  # wht90060_desc_text
+event_start = "ev65_80912"  # penguin_carnival.animations.toml
+REF_EFFECT = { set = [
+  { effect = 0x7308422D, add_status = 0xBF4A5531 },  # the rivals near the ball cannot act, in the base's area
+  { effect = 0x0F932EE7, add_status = 10 },  # tension of the rivals -10 %
+] }

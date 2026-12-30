@@ -22,7 +22,8 @@ VictoryRoadDeluxe.battle_bay_roster = {
   -- Picker layers hidden while the viewer is up (restored as they were), besides the Draft's grid, locks and panel.
   PICKER_HIDE = {@crc:vs01_45_p1_enjoy_team_select_teamInfo@, @crc:vs01_44_enjoy_team_select_backbelt@ --[[vs01_44_..._backbelt]],
                  @crc:vs01_45_enjoy_team_select_backbelt@ --[[vs01_45_..._backbelt]],
-                 @crc:vs01_49_soccer_game_option_list_button@ --[[the settings button (run_settings.lua)]]},
+                 @crc:vs01_49_soccer_game_option_list_button@ --[[the settings button (run_settings.lua)]],
+                 @crc:victoryroaddeluxe_battle_bay_local_sides_button@ --[[the local sides button (local_sides.lua)]]},
   -- the menu camera of the character models
   CAM = @crc:MenuCamera@, CAM_GET = 1877348924, CAM_SET = 284729675, CAM_AGAIN = {30, 90},
   CAM_POS = VRFW.commands.CAMERA_EYE,
@@ -890,7 +891,7 @@ end
 
 function VictoryRoadDeluxe.battle_bay_roster_pointed()
   local R = VictoryRoadDeluxe.battle_bay_roster
-  local mx, my = funcLuaMenuCommand(VRFW.commands.POINTER_POSITION)
+  local mx, my = VRFW.screen_space.pointer()
   if type(mx) ~= "number" or type(my) ~= "number" then
     return nil
   end
@@ -907,7 +908,7 @@ end
 
 function VictoryRoadDeluxe.battle_bay_roster_mouse()
   local R = VictoryRoadDeluxe.battle_bay_roster
-  local click = VRFW.input_news.down(R.CLICK, @crc:MENU_CTRL@)
+  local click = VRFW.input_news.down(R.CLICK)
   local edge = click and not R.prev_click
   R.prev_click = click
   if not edge or R.state ~= "view" then
@@ -936,7 +937,7 @@ end
 function VictoryRoadDeluxe.battle_bay_roster_step()
   local R = VictoryRoadDeluxe.battle_bay_roster
   R.frame = R.frame + 1
-  if R.ylock and not VRFW.input_news.down(R.K_KEY, @crc:MENU_CTRL@) then
+  if R.ylock and not VRFW.input_news.down(R.K_KEY) then
     R.ylock = false
   end
   if R.cam_again ~= nil then

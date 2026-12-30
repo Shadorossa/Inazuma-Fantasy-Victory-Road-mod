@@ -1,0 +1,29 @@
+type = "VRFW.Character"
+# The two removed Moment cards (Arion Sherwind with Matei Gryphon, Byron Love with Chaos Break; owner 2026-12-27): no
+# achievement gives them and the player album does not list them. The game's save is never rewritten, so a club that
+# already holds one needs its card row: what stays here is a plain copy of the character's own card (his moves, stats and
+# frame). Never reuse the two ids.
+
+[[edit]]
+id = "VR.Character.Arion_Sherwind@GO1"
+
+[edit.cards.c04000080_moment_card.param]
+id = "c04000080_moment_card"
+from = "VR.Character.Arion_Sherwind@GO1"
+
+[[edit]]
+id = "VR.Character.Arion_Sherwind@GO1"
+card = "c04000080_moment_card"
+hidden = "album"
+
+[[edit]]
+id = "VR.Character.Byron_Love@IE1"
+
+[edit.cards.c01001900_moment_card.param]
+id = "c01001900_moment_card"
+from = "VR.Character.Byron_Love@IE1"
+
+[[edit]]
+id = "VR.Character.Byron_Love@IE1"
+card = "c01001900_moment_card"
+hidden = "album"

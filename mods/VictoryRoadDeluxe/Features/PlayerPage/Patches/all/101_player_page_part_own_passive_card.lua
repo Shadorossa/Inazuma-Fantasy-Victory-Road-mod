@@ -293,7 +293,7 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
 
   -- The crest paint of the window, never the bare quad (a white box): the quad held hidden; once the window's own
   -- textures are in, the slot back to the object's own texture (a retail fill's sprite outlives an emblem request) and
-  -- emblem `crest` asked; once that is in too, the quad shown (VRFW.paint.loaded both times).
+  -- emblem `crest` asked; once that is in too, the quad shown (VRFW.paint.loaded both times) and the card's wait for it over.
   local function CrestPaint(crest)
     return function(layer, inst)
       local K = G.OPC
@@ -305,6 +305,7 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
         Cmd(VRFW.commands.SET_PRIM_ALPHA, l, i, K.CREST, S.crest_alpha)
         VRFW.paint.loaded(l, i, OPC_CREST_PAINT, function(l2, i2)
           Cmd(C.MESH, l2, K.CREST, true, i2)
+          G.opcCrest, G.opcCrestWait = crest, nil
         end)
       end)
     end
@@ -378,10 +379,15 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
     end
     local crest = card ~= 0 and Command(VRFW.commands.VRFW_CARD_CREST, card) or 0
     crest = type(crest) == "number" and crest or 0
-    -- The crest: a paint of the window instance (VRFW.paint), asked once on the set-up instance.
+    -- The crest: a paint of the window instance (VRFW.paint), asked once on the set-up instance. The one it already shows
+    -- stays (another player of the same team); a new one holds the card off the screen until it is in (CrestWaits).
     if crest ~= 0 and levels == nil then
-      VRFW.paint.on(L, 0, OPC_CREST_PAINT, CrestPaint(crest))
+      if G.opcCrest ~= crest then
+        G.opcCrest, G.opcCrestWait = nil, S.crest_wait_frames
+        VRFW.paint.on(L, 0, OPC_CREST_PAINT, CrestPaint(crest))
+      end
     else
+      G.opcCrest, G.opcCrestWait = nil, nil
       VRFW.paint.off(L, 0, OPC_CREST_PAINT)
       VRFW.paint.unload(L, 0, OPC_CREST_PAINT)
       Cmd(C.MESH, L, K.CREST, false, 0)
@@ -396,6 +402,22 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
     G.opc = {card = card, face_x = x0 + S.face_at[1], face_y = y0 + S.face_at[2], drawn = false, face = false,
       masked = false, value = value, value_x = origin[1] + S.value_at[1], value_y = origin[2] - S.value_at[2],
       value_set = false, levels = levels, traits = traits, display = display, hdl = hdl}
+    return true
+  end
+
+  -- True while the filled card waits for its crest: the whole card then comes up at once with it. A crest that never
+  -- loads holds the card for the layout's `crest_wait_frames` at most. The layout pass runs on events, so a waiting card
+  -- asks for the next frame's: without it the card stayed hidden, its page empty, until something else changed.
+  local function CrestWaits()
+    if G.opcCrestWait == nil then
+      return false
+    end
+    G.opcCrestWait = G.opcCrestWait - 1
+    if G.opcCrestWait <= 0 then
+      G.opcCrestWait = nil
+      return false
+    end
+    G.layout_due()
     return true
   end
 
@@ -510,13 +532,13 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
     G.opcFilled = false
   end
 
-  -- Runs every frame and on every header refresh: the card while the sixth sense page shows a player with an own passive.
+  -- Runs on every layout pass and header refresh: the card while the sixth sense page shows a player with an own passive.
   function G.own_passive_card()
     local K, S = G.OPC, Spec()
     if S == nil then
       return
     end
-    local L = K.WINDOW
+    local L, waiting = K.WINDOW, false
     local page_up = On() and G.ptype == S.page_type and not G.in_office() and Exists(K.PANEL)
       and Opened(K.PANEL, 0) == true and Cmd(C.IS_VIS, K.PANEL, 0) == true
     if G.opcHdl ~= G.hdl then
@@ -543,14 +565,17 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
           G.opcWindowShown, refilled = false, true
         end
         -- Shown again after every hide (another page, then back to this one), not only after a fill.
-        if G.opcFilled and not G.opcWindowShown then
+        waiting = G.opcFilled and CrestWaits()
+        if waiting then
+          Cmd(C.VIS, L, 0, false)
+        elseif G.opcFilled and not G.opcWindowShown then
           Cmd(C.VIS, L, 0, true)
           G.opcWindowShown = true
           Log("PlayerPage own passive card window shown", refilled and "after a fill" or "again after a hide")
         end
       end
     end
-    local w = G.opc
+    local w = not waiting and G.opc or nil   -- a card that waits for its crest shows none of its parts
     ValueStep(w)
     FaceStep(w)
     G.own_passive_levels_step(w)
@@ -559,14 +584,19 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
 
   -- Writes text piece t = {text, style, left, cy, w} into text cell instance i of layer L (a value line cell layer): its
   -- style, its box w wide with its left at t.left, centred on t.cy (screen px, y down); the layout's `text_cell` is the
-  -- cell's box in its own units. Shared by the level panel and the trait tab.
+  -- cell's box in its own units. Shared by the level panel, the trait tab and the zoom tag.
   function G.own_passive_text_cell(L, i, t)
     local K, cell = G.OPC, Spec().text_cell
     Cmd(VRFW.commands.TEXT_STYLE, L, i, K.VALUE_TEXT, VRFW.crc32(t.style))
     Cmd(C.NODE_SCALE, L, i, K.VALUE_TEXT, t.w, cell.height)
     Cmd(C.SET_TEXT, L, K.VALUE_TEXT, t.text, i)
     Cmd(C.SET_TEXT, L, K.VALUE_OTHER, "", i)
-    Cmd(C.POS, L, t.left - cell.left, -(t.cy + cell.top - cell.height / 2), 0, i)
+    G.own_passive_text_cell_place(L, i, t.left, t.cy)
+  end
+  -- Moves a written text cell: its box's left and centre line (screen px).
+  function G.own_passive_text_cell_place(L, i, left, cy)
+    local cell = Spec().text_cell
+    Cmd(C.POS, L, left - cell.left, -(cy + cell.top - cell.height / 2), 0, i)
   end
 
   -- Hides instances from..count-1 of layer L.
@@ -594,6 +624,7 @@ function VictoryRoadDeluxe.player_page_part_own_passive_card(E)
   G.on_screen_setup.own_passive_card = function(layer)
     local K, w = G.OPC, G.opc
     if layer == K.WINDOW then
+      G.opcCrest = nil
       G.opcFilled, G.opcWindowShown, G.opcShown = false, false, true
     elseif layer == K.FACE then
       G.opcFaceShown = true

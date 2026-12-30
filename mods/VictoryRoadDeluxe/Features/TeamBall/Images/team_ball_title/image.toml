@@ -1,0 +1,72 @@
+type = "VRFW.Image"
+# The dock block title «BALL» in the letters of the dock's own titles (FORMATION, TEAM BUILD), as the title STADIUM of its
+# neighbour (Features/HomeStadium/Images/home_stadium_title): the game has no such word, so each letter is cut out of a
+# title that has it (one pixel of margin a side) and set on STADIUM's baseline, 6 px apart. The dock's titles carry a
+# blue glow and STADIUM none: the levels and the white fill take it away. Japanese and Chinese read BALL, as their STADIUM.
+atlas = "#/menu/107_vs/vs01/vs01_21/<LG>/vs01_21.g4tx"
+
+VRFW.ImageRecipe = [
+  { id = "letter_b", game = "#/menu/102_team/team00/team00_14/en/team00_14.g4tx", texture = "team00_14", ops = [{ op = "crop", box = [178, 0, 208, 70] }] },
+  { id = "letter_a", game = "#/menu/102_team/team00/team00_14/en/team00_14.g4tx", texture = "team00_14", ops = [{ op = "crop", box = [92, 0, 121, 70] }] },
+  { id = "letter_l", game = "#/menu/102_team/team00/team00_14/en/team00_14.g4tx", texture = "team00_14", ops = [{ op = "crop", box = [255, 0, 282, 70] }] },
+  { id = "letter_o", game = "#/menu/102_team/team00/team00_12/en/team00_12.g4tx", texture = "team00_12", ops = [{ op = "crop", box = [137, 0, 166, 72] }] },
+  { id = "letter_n", game = "#/menu/102_team/team00/team00_12/en/team00_12.g4tx", texture = "team00_12", ops = [{ op = "crop", box = [343, 0, 375, 72] }] },
+  { id = "letter_o_acute", game = "#/menu/102_team/team00/team00_12/es/team00_12.g4tx", texture = "team00_12", ops = [{ op = "crop", box = [312, 0, 341, 72] }] },
+  # Spanish has the only P, in a title set narrower: widened to the others' width
+  { id = "letter_p", game = "#/menu/102_team/team00/team00_14/es/team00_14.g4tx", texture = "team00_14", ops = [{ op = "crop", box = [286, 0, 309, 70] }, { op = "resize", size = [27, 70] }] },
+  { id = "letter_e", game = "#/menu/107_vs/vs01/vs01_21/es/vs01_21.g4tx", texture = "gtxt_stadium01", ops = [{ op = "crop", box = [2, 0, 29, 72] }] },
+  { id = "title_ball", canvas = [240, 72], ops = [
+    { op = "paste", image = "letter_b", at = [57, 5] },
+    { op = "paste", image = "letter_a", at = [91, 5] },
+    { op = "paste", image = "letter_l", at = [124, 5] },
+    { op = "paste", image = "letter_l", at = [155, 5] },
+    { op = "alpha_levels", lo = 55, hi = 255 },
+    { op = "fill", rgb = [255, 255, 255] },
+  ] },
+  { id = "title_es", canvas = [240, 72], ops = [
+    { op = "paste", image = "letter_b", at = [38, 5] },
+    { op = "paste", image = "letter_a", at = [72, 5] },
+    { op = "paste", image = "letter_l", at = [105, 5] },
+    { op = "paste", image = "letter_o_acute", at = [136, 0] },
+    { op = "paste", image = "letter_n", at = [169, 4] },
+    { op = "alpha_levels", lo = 55, hi = 255 },
+    { op = "fill", rgb = [255, 255, 255] },
+  ] },
+  { id = "title_fr", canvas = [240, 72], ops = [
+    { op = "paste", image = "letter_b", at = [23, 5] },
+    { op = "paste", image = "letter_a", at = [57, 5] },
+    { op = "paste", image = "letter_l", at = [90, 5] },
+    { op = "paste", image = "letter_l", at = [121, 5] },
+    { op = "paste", image = "letter_o", at = [152, 4] },
+    { op = "paste", image = "letter_n", at = [185, 4] },
+    { op = "alpha_levels", lo = 55, hi = 255 },
+    { op = "fill", rgb = [255, 255, 255] },
+  ] },
+  { id = "title_it", canvas = [240, 72], ops = [
+    { op = "paste", image = "letter_p", at = [9, 5] },
+    { op = "paste", image = "letter_a", at = [40, 5] },
+    { op = "paste", image = "letter_l", at = [73, 5] },
+    { op = "paste", image = "letter_l", at = [104, 5] },
+    { op = "paste", image = "letter_o", at = [135, 4] },
+    { op = "paste", image = "letter_n", at = [168, 4] },
+    { op = "paste", image = "letter_e", at = [204, 0] },
+    { op = "alpha_levels", lo = 55, hi = 255 },
+    { op = "fill", rgb = [255, 255, 255] },
+  ] },
+  { id = "title_pt", canvas = [240, 72], ops = [
+    { op = "paste", image = "letter_b", at = [56, 5] },
+    { op = "paste", image = "letter_o", at = [90, 4] },
+    { op = "paste", image = "letter_l", at = [123, 5] },
+    { op = "paste", image = "letter_a", at = [154, 5] },
+    { op = "alpha_levels", lo = 55, hi = 255 },
+    { op = "fill", rgb = [255, 255, 255] },
+  ] },
+]
+
+VRFW.ImageSprite = [
+  { id = "victoryroaddeluxe_gtxt_ball01", recipe = "title_ball", lang = ["", "en", "de", "zh_hans", "zh_hant"] },
+  { id = "victoryroaddeluxe_gtxt_ball01", recipe = "title_es", lang = "es" },
+  { id = "victoryroaddeluxe_gtxt_ball01", recipe = "title_fr", lang = "fr" },
+  { id = "victoryroaddeluxe_gtxt_ball01", recipe = "title_it", lang = "it" },
+  { id = "victoryroaddeluxe_gtxt_ball01", recipe = "title_pt", lang = "pt" },
+]

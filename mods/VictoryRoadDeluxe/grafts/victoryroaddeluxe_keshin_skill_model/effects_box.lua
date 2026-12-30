@@ -1,10 +1,11 @@
--- ability_list_menu: «Efectos del despertar» (owner 2026-12-08, mockup awaken_fx_mockup.png) and «Efectos del Miximax»
--- (owner 2026-12-09 «Pon este cuadro de efectos para los miximax tmbn»), [card.effects]: on an awakening's or a
--- miximax's card ([card.effects.boxes]: the move's aura test picks the box and its title), while the name band floats
--- (compact panel), a box `gap` px above the card's plate: its title, then one line per effect: its icon (a game icon,
--- owner 2026-12-08 «Con iconos»), its name in the game's words and its value coloured (green when it helps the player,
--- red when it hurts him), extras (how long) in grey. The lines start under the title and go down; the box grows with
--- them (owner 2026-12-09: before, the lines drew over the title in a smaller size).
+-- ability_list_menu: what an awakening or a miximax gives, read from the rules, and «Efectos del Miximax» (owner
+-- 2026-12-09 «Pon este cuadro de efectos para los miximax tmbn»), [card.effects]: on a miximax's card
+-- ([card.effects.box]: its aura test and its title), while the name band floats (compact panel), a box `gap` px above
+-- the card's plate: its title, then one line per effect: its icon (a game icon, owner 2026-12-08 «Con iconos»), its name
+-- in the game's words and its value coloured (green when it helps the player, red when it hurts him), extras (how long)
+-- in grey. The lines start under the title and go down; the box grows with them (owner 2026-12-09: before, the lines
+-- drew over the title in a smaller size).
+-- An awakening's lines go to its own panels (awakening_panel.lua), without icons.
 -- A miximax box lists the stats the card's running fusion adds (CMND_VICTORYROADDELUXE_MIXIMAX_GAINS, the Spirit
 -- part's stat transfer, the numbers its player page shows) when that fusion is this miximax, its max PE, then the
 -- behaviour rules of the miximax aura like an awakening's.
@@ -56,8 +57,8 @@ do
   for i, stat in ipairs(G.stats) do
     PARAM[stat] = i - 1
   end
-  -- the boxes by aura test: { test, title, source = "awakening" | "miximax" }
-  local BOXES = G.boxes
+  -- the miximax box and the awakening panels, by aura test ({ test, … } each)
+  local BOXES, AWAKENING = { G.box }, { CARD.awakening }
   -- on a line's layer (its top left): the text's left after the icon and its gap; the room the text may take, the
   -- box's inner width less the icon, its gap and the right margin
   local TEXT_LEFT = LINES.size + LINES.gap
@@ -75,9 +76,9 @@ do
     return VRFW.host.menu_command(cmd, ...)
   end
 
-  -- The [card.effects.boxes] entry of move `move` (the first whose retail aura test passes on its aura type), or nil.
-  local function box_of(move)
-    return VictoryRoadDeluxe.skill_info.first(BOXES, move)
+  -- True when move `move` passes the retail aura test of an entry of `entries`.
+  local function passes(entries, move)
+    return VictoryRoadDeluxe.skill_info.first(entries, move) ~= nil
   end
 
   -- The game's own answer of MENU_DEF function `name` for `value` (the screen's menu definitions), or nil.
@@ -148,7 +149,8 @@ do
     return { atlas = atlas, sprite = sprite }
   end
 
-  -- The line { text, icon } of one rule effect on awakening `move`, or nil (no row names it).
+  -- The line { name, value, extra = how long it lasts (nil: while the aura does), stat = a stat's, icon } of one rule
+  -- effect on aura `move`, or nil (no row names it).
   local function line_of(move, trigger, side, effect, key, value, duration)
     local row = row_of(trigger, side, effect)
     if row == nil then
@@ -168,15 +170,13 @@ do
       log("TEMP no name for", trigger, effect, key)
       return nil
     end
-    local tail = value_of(value, row.add ~= true, row.lower)
-    if duration > 0 then
-      local seconds = text_of(G.seconds):gsub("{value}", string.format("%d", math.floor(duration + 0.5)))
-      tail = tail .. G.colours.extra .. G.separator .. seconds .. G.colours.close
-    end
-    return { name = name, value = tail, icon = icon_of(row, key, move) }
+    local seconds = duration > 0 and text_of(G.seconds):gsub("{value}", string.format("%d", math.floor(duration + 0.5)))
+      or nil
+    return { name = name, value = value_of(value, row.add ~= true, row.lower), extra = seconds, stat = row.stat == true,
+      icon = icon_of(row, key, move) }
   end
 
-  -- The rule effects on awakening `move` (CMND_VRFW_RULE_EFFECTS: the count, then one row per index, so one answer stays
+  -- The rule effects on aura `move` (CMND_VRFW_RULE_EFFECTS: the count, then one row per index, so one answer stays
   -- within the C stack) as lines.
   local function rule_lines(move)
     local cmd = VRFW.commands.VRFW_RULE_EFFECTS
@@ -254,22 +254,24 @@ do
     return lines
   end
 
-  -- The lines of move `move` in box `box`: an awakening's rule effects, then the furor row when it is the save
-  -- awakening; a miximax's stat gains, then its rule effects.
-  local function lines_of(move, box)
-    local lines
-    if box.source == "miximax" then
-      lines = gain_lines(move)
-      for _, line in ipairs(rule_lines(move)) do
-        lines[#lines + 1] = line
+  -- An awakening's lines: its rule effects, then the furor row when it is the save awakening.
+  local function awakening_lines(move)
+    local lines = rule_lines(move)
+    local f = furor_row()
+    if f and VRFW.ids.unsigned(f.aura) == VRFW.ids.unsigned(move) then
+      lines[#lines + 1] = { name = text_of(G.furor.text), value = value_of(f.value, false, false) }
+    end
+    return lines
+  end
+
+  -- A miximax's lines: its stat gains, then its rule effects, how long one lasts in grey after its value.
+  local function miximax_lines(move)
+    local lines = gain_lines(move)
+    for _, line in ipairs(rule_lines(move)) do
+      if line.extra ~= nil then
+        line.value = line.value .. G.colours.extra .. G.separator .. line.extra .. G.colours.close
       end
-    else
-      lines = rule_lines(move)
-      local f = furor_row()
-      if f and VRFW.ids.unsigned(f.aura) == VRFW.ids.unsigned(move) then
-        lines[#lines + 1] = { name = text_of(G.furor.text), value = value_of(f.value, false, false),
-          icon = { atlas = LINE.BUFF, sprite = VRFW.crc32(G.furor.buff) } }
-      end
+      lines[#lines + 1] = line
     end
     while #lines > #LINE.LAYERS do
       log("TEMP lines cut to", #LINE.LAYERS, "of", #lines)
@@ -278,9 +280,11 @@ do
     return lines
   end
 
-  --- The box's state on this opening: nil = not built, else { lines = the focused move's lines ({ name, value, icon },
-  --- empty: none), title = its box's title key, key = what was laid out last }.
+  --- The box's state on this opening: nil = not built, else { lines = the focused miximax's lines ({ name, value, icon },
+  --- empty: none), key = what was laid out last }.
   E.state = nil
+  --- The awakening shown: { move, lines }, or nil.
+  E.awakening = nil
 
   -- Opens the box once per opening: its plate and the title row; then each line's layer, its icon quad `size` px
   -- square centred on the line's height on its left and its text node in the line's style.
@@ -299,7 +303,7 @@ do
       menu(VRFW.commands.TEXT_STYLE, layer, 0, LINE.TEXT, LINE.STYLE)
       menu(VRFW.commands.NODE_SIZE, layer, 0, LINE.TEXT_PAGE, 1, 1)
     end
-    E.state = { lines = {}, title = nil, key = nil }
+    E.state = { lines = {}, key = nil }
     return E.state
   end
 
@@ -379,7 +383,7 @@ do
     for i = 1, n do
       keys[i] = key_of(state.lines[i])
     end
-    local key = n > 0 and tostring(state.title) .. "\n" .. table.concat(keys, "\n") or "hidden"
+    local key = n > 0 and table.concat(keys, "\n") or "hidden"
     if key == state.key then
       return
     end
@@ -405,7 +409,7 @@ do
     menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, N.PLATE, G.width, height)
     menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, N.TITLE_ROW, AXIS.X, G.title_row[1])
     menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, N.TITLE_ROW, AXIS.Y, top + G.title_row[2])
-    menu(C.TEXT, C.LAYER, N.TITLE, VRFW.host.text(state.title), 0)
+    menu(C.TEXT, C.LAYER, N.TITLE, VRFW.host.text(G.box.title), 0)
     menu(C.VISIBLE, C.LAYER, 0, true)
     local y = top - G.pad[2] - G.title_height
     for i = 1, #LINE.LAYERS do
@@ -414,17 +418,28 @@ do
     end
   end
 
-  --- The card shows move `move`: the box shows its effects when it is an awakening or a miximax, else nothing.
-  function E.focus(move)
-    local box = box_of(move)
-    if box == nil and E.state == nil then
-      return
+  -- The awakening's panels show while the band floats, for band lift `lift`; else they go.
+  local function show_awakening(lift)
+    local shown, panel = E.awakening, VictoryRoadDeluxe.awakening_panel
+    if shown ~= nil and lift ~= 0 then
+      panel.show(shown.move, shown.lines)
+    else
+      panel.hide()
     end
-    local state = build()
-    state.lines = box ~= nil and lines_of(move, box) or {}
-    state.title = box ~= nil and box.title or nil
-    state.key = nil
-    lay_out(VictoryRoadDeluxe.skill_card.lift())
+  end
+
+  --- The card shows move `move`: a miximax's effects show in the box, an awakening's in its panels; another move, none.
+  function E.focus(move)
+    local lift = VictoryRoadDeluxe.skill_card.lift()
+    E.awakening = passes(AWAKENING, move) and { move = move, lines = awakening_lines(move) } or nil
+    local miximax = passes(BOXES, move)
+    if miximax or E.state ~= nil then
+      local state = build()
+      state.lines = miximax and miximax_lines(move) or {}
+      state.key = nil
+      lay_out(lift)
+    end
+    show_awakening(lift)
   end
 
   local function guarded(why, f, ...)
@@ -436,12 +451,13 @@ do
 
   VictoryRoadDeluxe.skill_card.follow(function(lift)
     guarded("band", lay_out, lift)
+    guarded("band", show_awakening, lift)
   end)
 
   -- a new opening builds its layer again and reads the furor option again
   VRFW.host.wrap("OnInit", function(game_init)
     return function(...)
-      E.state, furor = nil, nil
+      E.state, E.awakening, furor = nil, nil, nil
       return game_init(...)
     end
   end)
@@ -457,6 +473,7 @@ do
   VRFW.host.wrap("OnBack", function(game_back)
     return function(...)
       guarded("back", lay_out, 0)
+      guarded("back", show_awakening, 0)
       return game_back(...)
     end
   end)

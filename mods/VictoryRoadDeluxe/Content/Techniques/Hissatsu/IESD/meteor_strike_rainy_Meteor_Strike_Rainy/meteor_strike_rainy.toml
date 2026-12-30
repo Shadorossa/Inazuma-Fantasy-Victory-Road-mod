@@ -1,0 +1,46 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Meteor Strike Rainy (Inazuma Eleven SD, メテオドロップ[雨], SD move 171124700): Tiro meteórico (whs02780):
+# the meteor falls through the SD move's rain and clouds.
+# Its numbers (power, TP, recast, growth) are its base's; its element is the SD move's (fire) and its series
+# (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop
+# (Content/Items/Shops/technique_shop.toml).
+
+# The effect object ev60862780 is the base's ev60027800 with the SD move's meshes, pictures and curves: a frozen built asset
+# beside this file, listed in `_frozen_assets.tsv` (family `meteor_strike_rainy`).
+[[add]]
+id = "Meteor_Strike_Rainy"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Meteor_Strike"
+growth_type = "plus_z"
+manual = true
+element = "fire"
+event = "VictoryRoadDeluxe.Technique.Meteor_Strike_Rainy"
+name = {
+  en = "Meteor Strike (Rainy)",
+  es = "Tiro meteórico (Lluvia)",
+  fr = "Frappe météore (Pluie)",
+  de = "Meteorsturz (Regen)",
+  it = "Tripla Meteora (Pioggia)",
+  pt = "Choque do Meteoro (Chuva)",
+  ja = "メテオドロップ[雨]",
+  zh_hans = "流星坠击（雨）",
+  zh_hant = "流星墜擊（雨）",
+}
+description = {
+  en = "Leap above the rain clouds and bring the ball down\nlike a meteor through the storm.",
+  es = "Salta sobre las nubes de lluvia y haz caer el balón\ncomo un meteorito en plena tormenta.",
+  fr = "Bondis au-dessus des nuages de pluie et abats le ballon\ncomme un météore dans la tempête.",
+  de = "Spring über die Regenwolken und schmettere den Ball\nwie einen Meteor durch den Sturm.",
+  it = "Salta sopra le nubi di pioggia e scaglia il pallone\ncome una meteora nella tempesta.",
+  pt = "Salta acima das nuvens de chuva e lança a bola\ncomo um meteoro na tempestade.",
+  ja = "雨雲の上へ跳びあがり、\n嵐を貫く隕石のようにボールを落とす！",
+  zh_hans = "跃上雨云之巅，\n让足球如陨石般穿过暴风雨坠下。",
+  zh_hant = "躍上雨雲之巔，\n讓足球如隕石般穿過暴風雨墜下。",
+}
+
+# The event loads it in place of the base's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev60027800"]
+set = ["ev60027800", "common/effect/event/ev60/ev60862780/ev60862780.objbin"]

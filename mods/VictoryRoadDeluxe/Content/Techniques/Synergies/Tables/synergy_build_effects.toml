@@ -38,6 +38,22 @@ from = -385877103   # AT and DF first half
 key = "vrd_synergy_fouled_tension"   # 69992743
 from = -385877103   # AT and DF first half
 
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_keeper_low_energy_save"   # 1997306498
+from = -385877103   # AT and DF first half
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_duel_won_stamina"   # -410035931
+from = -385877103   # AT and DF first half
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_conceded_technique_power"   # 1765316603
+from = -385877103   # AT and DF first half
+
+[[VRFW.Game.TableKeyed.add]]
+key = "vrd_synergy_near_xavi_ripoll"   # -573230806
+from = -385877103   # AT and DF first half
+
 # ---- vrd_synergy_critical_chance: build 0, granted: VRFW passive VictoryRoadDeluxe.synergy_critical_chance
 [[VRFW.Game.TableKeyed]]
 table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
@@ -214,3 +230,99 @@ within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_fouled_
 [[VRFW.Game.TableKeyed.set]]
 key = 664060050
 cells = { c0 = 1126142844 }   # VictoryRoadDeluxe.SynergyEffectFouledTension
+
+# ---- vrd_synergy_keeper_low_energy_save: any build, granted: VRFW passive VictoryRoadDeluxe.Passive.Synergy_Keeper_Low_Energy_Save
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_keeper_low_energy_save" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 4
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_keeper_low_energy_save" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 411591308
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_keeper_low_energy_save" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = 146049090 }   # VictoryRoadDeluxe.SynergyEffectKeeperSave
+
+# ---- vrd_synergy_duel_won_stamina: any build, granted: VRFW passive VictoryRoadDeluxe.Passive.Synergy_Duel_Won_Stamina
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_duel_won_stamina" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 4
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_duel_won_stamina" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 411591308
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_duel_won_stamina" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = -1753456240 }   # VictoryRoadDeluxe.SynergyEffectDuelStamina
+
+# ---- vrd_synergy_conceded_technique_power: any build, granted: VRFW passive VictoryRoadDeluxe.Passive.Synergy_Conceded_Technique_Power
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_conceded_technique_power" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 4
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_conceded_technique_power" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 411591308
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_conceded_technique_power" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = -585534046 }   # VictoryRoadDeluxe.SynergyEffectConceded
+
+# ---- vrd_synergy_near_xavi_ripoll: any build, granted: VRFW passive VictoryRoadDeluxe.Passive.Synergy_Near_Xavi_Ripoll
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_exec_data_exec_cond_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_near_xavi_ripoll" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 4
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_effect_data"
+key_columns = ["c0"]
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_near_xavi_ripoll" }
+[[VRFW.Game.TableKeyed.delete]]
+key = 411591308
+[[VRFW.Game.TableKeyed.delete]]
+key = -2122239178
+
+[[VRFW.Game.TableKeyed]]
+table = "soccer/synergy_flag_effect_info_grand_total_info"
+within = { table = "soccer/synergy_flag_effect_info", key = "vrd_synergy_near_xavi_ripoll" }
+[[VRFW.Game.TableKeyed.set]]
+key = 664060050
+cells = { c0 = 59201840 }   # VictoryRoadDeluxe.SynergyEffectNear

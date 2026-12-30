@@ -1,0 +1,163 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Infinite Wall (A) (Inazuma Eleven SD, 無限の壁 in its Ares and Orion version, SD move 171402500): Muralla infinita
+# (whk00230) staged as the SD move: the keeper and two partners raise their hands and strike the pitch
+# (the blow of Tsunami Wall), light bursts from them, four walls of stone blocks rise, each before the last one, the wall
+# stops the ball, the walls go down and it falls into the hand of the keeper (the end of Dual Smash); when it fails, the ball breaks the four
+# walls one after another and goes in.
+# Its numbers (power, TP, recast), its element and its partners are its base's; its series is Ares, as
+# every move of the mods named «(A)» (owner 2026-12-27). The players of Ares and Orion whose set had the base learn it in its place (owner 2026-12-28), and it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
+
+# The effect object ev63862300 holds the light, the blocks, the dust and the ball's trail, with the pictures of the SD move
+# (stone, dust, energy): a frozen built asset beside this file, listed in `_frozen_assets.tsv` (family `infinite_wall_ao`).
+# The game's own wall (ev63_00230) and the base's effect pieces are hidden.
+# Its dust is the dust of Infinite Wall itself and of the quake of ev62_02000, and the ball wears the game's shot aura of the element of the shot
+# and the comet of the shot of The Wall (meshes and pictures of ev62000100), until a wall holds it for good.
+# The harder the shot, the more walls it breaks before one stops it: infinite_wall_ao.rules.toml.
+[[add]]
+id = "Infinite_Wall_Ao"
+series = "VR.Series.IEAres"
+base = "VR.Technique.Infinite_Wall"
+growth_type = "infinity_z"
+manual = true
+event = "VictoryRoadDeluxe.Technique.Infinite_Wall_Ao"
+fail_event = "VictoryRoadDeluxe.infinite_wall_ao_fail"
+name = {
+  en = "Infinite Wall (A)",
+  es = "Muralla infinita (A)",
+  fr = "Muraille infinie (A)",
+  de = "Endlosmauer (A)",
+  it = "Muraglia Infinita (A)",
+  pt = "Muro Invencível (A)",
+  ja = "[無限/むげん]の[壁/かべ]（A）",
+  zh_hans = "无限之壁（A）",
+  zh_hant = "無限之壁（A）",
+}
+description = {
+  en = "Rest your hands on the ground and raise\na wall of golden stone that no ball gets through.",
+  es = "Apoyad las manos en el suelo y levantad\nuna muralla de piedra dorada que nadie atraviesa.",
+  fr = "Posez les mains au sol et dressez\nune muraille de pierre dorée infranchissable.",
+  de = "Legt die Hände auf den Boden und errichtet\neine goldene Mauer, die kein Ball durchbricht.",
+  it = "Poggiate le mani a terra e innalzate\nuna muraglia di pietra dorata invalicabile.",
+  pt = "Apoiem as mãos no chão e ergam\num muro de pedra dourada intransponível.",
+  ja = "大地に手をつき、\n決して破れぬ黄金の石壁を築きあげる！",
+  zh_hans = "将双手按在地面，\n筑起坚不可摧的黄金石墙。",
+  zh_hant = "將雙手按在地面，\n築起堅不可摧的黃金石牆。",
+}
+
+# The event loads it in place of the base's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63002300"]
+set = ["ev63002300", "common/effect/event/ev63/ev63862300/ev63862300.objbin"]
+
+# The ball wears the game's aura of a shot, in the colour of the element of the shot, from the first cut that shows it (the base puts it on later).
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.Technique.Infinite_Wall_Ao"
+aura = "ball_aura_out5_<BALL_AURA>"
+actor = "b000001_s00_p<VARIATION>"
+cut = "c0020"
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_1"
+aura = "ball_aura_out5_<BALL_AURA>"
+actor = "b000001_s00_p<VARIATION>"
+cut = "c0020"
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_2"
+aura = "ball_aura_out5_<BALL_AURA>"
+actor = "b000001_s00_p<VARIATION>"
+cut = "c0020"
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_3"
+aura = "ball_aura_out5_<BALL_AURA>"
+actor = "b000001_s00_p<VARIATION>"
+cut = "c0020"
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_fail"
+aura = "ball_aura_out5_<BALL_AURA>"
+actor = "b000001_s00_p<VARIATION>"
+cut = "c0020"
+
+
+# The saves that lose one, two or three walls play the same object with their own clips.
+[[add.event_command]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_1"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63002300"]
+set = ["ev63002300", "common/effect/event/ev63/ev63862300/ev63862300.objbin"]
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_1"
+object = "effect/event/ev63/ev63862300/ev63862300.objbin"
+actor = "infinite_wall_ao_walls"
+cuts = ["c0020"]
+clips = { c0020 = "n1a" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_command]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_1"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM
+args = ["ev63002300", "c0400"]
+set = ["ev63002300", "n1b"]
+
+[[add.event_command]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_1"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM
+args = ["ev63002300", "c0501"]
+set = ["ev63002300", "n1c"]
+
+[[add.event_command]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_2"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63002300"]
+set = ["ev63002300", "common/effect/event/ev63/ev63862300/ev63862300.objbin"]
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_2"
+object = "effect/event/ev63/ev63862300/ev63862300.objbin"
+actor = "infinite_wall_ao_walls"
+cuts = ["c0020"]
+clips = { c0020 = "n2a" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_command]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_2"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM
+args = ["ev63002300", "c0400"]
+set = ["ev63002300", "n2b"]
+
+[[add.event_command]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_2"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM
+args = ["ev63002300", "c0501"]
+set = ["ev63002300", "n2c"]
+
+[[add.event_command]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_3"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63002300"]
+set = ["ev63002300", "common/effect/event/ev63/ev63862300/ev63862300.objbin"]
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_3"
+object = "effect/event/ev63/ev63862300/ev63862300.objbin"
+actor = "infinite_wall_ao_walls"
+cuts = ["c0020"]
+clips = { c0020 = "n3a" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_command]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_3"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM
+args = ["ev63002300", "c0400"]
+set = ["ev63002300", "n3b"]
+
+[[add.event_command]]
+event = "VictoryRoadDeluxe.infinite_wall_ao_3"
+command = "CMD_A9BDE997"  # ACTOR_PLAY_ANIM
+args = ["ev63002300", "c0501"]
+set = ["ev63002300", "n3c"]

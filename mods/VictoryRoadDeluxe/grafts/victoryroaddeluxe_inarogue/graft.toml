@@ -1,5 +1,5 @@
-# INAROGUE (docs/mods/victoryroaddeluxe-game-modes.md, inarogue-own-scene-plan.md): entered only from the slot screen; loading INAROGUE's slot
-# opens the new menu inarogue_menu as its menu scene's root ([[VRFW.SaveSlot]] root_menu; no title button since
+# INAROGUE (docs/mods/victoryroaddeluxe-game-modes.md, inarogue-own-scene-plan.md): entered only from the «Game modes» scene; loading INAROGUE's
+# own game opens the new menu inarogue_menu as its menu scene's root ([[VRFW.SaveSlot]] root_menu; no title button since
 # 2026-10-31). The menu (src/inarogue_menu.lua + the dock flow
 # inarogue_dock.lua; the debug probe block inarogue_probes.lua and its «Pruebas (debug)» row are no longer
 # merged, 2026-09-28); INAROGUE's slot hosts only INAROGUE (inarogue_title_rogue_slot.lua, OnOpenLayer wrapper). Screen (§30):
@@ -44,7 +44,7 @@ path = "common/script/lua/menu/inarogue_menu.lua.bin"
   [[files.ops]]
   type = "new_file"
   source = "inarogue_menu.lua"
-  include = { "@IR_SQUAD@" = "ir_squad.lua", "@IR_PROGRESS@" = "ir_progress.lua", "@IR_RUN@" = "ir_run.lua", "@IR_WELCOME@" = "ir_welcome.lua" }
+  include = { "@IR_SQUAD@" = "ir_squad.lua", "@IR_RUN@" = "ir_run.lua", "@IR_WELCOME@" = "ir_welcome.lua" }
   vars = { "@MENU_FILE@" = "inarogue_menu" }   # --@lib vrfw_menu_kit.lua#StartCo
 
 # §28 (a WHITE flash while «Plantilla de equipo» loads from INAROGUE): the title's mode transition uses

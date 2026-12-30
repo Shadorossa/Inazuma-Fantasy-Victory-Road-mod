@@ -19,6 +19,7 @@ Shared.PENDING_DIFF = nil
 Shared.PENDING_SETTINGS = nil -- the grid settings text of the run waiting for its start (battle_bay_run_settings.lua)
 Shared.FAILED = nil
 Shared.failures = 0   -- starts that failed this session (the grid's feed)
+Shared.starts = 0     -- runs started this session (the menus tell a new run from the saved one by it)
 Shared.POOL = nil
 Shared.POOL_LEAGUE = nil
 Shared.PLAYED = nil
@@ -33,6 +34,23 @@ Shared.KIND = "tournament"
 -- the mode of a run format ("knockout", "groups", "league")
 local function kind_of(fmt)
   return fmt == "league" and "league" or "tournament"
+end
+
+-- Whether `run` lent its match to the game: the player's next one, or one of other teams he watches (run.watch), which an
+-- ended run may lend too.
+local function lent(run)
+  return run ~= nil and run.loaded == true and (not run.outcome or run.watch ~= nil)
+end
+
+-- The open match of other teams `run` lent (a row of T.open_matches); nil when it lent none.
+local function watched_match(run)
+  local watch = run.watch
+  for _, open in ipairs(watch and T.open_matches(run) or {}) do
+    if open.group == watch.group and open.index == watch.index then
+      return open
+    end
+  end
+  return nil
 end
 
 -- The document a mode keeps once its run ended or was abandoned (a staged write never empties a file).
@@ -72,7 +90,7 @@ end
 -- Stages `doc` as mode `kind`'s document of the active slot (written with the game's save of the slot).
 local function stage(kind, doc)
   local n = VRFW.slots.active()
-  local done, why = STORES[kind]:write(doc, n)
+  local done, why = STORES[kind]:put(doc, n)
   if not done then
     warn(DOCS[kind] .. " (slot " .. n .. ") not staged: " .. tostring(why))
   end
@@ -95,7 +113,7 @@ local function save()
     return
   end
   local kind = kind_of(Shared.RUN.fmt)
-  if Shared.RUN.outcome then
+  if Shared.RUN.outcome and not lent(Shared.RUN) then
     close_run(kind, Shared.RUN.outcome)
     return
   end
@@ -113,7 +131,7 @@ local function load()
   if state == "ok" and doc.none then
     return nil
   end
-  if state == "ok" and doc.outcome then
+  if state == "ok" and doc.outcome and not lent(doc) then
     close_run(kind, doc.outcome)
     Tn.stale = string.format("an ended %s (%s)", tostring(doc.fmt), tostring(doc.outcome))
   elseif state == "ok" then
@@ -134,12 +152,23 @@ local function select_loaded()
   for kind, store in pairs(STORES) do
     if kind ~= Shared.KIND then
       local doc, state = store:load(n)
-      if state == "ok" and not doc.none and doc.loaded and not doc.outcome then
+      if state == "ok" and not doc.none and lent(doc) then
         select_kind(kind)
         return
       end
     end
   end
+end
+
+-- The running run of mode `kind`, nil when none: the selected mode keeps its selection, another mode's run is only read.
+local function run_of(kind)
+  local run
+  if kind == Shared.KIND then
+    run = load()
+  else
+    run = STORES[kind]:get(VRFW.slots.active())
+  end
+  return run ~= nil and not run.none and not run.outcome and run or nil
 end
 
 -- Whether the mode of run format `fmt` ("knockout", "groups", "league"; nil = the selected mode) has a saved run.
@@ -148,10 +177,7 @@ local function running(fmt)
   if kind == Shared.KIND then
     return load() ~= nil
   end
-  -- another mode's run: read from its document, the selected mode's run stays unchanged
-  local n = VRFW.slots.active()
-  local doc, state = STORES[kind]:load(n)
-  return state == "ok" and not doc.none and not doc.outcome
+  return run_of(kind) ~= nil
 end
 
 local function drop(why)
@@ -168,14 +194,31 @@ end
 VRFW.on("save:slot_load", forget_run)
 VRFW.on("game:reset", forget_run)
 
--- the block holds this run (player team and first rival)
+-- the block holds this run's lent match (player team and first rival; the two teams of a watched match)
 local function block_is_run(b, run)
-  return b and run.sess and b.player == run.sess.player and b.rivals[1] == run.sess.r1 and b.rivals[1] ~= 0
+  if not b or not run.sess then
+    return false
+  end
+  local player, rival = run.sess.player, run.sess.r1
+  if run.watch then
+    player, rival = run.watch.player, run.watch.rival
+  end
+  return b.player == player and b.rivals[1] == rival and b.rivals[1] ~= 0
 end
 
 local function write_block(run)
   if not Block.session() or not run.sess then
     return false
+  end
+  if run.watch then
+    local written = Block.write(run.sess.game, run.sess.diff, run.watch.player, { run.watch.rival }, 0)
+    if written then
+      info(string.format("a match to watch: %s against %s (the Campaña's block borrowed)",
+        VRFW.ids.hex_text(run.watch.player), VRFW.ids.hex_text(run.watch.rival)))
+    else
+      warn("campaign block not written")
+    end
+    return written
   end
   local opp = T.opponent(run)
   if opp == 0 then
@@ -230,7 +273,10 @@ Shared.select = select_kind
 Shared.select_loaded = select_loaded
 Shared.kind_of = kind_of
 Shared.running = running
+Shared.run_of = run_of
 Shared.run_key = run_key
+Shared.lent = lent
+Shared.watched_match = watched_match
 Shared.block_is_run = block_is_run
 Shared.write_block = write_block
 Shared.CAMP_BLOB = CAMP_BLOB

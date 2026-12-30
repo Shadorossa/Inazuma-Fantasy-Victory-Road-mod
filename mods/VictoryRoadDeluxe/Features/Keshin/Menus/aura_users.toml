@@ -1,0 +1,34 @@
+type = "VRFW.Menu"
+# The players who can use a miximax or a mode change on «Habilidades»: one plate each, the retail user plate of the
+# miximax card, drawn by the graft victoryroaddeluxe_keshin_skill_model (skill_users.lua, [card.users]: the game's own list
+# there shows four). They open and close with the screen, hidden until the graft shows them (Patches/ability_list_menu).
+# An awakening's panels (awakening_panel.lua, [card.awakening]) draw on the same plates the faces of the players who can
+# use it, over plain quads and under text lines and page dots, in that order; the quads and the text lines are what every
+# panel of the screen draws on, the table of a move's levels too (panel_draw.lua, [draw]). The left mouse button on the
+# list's layers asks for the face under the pointer (CMD_FUNCTION, taken in OnFunction).
+
+# The text line: the save list item without its mouse area (it would take the pointer from the list) nor its cursor.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_panel_text"
+from = "save01_02_list_item"
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_panel_quad", object = "vrfw_pc_plate", count = 30, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_skill_family_dots", groups = [{ group = "common", after = "victoryroaddeluxe_skill_family_dots" }] }, resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"] },
+  { add_layer = { name = "victoryroaddeluxe_aura_user", object = "team00_30_p2_armed_chara_list_item", count = 20, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_panel_quad", groups = [{ group = "common", after = "victoryroaddeluxe_panel_quad" }] }, resources = ["#/menu/102_team/team00/team00_30_p2/<LG>/team00_30_p2.g4tx"] },
+  { add_layer = { name = "victoryroaddeluxe_panel_text", object = "victoryroaddeluxe_panel_text", count = 48, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_aura_user", groups = [{ group = "common", after = "victoryroaddeluxe_aura_user" }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_dots", object = "vrfw_page_dot", count = 9, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_panel_text", groups = [{ group = "common", after = "victoryroaddeluxe_panel_text" }] } },
+  { add_commands = [
+      { layer = "team08_01_ability_list", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningFace.Click" },
+      { layer = "team05_03_ability_list", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningFace.Click" },
+      { layer = "team08_02_ability_list_item", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningFace.Click" },
+      { layer = "team08_01_ability_list", input = "CMD_VICTORYROADDELUXE_AWAKENING_PAGE_PREV", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningPage.Prev" },
+      { layer = "team08_01_ability_list", input = "CMD_VICTORYROADDELUXE_AWAKENING_PAGE_NEXT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningPage.Next" },
+      { layer = "team05_03_ability_list", input = "CMD_VICTORYROADDELUXE_AWAKENING_PAGE_PREV", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningPage.Prev" },
+      { layer = "team05_03_ability_list", input = "CMD_VICTORYROADDELUXE_AWAKENING_PAGE_NEXT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningPage.Next" },
+      { layer = "team08_02_ability_list_item", input = "CMD_VICTORYROADDELUXE_AWAKENING_PAGE_PREV", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningPage.Prev" },
+      { layer = "team08_02_ability_list_item", input = "CMD_VICTORYROADDELUXE_AWAKENING_PAGE_NEXT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningPage.Next" },
+  ] },
+]

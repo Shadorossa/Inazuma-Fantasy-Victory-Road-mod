@@ -1,0 +1,17 @@
+type = "VRFW.Menu"
+# The tag the description leaves at the right edge while the model is zoomed (Patches/all/101_player_page_part_zoom_tag.lua,
+# numbers in player_page_layout.toml [plate.zoom_tag]): two gauge copies as leaning plates (0 the coloured edge, 1 the
+# plate over it) and a text cell.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_page_zoom_tag"
+from = "btl06_13_stamina_gauge"
+priority = 306
+
+# In the screen's layer group with the default flags: the screen opens and closes them, and the player page block hides
+# each instance at its setup until it first draws it (its host table's screen_layers).
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_page_zoom_tag", object = "victoryroaddeluxe_page_zoom_tag", count = 2, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_page_form_key_glyph", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_form_key_glyph" }] } },
+  { add_layer = { name = "victoryroaddeluxe_page_zoom_tag_text", object = "victoryroaddeluxe_own_passive_card_value", count = 1, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_page_zoom_tag", groups = [{ group = "personal_plate_menu", after = "victoryroaddeluxe_page_zoom_tag" }] } },
+]

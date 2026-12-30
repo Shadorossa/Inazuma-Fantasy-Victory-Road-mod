@@ -9,7 +9,10 @@ local TABLE = "soccer/soccer_option_field_info"
 local ITEM_FLAG = crc32("GetGlobalItemGetBitFlag")
 local CALL, HASH = 0x35, 0x34       -- condition bytecode: a function call by hash, a hash argument
 
-local stadiums = nil                -- { { map, item, order }, … } in list order
+-- the file names of a stadium's photo and of its cuts for the cells of the screen (Images/stadium_cells)
+local PHOTO, CELL, CELL_OFF = "img_room_", "img_cell_", "img_cell_off_"
+
+local stadiums = nil                -- { { map, item, photo, order }, … } in list order
 local listed = {}                   -- map -> true
 
 local function read_be32(bytes, i)
@@ -46,7 +49,8 @@ local function read_list()
     local map = tonumber(r.stadium or r[1])
     if map ~= nil and map ~= 0 then
       map = bit32.band(map, 0xFFFFFFFF)
-      local entry = { map = map, item = ticket_of(r.condition or r[3]), order = tonumber(r.sort_order or r[2]) or 0, index = index }
+      local entry = { map = map, item = ticket_of(r.condition or r[3]), photo = r.picture_path or r[4],
+        order = tonumber(r.sort_order or r[2]) or 0, index = index }
       if entry.item < 0 then other = other + 1 end
       if by_map[map] ~= nil then
         list[by_map[map]] = entry
@@ -79,10 +83,50 @@ local function set_key(set)
   return "dock." .. n
 end
 
+local seasons = nil                 -- map -> series type (the stadiums' declared `series`)
+
+local function season_of(map)
+  if seasons == nil then
+    seasons = {}
+    for name, series in pairs(VRFW.stadiums.series()) do seasons[crc32(name)] = series end
+  end
+  return seasons[map]
+end
+
+-- The path of the cut `cell` of photo `photo`; nil for a stadium whose picture is no room photo.
+local function cut_of(photo, cell)
+  if type(photo) ~= "string" then return nil end
+  local path, swapped = photo:gsub(PHOTO, cell, 1)
+  return swapped == 1 and path or nil
+end
+
 function VictoryRoadDeluxe.HomeStadium.List()
   local out = {}
   for _, st in ipairs(load_list()) do
-    out[#out + 1] = { map = st.map, item = st.item }
+    out[#out + 1] = { map = st.map, item = st.item, photo = cut_of(st.photo, CELL), photo_off = cut_of(st.photo, CELL_OFF),
+      series = season_of(st.map) }
+  end
+  return out
+end
+
+function VictoryRoadDeluxe.HomeStadium.Seasons()
+  local used, out = {}, {}
+  for _, st in ipairs(load_list()) do
+    local series = season_of(st.map)
+    if series ~= nil then used[series] = true end
+  end
+  for _, list in ipairs({ VRFW.character.game_series(), VRFW.character.declared_series() }) do
+    for _, s in ipairs(list) do
+      local atlas, sprite = s.icon:match("^(.*):([^:]+)$")
+      local atlas_off, sprite_off = s.icon_off:match("^(.*):([^:]+)$")
+      if used[s.type] and atlas ~= nil then
+        used[s.type] = nil
+        out[#out + 1] = { series = s.type, atlas = atlas, sprite = sprite, atlas_off = atlas_off or atlas, sprite_off = sprite_off or sprite }
+      end
+    end
+  end
+  for series in pairs(used) do
+    warn(string.format("series %s has stadiums and no tab icon: they show only under every season", tostring(series)))
   end
   return out
 end

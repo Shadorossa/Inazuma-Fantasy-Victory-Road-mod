@@ -22,10 +22,14 @@ function VictoryRoadDeluxe.player_page_part_gauge_copies(E)
         Cmd(C.MESH, L, m, false, i)
       end
     end
-    local sx, sy = w / T.w, h / T.h
     Cmd(VRFW.commands.SET_SPRITE, L, atlas, sprite, G.SP_FRAME, 0, i)
-    Cmd(C.SCALE, L, sx, sy, 1, i)
-    Cmd(C.POS, L, left - T.x * sx, -top + T.y * sy, 0, i)
+    Cmd(C.SCALE, L, w / T.w, h / T.h, 1, i)
+    G.gauge_tile_place(L, i, left, top, w, h)
+  end
+  --- G.gauge_tile_place(L, i, left, top, w, h): moves a tile G.gauge_tile laid with that size.
+  function G.gauge_tile_place(L, i, left, top, w, h)
+    local T = G.GAUGE_TILE
+    Cmd(C.POS, L, left - T.x * w / T.w, -top + T.y * h / T.h, 0, i)
   end
   function G.gauge_copy_count(layer)
     if G.gaugeCopyCounts == nil then

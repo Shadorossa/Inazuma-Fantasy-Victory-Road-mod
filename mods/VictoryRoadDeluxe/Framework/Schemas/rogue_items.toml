@@ -1,8 +1,8 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the VictoryRoadDeluxe.Rogue.Item type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Item"
+kind_folder = "Modes/InaRogue/Rogue"
 label = {
   en = "Run items",
   es = "Objetos de partida",
@@ -79,7 +79,7 @@ kind = { type = "string" }
 "upgrade_item" = { role = "effect", takes = "count", name = { en = "An item goes up a level (how many times)", es = "Un objeto sube de nivel (cuántas veces)" } }
 "lose_item" = { role = "effect", takes = ["itself", "right", "random"], name = { en = "Breaks", es = "Se rompe" } }
 "multiply" = { role = "effect", main = "value", takes = "percent", name = { en = "Multiplies the whole total (+50 % = x1.5)", es = "Multiplica todo el total (+50 % = x1,5)" }, holes = { stat = { takes = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"], name = { en = "Only of", es = "Solo de" } } } }
-"run_power" = { role = "effect", takes = "percent", name = { en = "Multiplies the team for the rest of the run", es = "Multiplica al equipo el resto de la partida" } }
+"run_power" = { role = "effect", takes = "percent", name = { en = "Multiplies the team while you hold it", es = "Multiplica al equipo mientras lo lleves" } }
 "repeat_item" = { role = "effect", takes = ["left", "right", "sides", "all"], name = { en = "Repeats the effects of other items", es = "Repite los efectos de otros objetos" } }
 "item_xp" = { role = "effect", takes = "percent", name = { en = "Experience of every item", es = "Experiencia de todos los objetos" } }
 "no_coin_limit" = { role = "effect", takes = "yes", name = { en = "Items give coins without a limit", es = "Los objetos dan monedas sin límite" } }

@@ -6,6 +6,7 @@ type = "VRFW.Framework.DeclSchema"
 [[add]]
 id = "VictoryRoadDeluxe.PointsHudGeometry"
 version = 1
+kind_folder = "Features/MatchResources"
 label = {
   en = "Points HUD geometry",
   es = "Geometría del HUD de puntos",
@@ -16,9 +17,16 @@ doc = {
 }
 
 [add.entry.Frame]
+label = {
+  en = "Frame",
+  es = "Marco del medidor",
+}
 entry_table = "frame"
 single = true
-doc = "the retail gauge frame _hp_base01 of btl06_13_stamina_gauge at scale 1"
+doc = {
+  en = "the retail gauge frame _hp_base01 of btl06_13_stamina_gauge at scale 1",
+  es = "las medidas del marco del medidor",
+}
 centre_x = { type = "number", required = true }
 centre_y = { type = "number", required = true }
 width = { type = "number", required = true }
@@ -31,17 +39,31 @@ fill_width = { type = "number", required = true }
 fill_height = { type = "number", required = true }
 
 [add.entry.ThinBar]
+label = {
+  en = "Thin bar",
+  es = "Barra fina",
+}
 entry_table = "thin_bar"
 single = true
-doc = "the thin bar the frame is drawn down to"
+doc = {
+  en = "the thin bar the frame is drawn down to",
+  es = "las medidas de la barra fina",
+}
 width = { type = "number", required = true }
 height = { type = "number", required = true }
 stack_pitch = { type = "number", required = true }
 
 [add.entry.Bubble]
+label = {
+  en = "Bubble",
+  es = "Barras de la cara",
+}
 entry_table = "bubble"
 single = true
-doc = "the bars under the controlled player's face bubble"
+doc = {
+  en = "the bars under the controlled player's face bubble",
+  es = "las barras bajo la cara del jugador que se controla",
+}
 face_scale = { type = "number", required = true }
 face_radius = { type = "number", required = true }
 face_tail = { type = "number", required = true }
@@ -59,9 +81,16 @@ sprint_min = { type = "number", required = true }
 rate_step = { type = "number", required = true }
 
 [add.entry.Duel]
+label = {
+  en = "Duel",
+  es = "Barras del duelo",
+}
 entry_table = "duel"
 single = true
-doc = "the aura duel's facing bars"
+doc = {
+  en = "the aura duel's facing bars",
+  es = "las barras de los dos lados en un duelo de auras",
+}
 bar_width = { type = "number", required = true }
 bar_height = { type = "number", required = true }
 gap = { type = "number", required = true }
@@ -69,9 +98,16 @@ y = { type = "number", required = true }
 tag_gap = { type = "number", required = true }
 
 [add.entry.Looks]
+label = {
+  en = "Looks",
+  es = "Aspecto de las barras",
+}
 entry_table = "looks"
 single = true
-doc = "each resource bar's sprites: { fill, tag, tag_atlas, tag_aspect } (the PE bar keeps the retail fill; tag_atlas = the atlas of the tag)"
+doc = {
+  en = "each resource bar's sprites: { fill, tag, tag_atlas, tag_aspect } (the PE bar keeps the retail fill; tag_atlas = the atlas of the tag)",
+  es = "las imágenes de cada barra",
+}
 pe = { type = "table", required = true }
 peg = { type = "table", required = true }
 sp = { type = "table", required = true }

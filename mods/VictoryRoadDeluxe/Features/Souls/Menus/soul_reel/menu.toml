@@ -1,7 +1,6 @@
 type = "VRFW.Menu"
 # Read key SpiritSoul: the menu patches apply right after the Spirit menus (Features/Spirit/Menus), in
 # the order they had when this menu sat there.
-read_order = "SpiritSoul"
 # The totem reel's carousel over the cut-in of a totem's own move: a screen of its own, opened by Scripts/souls.lua
 # (VRFW.ui.open_menu) when that cut-in starts, or over play when no cut-in comes. Its script
 # (victoryroaddeluxe_totem_reel_menu.lua) asks CMND_VICTORYROADDELUXE_TOTEM_REEL once for the roll, the six cards and the
@@ -66,21 +65,8 @@ atlas = "#/menu/02_btl/victoryroaddeluxe_totem_reel/victoryroaddeluxe_totem_reel
 [[VRFW.MenuScreen.embed.VRFW.ImageTexture]]
 id = "victoryroaddeluxe_totem_reel"
 png = "soul_reel.png"
-
-[[VRFW.MenuScreen.embed.VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_totem_reel_plate"
-x = 4
-y = 4
-size = [448, 120]
-
-[[VRFW.MenuScreen.embed.VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_totem_reel_level_on"
-x = 460
-y = 4
-size = [32, 32]
-
-[[VRFW.MenuScreen.embed.VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_totem_reel_level_off"
-x = 460
-y = 40
-size = [32, 32]
+sprites = [
+  { id = "victoryroaddeluxe_totem_reel_plate", x = 4, y = 4, size = [448, 120] },
+  { id = "victoryroaddeluxe_totem_reel_level_on", x = 460, y = 4, size = [32, 32] },
+  { id = "victoryroaddeluxe_totem_reel_level_off", x = 460, y = 40, size = [32, 32] },
+]

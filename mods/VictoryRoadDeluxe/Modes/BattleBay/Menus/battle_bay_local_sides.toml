@@ -1,0 +1,20 @@
+type = "VRFW.Menu"
+# The «Multi local» button of the Estadio BB Campaign and free match grids (graft victoryroaddeluxe_battle_bay_draft, local_sides.lua):
+# a copy of the retail settings button, right of it. The header attaches only its own layers, so the copy hangs from
+# nothing (`free`) and the graft puts it beside the settings button. RS / B is the grid's key for it, the input action
+# of battle_bay_mode_switch.toml, which the custom team pick takes while it is up.
+
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_battle_bay_local_sides_button"
+from = "vs01_49_soccer_game_option_list_button"
+free = true
+
+[[VRFW.MenuPatch]]
+menu = "enjoy_team_select_menu"
+add_layer = { name = "victoryroaddeluxe_battle_bay_local_sides_button", object = "victoryroaddeluxe_battle_bay_local_sides_button", count = 1, after = "vs01_49_soccer_game_option_list_button", groups = [{ group = "enjoy_team_select_menu_campaign", flags = [0, 1, 1, 0, 1, 0] }, { group = "enjoy_team_select_menu_offline", flags = [0, 1, 1, 0, 1, 0] }], focus = {} }
+add_commands = [
+    { layer = "victoryroaddeluxe_battle_bay_local_sides_button", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "victoryroaddeluxe_battle_bay_local_sides_button", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "victoryroaddeluxe_battle_bay_local_sides_button", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "vs01_43_enjoy_team_select_emblem_icon", input = "CMD_VICTORYROADDELUXE_BATTLE_BAY_MODE_SWITCH", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_battle_bay_local_sides_open" },
+]

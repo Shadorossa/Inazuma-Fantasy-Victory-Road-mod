@@ -39,6 +39,7 @@ end
 local active = false     -- this match injures (not online)
 local injuries = {}      -- [player handle] = injuries taken this match
 local ringed = {}        -- the handles holding the red ring
+local shots = {}         -- [keeper handle] = { shooter, skill } of the shot he is facing, until its outcome
 local POWERS = nil       -- [skill id] = power at level 1, read once at the first move
 
 -- [skill id] = the move's power at its level 1 (the game's skill table), read once
@@ -163,6 +164,10 @@ local function contact(kind, victim, attacker, skill)
   else
     warn(string.format("%s: 0x%08X injured but %s not granted: %s", kind, victim, SETTINGS.passive, tostring(why)))
   end
+  if level == 1 then
+    local kept, reason = VRFW.ai.keep_off(v.team, victim)
+    if not kept then warn(string.format("0x%08X may be brought on again by his team's AI: %s", victim, tostring(reason))) end
+  end
   ask_substitution(v.team)
   if not ringed[victim] then
     ringed[victim] = true
@@ -181,7 +186,7 @@ local function heal_all()
   if #held > 0 then
     VRFW.character_effect { clear = true, trigger = SETTINGS.aura_trigger, handles = held }
   end
-  injuries, ringed = {}, {}
+  injuries, ringed, shots = {}, {}, {}
 end
 
 VRFW.on("match:start", function()
@@ -210,17 +215,31 @@ VRFW.on("match:knockdown", function(ev)
   return nil
 end)
 
--- a keeper against a shot: the actor is the keeper, the rival the shooter with his shot
+-- a shot reaches a keeper: the actor is the keeper, the rival the shooter with his shot. The game may build this battle
+-- more than once and it is not decided yet: the roll waits for its outcome, so an injury never weighs on its own save
 VRFW.on("match:keeper_duel", function(ev)
-  contact("keeper_duel", ev.actor and ev.actor.handle, ev.rival and ev.rival.handle, ev.rival and ev.rival.skill)
+  local keeper = ev.actor and ev.actor.handle
+  if keeper then shots[keeper] = { shooter = ev.rival and ev.rival.handle, skill = ev.rival and ev.rival.skill } end
   return nil
 end)
 
--- a block against a shot: the actor is the blocker, the rival the shooter with his shot
-VRFW.on("match:block_battle", function(ev)
-  contact("block_battle", ev.actor and ev.actor.handle, ev.rival and ev.rival.handle, ev.rival and ev.rival.skill)
+-- the outcome of that battle, saved or beaten
+VRFW.on("match:keeper_scene", function(ev)
+  local keeper = ev.actor and ev.actor.handle
+  local shot = keeper and shots[keeper]
+  if not shot then return nil end
+  shots[keeper] = nil
+  contact("keeper_duel", keeper, shot.shooter, shot.skill)
   return nil
 end)
+
+-- a block against a shot is decided (beaten or held): the actor is the blocker, the rival the shooter with his shot
+local function blocked(ev)
+  contact("block_battle", ev.actor and ev.actor.handle, ev.rival and ev.rival.handle, ev.rival and ev.rival.skill)
+  return nil
+end
+VRFW.on("match:shot_through", blocked)
+VRFW.on("match:ball_stopped:block", blocked)
 
 -- every contact the game rules (arg = the ruling): the actor is the carrier, the rival the opponent;
 -- [config.injuries] tackle_victims names who of them may be hurt for each ruling

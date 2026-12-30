@@ -1,0 +1,19 @@
+type = "VRFW.Game.TableEdit"
+# Hell and Heaven (Inazuma Eleven GO Galaxy, tactic 10): a new special tactic,
+# a copy of Cavalry Advance (wht20120: a team boost with no conditions) that speeds the team up and slows the rivals.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90040"
+from = "wht20120"
+
+[add.cells]
+key = "wht90040"
+name_text = 0x2AEB5BF6  # wht90040_name_text (texts.toml)
+desc_text = 0xDA37DB1C  # wht90040_desc_text
+event_start = "ev65_80910"  # hell_and_heaven.animations.toml
+REF_EFFECT = { set = [
+  { effect = 0xAB416E5E, add_status = 10 },  # movement speed +10 %
+  { effect = 0x337EC457, add_status = 10 },  # movement speed of the rivals -10 %
+] }

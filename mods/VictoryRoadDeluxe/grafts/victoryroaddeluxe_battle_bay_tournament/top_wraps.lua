@@ -47,6 +47,7 @@ do
         if card ~= nil then
           local args = table.pack(a1, a2, ...)
           return VictoryRoadDeluxe.battle_bay_tournament_card_start(card, function()
+            VictoryRoadDeluxe.battle_bay_tournament_state.grid_watch = 0
             return decide(table.unpack(args, 1, args.n))
           end)
         end
@@ -63,6 +64,7 @@ do
           end
           return 1
         end
+        VictoryRoadDeluxe.battle_bay_tournament_state.grid_watch = 0
       end
     end
     return decide(a1, a2, ...)
@@ -119,6 +121,8 @@ do
         VictoryRoadDeluxe.battle_bay_tournament_turn(-1)
       elseif a1 == VictoryRoadDeluxe.battle_bay_tournament.FN_NEXT then
         VictoryRoadDeluxe.battle_bay_tournament_turn(1)
+      elseif a1 == VictoryRoadDeluxe.battle_bay_tournament.FN_WATCH then
+        VictoryRoadDeluxe.battle_bay_tournament_watch_start()
       end
       return 1
     end
@@ -159,18 +163,14 @@ do
     if not okt then
       VictoryRoadDeluxe.battle_bay_tournament_logger().once("tree_menu_error", "bracket menu error", tostring(errt))
     end
-    -- A bracket layer set up after the bracket opened (S.redraw)
-    if S.redraw then
-      S.redraw = false
-      if S.open and not S.champ then
-        local ok, err = pcall(VictoryRoadDeluxe.battle_bay_tournament_draw, S.page)
-        VictoryRoadDeluxe.battle_bay_tournament_log("late layer setup: page drawn again", S.page, ok and "" or tostring(err))
-      end
-    end
     if S.sync then
       S.sync_frames = S.sync_frames + 1
       local ok, done = pcall(VictoryRoadDeluxe.battle_bay_tournament_sync)
-      if (ok and done) or S.sync_frames > 600 then
+      if ok and done then
+        S.sync = false
+        -- the Campaign has its fields back only now
+        VictoryRoadDeluxe.battle_bay_play_run_sets("battle bay hub, late sync")
+      elseif S.sync_frames > 600 then
         S.sync = false
       end
     end
@@ -214,7 +214,7 @@ do
       elseif S.frames > (cover and 2 or 20) and VictoryRoadDeluxe.battle_bay_tournament_host.ready()
         and (cover or funcLuaCommand(@crc:CMND_BRIGHT_IS_FADE@) ~= true) then
         S.want = false
-        local ok, err = pcall(VictoryRoadDeluxe.battle_bay_tournament_open, -1)
+        local ok, err = pcall(VictoryRoadDeluxe.battle_bay_tournament_open, S.want_page or -1)
         if not ok then
           VictoryRoadDeluxe.battle_bay_tournament_log("overlay error", tostring(err))
         end

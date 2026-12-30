@@ -13,9 +13,11 @@
 --   card's technique page: its title row and «Hiperenergía» tag drawn smaller ([card.technique] scale, the tag
 --   `power_drop` px down, its right end at `right`), each technique bar smaller still ([card.technique.bars] scale),
 --   its plate as wide as the box's content (compact panel, owner 2026-12-06). A kind with `moves` (mode change: the
---   change partner's moves, CMND_VICTORYROADDELUXE_CHANGE_PARTNER_MOVES) shows one technique bar per move, 1 to
---   [card.technique.bars] max, the first on the card's own page, the others on bar layers of their own, each filled
---   as the retail UpdateChangeSkillPage fills the card's bar (element plate, name, power, kind icon); no move, no box.
+--   moves the user shown plays with it in a match, CMND_VICTORYROADDELUXE_MODE_CHANGE_MOVES; L2 / R2 change the user
+--   and the box follows, skill_users.lua) shows one technique bar per move, 1 to [card.technique.bars] max, at the
+--   first of its `sizes` that ends over the «Usuarios» card, the first on the card's own page, the others on bar layers
+--   of their own, each filled as the retail UpdateChangeSkillPage fills the card's bar (element plate, name, power,
+--   kind icon); no move, no box and no text.
 --   A kind whose card body keeps nothing
 --   (keshin, totem: `body` = false) has its body plate hidden, and the box under the card (passive_box.lua) hangs
 --   under this box instead (B.shift).
@@ -48,22 +50,23 @@ do
   -- the technique bars ([card.technique.bars]): the bar layers after the first, the fill's parts
   local BARS = TECH.bars
   -- The compact box's geometry (owner 2026-12-06, compact panel), card px (y up) unless said: the title row and the
-  -- tag at `scale` (p), each bar at `bars.scale` (b) from content x `left` to `right`, one bar under the title and each
-  -- next one `bars.gap` px under the one before. Page joint x: its title line at `left`; tag joint x: its right end at
-  -- `right`; bar joint (page px): scale b / p, its plate's left at `left`, its top `bars.gap` px under the title row;
+  -- tag at `scale` (p), each bar at the `scale` (b) of a size of `bars.sizes` from content x `left` to `right`, one bar
+  -- under the title and each next one `gap` px of that size under the one before. Page joint x: its title line at `left`;
+  -- tag joint x: its right end at `right`; bar joint (page px): scale b / p, its plate's left at `left`, its top `gap` px
+  -- under the title row;
   -- the plate as wide as the content (bar px), its right parts that many bar px further right.
-  local GEO = {}
-  do
-    local p, b, box = TECH.scale, BARS.scale, BARS.plate_box
-    GEO.page_x = TECH.left - p * TECH.title_line
-    GEO.power_x = TECH.right - p * TECH.power_right
-    GEO.bar_scale = b / p
-    GEO.bar_x = (TECH.left - GEO.page_x) / p - GEO.bar_scale * box[1]
-    GEO.bar_y = TECH.top - TECH.title_height - BARS.gap / p - GEO.bar_scale * box[2]
-    GEO.plate_width = (TECH.right - TECH.left) / b
-    GEO.right_shift = GEO.plate_width - box[3]
-    GEO.step = b * box[4] + BARS.gap
+  local GEO = { page_x = TECH.left - TECH.scale * TECH.title_line, power_x = TECH.right - TECH.scale * TECH.power_right }
+  -- one entry per size of `bars.sizes`
+  local SIZES = {}
+  for i, size in ipairs(BARS.sizes) do
+    local p, b, box = TECH.scale, size.scale, BARS.plate_box
+    local s = { bar_scale = b / p, plate_width = (TECH.right - TECH.left) / b, step = b * box[4] + size.gap }
+    s.bar_x = (TECH.left - GEO.page_x) / p - s.bar_scale * box[1]
+    s.bar_y = TECH.top - TECH.title_height - size.gap / p - s.bar_scale * box[2]
+    s.right_shift = s.plate_width - box[3]
+    SIZES[i] = s
   end
+  local PAINT_ID = "VictoryRoadDeluxe.skill_bars"
   local BAR_PLATE = VRFW.crc32(BARS.plate_node)
   local BAR_RIGHT = {}
   for i, part in ipairs(BARS.right_parts) do
@@ -82,12 +85,29 @@ do
     NUMBER = VRFW.commands.PRIM_VALUE,                                  -- (layer, instance, primitive, value): a number's value
     NUMBER_VISIBLE = VRFW.commands.PRIM_VISIBLE,                          -- (layer, instance, number, on)
     NAME_TEXT = VRFW.commands.SKILL_NAME,                                -- (technique name id) -> its text
-    PARTNER_MOVES = @crc:CMND_VICTORYROADDELUXE_CHANGE_PARTNER_MOVES@,  -- (character) -> n, move1..moveN
+    -- (mode change, its user, the picker's player or 0) -> n, move1..moveN
+    MODE_CHANGE_MOVES = @crc:CMND_VICTORYROADDELUXE_MODE_CHANGE_MOVES@,
   }
 
-  -- The box's plate height holding `n` technique bars: the title row, the bars a step each, `pad` over and under.
-  local function box_height(n)
-    return 2 * G.pad[2] + TECH.scale * TECH.title_height + n * GEO.step
+  -- The box's plate height holding `n` technique bars of size `size` (SIZES): the title row, the bars a step each, `pad`
+  -- over and under.
+  local function box_height(n, size)
+    return 2 * G.pad[2] + TECH.scale * TECH.title_height + n * size.step
+  end
+
+  -- How many of `n` bars fit in `room` px and their size: the first size that holds them all, else as many as the last holds.
+  local function fit(n, room)
+    local size = SIZES[1]
+    for _, s in ipairs(SIZES) do
+      size = s
+      if box_height(n, s) <= room then
+        return n, s
+      end
+    end
+    while n > 1 and box_height(n, size) > room do
+      n = n - 1
+    end
+    return n, size
   end
   -- TEMP diagnostics (owner's next log, 2026-12-06): one line per distinct message, at most LOG_LINES a session.
   local LOG_LINES = 150
@@ -113,7 +133,8 @@ do
   end
 
   --- The stack's state on this opening: nil = not built, else { kind = the focused [card.single_page] kind or nil,
-  --- move, text = its description ("" = none), key = what was laid out last, card = the card whose joints are moved }.
+  --- move, text = its description ("" = none), key = what was laid out last, card = the card whose joints are moved,
+  --- moves = the moves of a kind with `moves`, user = the user they are of }.
   T.state = nil
 
   -- Opens the top card once per opening: its plate and the description's text node only.
@@ -122,7 +143,7 @@ do
       return T.state
     end
     VictoryRoadDeluxe.keshin_passive_box.open_copy(C.LAYER, 0, 0, { TEXT.page }, { TEXT.text }, true)
-    T.state = { kind = nil, move = 0, text = "", key = nil, card = nil, moves = nil, bars = 0, built = false }
+    T.state = { kind = nil, move = 0, text = "", key = nil, card = nil, moves = nil, user = 0, built = false }
     return T.state
   end
 
@@ -160,23 +181,23 @@ do
     return style.line, count
   end
 
-  -- Shapes the technique bar of `layer`: compact in the box (`on`: its joint at GEO's place and scale, its plate as
-  -- wide as the content, its right parts with it), else the retail bar.
-  local function shape_bar(layer, on)
+  -- Shapes the technique bar of `layer`: compact in the box at size `size` (SIZES: its joint's place and scale, its plate
+  -- as wide as the content, its right parts with it), or the retail bar (nil).
+  local function shape_bar(layer, size)
     local box = BARS.plate_box
-    menu(VRFW.commands.NODE_POSITION, layer, 0, BAR, AXIS.X, on and GEO.bar_x or 0)
-    menu(VRFW.commands.NODE_POSITION, layer, 0, BAR, AXIS.Y, on and GEO.bar_y or 0)
-    menu(VRFW.commands.NODE_SIZE, layer, 0, BAR, on and GEO.bar_scale or 1, on and GEO.bar_scale or 1)
-    menu(VRFW.commands.NODE_SIZE, layer, 0, BAR_PLATE, on and GEO.plate_width or box[3], box[4])
+    menu(VRFW.commands.NODE_POSITION, layer, 0, BAR, AXIS.X, size and size.bar_x or 0)
+    menu(VRFW.commands.NODE_POSITION, layer, 0, BAR, AXIS.Y, size and size.bar_y or 0)
+    menu(VRFW.commands.NODE_SIZE, layer, 0, BAR, size and size.bar_scale or 1, size and size.bar_scale or 1)
+    menu(VRFW.commands.NODE_SIZE, layer, 0, BAR_PLATE, size and size.plate_width or box[3], box[4])
     for _, part in ipairs(BAR_RIGHT) do
-      menu(VRFW.commands.NODE_POSITION, layer, 0, part[1], AXIS.X, part[2] + (on and GEO.right_shift or 0))
+      menu(VRFW.commands.NODE_POSITION, layer, 0, part[1], AXIS.X, part[2] + (size and size.right_shift or 0))
     end
   end
 
   -- Puts card `card`'s technique page and «Hiperenergía» tag in the box (`y` = the page joint's y, root joint px,
-  -- which go up with the band), or back at the body's place (`y` nil: x 0, y -lift, full size, the retail bar) with
-  -- the body plate shown.
-  local function place_page(card, lift, y)
+  -- which go up with the band) with its bar at size `size`, or back at the body's place (`y` nil: x 0, y -lift, full
+  -- size, the retail bar) with the body plate shown.
+  local function place_page(card, lift, y, size)
     local on = y ~= nil
     local scale = on and TECH.scale or 1
     y = on and y or -lift
@@ -190,24 +211,9 @@ do
     menu(VRFW.commands.NODE_POSITION, card, 0, PAGE, AXIS.Y, y)
     -- the tag's row sits above the title row on the card: in the box it goes down onto the title row
     menu(VRFW.commands.NODE_POSITION, card, 0, POWER, AXIS.Y, on and y - scale * TECH.power_drop or y)
-    shape_bar(card, on)
+    shape_bar(card, on and size or nil)
   end
 
-
-  -- Opens the bar layers once per opening: copies of the box's card showing only the technique bar of its page.
-  local function build_bars(state)
-    if state.built then
-      return
-    end
-    state.built = true
-    for _, layer in ipairs(BAR_LAYERS) do
-      VictoryRoadDeluxe.keshin_passive_box.open_copy(layer, 0, 0, { PAGE }, { FILL.NAME }, false)
-      menu(VRFW.commands.NODE_VISIBLE, layer, BAR, true, 0)
-      VictoryRoadDeluxe.skill_card.hide_placeholders(layer)
-      menu(VRFW.commands.NODE_VISIBLE, layer, FILL.TITLE_ROW, false, 0)
-      menu(VRFW.commands.TEXT_VISIBLE, layer, FILL.TITLE, false, 0)
-    end
-  end
 
   -- Fills the technique bar on layer `layer` with technique `move`, as the retail UpdateChangeSkillPage fills the
   -- card's: the element's plate, the name, the power number, the kind's icon and its AT / DF label.
@@ -235,32 +241,63 @@ do
     end
   end
 
-  -- The moves kind `kind` shows bars for (its `moves` source) of aura move `move`, or nil (the card's own technique).
-  local function moves_of(kind, move)
-    if kind.moves ~= "change_partner" then
+  -- Shows only the technique bar of its page on bar layer `layer`, filled with technique `move`.
+  local function dress_bar(layer, move)
+    VictoryRoadDeluxe.keshin_passive_box.dress_copy(layer, { PAGE }, { FILL.NAME }, false)
+    menu(VRFW.commands.NODE_VISIBLE, layer, FILL.TITLE_ROW, false, 0)
+    menu(VRFW.commands.NODE_VISIBLE, layer, BAR, true, 0)
+    VictoryRoadDeluxe.skill_card.hide_placeholders(layer)
+    fill_bar(layer, move)
+  end
+
+  -- Opens the bar layers once per opening: copies of the box's card.
+  local function build_bars(state)
+    if state.built then
+      return
+    end
+    state.built = true
+    for _, layer in ipairs(BAR_LAYERS) do
+      VictoryRoadDeluxe.keshin_passive_box.open_copy(layer, 0, 0, { PAGE }, { FILL.NAME }, false)
+    end
+  end
+
+  -- Draws technique `move` on bar layer `layer`: now when it is set up, and again after every setup, which puts the
+  -- layout's own look back (docs/framework/paint.md).
+  local function draw_bar(layer, move)
+    VRFW.paint.on(layer, 0, PAINT_ID, function()
+      dress_bar(layer, move)
+    end)
+  end
+
+  -- The moves kind `kind` shows bars for (its `moves` source) of aura move `move` when user `user` is shown, or nil (the
+  -- card's own technique).
+  local function moves_of(kind, move, user)
+    if kind.moves ~= "mode_change" then
       return nil
     end
-    local answer = table.pack(VRFW.host.command(FILL.PARTNER_MOVES, info(move, FIELD.chara) or 0))
+    local answer = table.pack(VRFW.host.command(FILL.MODE_CHANGE_MOVES, move, user,
+      VictoryRoadDeluxe.keshin_skill_model.picked_for()))
     local moves = {}
     for i = 2, math.min(answer.n, (tonumber(answer[1]) or 0) + 1) do
       if type(answer[i]) == "number" and answer[i] ~= 0 and #moves < BARS.max then
         moves[#moves + 1] = answer[i]
       end
     end
-    log("partner moves", string.format("%08X", VRFW.ids.unsigned(move)), #moves)
+    log("mode change moves", string.format("%08X", VRFW.ids.unsigned(move)), "user", string.format("%08X", user), #moves)
     return moves
   end
 
-  -- Shows `n` technique bars: bar layers 2..n at the card page's place `y` (root joint px), a step under each other.
-  local function place_bars(n, lift, y)
+  -- Shows `n` technique bars of size `size`: bar layers 2..n at the card page's place `y` (root joint px), a step under
+  -- each other.
+  local function place_bars(n, lift, y, size)
     for i, layer in ipairs(BAR_LAYERS) do
       local on = i + 1 <= n
       if on then
         menu(C.POS, layer, 0, lift, 0, 0)
         menu(VRFW.commands.NODE_POSITION, layer, 0, PAGE, AXIS.X, GEO.page_x)
-        menu(VRFW.commands.NODE_POSITION, layer, 0, PAGE, AXIS.Y, y - i * GEO.step)
+        menu(VRFW.commands.NODE_POSITION, layer, 0, PAGE, AXIS.Y, y - i * size.step)
         menu(VRFW.commands.NODE_SIZE, layer, 0, PAGE, TECH.scale, TECH.scale)
-        shape_bar(layer, true)
+        shape_bar(layer, size)
       end
       menu(C.VISIBLE, layer, 0, on)
     end
@@ -322,22 +359,21 @@ do
       used = height + G.gap
     end
     -- the box: the plate from under the line, the page's title `pad` px under its top (band px: the card's root joint
-    -- carries the band's lift), as many bars as moves (1: the card's own technique), as many as fit above [card]
-    -- bottom (band px r is screen y banner top + band top - r)
+    -- carries the band's lift), as many bars as moves (1: the card's own technique), at the size that ends `gap` px over
+    -- what stands under the box (band px r is screen y banner top + band top - r)
     local box_top = G.banner_bottom - lead - used
-    local n = state.moves ~= nil and #state.moves or 1
-    local reach = CARD.banner.top + CARD.banner.band_top - CARD.bottom
-    while n > 1 and box_top - box_height(n) < reach do
-      log("TEMP bars cut to", n - 1, "of", #state.moves)
-      n = n - 1
+    local screen_top = CARD.banner.top + CARD.banner.band_top - box_top
+    local wanted = state.moves ~= nil and #state.moves or 1
+    local n, size = fit(wanted, VictoryRoadDeluxe.skill_card.body_top(kind.body) - (kind.body and G.gap or 0) - screen_top)
+    if n < wanted then
+      log("TEMP bars cut to", n, "of", wanted)
     end
-    state.bars = n
-    local height = n > 0 and box_height(n) or 0
+    local height = n > 0 and box_height(n, size) or 0
     menu(VRFW.commands.NODE_POSITION, C.LAYER, 0, PLATE, AXIS.Y, PLATE_TOP - used)
     menu(VRFW.commands.NODE_SIZE, C.LAYER, 0, PLATE, G.width, height)
     menu(C.MESH, C.LAYER, PLATE, n > 0, 0)
     local page_y = box_top - G.pad[2] - TECH.scale * TECH.top
-    place_page(kind.layer, lift, page_y)
+    place_page(kind.layer, lift, page_y, size)
     VictoryRoadDeluxe.skill_card.show_technique(kind.layer, n > 0)
     menu(C.MESH, kind.layer, PLATE, kind.body, 0)
     -- the kind's own title: a card two kinds share (miximax, mode change) keeps no other kind's title
@@ -348,11 +384,11 @@ do
       fill_bar(kind.layer, state.moves[1])
       build_bars(state)
       for i = 2, n do
-        fill_bar(BAR_LAYERS[i - 1], state.moves[i])
+        draw_bar(BAR_LAYERS[i - 1], state.moves[i])
       end
     end
     if state.built then
-      place_bars(state.moves ~= nil and n or 0, lift, page_y)
+      place_bars(state.moves ~= nil and n or 0, lift, page_y, size)
     end
     -- what hangs under the card: under the box when the card body keeps nothing (card px: the box's bottom plus the
     -- band's lift, measured from where it hangs, the card plate's bottom)
@@ -365,6 +401,13 @@ do
     log("placed", kind.layer, "line", used, "box top", box_top, "bars", n, "height", height, "shift", shift)
   end
 
+  -- Reads the moves of the focused move when its kind has them, for the user shown now.
+  local function read_moves(state)
+    state.user = state.kind ~= nil and state.kind.moves ~= nil and VictoryRoadDeluxe.skill_users.user(state.move) or 0
+    state.moves = state.kind ~= nil and moves_of(state.kind, state.move, state.user) or nil
+    state.key = nil
+  end
+
   --- The card shows move `move`: the stack shows its kind's box and description, or nothing.
   function T.focus(move)
     local kind = VictoryRoadDeluxe.skill_card.kind(move)
@@ -374,8 +417,7 @@ do
     local state = build()
     state.kind, state.move = kind, kind ~= nil and move or 0
     state.text = kind ~= nil and description_of(move) or ""
-    state.moves = kind ~= nil and moves_of(kind, move) or nil
-    state.key = nil
+    read_moves(state)
     lay_out(VictoryRoadDeluxe.skill_card.lift())
   end
 
@@ -388,6 +430,20 @@ do
 
   VictoryRoadDeluxe.skill_card.follow(function(lift)
     guarded("band", lay_out, lift)
+  end)
+
+  -- another user of the move shown (L2 / R2, a click): his own moves
+  VictoryRoadDeluxe.skill_users.follow(function(move)
+    local state = T.state
+    if state == nil or state.kind == nil or state.kind.moves == nil
+        or VRFW.ids.unsigned(state.move) ~= VRFW.ids.unsigned(move)
+        or VictoryRoadDeluxe.skill_users.user(move) == state.user then
+      return
+    end
+    guarded("user", function()
+      read_moves(state)
+      lay_out(VictoryRoadDeluxe.skill_card.lift())
+    end)
   end)
 
   -- a new opening builds its layers again: the top card is built again

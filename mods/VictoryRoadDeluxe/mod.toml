@@ -2,8 +2,8 @@
 # merges (listed in conflicts; docs/plans/mods/victoryroaddeluxe-board-port.md).
 id = "VictoryRoadDeluxe"
 name = "Victory Road Deluxe"
-version = "0.5.0"
-vrfw = "0.4.6"
+version = "0.6.0"
+vrfw = "0.6.0"
 format = 1
 description = {
   en = "A complete overhaul of Victory Road.",
@@ -32,7 +32,7 @@ updated = "2026-11-19"
 # The series of its new moves that name none (a move writes `series` only when it differs).
 series = "VR.Series.IEVictoryRoad"  # Victory Road, as the IEVictoryRoad moves (owner 2026-12-13: VictoryRoadDeluxe names nothing of InazumaFantasy)
 # The mods VictoryRoadDeluxe replaces: while one of them is installed, VictoryRoadDeluxe is not loaded (never both at once).
-conflicts = ["CharacterReforged", "HissatsuReforged", "FootballReforged", "IECross", "BattleBayDeluxe", "ChronicleDeluxe", "ExtraModes", "InaRogue", "CareerMode"]
+conflicts = ["CharacterReforged", "HissatsuReforged", "FootballReforged", "IECross", "BattleBayDeluxe", "ChronicleDeluxe", "ExtraModes", "InaRogue", "CareerMode", "MissingContent", "SynergiesReworked"]
 
 # «Opciones de mods» offers these banner languages (docs/framework/content-languages.md). The Cat Flash banner
 # (Content/Techniques/Hissatsu/IESD/cat_flash_Cats_Flash/Telops/cat_flash.toml) has its own picture in en, es, de and
@@ -43,11 +43,12 @@ telops = ["ja", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
 # The Chronicle part's Kizuna coin gacha pool, readable by other mods (the Chronicle folders (`<kind>/Chronicle/`)).
 [exports]
 keys = ["kizuna_coin_gacha"]
-# RewriteBuild: the [[VRFW.TeamLoadout.Field]] rewriter of the build texts (Features/PlayerSets/team_loadout_fields.toml), called by VRFW at each save.
+# RewriteBuild: the [[VRFW.TeamLoadout.Field]] rewriter of the build texts (Features/PlayerSets/team_loadout_fields.toml), called by VRFW at each save;
+# FormerBuild: its converter of the builds team slots kept up to 0.3.1.
 # MoveLevels, SkillBoard.Share, SpiritSlots.Share, Miximax.Share, ChangeMode.Share: the [[VRFW.Share.MemberInfo]] providers of a team
 # file member's move levels, skill board, Spirit / Mix slots, miximax and mode change (Features/TechniqueRules/share_member_info.toml, Features/SkillBoard/share_member_info.toml,
 # Features/Spirit/ShareMemberInfo/), called by VRFW at each team export.
-functions = ["RewriteBuild", "MoveLevels", "SkillBoard.Share", "SpiritSlots.Share", "Miximax.Share", "ChangeMode.Share"]
+functions = ["RewriteBuild", "FormerBuild", "MoveLevels", "SkillBoard.Share", "SpiritSlots.Share", "Miximax.Share", "ChangeMode.Share"]
 # Native tables other mods' and VRFW's hook answers read; Hud.ScoreboardEdge: the Furor gauges' reach beside the
 # scoreboard, so other mods' HUD pieces stand clear of the flames (docs/framework/hud-quad.md).
 tables = ["Chara.EffectiveRarity", "Chara.StatsRarity", "Hud.ScoreboardEdge"]
@@ -64,3 +65,7 @@ optional = true
 # both are enabled.
 [dependencies.InazumaFantasy]
 optional = true
+
+[[VRFW.DebugSwitch]]
+Flag = "south_cirrus"
+Config = "south_cirrus.open"

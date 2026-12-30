@@ -1,0 +1,26 @@
+type = "VRFW.Menu"
+# The player page's text cell: one line of text the player page block places, sizes and styles itself
+# (G.own_passive_text_cell of Patches/all/101_player_page_part_own_passive_card.lua). Its layers: the own passive card's
+# value line, level panel and trait cards (Features/OwnPassive/own_passive_card.toml) and the zoom tag (zoom_tag.toml).
+
+# The value line: the game's level bonus cell (soccer20_09) with its plate moved out of sight and its two texts as one
+# line over another; the card uses the upper one.
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/victoryroaddeluxe_own_passive_card_value/victoryroaddeluxe_own_passive_card_value.g4pkm"
+from = "common/menu/00_soccer/soccer20/soccer20_09/soccer20_09.g4pkm"
+joints = [
+  { joint = "_pos_base01", translate = [0.0, 0.0, 0.0] },
+  { joint = "_lvbonus_base01", translate = [19702.0, 66.0, 0.0] },
+  { joint = "_text_bonus01", translate = [-75.0, 43.0, 0.0], scale = [150.0, 26.0, 1.0] },
+  { joint = "_text_exp01", translate = [-75.0, 16.0, 0.0], scale = [150.0, 52.0, 1.0] },
+]
+
+# The value line in the effect text's style family at 22 px (the effect text is 28 px), drawn over the window.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_own_passive_card_value"
+from = "soccer20_09_team_level_diff_bonus"
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer20/soccer20_09/soccer20_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/victoryroaddeluxe_own_passive_card_value/victoryroaddeluxe_own_passive_card_value.g4pkm" } },
+    { parameter = "m_drawPriority", match = { 1 = 201 }, values = { 1 = 701 } },
+    { parameter = "_text_bonus01", match = { 1 = 0x4D0759D7 }, values = { 1 = "fs_22_k_cc_2d0_001_nr_sclw" } },
+]

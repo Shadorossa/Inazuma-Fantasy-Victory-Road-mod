@@ -1,32 +1,48 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the VictoryRoadDeluxe.Rogue.Challenge type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Challenge"
+kind_folder = "Modes/InaRogue/Rogue"
 label = {
   en = "Run challenges",
   es = "Desafíos de partida",
 }
 doc = {
-  en = "Optional challenges picked at the start of a run; completing them in a won run gives bonus points.",
-  es = "Desafíos opcionales que se eligen al empezar una partida; completarlos al ganarla da puntos extra.",
+  en = "What makes a run harder, chosen before it starts: each challenge has ranks, and the heat of its rank pays points for every stage cleared.",
+  es = "Lo que hace más difícil una partida, elegido antes de empezar: cada desafío tiene grados, y el calor de su grado da puntos por cada fase superada.",
 }
 
 [add.entry.Challenge]
 entry_table = "challenge"
 id = { type = "string", required = true, doc = "saves keep it: never change one" }
 name = { type = "text", required = true }
-description = { type = "text", required = true }
-points = { type = "int", required = true }
+description = { type = "text", required = true, doc = "what a rank does; {1} is the rank's `value`" }
+weekly = { type = "bool", doc = "false: the weekly run never has it" }
 
-# The modifier keys lib/rogue/ascension.lua reads (numbers add up, `*_mult` multiply, flags turn on).
-[add.entry.Challenge.rules]
+# The ranks, the easiest first. A saved run keeps the number of its rank.
+[add.entry.Challenge.ranks]
+type = "records"
+required = true
+
+[add.entry.Challenge.ranks.fields]
+heat = { type = "int", required = true, min = 1, doc = "the heat it adds to the run" }
+value = { type = "int", doc = "the number {1} of the description" }
+description = { type = "text", doc = "the text of this rank, in place of the challenge's" }
+from_ascension = { type = "int", min = 1, doc = "a run saved with this Ascension level or a higher one (before the challenges had ranks) has the rank" }
+
+# The rules lib/rogue/challenges.lua reads (numbers add up, `*_mult` multiply, flags turn on).
+[add.entry.Challenge.ranks.fields.rules]
 type = "table"
 required = true
 
-[add.entry.Challenge.rules.fields]
+[add.entry.Challenge.ranks.fields.rules.fields]
 rival_levels = { type = "int", doc = "levels added to every rival" }
 boss_levels = { type = "int", doc = "levels added to every boss" }
+elite_levels = { type = "int", doc = "levels added to every elite" }
+rival_power = { type = "int", min = 0, doc = "percent more stats of the rivals for each stage reached" }
+boss_trial = { type = "bool", doc = "every boss is played under a trial (Rogue/trials.toml) drawn at random" }
+tired = { type = "int", min = 0, max = 100, doc = "percent fewer stats of the team in the first match of each stage" }
+lives = { type = "int", doc = "added to the lost matches the run lets you play again" }
 elite_weight = { type = "int", doc = "added to the weight of elite nodes on the map" }
 recruit_offers = { type = "int", doc = "added to the players offered after a win" }
 start_coins = { type = "int", doc = "added to the coins a run starts with" }
@@ -44,5 +60,3 @@ no_recruit = { type = "bool", doc = "no players offered" }
 no_items = { type = "bool", doc = "no items" }
 no_talents = { type = "bool", doc = "no talents offered" }
 no_events = { type = "bool", doc = "no event nodes" }
-clean_sheets_needed = { type = "int", min = 0, doc = "matches the run must win without conceding for the challenge to count" }
-elites_needed = { type = "int", min = 0, doc = "elites the run must beat for the challenge to count" }

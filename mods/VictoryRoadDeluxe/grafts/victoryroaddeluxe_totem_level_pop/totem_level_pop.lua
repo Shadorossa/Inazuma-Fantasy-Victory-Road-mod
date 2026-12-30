@@ -45,18 +45,11 @@ local Names = {
   log_tag = "victoryroaddeluxe_totem_level_pop",
 }
 
--- Commands of the game without a known name.
-local Game = {
-  chara_info = @crc:CMND_GET_SOCCER_CHARA_INFO@,       -- (handle, 10) -> has, x, y, z: the player's head
-  world_to_screen = 4235687578,  -- (x, y, z, true) -> screen x, y
-}
-
 local Pop = {
   quad_width = 350, quad_height = 72,   -- the quad node's size at scale 1 (layout units)
   slots = 4,                            -- pops at once (two instances each)
   appear_from = 0.6,                    -- the pop's scale when it starts to appear
   overshoot = 1.70158,                  -- the ease-out's overshoot while it appears
-  head_info = 10,                       -- the chara info that gives the head position
   probe_step = 100,
   probe_wait = 2,
   probe_agree = 1.5,                    -- two node measures closer than this (position units) are taken
@@ -169,15 +162,6 @@ local function Conversion()
     end
   end
   return S.conv
-end
-
--- The player's head in layer position units; nil off the pitch or off camera.
-local function Head(hdl)
-  local has, x, y, z = Command(Game.chara_info, hdl, Pop.head_info)
-  if has ~= true or type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" then return nil end
-  local sx, sy = Command(Game.world_to_screen, x, y, z, true)
-  if type(sx) ~= "number" or type(sy) ~= "number" or (sx == x and sy == y) or (sx == 0 and sy == 0) then return nil end
-  return sx, -sy
 end
 
 local function Hide(slot)
@@ -345,7 +329,7 @@ local function Draw(slot, pop, dt)
   end
   local bubble, label = 2 * slot, 2 * slot + 1
   if not S.node[bubble] or not S.node[label] then return end
-  local hx, hy = Head(pop.hdl)
+  local hx, hy = VRFW.player_head(pop.hdl)
   if hx == nil then
     Hide(slot)
     return

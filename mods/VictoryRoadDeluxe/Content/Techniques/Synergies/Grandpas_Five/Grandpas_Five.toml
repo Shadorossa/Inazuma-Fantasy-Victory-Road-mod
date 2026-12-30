@@ -1,0 +1,34 @@
+type = "VRFW.Synergy"
+
+# One player of each team of the chain «Grandfather's Taisen Route» (Modes/Chronicle/Chains/cs_grandfather.toml).
+[[add]]
+id = "Grandpas_Five"
+category = "mixed"
+name = {
+  en = "Grandfather's Five",
+  es = "Los cinco del Abuelo",
+  fr = "Les cinq du grand-père",
+  de = "Großvaters Fünf",
+  it = "I cinque del nonno",
+  pt = "Os cinco do avô",
+  ja = "おじいさんの[五/ご][強/きょう]",
+  zh_hans = "爷爷的五强",
+  zh_hant = "爺爺的五強",
+}
+icon = ["VR.Crest.The_Snow_Weasels", "VR.Crest.The_Crimson_Hounds"]
+requires = {
+    pool = [
+        "VR.Team.The_Snow_Weasels",
+        "VR.Team.The_Golden_Bears",
+        "VR.Team.The_Aquatic_Wings",
+        "VR.Team.The_Night_Vipers",
+        "VR.Team.The_Crimson_Hounds",
+    ],
+}
+effects = {
+    main = [
+        { team_at = "+2%" },
+        { team_df = "+2%" },
+    ],
+    secondary = { combination_power = "+5%" },
+}

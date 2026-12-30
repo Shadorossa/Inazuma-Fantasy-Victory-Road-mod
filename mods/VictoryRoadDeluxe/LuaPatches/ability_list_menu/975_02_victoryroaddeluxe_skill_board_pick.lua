@@ -36,7 +36,6 @@ do
     FILTER_MENU = 4116121052,
     SORT_WINDOW = 968210065,
     TOUCH_NODE = 688754292,
-    MENU_CTRL = 1332654303,
     ENTER = 1981080283,
     CLICK = 1651523701,
     -- Presses that must be released before the list accepts a choice.
@@ -203,7 +202,7 @@ do
 
   -- True while menu input `key` is on (asked only in a frame with input news).
   local function KeyDown(key)
-    return VRFW.input_news.down(key, UI.MENU_CTRL)
+    return VRFW.input_news.down(key)
   end
 
   -- The filter menu, the sort window or the game keyboard (a name search typed over the list) is open. The keyboard's

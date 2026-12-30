@@ -3,7 +3,7 @@
 ;(function()
 -- The host of the paged player page (personal_plate_menu); its data: player_page_layout.toml [plate].
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
-VictoryRoadDeluxe.PLAYER_PAGE_HOST = {name = "personal_plate_menu", plate = 1844915256, status = 730911947, graph = 1572892955, radar = 3868632847, pages = true, universe = true, menu = 1427722143, screen_layers = {327872979, 3304757871, 2583988012, 3940551764, 260176921, 1636708520, 3377125148, 1981276868, 879225579, 2974981519, 3058397281, 4104626698, 3931496356, 2807157095, 1222042544, 97709427}, luck_rows = {soccer = {4047450161, 3839308931}, rpg = {919387844, 1942683662}}, rpg_plate_type = 2, passives = {sub_pages = {{0, 1, 2}, {3, 4}}, rows_y = {{815}, {770, 862}, {742, 808, 874}}, scale = {1.0, 1.0, 0.7}, wide = {0, 0, 790}, centre_x = 1452, attach = {x0 = 1495, pitch = 140, y = 880}, key_glyph = "<CMD_FUNC6>", sound = 2500047763, dot_x = {1622, 1650}, key_rect = {1708, 893, 44, 54}}, forms = {pages = {0, 1, 3, 5, 6}, r3_free_pages = {1}, miximax_forms = {1, 3}, badge = 1981276868, badge_traces = {1755631210, 530841340, 2259332934}, key_plate_instance = 2, key_plate = 2948553194, key_glyph = 879225579, key_nodes = {glyph = 950238781, text = 378156699, plate = 3491851413}, key_text_x = 102, fallback_glyph = "<CMD_FUNC6>", glyphs = {[0] = {1738471359}, [1] = {3551852690}, [2] = {1752923465}, [3] = {1068206320, 3551852690}, [4] = {1752923465, 3551852690}}, at = {1700, 262}, tile = 40, gap = 6, key_scale = 0.7, key_offset = {0, 0}}, own_passive_card = {page_type = 3, origin = {1260, 922}, top_left = {-275, 210}, panel_off = -4000, face_at = {84, 104}, face_size = 182, elements = 4, default_frame = 1, crest_alpha = 1.0, min_priority = 322, over_page = 2, value_at = {257, 30}, value_cell_centre = {0, 30}, value_over_window = 1, value_colour = "[CWG]", text_cell = {left = -75, top = 43, height = 30}, lineup_slots = 29, last_starter = 10, fit = {width = 540, min_squeeze = 0.8, base_size = 32, unit_px = 16, style = "fs_28_b_cc_2d0_001_sclw", sizes = {{px = 28, style = "fs_28_b_cc_2d0_001_sclw"}, {px = 22, style = "fs_22_b_cc_2d0_001_sclw"}}}, levels = {left = 1175, right = 1905, max_rows = 3, over_window = 1, header = {icon = {1175, 714, 36}, icon_inset = 2, name = {1219, 732, 686}, underline = {1219, 752, 686, 4}}, bars = {top = 760, height = 34, gap = 18, icon = 24, icon_dx = -22, count_w = 70, count_dx = 16}, effect_y = 810, columns = {gap = 20, title_y = 836, row_y = 862, row_pitch = 22, result_w = 100, pad = 6}, styles = {name = "fs_28_b_lc_2d0_001", count = "fs_28_w_cc_2d0_001_sclw", effect = "fs_22_b_cc_2d0_001_sclw", title = "fs_22_b_cc_2d0_001_sclw", condition = "fs_22_k_lc_2d0_001_nr_sclw", result = "fs_22_b_cc_2d0_001_sclw"}, colours = {effect_on = "[CG]", effect_off = "[CWG]", count_off = "[CWG]", up = "[CG]", down = "[CR]"}}, traits = {max = 3, right = 1786, top = 702, height = 34, slant = 11, pad = 14, icon = 22, icon_gap = 6, gap = 6, max_width = 560, over_window = 1, overlap = 1, sprites = {wedge = "victoryroaddeluxe_own_passive_card_trait_wedge", flat = "victoryroaddeluxe_own_passive_card_trait_flat"}, styles = {{style = "fs_24_w_lc_2d0_001", px = 24}, {style = "fs_22_w_lc_2d0_001_sclw", px = 22}}, text_slack = 4, contrast = {threshold = 0.55, ink_key = "accent", dark = {28, 28, 28}, dark_ink = {242, 242, 242}, light = {236, 236, 236}, light_ink = {28, 28, 28}, unknown = {128, 128, 128}, plate_tone = {[01] = {196, 200, 206}, [02] = {70, 120, 190}, [03] = {205, 165, 60}, [04] = {150, 90, 200}, [05] = {200, 70, 70}, [06] = {60, 160, 110}, [07] = {225, 225, 235}, [08] = {40, 40, 60}, [10] = {235, 235, 245}, [16] = {210, 170, 60}, [17] = {60, 110, 200}, [18] = {60, 160, 80}, [19] = {200, 60, 50}}}}}, stat_radar = {styles = {2612831244, 45479350, 563832214, 1261127012}, compare_style = 45479350, arrow_nodes = {1597519943, 1233172029}, node_visible = 2158717427, number_anim_off = 551395392, hint_flag = 4269854526}, segments = {overlay = 8, base = 958588563, trained = 485930014, gain = 2053649693}}
+VictoryRoadDeluxe.PLAYER_PAGE_HOST = {name = "personal_plate_menu", plate = 1844915256, status = 730911947, graph = 1572892955, radar = 3868632847, pages = true, universe = true, menu = 1427722143, screen_layers = {327872979, 3304757871, 2583988012, 3940551764, 260176921, 1636708520, 3377125148, 1981276868, 879225579, 2974981519, 3058397281, 4104626698, 3931496356, 2807157095, 1222042544, 97709427, 3002757345, 1988469523}, luck_rows = {soccer = {4047450161, 3839308931}, rpg = {919387844, 1942683662}}, rpg_plate_type = 2, passives = {sub_pages = {{0, 1, 2}, {3, 4}}, rows_y = {{815}, {770, 862}, {742, 808, 874}}, scale = {1.0, 1.0, 0.7}, wide = {0, 0, 790}, centre_x = 1452, attach = {x0 = 1495, pitch = 140, y = 880}, key_glyph = "<CMD_FUNC6>", sound = 2500047763, dot_x = {1622, 1650}, key_rect = {1708, 893, 44, 54}}, forms = {pages = {0, 1, 3, 5, 6}, r3_free_pages = {1}, miximax_forms = {1, 3}, badge = 1981276868, badge_traces = {1755631210, 530841340, 2259332934}, key_plate_instance = 2, key_plate = 2948553194, key_glyph = 879225579, key_nodes = {glyph = 950238781, text = 378156699, plate = 3491851413}, key_text_x = 102, fallback_glyph = "<CMD_FUNC6>", glyphs = {[0] = {1738471359}, [1] = {3551852690}, [2] = {1752923465}, [3] = {1068206320, 3551852690}, [4] = {1752923465, 3551852690}}, at = {1700, 262}, tile = 40, gap = 6, key_scale = 0.7, key_offset = {0, 0}}, zoom_tag = {text = "VictoryRoadDeluxe.player_page_zoom_tag", at = {1632, 849, 252, 44}, edge = 5, pad = 16, style = "fs_28_w_cc_2d0_001_sclw", box_x = -474, text_x = -929, box_out = 960, tag_out = 300, box_ms = 260, tag_ms = 200}, own_passive_card = {page_type = 3, origin = {1260, 922}, top_left = {-275, 210}, panel_off = -4000, face_at = {84, 104}, face_size = 182, elements = 4, default_frame = 1, crest_alpha = 1.0, crest_wait_frames = 60, min_priority = 322, over_page = 2, value_at = {257, 30}, value_cell_centre = {0, 30}, value_over_window = 1, value_colour = "[CWG]", text_cell = {left = -75, top = 43, height = 30}, lineup_slots = 29, last_starter = 10, fit = {width = 540, min_squeeze = 0.8, base_size = 32, unit_px = 16, style = "fs_28_b_cc_2d0_001_sclw", sizes = {{px = 28, style = "fs_28_b_cc_2d0_001_sclw"}, {px = 22, style = "fs_22_b_cc_2d0_001_sclw"}}}, levels = {left = 1175, right = 1905, max_rows = 3, over_window = 1, header = {icon = {1175, 714, 36}, icon_inset = 2, name = {1219, 732, 686}, underline = {1219, 752, 686, 4}}, bars = {top = 760, height = 34, gap = 18, icon = 24, icon_dx = -22, count_w = 70, count_dx = 16}, effect_y = 810, columns = {gap = 20, title_y = 836, row_y = 862, row_pitch = 22, result_w = 100, pad = 6}, styles = {name = "fs_28_b_lc_2d0_001", count = "fs_28_w_cc_2d0_001_sclw", effect = "fs_22_b_cc_2d0_001_sclw", title = "fs_22_b_cc_2d0_001_sclw", condition = "fs_22_k_lc_2d0_001_nr_sclw", result = "fs_22_b_cc_2d0_001_sclw"}, colours = {effect_on = "[CG]", effect_off = "[CWG]", count_off = "[CWG]", up = "[CG]", down = "[CR]"}}, traits = {max = 3, right = 1786, top = 702, height = 34, slant = 11, pad = 14, icon = 22, icon_gap = 6, gap = 6, max_width = 560, over_window = 1, overlap = 1, sprites = {wedge = "victoryroaddeluxe_own_passive_card_trait_wedge", flat = "victoryroaddeluxe_own_passive_card_trait_flat"}, styles = {{style = "fs_24_w_lc_2d0_001", px = 24}, {style = "fs_22_w_lc_2d0_001_sclw", px = 22}}, text_slack = 4, contrast = {threshold = 0.55, ink_key = "accent", dark = {28, 28, 28}, dark_ink = {242, 242, 242}, light = {236, 236, 236}, light_ink = {28, 28, 28}, unknown = {128, 128, 128}, plate_tone = {[01] = {196, 200, 206}, [02] = {70, 120, 190}, [03] = {205, 165, 60}, [04] = {150, 90, 200}, [05] = {200, 70, 70}, [06] = {60, 160, 110}, [07] = {225, 225, 235}, [08] = {40, 40, 60}, [10] = {235, 235, 245}, [16] = {210, 170, 60}, [17] = {60, 110, 200}, [18] = {60, 160, 80}, [19] = {200, 60, 50}}}}}, stat_radar = {styles = {2612831244, 45479350, 563832214, 1261127012}, compare_style = 45479350, arrow_nodes = {1597519943, 1233172029}, node_visible = 2158717427, number_anim_off = 551395392, hint_flag = 4269854526}, segments = {overlay = 8, base = 958588563, trained = 485930014, gain = 2053649693}}
 VictoryRoadDeluxe.player_page_part_common()   -- Patches/all/101_player_page_part_common.lua
 end)()
 ;(function()
@@ -364,6 +364,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   VictoryRoadDeluxe.player_page_part_own_passive_traits(E)
 
+  VictoryRoadDeluxe.player_page_part_zoom_tag(E)
+
   VictoryRoadDeluxe.player_page_part_host_chart(E)
 
   VictoryRoadDeluxe.player_page_part_empty_equipment(E)
@@ -404,8 +406,12 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
   end
 
-  local function Description(on)
-    on = on and not G.in_office() and not G.model_zoomed()   -- over the transfer office: its own description only; none while zoomed
+  -- Over the transfer office: its own description only; while zoomed its tag stands for it (the piece zoom_tag).
+  function G.description(on)
+    on = on and not G.in_office() and not G.description_out()
+    if on then
+      G.description_home()
+    end
     Cmd(VRFW.commands.NODE_VISIBLE, G.PLATE, G.N_EXPLAIN, on, 0)
     Cmd(C.TEXT_VIS, G.PLATE, G.N_EXPLAIN, on, 0)
     if Opened(G.BAND, 0) == true then
@@ -489,7 +495,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- The hide runs once per batch of opens, not once per open (owner log 2026-12-09: ~700 commands a frame from
   -- SetVisibleStatusBaseChildLayerAll and the move badges' follow under it, one sweep per opened layer). The engine
   -- delivers the opens from one queue (CMenuController task phase 2: every menu's Step, whose layer machine queues the
-  -- setup / open messages, then the queue drain 0x54F720 -> OnSetupLayer / OnOpenLayer, opens queued by an open
+  -- setup / open messages, then the queue drain 0x54FD60 -> OnSetupLayer / OnOpenLayer, opens queued by an open
   -- included); phase 4 runs every menu's PostStep, before anything draws. So an open inside the wait only marks the
   -- sweep due (G.unfilledDue), and G.unfilled_flush runs it first thing in PostStep, before any PostStep code; a page
   -- change, the page's open end refill and the page's close run it first too, so the order hide-then-show is kept.
@@ -702,7 +708,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return nil
   end
   -- Handles the host menu closing.
-  G.HOST_LAYERS = {G.BAND, G.SLANT, G.TAG, G.BAR, G.EXTRA, G.GRAPH, G.NUM}
+  G.HOST_LAYERS = {G.BAND, G.SLANT, G.TAG, G.BAR, G.EXTRA, G.GRAPH, G.NUM,
+    VRFW.name_ids.victoryroaddeluxe_page_zoom_tag, VRFW.name_ids.victoryroaddeluxe_page_zoom_tag_text}
   for _, l in ipairs(G.OPC_LAYERS) do
     G.HOST_LAYERS[#G.HOST_LAYERS + 1] = l
   end
@@ -872,6 +879,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           end
         end
         G.try("zoom_view")
+        G.try("zoom_tag_step")
       end
       return table.unpack(r, 1, r.n)
     end
@@ -947,7 +955,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     pcall(HidePoly)
     if G.ptype ~= nil then
-      pcall(Description, G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_DESCRIPTION_TYPE)
+      pcall(G.description, G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_DESCRIPTION_TYPE)
     end
   end
   G.FRAME_HOOK = "PostStep"
@@ -1080,6 +1088,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         BarsVisible(false)
         G.movesOn = true                    -- next page: the slot nodes back to retail
         pcall(G.type_tag_hide)
+        pcall(G.zoom_tag_reset)
         for _, l in ipairs({G.BAND, G.SLANT, G.TAG}) do
           if Opened(l, 0) == true then
             Cmd(C.VIS, l, 0, false)

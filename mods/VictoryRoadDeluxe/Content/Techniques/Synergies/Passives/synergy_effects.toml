@@ -67,3 +67,68 @@ type = "VRFW.Synergy"
 [[add.embed.VRFW.SynergyEffect]]
 effect = "vrd_synergy_fouled_tension"
 passive = "VictoryRoadDeluxe.Passive.Synergy_Fouled_Tension"
+
+# his team's keeper has 50 % or less of his energy: the power of the keeper's moves + the level, in %
+[[add]]
+id = "Synergy_Keeper_Low_Energy_Save"
+effects = { save_power = [
+    "+1%", "+2%", "+3%", "+4%", "+5%", "+6%", "+7%", "+8%", "+9%", "+10%",
+    "+11%", "+12%", "+13%", "+14%", "+15%", "+16%", "+17%", "+18%", "+19%", "+20%",
+], if = { keeper_energy = { max = 50 } } }
+grant = true
+
+[[add.embed]]
+type = "VRFW.Synergy"
+
+[[add.embed.VRFW.SynergyEffect]]
+effect = "vrd_synergy_keeper_low_energy_save"
+passive = "VictoryRoadDeluxe.Passive.Synergy_Keeper_Low_Energy_Save"
+
+# each duel he wins: he gets back the level in % of his stamina
+[[add]]
+id = "Synergy_Duel_Won_Stamina"
+effects = { stamina_now = [
+    "+1%", "+2%", "+3%", "+4%", "+5%", "+6%", "+7%", "+8%", "+9%", "+10%",
+    "+11%", "+12%", "+13%", "+14%", "+15%", "+16%", "+17%", "+18%", "+19%", "+20%",
+], on = "VR.Event.Duel_Won" }
+grant = true
+
+[[add.embed]]
+type = "VRFW.Synergy"
+
+[[add.embed.VRFW.SynergyEffect]]
+effect = "vrd_synergy_duel_won_stamina"
+passive = "VictoryRoadDeluxe.Passive.Synergy_Duel_Won_Stamina"
+
+# for each goal his team has conceded, up to 3: the power of his moves + the level, in %
+[[add]]
+id = "Synergy_Conceded_Technique_Power"
+effects = { technique_power = [
+    "+1%", "+2%", "+3%", "+4%", "+5%", "+6%", "+7%", "+8%", "+9%", "+10%",
+    "+11%", "+12%", "+13%", "+14%", "+15%", "+16%", "+17%", "+18%", "+19%", "+20%",
+], per = { goals_conceded = true, max = 3 } }
+grant = true
+
+[[add.embed]]
+type = "VRFW.Synergy"
+
+[[add.embed.VRFW.SynergyEffect]]
+effect = "vrd_synergy_conceded_technique_power"
+passive = "VictoryRoadDeluxe.Passive.Synergy_Conceded_Technique_Power"
+
+# Xavi Casals and Carles Ripoll, each while the other is within 15 metres: the power of his blocks and
+# dribbles + the level, in %
+[[add]]
+id = "Synergy_Near_Xavi_Ripoll"
+effects = { block_and_dribble_power = [
+    "+1%", "+2%", "+3%", "+4%", "+5%", "+6%", "+7%", "+8%", "+9%", "+10%",
+    "+11%", "+12%", "+13%", "+14%", "+15%", "+16%", "+17%", "+18%", "+19%", "+20%",
+], if = { self = ["VR.Character.Xavi_Casals", "VR.Character.Carles_Ripoll"], on_pitch = { who = ["VR.Character.Xavi_Casals", "VR.Character.Carles_Ripoll"], metres = 15 } } }
+grant = true
+
+[[add.embed]]
+type = "VRFW.Synergy"
+
+[[add.embed.VRFW.SynergyEffect]]
+effect = "vrd_synergy_near_xavi_ripoll"
+passive = "VictoryRoadDeluxe.Passive.Synergy_Near_Xavi_Ripoll"

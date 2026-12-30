@@ -1,0 +1,36 @@
+type = "VRFW.Menu"
+if_mod = "BasicQOL"
+# The square «Ball» of «Plantilla de equipo»: a copy of the CONF. DE EQUIPO button (team00_14_build_type_icon: frame,
+# icon, focus frame, pointer zone, cursor locator), placed right above it by Basic QOL's dock panel
+# (BasicQOL.add_dock_button spec.twin). The Lua (Patches/soccer_team_dock_menu/310_team_ball.lua) puts the team's ball
+# and its label in it, and opens the ball screen on Enter. Only with Basic QOL (it places the square); without it the
+# dock list has the row «Ball».
+
+[[VRFW.MenuObject]]
+name = "team_ball_dock_button"
+from = "team00_14_build_type_icon"
+# The original's balloon hangs from it: a second row for the same layer would take it away from its own button.
+remove = [{ parameter = "NullLayerName", match = { 3 = "team00_15_build_type_balloon" } }]
+
+# The focus group «button» of the dock's own buttons.
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+changes = [
+  { add_layer = { name = "team_ball_dock_button", object = "team_ball_dock_button", count = 1, after = "team00_14_build_type_icon", groups = [{ group = "soccer_team_dock_menu", flags = [0, 1, 0, 0, 1, 0], after = "team00_14_build_type_icon" }], focus = { info = ["button", 0, 0] } }, resources = ["#/menu/220_img/team_ball_ui/team_ball_ui.g4tx", "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", "#/menu/107_vs/vs01/vs01_21/<LG>/vs01_21.g4tx"] },
+  # The rows of a dock button, as the home stadium's block has them (Features/HomeStadium/Menus/home_stadium_block.toml):
+  # the directions are the dock panel's, the hashes the game's own functions of the dock.
+  { add_commands = [
+      { layer = "team_ball_dock_button", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "basicqol_dock_button_left", flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "basicqol_dock_button_right", flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_UP", command = "CMD_FUNCTION", arg = "basicqol_dock_button_up", flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "basicqol_dock_button_down", flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_FUNCL1", command = "CMD_FUNCTION", arg = 0x88C8AE03, arg2 = "left", flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = 0x88C8AE03, arg2 = "right", flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = 0xD7CD41C5, flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xFB83B0B4, flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0xDCB1DFE6, flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+      { layer = "team_ball_dock_button", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+  ] },
+]

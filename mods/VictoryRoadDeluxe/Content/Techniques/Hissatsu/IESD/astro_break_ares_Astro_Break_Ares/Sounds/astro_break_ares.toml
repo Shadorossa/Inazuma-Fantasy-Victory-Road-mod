@@ -1,0 +1,15 @@
+type = "VRFW.Sound"
+# Astro Break (A): the track of Astro Break (ev60_00500_me: the touch at frame 73, the energy that grows until 235, a breath, the
+# blow at 242) cut to the shots of astro_break_ares.animations.toml: the quiet before the touch is shorter, so it falls on 51, the energy goes on
+# while the sphere grows and while he falls from the sky (from 263), and the blow falls on the blow with both feet (343).
+
+[[add]]
+kind = "sfx"
+id = "ev60_86420_me"
+from = "ev60_00500_me"
+mix = [
+  { to = 43 },
+  { at = 43, from = 64, to = 218 },
+  { at = 197, from = 151, to = 218 },
+  { at = 264, from = 162, to = 346 },
+]

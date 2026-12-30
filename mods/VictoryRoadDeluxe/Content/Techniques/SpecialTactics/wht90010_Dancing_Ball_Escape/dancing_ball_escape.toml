@@ -1,0 +1,20 @@
+type = "VRFW.Game.TableEdit"
+# Dancing Ball Escape (Inazuma Eleven 3, SD 2015000): a new attacking special tactic, a copy of Bounce and Trounce
+# (wht30420: passes nobody cuts, linked by its pass formation) that sharpens dribbling moves instead of focus wins.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90010"
+from = "wht30420"
+
+[add.cells]
+key = "wht90010"
+name_text = 0xB2482CE6  # wht90010_name_text (texts.toml)
+desc_text = 0x4294AC0C  # wht90010_desc_text
+event_start = "ev65_86010"  # dancing_ball_escape.animations.toml
+REF_EFFECT = { set = [
+  { effect = 0xF4AD85F3, add_status = 0xCCA98071 },  # passes are not intercepted, with the base's pass formation
+  { effect = 0x1AA3E4DF, add_status = 15 },  # power of dribbling moves +15 %
+  { effect = 0x9DDC403D, add_status = 10 },  # sprint speed +10 %
+] }

@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "go_maddie"` in chain_go_maddie_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "go_maddie"
@@ -9,6 +7,7 @@ difficulty = 4
 single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasFirst"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "Maddie's Match Taisen Route",
@@ -23,7 +22,6 @@ title = {
 }
 board = { layout = "hex", cols = 5, rows = 4 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -118,15 +116,12 @@ drops = {
   "eq_mi9466832" = 80,  # «Royal gloves» (drop of a team not on the board)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "c14"
 kind = "chest"
 at = [5, 3]  # go_02 cell 14: «Goliat»; moved so that no chest stands beside the start (owner 2026-11-24)
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Skys_The_Limit" },  # super tactic of this board on the 3DS; no other source gives it
 ]
 
 [[add.tile]]
@@ -134,8 +129,7 @@ id = "c15"
 kind = "chest"
 at = [3, 3]  # go_02 cell 15: «Cuervo»
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Upsy_Daisy" },  # super tactic of match m01; no other source gives it
 ]
 
 [[add.tile]]
@@ -143,8 +137,7 @@ id = "c17"
 kind = "chest"
 at = [3, 1]  # go_02 cell 17: «Barron»
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Claymore" },  # super tactic of match m05; no other source gives it
 ]
 
 [[add.tile]]
@@ -160,10 +153,8 @@ id = "c23"
 kind = "chest"
 at = [5, 1]  # go_02 cell 23: «Trampa fuera de juego»
 rewards = [
-  { item = "VR.Tactic.Bull_Horns" },  # stand-in for «supertáctica»
+  { item = "ht90050" },  # the original chest's «Trampa fuera de juego» (Offside Trap, Content/Techniques/SpecialTactics)
 ]
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 # a rank S lock before the road's last chest `c22` (owner 2026-12-01: rank S guards a road's last chest only)
 [[add.tile]]

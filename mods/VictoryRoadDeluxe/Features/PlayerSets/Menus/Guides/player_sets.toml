@@ -1,0 +1,96 @@
+type = "VRFW.Menu.Guide"
+
+# Stops of the new-player guide (docs/framework/guide.md): the bank's «Sets of <player>» grid. The rules it tells:
+# docs/plans/mods/victoryroaddeluxe-player-sets.md section 1.
+
+[[add]]
+id = "player_sets"
+menu = "chara_bank_menu"
+on = "VRFW.bank_sets"
+order = 10
+
+[[add.lines]]
+pose = "calm"
+text = {
+  en = "These are this player's sets. Each set is a different way to play him.",
+  es = "Estos son los sets de este jugador. Cada set es una forma distinta de usarlo.",
+  fr = "Voici les sets de ce joueur. Chaque set est une façon différente de l'utiliser.",
+  de = "Das sind die Sets dieses Spielers. Jedes Set ist eine andere Art, ihn zu nutzen.",
+  it = "Questi sono i set di questo giocatore. Ogni set è un modo diverso di usarlo.",
+  pt = "Estes são os sets deste jogador. Cada set é um jeito diferente de usá-lo.",
+  ja = "ここには、この選手のセットが並びます。セットごとに違う使い方ができます。",
+  zh_hans = "这里是这名球员的配置。每个配置都是一种不同的用法。",
+  zh_hant = "這裡是這名球員的配置。每個配置都是一種不同的用法。",
+}
+
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "A set keeps his special moves, Spirit, Mix, passives, equipment and look.",
+  es = "Un set guarda sus supertécnicas, Espíritu, Mix, pasivas, equipamiento y aspecto.",
+  fr = "Un set garde ses techniques, son Esprit, son Mix, ses passifs, son équipement et son apparence.",
+  de = "Ein Set speichert Spezialtechniken, Geist, Mix, Passive, Ausrüstung und Aussehen.",
+  it = "Un set salva tecniche, Spirito, Mix, passive, equipaggiamento e aspetto.",
+  pt = "Um set guarda as técnicas, o Animus, o Mix, as passivas, o equipamento e a aparência.",
+  ja = "セットには、必殺技、スピリット、ミックス、パッシブ、装備、見た目が入ります。",
+  zh_hans = "配置会保存他的必杀技、斗魂、合体、被动、装备和外观。",
+  zh_hant = "配置會保存他的必殺技、魂、合體、被動、裝備和外觀。",
+}
+
+# «NEW» is the label of the «+» card (VRFW.PlayerSetNewLabel).
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "The «NEW» card makes an empty set. Fill it as you like.",
+  es = "Con la carta «NUEVO» creas un set vacío. Rellénalo a tu gusto.",
+  fr = "La carte « NOUVEAU » crée un set vide. Remplis-le comme tu veux.",
+  de = "Die Karte «NEU» erstellt ein leeres Set. Fülle es, wie du willst.",
+  it = "La carta «NUOVO» crea un set vuoto. Riempilo come vuoi.",
+  pt = "A carta «NOVO» cria um set vazio. Preencha como quiser.",
+  ja = "「新規」のカードで空のセットを作れます。好きなように組んでください。",
+  zh_hans = "“新建”卡会创建一个空配置，可以随意搭配。",
+  zh_hant = "「新建」卡會建立一個空配置，可以隨意搭配。",
+}
+
+# «Use in this team» is the row of a set card's popup (BasicQOL.Bank.UseInTeam).
+[[add.lines]]
+pose = "explain"
+text = {
+  en = "Each team remembers its own set. To change it, pick a set and then «Use in this team».",
+  es = "Cada equipo recuerda su set. Para cambiarlo, elige un set y luego «Usar en este equipo».",
+  fr = "Chaque équipe retient son set. Pour en changer, choisis un set, puis « Utiliser dans cette équipe ».",
+  de = "Jedes Team merkt sich sein Set. Zum Wechseln wählst du ein Set und dann «In diesem Team nutzen».",
+  it = "Ogni squadra ricorda il suo set. Per cambiarlo, scegli un set e poi «Usa in questa squadra».",
+  pt = "Cada equipe lembra o seu set. Para trocar, escolha um set e depois «Usar nesta equipe».",
+  ja = "使うセットはチームごとに記憶されます。変えるときは、セットを選んで「このチームで使う」を押します。",
+  zh_hans = "每支队伍都会记住自己的配置。要更换，先选配置，再选“在此队伍中使用”。",
+  zh_hant = "每支隊伍都會記住自己的配置。要更換，先選配置，再選「在此隊伍中使用」。",
+}
+
+[[add.lines]]
+pose = "surprise"
+text = {
+  en = "In a team with no set, he plays with his base card and its own passives.",
+  es = "En un equipo sin set, juega con su carta base y las pasivas de esa carta.",
+  fr = "Dans une équipe sans set, il joue avec sa carte de base et les passifs de cette carte.",
+  de = "In einem Team ohne Set spielt er mit seiner Basiskarte und deren Passiven.",
+  it = "In una squadra senza set, gioca con la sua carta base e le passive di quella carta.",
+  pt = "Em uma equipe sem set, ele joga com a carta base e as passivas dessa carta.",
+  ja = "セットのないチームでは、基本カードとそのパッシブでプレーします。",
+  zh_hans = "在没有配置的队伍里，他会使用基础卡和该卡自带的被动。",
+  zh_hant = "在沒有配置的隊伍裡，他會使用基礎卡和該卡自帶的被動。",
+}
+
+[[add.lines]]
+pose = "calm"
+text = {
+  en = "Nothing is lost: his sets are still here. Coaches and managers work the same way.",
+  es = "No se pierde nada: sus sets siguen aquí. Entrenador y gerentes funcionan igual.",
+  fr = "Rien n'est perdu : ses sets sont toujours ici. C'est pareil pour l'entraîneur et les managers.",
+  de = "Nichts geht verloren: Seine Sets sind noch hier. Bei Coach und Managern ist es genauso.",
+  it = "Non si perde nulla: i suoi set sono ancora qui. Vale anche per allenatore e manager.",
+  pt = "Nada se perde: os sets dele continuam aqui. Com o treinador e os gerentes é igual.",
+  ja = "何も消えません。セットはここに残っています。監督とマネージャーも同じです。",
+  zh_hans = "什么都不会丢失，他的配置仍在这里。教练和经理也一样。",
+  zh_hant = "什麼都不會遺失，他的配置仍在這裡。教練和經理也一樣。",
+}

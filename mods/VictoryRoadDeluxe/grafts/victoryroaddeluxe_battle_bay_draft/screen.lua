@@ -7,7 +7,9 @@ VictoryRoadDeluxe.battle_bay_draft = {
   SLOT_INFO = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SLOT@,
   CANDS = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_CANDIDATES@,
   PICK = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_PICK@,
-  ABANDON = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_ABANDON@,
+  CAPTAINS = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_CAPTAINS@,
+  CAPTAIN_PICK = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_CAPTAIN_PICK@,
+  LEAVE = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_LEAVE@, -- the draft waits in the save slot
   DECIDE = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_DECIDE@,
   FORMATIONS = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FORMATIONS@,
   SET_FORMATION = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SET_FORMATION@,
@@ -30,7 +32,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
                @crc:team00_10_tactics_base_right@, @crc:soccer00_40_username_left@,
                @crc:soccer00_40_username_right@, @crc:vs01_29_ready_ok_balloon_left@,
                @crc:vs01_29_ready_ok_balloon_right@, @crc:vs01_49_soccer_game_option_list_button@,
-               @crc:vs01_21_room_setting_button@},
+               @crc:vs01_21_room_setting_button@, @crc:victoryroaddeluxe_battle_bay_local_sides_button@},
   FRAME = @crc:vs01_46_enjoy_team_select_formation_frame_left@,
   M_FIELD = @crc:_formation_field_s01@ --[[_formation_field_s01: the frame's pitch]],
   FRAME_NODES = {@crc:_pos_formation01_cc@, @crc:_pos_formation01_ld@,
@@ -76,6 +78,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
              @crc:_gtxt_lv_l01@, @crc:_gtxt_lv_s01@, @crc:_icon_captain01@, @crc:_icon_captain02@,
              @crc:_icon_chr_grayout01@, @crc:_icon_chr_grayout01_s@, @crc:_seasonal_frame_l01@, @crc:_seasonal_frame_s01@,
              @crc:_avatar_frame_l01@, @crc:_avatar_frame_s01@, @crc:_basara_avatar_l01@, @crc:_basara_avatar_s01@},
+  M_CAPTAIN = {@crc:_icon_captain01@, @crc:_icon_captain02@}, -- large and small
   M_STAFF = {@crc:_leader_base01@, @crc:_leader_base02@, @crc:_gtxt_leader01@, @crc:_gtxt_leader02@,
              @crc:_icon_ai_role_dmy01@, @crc:_icon_ai_role_dmy02@, @crc:_icon_synergy_l01@, @crc:_icon_synergy_l02@,
              @crc:_icon_synergy_s01@, @crc:_icon_synergy_s02@, @crc:_icon_teamdock01@},
@@ -105,6 +108,7 @@ VictoryRoadDeluxe.battle_bay_draft = {
                   @crc:VictoryRoadDeluxe.battle_bay_draft_pick_pos_4@, @crc:VictoryRoadDeluxe.battle_bay_draft_pick_pos_5@,
                   @crc:VictoryRoadDeluxe.battle_bay_draft_pick_pos_6@},
   TXT_PICK_TACTIC = @crc:VictoryRoadDeluxe.battle_bay_draft_pick_tactic@,
+  TXT_PICK_CAPTAIN = @crc:VictoryRoadDeluxe.battle_bay_draft_pick_captain@,
   TXT_TACTICS_LATER = @crc:VictoryRoadDeluxe.battle_bay_draft_tactics_later@,
   TXT_SIDE_KEYS = @crc:VictoryRoadDeluxe.battle_bay_draft_side_keys@,
   TXT_KIT_OWN = @crc:VictoryRoadDeluxe.battle_bay_draft_kit_own@,
@@ -159,6 +163,8 @@ VictoryRoadDeluxe.battle_bay_draft = {
   -- state
   -- mode: nil (closed), "formation", "pitch", "cands" (a player pack), "tactics" (a special tactic pack), "start", "quit"
   mode = nil, tile = -1, sel = 0, csel = 0, k = -1, tslot = -1, shown = nil, formation = 0, nextTactic = false,
+  -- captain: the open player pack is the captain's; nextCaptain: it opens at the next step on the pitch
+  captain = false, nextCaptain = false,
   slots = {}, cands = {}, pos = {}, where = {}, ready = {}, slotArgs = {}, opened = false, used = false, bypass = false,
   refresh = nil, reapply = nil, probe = nil, quitCo = nil,
   named = {},
@@ -415,6 +421,8 @@ function VictoryRoadDeluxe.battle_bay_draft_show_guide()
     end
     VictoryRoadDeluxe.battle_bay_draft_guide(string.format("Draft %d/%d   ", VictoryRoadDeluxe.battle_bay_draft_filled(), #B.slots)
       .. auto .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_SIDE_KEYS))
+  elseif B.mode == "cands" and B.captain then
+    VictoryRoadDeluxe.battle_bay_draft_guide(head .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PICK_CAPTAIN))
   elseif B.mode == "cands" then
     local rec = B.slots[B.k + 1]
     VictoryRoadDeluxe.battle_bay_draft_guide(head .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_POS[rec and rec.pos or 0]) .. ": " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PLAYER))
@@ -444,7 +452,7 @@ function VictoryRoadDeluxe.battle_bay_draft_load_slots()
       return false
     end
     -- role: the place's label text ids, left and right of the pitch's centre ([config.draft.roles]; 0 = none)
-    local rec = {slot = q[2], pos = q[3], x = q[4], y = q[5], param = q[6], ph = q[7], role = {q[8] or 0, q[9] or 0}}
+    local rec = {slot = q[2], pos = q[3], x = q[4], y = q[5], param = q[6], ph = q[7], role = {q[8] or 0, q[9] or 0}, captain = q[10] == true}
     rec.field = rec.pos ~= 0 and rec.slot >= 0 and rec.slot <= 10
     rec.staff = rec.pos == B.POS_COACH or rec.pos == B.POS_MANAGER
     B.slots[k + 1] = rec

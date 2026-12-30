@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "go_special_2"` in chain_go_special_2_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "go_special_2"
@@ -10,6 +8,7 @@ difficulty = 4
 single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasFirst"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "GO Secret Tournaments",
@@ -24,7 +23,6 @@ title = {
 }
 board = { layout = "hex", cols = 16, rows = 4 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -293,16 +291,13 @@ drops = {
   "VR.Technique.Ball_Lightning" = 1,  # «Ball Lightning» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "sn_c06"
 kind = "chest"
 at = [7, 1]  # go_07 cell 6: «Bufón»
 links = ["sn_l_new2"]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Waxing_Moon" },  # super tactic of The Superheroines; no other source gives it
   { item = "VR.Technique.Bridge_To_Nowhere" },  # was chest sn_c09: one chest behind the rank lock sn_l_new2 (owner 2026-12-01); manual of the VR skill of the same name
 ]
 
@@ -312,8 +307,7 @@ kind = "chest"
 at = [5, 3]  # go_07 cell 15: «Reina blanca»
 links = ["sn_m09"]  # no two chests linked in a row (owner 2026-11-24)
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Keshin.Daji" },  # a spirit no Chronicle match drops (owner 2026-11-25: those go into chests)
 ]
 
 [[add.tile]]
@@ -321,8 +315,7 @@ id = "sn_c18"
 kind = "chest"
 at = [2, 4]  # go_07 cell 18: «Drake»
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Cavalry_Advance" },  # super tactic for the knight «Drake»; no other source gives it
 ]
 
 [[add.tile]]
@@ -331,8 +324,7 @@ kind = "chest"
 at = [8, 3]  # go_07 cell 20: «Rey negro»
 links = ["ar_m04"]  # no two chests linked in a row (owner 2026-11-24)
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Keshin.Black_King" },  # the original chest's «Rey negro», a spirit no Chronicle match drops
 ]
 
 [[add.tile]]
@@ -341,10 +333,8 @@ kind = "chest"
 at = [7, 3]  # go_07 cell 21: «Piscinazo»
 links = ["sn_m16"]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Keshin_Ultratecnica" },  # a high Talent, given by chests only (owner 2026-11-25)
 ]
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 # 1: Medios L (go_08, original level 70; new team)
 [[add.tile]]
@@ -661,16 +651,13 @@ drops = {
   "VR.Technique.Fortissimo" = 1,  # «Fortissimo» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "ar_c05"
 kind = "chest"
 at = [9, 2]  # go_08 cell 5: «Trickster»
 links = ["ar_m07", "ar_m09"]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Keshin.Plasma_Shadow_Sh" },  # a spirit no Chronicle match drops (owner 2026-11-25: those go into chests)
 ]
 
 [[add.tile]]
@@ -679,7 +666,7 @@ kind = "chest"
 at = [10, 3]  # go_08 cell 14: «Ultratécnica»
 links = ["ar_m08", "ar_m10"]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Ultratecnica" },  # the original chest's «Ultratécnica»
 ]
 
 [[add.tile]]
@@ -688,7 +675,7 @@ kind = "chest"
 at = [12, 1]  # go_08 cell 22: «Ahorro»
 links = ["ar_m16"]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Saving" },  # the original chest's «Ahorro»
 ]
 
 [[add.tile]]
@@ -704,7 +691,7 @@ id = "ar_s2c10"
 kind = "chest"
 at = [15, 1]  # go_09 cell 10: «Regate +10»
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Dribble_Plus" },  # the original chest's «Regate +10» (a book of any level maps to its Talent)
   { item = "eq_sh9517507" },  # was chest ar_s2c06: ar_m17 opens one chest (owner 2026-12-01); same name (classic:Botas pureza)
   { item = "VR.Currency.Victory_Star", count = 3 },  # was chest ar_s2c07: ar_m17 opens one chest (owner 2026-12-01); stand-in for «Ficha EG»
 ]
@@ -714,8 +701,7 @@ id = "ar_s3c12"
 kind = "chest"
 at = [16, 2]  # go_10 cell 12: «Bufón»
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Keshin.Plasma_Shadow_GK" },  # a spirit no Chronicle match drops (owner 2026-11-25: those go into chests)
 ]
 
 [[add.tile]]
@@ -732,11 +718,8 @@ id = "ar_s3c18"
 kind = "chest"
 at = [14, 4]  # go_10 cell 18: «Vega»
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Keshin.Arch_Pegasus_Red" },  # a spirit no Chronicle match drops (owner 2026-11-25: those go into chests)
 ]
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 # a new lock before the chest sn_c06: opens with a rival of another branch (sn_m16)
 [[add.tile]]

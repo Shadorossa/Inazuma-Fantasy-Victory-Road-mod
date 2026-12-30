@@ -1,0 +1,20 @@
+type = "VRFW.Game.TableEdit"
+# Tumbling March (Inazuma Eleven GO Galaxy, tactic 20): a new special tactic,
+# a copy of Roar of Resolve (wht20080: a team boost with no conditions) for the dribblers: stronger dribbling moves and
+# more focus.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90090"
+from = "wht20080"
+
+[add.cells]
+key = "wht90090"
+name_text = 0xB4445A18  # wht90090_name_text (texts.toml)
+desc_text = 0x4498DAF2  # wht90090_desc_text
+event_start = "ev65_80920"  # tumbling_march.animations.toml
+REF_EFFECT = { set = [
+  { effect = 0x1AA3E4DF, add_status = 25 },  # power of dribbling moves +25 %
+  { effect = 0x09C8114D, add_status = 20 },  # focus attack and defence +20 %
+] }

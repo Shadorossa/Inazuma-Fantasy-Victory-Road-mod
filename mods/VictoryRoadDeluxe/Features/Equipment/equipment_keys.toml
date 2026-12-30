@@ -3,11 +3,9 @@ type = "VRFW.Text"
 [text]
 # The filter tabs of the equipment lists (Menus/ItemFilterSections/equipment.toml).
 filter_section_sets = {
-  en = "Set",
+  all = "Set",
   es = "Conjunto",
   fr = "Ensemble",
-  de = "Set",
-  it = "Set",
   pt = "Conjunto",
   ja = "セット",
   zh_hans = "套装",
@@ -157,94 +155,57 @@ element_wind = {
   zh_hant = "風",
 }
 element_forest = {
+  all = "林",
   en = "Forest",
   es = "Bosque",
   fr = "Forêt",
   de = "Wald",
   it = "Foresta",
   pt = "Floresta",
-  ja = "林",
-  zh_hans = "林",
-  zh_hant = "林",
 }
 element_fire = {
+  all = "火",
   en = "Fire",
   es = "Fuego",
   fr = "Feu",
   de = "Feuer",
   it = "Fuoco",
   pt = "Fogo",
-  ja = "火",
-  zh_hans = "火",
-  zh_hant = "火",
 }
 element_mountain = {
+  all = "山",
   en = "Mountain",
   es = "Montaña",
   fr = "Montagne",
   de = "Berg",
   it = "Montagna",
   pt = "Montanha",
-  ja = "山",
-  zh_hans = "山",
-  zh_hant = "山",
 }
 position_fw = {
-  en = "FW",
+  all = "FW",
   es = "DC",
-  fr = "FW",
-  de = "FW",
-  it = "FW",
-  pt = "FW",
-  ja = "FW",
-  zh_hans = "FW",
-  zh_hant = "FW",
 }
 position_mf = {
-  en = "MF",
+  all = "MF",
   es = "MC",
-  fr = "MF",
-  de = "MF",
-  it = "MF",
-  pt = "MF",
-  ja = "MF",
-  zh_hans = "MF",
-  zh_hant = "MF",
 }
 position_df = {
-  en = "DF",
-  es = "DF",
-  fr = "DF",
-  de = "DF",
-  it = "DF",
-  pt = "DF",
-  ja = "DF",
-  zh_hans = "DF",
-  zh_hant = "DF",
+  all = "DF",
 }
 position_gk = {
-  en = "GK",
+  all = "GK",
   es = "POR",
-  fr = "GK",
-  de = "GK",
-  it = "GK",
-  pt = "GK",
-  ja = "GK",
-  zh_hans = "GK",
-  zh_hant = "GK",
 }
 # The item card (Scripts/item_card.lua): its page names, the set page's title, the chip texts of a passive's first effect
 # (item_card_chip_<effect block type>), the move kinds and the stat names those chips name.
 item_card_page_stats = {
+  all = "能力",
   en = "Stats",
   es = "Estadísticas",
   fr = "Statistiques",
   de = "Werte",
   it = "Statistiche",
   pt = "Atributos",
-  ja = "能力",
-  zh_hans = "能力",
-  zh_hant = "能力",
 }
 item_card_page_effect = {
   same_as = "filter_section_effect",
@@ -253,22 +214,18 @@ item_card_page_set = {
   same_as = "filter_section_sets",
 }
 item_card_set_title = {
-  en = "Set {1} ({2}/{3})",
+  all = "Set {1} ({2}/{3})",
   es = "Conjunto {1} ({2}/{3})",
   fr = "Ensemble {1} ({2}/{3})",
-  de = "Set {1} ({2}/{3})",
-  it = "Set {1} ({2}/{3})",
   pt = "Conjunto {1} ({2}/{3})",
   ja = "セット {1} ({2}/{3})",
   zh_hans = "套装 {1} ({2}/{3})",
   zh_hant = "套裝 {1} ({2}/{3})",
 }
 item_card_set_title_any = {
-  en = "Set {1} ({3})",
+  all = "Set {1} ({3})",
   es = "Conjunto {1} ({3})",
   fr = "Ensemble {1} ({3})",
-  de = "Set {1} ({3})",
-  it = "Set {1} ({3})",
   pt = "Conjunto {1} ({3})",
   ja = "セット {1} ({3})",
   zh_hans = "套装 {1} ({3})",
@@ -286,48 +243,22 @@ item_card_set_also = {
   zh_hant = "另屬: {1}",
 }
 item_card_chip_affinity = {
-  en = "x {1} % / {2} %",
-  es = "x {1} % / {2} %",
-  fr = "x {1} % / {2} %",
-  de = "x {1} % / {2} %",
-  it = "x {1} % / {2} %",
-  pt = "x {1} % / {2} %",
-  ja = "x {1} % / {2} %",
-  zh_hans = "x {1} % / {2} %",
-  zh_hant = "x {1} % / {2} %",
+  all = "x {1} % / {2} %",
 }
 item_card_chip_technique_power = {
-  en = "{2} {1} %",
-  es = "{2} {1} %",
-  fr = "{2} {1} %",
-  de = "{2} {1} %",
-  it = "{2} {1} %",
-  pt = "{2} {1} %",
-  ja = "{2} {1} %",
-  zh_hans = "{2} {1} %",
-  zh_hant = "{2} {1} %",
+  all = "{2} {1} %",
 }
 item_card_chip_stat = {
-  en = "{3} {1} %",
-  es = "{3} {1} %",
-  fr = "{3} {1} %",
-  de = "{3} {1} %",
-  it = "{3} {1} %",
-  pt = "{3} {1} %",
-  ja = "{3} {1} %",
-  zh_hans = "{3} {1} %",
-  zh_hant = "{3} {1} %",
+  all = "{3} {1} %",
 }
 item_card_chip_move_speed = {
+  all = "速度 {1} %",
   en = "Speed {1} %",
   es = "Velocidad {1} %",
   fr = "Vitesse {1} %",
   de = "Tempo {1} %",
   it = "Velocità {1} %",
   pt = "Velocidade {1} %",
-  ja = "速度 {1} %",
-  zh_hans = "速度 {1} %",
-  zh_hant = "速度 {1} %",
 }
 item_card_chip_recast_time = {
   en = "Recharge {1} %",

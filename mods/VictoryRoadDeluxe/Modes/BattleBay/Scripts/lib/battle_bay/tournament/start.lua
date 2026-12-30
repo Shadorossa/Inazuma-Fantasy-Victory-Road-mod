@@ -166,10 +166,10 @@ function Tn.begin(cands, player, h, l)
     return run
   end
   cands = excluded(cands)
+  Shared.POOL = #cands
   if a.fmt == "league" then
     cands = Tn.league_pool(cands, player, a.no_national, U.rng(h + 0x4C454147, l))
   end
-  Shared.POOL = #cands
   local size = a.size
   if #cands < size - 1 then
     local fit = T.sizes(a.fmt, #cands + 1)
@@ -219,15 +219,18 @@ local function start_now()
   run.loaded = false
   Shared.ARMED = nil
   Shared.select(Shared.kind_of(run.fmt))
+  -- a run of the mode that was still saved ends here, replaced by the new one
+  if load() then
+    info("the saved " .. Shared.KIND .. " gives way to the new one")
+  end
   Shared.RUN, Shared.RUN_SLOT = run, Shared.run_key()
+  Shared.starts = Shared.starts + 1
   save()
   -- each mode keeps its own saved run: the Campaign's block, kept while the grid drew this run, comes back as it was
   if not Block.restore(CAMP_BLOB) then
     campaign_copy_off()
   end
-  if Tn.on_started then
-    pcall(Tn.on_started, run)
-  end
+  pcall(Tn.on_started, run)
   info(string.format("started: %s / %d teams%s, player %s, difficulty %d, first rival %s, seed %s:%s", run.fmt,
     run.size, run.double and " (home and away)" or "", VRFW.ids.hex_text(run.player_team), diff, VRFW.ids.hex_text(r1), VRFW.ids.hex_text(run.seed[1]),
     VRFW.ids.hex_text(run.seed[2])))
@@ -241,29 +244,39 @@ function Tn.pend(run)
   return start_now()
 end
 
+-- After a refused start the grid asks the options again on the next team accepted.
+local function reopen_options()
+  if Shared.ARMED then
+    Shared.ARMED.configured = false
+  end
+  Shared.PENDING, Shared.PENDING_DIFF, Shared.PENDING_SETTINGS = nil, nil, nil
+end
+
 function VictoryRoadDeluxe.BattleBayTournamentStart(diff, settings)
   diff = U.int(diff, 0)
   if diff < 1 or diff > 16 then
+    reopen_options()
     return { ok = false, why = "difficulty" }
   end
   Shared.PENDING_DIFF = diff
   Shared.PENDING_SETTINGS = type(settings) == "string" and settings or nil
   local ok = start_now()
-  return { ok = ok or (Shared.RUN ~= nil and Shared.RUN.k == 0 and not Shared.RUN.outcome), waiting = Shared.PENDING_DIFF ~= nil }
+  return { ok = ok or (Shared.ARMED == nil and Shared.RUN ~= nil and Shared.RUN.k == 0 and not Shared.RUN.outcome), waiting = Shared.PENDING_DIFF ~= nil }
 end
 
 function Tn.fail(why)
   Shared.FAILED = tostring(why or "?")
   Shared.failures = Shared.failures + 1
+  reopen_options()
   warn("start failed: " .. Shared.FAILED)
 end
 
-function Tn.player_team()
-  local run = load()
-  if not run or run.outcome then
-    return 0
-  end
-  return run.player_team or 0
+-- The player team of the running run of mode `kind` ("tournament" or "league"), 0 when none runs.
+function Tn.player_team(kind)
+  local run = Shared.run_of(kind)
+  return run and run.player_team or 0
 end
 
-Tn.before_match = nil
+-- battle_bay_tournament.lua gives both: a started run, and the player's team before its match or screens.
+Tn.on_started = function() end
+Tn.before_match = function() end

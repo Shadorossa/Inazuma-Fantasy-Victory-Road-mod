@@ -1,0 +1,34 @@
+type = "VRFW.Menu"
+# The «Diario» card on the main menu, right of the news card (a small card of VRFW.title_cards,
+# docs/framework/title-card.md, as BasicQOL's advent button on the other side; owner 2026-12-28):
+# its layer, its pictures and its key. Its place depends on BasicQOL, which moves the news card to the screen's centre:
+# daily_card_with_basicqol.toml and daily_card_without_basicqol.toml. What it opens:
+# Patches/title_menu_2/160_daily_card.lua.
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_daily_card", object = "vrfw_title_card_small", after = "info01_03_banner_list_item", groups = [{ group = "title_menu_2", after = "info01_03_banner_list_item" }] } },
+  { layer = "title02_06_information_banner", attach = [{ layer = "victoryroaddeluxe_daily_card", joint = "_pos_daily_card01" }] },
+]
+
+[[VRFW.MenuObjectSet]]
+object = "vrfw_title_card_small"
+add = [
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/victoryroaddeluxe_daily_card/victoryroaddeluxe_daily_card.g4tx"] },
+    { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/55_information/info01/victoryroaddeluxe_daily_card/<LG>/victoryroaddeluxe_daily_word.g4tx"] },
+]
+
+# R1 on a pad, E on the keyboard: free on the title, whose own keys are X (news), Alt (community), V (help) and the
+# arrows, with Select for BasicQOL's roadmap card. On the layers where the game takes X.
+[[VRFW.MenuPatch]]
+menu = "title_menu_2"
+add_commands = [
+    { layer = "title00_07_item_button_upper", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_daily_card_key" },
+    { layer = "title00_07_item_button_lower", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_daily_card_key" },
+    { layer = "title02_21_dlc_buy_btn", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_daily_card_key" },
+    { layer = "title02_21_sw2_upgrade_pass_btn", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_daily_card_key" },
+    { layer = "title02_10_my_team_banner", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_daily_card_key" },
+    { layer = "title02_11_avatar_banner", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_daily_card_key" },
+    { layer = "title02_07_victory_counter", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_daily_card_key" },
+    { layer = "title02_23_dlc_logo_simple", input = "CMD_FUNCR1", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_daily_card_key" },
+]

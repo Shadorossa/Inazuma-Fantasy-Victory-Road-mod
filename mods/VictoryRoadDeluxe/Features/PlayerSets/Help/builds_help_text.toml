@@ -1,48 +1,67 @@
 type = "VRFW.Game.Text"
-# The texts of builds_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages; the
-# glyph markup <CMD_...:11> draws the key the player has bound, as the game's own help pages do.
+# The texts of builds_help.toml: help_list_text rows, 9 languages. The body's variants 0, 1, ... are the pages. They tell
+# the player sets as the bank shows them («Sets of <player>»); the new-player guide tells the same in short
+# (../Menus/Guides/player_sets.toml).
 table = "help_list_text"
 
 [[add]]
 id = "help_builds_title"
 text = {
-  en = "Players: builds",
-  es = "Jugadores: builds",
-  fr = "Joueurs : builds",
-  de = "Spieler: Builds",
-  it = "Giocatori: build",
-  pt = "Jogadores: builds",
-  ja = "選手：ビルド",
+  en = "Players: sets",
+  es = "Jugadores: sets",
+  fr = "Joueurs : sets",
+  de = "Spieler: Sets",
+  it = "Giocatori: set",
+  pt = "Jogadores: sets",
+  ja = "選手：セット",
   zh_hans = "球员：配置",
   zh_hant = "球員：配置",
 }
 
+# What a set keeps and what it does not.
 [[add]]
 id = "help_builds_body"
 variant = 0
 text = {
-  en = "A build keeps a player's special moves, Spirit and Mix, equipment, passives, training split and role.\nLevel, experience and move levels are not in a build: they stay on the card.\nBuild N is what he wears in squad N; it saves by itself.",
-  es = "Una build guarda las supertécnicas, el Espíritu y el Mix, el equipamiento, las pasivas, el reparto de entrenamiento y el rol de un jugador.\nEl nivel, la experiencia y los niveles de las supertécnicas no van en la build: se quedan en la carta.\nLa build N es lo que lleva en la plantilla N; se guarda sola.",
-  fr = "Un build garde les techniques spéciales, l'Esprit et le Mix, l'équipement, les passifs, la répartition d'entraînement et le rôle d'un joueur.\nLe niveau, l'expérience et les niveaux des techniques ne sont pas dans le build : ils restent sur la carte.\nLe build N est ce qu'il porte dans l'équipe N ; il s'enregistre tout seul.",
-  de = "Ein Build speichert Spezialtechniken, Geist und Mix, Ausrüstung, Passive, Trainingsverteilung und Rolle eines Spielers.\nStufe, Erfahrung und Technikstufen gehören nicht dazu: Sie bleiben auf der Karte.\nBuild N ist, was er im Kader N trägt; es speichert sich selbst.",
-  it = "Una build salva tecniche speciali, Spirito e Mix, equipaggiamento, passive, ripartizione dell'allenamento e ruolo di un giocatore.\nLivello, esperienza e livelli delle tecniche non sono nella build: restano sulla carta.\nLa build N è ciò che porta nella rosa N; si salva da sola.",
-  pt = "Uma build guarda as técnicas especiais, o Animus e o Mix, o equipamento, as passivas, a divisão de treino e a função de um jogador.\nNível, experiência e níveis das técnicas não entram na build: ficam na carta.\nA build N é o que ele usa no elenco N; ela se salva sozinha.",
-  ja = "ビルドには選手の必殺技、スピリットとミックス、装備、パッシブ、トレーニングの配分、役割が入る。\nレベル、経験値、必殺技のレベルはビルドに入らず、カードに残る。\nビルドNはチームNでの装備。自動で保存される。",
-  zh_hans = "配置保存球员的必杀技、斗魂与合体、装备、被动技能、训练分配和职责。\n等级、经验和必杀技等级不在配置里，留在卡牌上。\n配置N就是他在队伍N中的装配，会自动保存。",
-  zh_hant = "配置保存球員的必殺技、魂與合體、裝備、被動技能、訓練分配和職責。\n等級、經驗和必殺技等級不在配置裡，留在卡牌上。\n配置N就是他在隊伍N中的裝配，會自動保存。",
+  en = "A set keeps a player's special moves, Spirit and Mix, passives, equipment, look and training split.\nLevel, experience and move levels are not in the set: all his sets share them.\nPosition and shirt number belong to the team.",
+  es = "Un set guarda las supertécnicas, el Espíritu y el Mix, las pasivas, el equipamiento, el aspecto y el reparto de entrenamiento de un jugador.\nEl nivel, la experiencia y los niveles de las supertécnicas no van en el set: los comparten todos sus sets.\nLa posición y el dorsal son del equipo.",
+  fr = "Un set garde les techniques spéciales, l'Esprit et le Mix, les passifs, l'équipement, l'apparence et la répartition d'entraînement d'un joueur.\nLe niveau, l'expérience et les niveaux des techniques ne sont pas dans le set : tous ses sets les partagent.\nLe poste et le numéro dépendent de l'équipe.",
+  de = "Ein Set speichert Spezialtechniken, Geist und Mix, Passive, Ausrüstung, Aussehen und Trainingsverteilung eines Spielers.\nStufe, Erfahrung und Technikstufen gehören nicht dazu: Alle seine Sets teilen sie.\nPosition und Rückennummer gehören zum Team.",
+  it = "Un set salva tecniche speciali, Spirito e Mix, passive, equipaggiamento, aspetto e ripartizione dell'allenamento di un giocatore.\nLivello, esperienza e livelli delle tecniche non sono nel set: li condividono tutti i suoi set.\nPosizione e numero di maglia sono della squadra.",
+  pt = "Um set guarda as técnicas especiais, o Animus e o Mix, as passivas, o equipamento, a aparência e a divisão de treino de um jogador.\nNível, experiência e níveis das técnicas não entram no set: todos os sets dele os compartilham.\nA posição e o número da camisa são da equipe.",
+  ja = "セットには選手の必殺技、スピリットとミックス、パッシブ、装備、見た目、トレーニングの配分が入る。\nレベル、経験値、必殺技のレベルはセットに入らず、その選手のすべてのセットで共通。\nポジションと背番号はチームごとに決まる。",
+  zh_hans = "配置保存球员的必杀技、斗魂与合体、被动、装备、外观和训练分配。\n等级、经验和必杀技等级不在配置里，由他的所有配置共用。\n位置和球衣号码属于队伍。",
+  zh_hant = "配置保存球員的必殺技、魂與合體、被動、裝備、外觀和訓練分配。\n等級、經驗和必殺技等級不在配置裡，由他的所有配置共用。\n位置和球衣號碼屬於隊伍。",
 }
 
+# The bank's grid: the «+» card (VRFW.PlayerSetNewLabel) and the rows of a set card (BasicQOL.Bank.*).
 [[add]]
 id = "help_builds_body"
 variant = 1
 text = {
-  en = "The «Builds» screen saves, loads, renames, deletes, exports and imports builds.\n«Saved» holds builds of deleted squads and builds you saved by hand.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> change the squad and <CMD_FUNCL2:11> <CMD_FUNCR2:11> the page of builds.",
-  es = "La pantalla «Builds» guarda, carga, renombra, borra, exporta e importa builds.\n«Guardadas» tiene las builds de plantillas borradas y las que guardas a mano.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> cambian de plantilla y <CMD_FUNCL2:11> <CMD_FUNCR2:11> de página de builds.",
-  fr = "L'écran «Builds» enregistre, charge, renomme, supprime, exporte et importe des builds.\n«Enregistrés» garde les builds des équipes supprimées et ceux enregistrés à la main.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> changent d'équipe et <CMD_FUNCL2:11> <CMD_FUNCR2:11> de page de builds.",
-  de = "Der Bildschirm «Builds» speichert, lädt, benennt um, löscht, exportiert und importiert Builds.\n«Gespeichert» enthält Builds gelöschter Kader und von Hand gespeicherte.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> wechseln den Kader, <CMD_FUNCL2:11> <CMD_FUNCR2:11> die Seite der Builds.",
-  it = "La schermata «Build» salva, carica, rinomina, cancella, esporta e importa build.\n«Salvate» contiene le build di rose cancellate e quelle salvate a mano.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> cambiano rosa e <CMD_FUNCL2:11> <CMD_FUNCR2:11> pagina di build.",
-  pt = "A tela «Builds» salva, carrega, renomeia, apaga, exporta e importa builds.\n«Salvas» tem as builds de elencos apagados e as que você salvou à mão.\n<CMD_FUNCL1:11> <CMD_FUNCR1:11> trocam de elenco e <CMD_FUNCL2:11> <CMD_FUNCR2:11> de página de builds.",
-  ja = "「ビルド」画面で保存、読み込み、名前変更、削除、書き出し、読み込み（インポート）ができる。\n「保存済み」には削除したチームのビルドと手動で保存したビルドが入る。\n<CMD_FUNCL1:11> <CMD_FUNCR1:11>でチーム、<CMD_FUNCL2:11> <CMD_FUNCR2:11>でビルドのページを切り替える。",
-  zh_hans = "“配置”画面可以保存、读取、改名、删除、导出和导入配置。\n“已保存”里有已删除队伍的配置和你手动保存的配置。\n<CMD_FUNCL1:11> <CMD_FUNCR1:11>切换队伍，<CMD_FUNCL2:11> <CMD_FUNCR2:11>切换配置页。",
-  zh_hant = "「配置」畫面可以保存、讀取、改名、刪除、匯出和匯入配置。\n「已保存」裡有已刪除隊伍的配置和你手動保存的配置。\n<CMD_FUNCL1:11> <CMD_FUNCR1:11>切換隊伍，<CMD_FUNCL2:11> <CMD_FUNCR2:11>切換配置頁。",
+  en = "Choose a player in the bank to see his sets. The «NEW» card makes an empty one.\nChoose a set to edit, rename or delete it.\n«Use in this team» makes the team in use play that set.",
+  es = "Elige un jugador en el banco para ver sus sets. La carta «NUEVO» crea uno vacío.\nElige un set para editarlo, renombrarlo o borrarlo.\nCon «Usar en este equipo», el equipo en uso juega con ese set.",
+  fr = "Choisis un joueur dans la banque pour voir ses sets. La carte « NOUVEAU » en crée un vide.\nChoisis un set pour le modifier, le renommer ou le supprimer.\nAvec « Utiliser dans cette équipe », l'équipe active joue avec ce set.",
+  de = "Wähle in der Bank einen Spieler, um seine Sets zu sehen. Die Karte «NEU» erstellt ein leeres.\nWähle ein Set, um es zu bearbeiten, umzubenennen oder zu löschen.\nMit «In diesem Team nutzen» spielt das aktive Team mit diesem Set.",
+  it = "Scegli un giocatore nella banca per vedere i suoi set. La carta «NUOVO» ne crea uno vuoto.\nScegli un set per modificarlo, rinominarlo o eliminarlo.\nCon «Usa in questa squadra», la squadra in uso gioca con quel set.",
+  pt = "Escolha um jogador no banco para ver os sets dele. A carta «NOVO» cria um vazio.\nEscolha um set para editar, renomear ou apagar.\nCom «Usar nesta equipe», a equipe em uso joga com esse set.",
+  ja = "選手バンクで選手を選ぶと、その選手のセットが表示される。「新規」のカードで空のセットを作れる。\nセットを選ぶと、編集、名前の変更、削除ができる。\n「このチームで使う」を選ぶと、使用中のチームがそのセットでプレーする。",
+  zh_hans = "在球员库中选择球员，即可查看他的配置。“新建”卡会创建一个空配置。\n选择一个配置，可以编辑、重命名或删除。\n选择“在此队伍中使用”，当前队伍就会使用该配置。",
+  zh_hant = "在球員庫中選擇球員，即可查看他的配置。「新建」卡會建立一個空配置。\n選擇一個配置，可以編輯、重新命名或刪除。\n選擇「在此隊伍中使用」，目前隊伍就會使用該配置。",
+}
+
+# Sets and teams: VRFW.PlayerSetSharedAll / PlayerSetSharedCopy are the answers of the shared set question.
+[[add]]
+id = "help_builds_body"
+variant = 2
+text = {
+  en = "Each team remembers the set each player uses, and two teams can use the same one.\nIf you change a shared set, the game asks: «Change in all» or «Make a copy».\nIn a team with no set, the player uses his base card and its passives. His sets are not lost. Coaches and managers work the same way.",
+  es = "Cada equipo recuerda el set que usa cada jugador, y dos equipos pueden usar el mismo.\nSi cambias un set compartido, el juego pregunta: «Cambiar en todos» o «Crear copia».\nEn un equipo sin set, el jugador usa su carta base y sus pasivas. Sus sets no se pierden. Entrenador y gerentes funcionan igual.",
+  fr = "Chaque équipe retient le set de chaque joueur, et deux équipes peuvent utiliser le même.\nSi tu modifies un set partagé, le jeu demande : « Modifier partout » ou « Faire une copie ».\nDans une équipe sans set, le joueur utilise sa carte de base et les passifs de cette carte. Ses sets ne sont pas perdus. C'est pareil pour l'entraîneur et les managers.",
+  de = "Jedes Team merkt sich das Set jedes Spielers, und zwei Teams können dasselbe nutzen.\nÄnderst du ein geteiltes Set, fragt das Spiel: «In allen ändern» oder «Kopie erstellen».\nIn einem Team ohne Set nutzt der Spieler seine Basiskarte und deren Passive. Seine Sets gehen nicht verloren. Bei Coach und Managern ist es genauso.",
+  it = "Ogni squadra ricorda il set di ogni giocatore, e due squadre possono usare lo stesso.\nSe modifichi un set condiviso, il gioco chiede: «Modifica in tutte» o «Crea una copia».\nIn una squadra senza set, il giocatore usa la sua carta base e le passive di quella carta. I suoi set non si perdono. Vale anche per allenatore e manager.",
+  pt = "Cada equipe lembra o set de cada jogador, e duas equipes podem usar o mesmo.\nSe você mudar um set compartilhado, o jogo pergunta: «Mudar em todas» ou «Criar cópia».\nEm uma equipe sem set, o jogador usa a carta base e as passivas dessa carta. Os sets dele não se perdem. Com o treinador e os gerentes é igual.",
+  ja = "選手ごとのセットはチームごとに記憶され、2つのチームで同じセットも使える。\n共有中のセットを変えると、「すべて変更」か「コピーを作る」かを聞かれる。\nセットのないチームでは、基本カードとそのパッシブでプレーする。セットは消えない。監督とマネージャーも同じ。",
+  zh_hans = "每支队伍都会记住每名球员使用的配置，两支队伍可以使用同一个。\n更改共用的配置时，游戏会询问：“全部修改”或“创建副本”。\n在没有配置的队伍里，球员使用基础卡和该卡自带的被动。他的配置不会丢失。教练和经理也一样。",
+  zh_hant = "每支隊伍都會記住每名球員使用的配置，兩支隊伍可以使用同一個。\n更改共用的配置時，遊戲會詢問：「全部修改」或「建立副本」。\n在沒有配置的隊伍裡，球員使用基礎卡和該卡自帶的被動。他的配置不會遺失。教練和經理也一樣。",
 }

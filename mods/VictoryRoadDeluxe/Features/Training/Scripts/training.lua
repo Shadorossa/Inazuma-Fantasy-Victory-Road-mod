@@ -76,7 +76,7 @@ local function store()
 end
 
 -- the main and sub position codes of a card (sub nil when he has none or it is his main), from the character index:
--- one card's row, never a walk of every card (a Lua walk of ~6000 cards is a whole call budget)
+-- one card's row, never a walk of every card (a Lua walk of the whole store is more than a call budget)
 local SUB_POSITION_COLUMNS = { columns = { "sub_position" } }
 local function positions(card)
   local c = VRFW.character.card(card, SUB_POSITION_COLUMNS)

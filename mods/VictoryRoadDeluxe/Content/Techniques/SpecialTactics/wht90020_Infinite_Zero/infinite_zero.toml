@@ -1,0 +1,21 @@
+type = "VRFW.Game.TableEdit"
+# Infinite Zero (Inazuma Eleven GO Galaxy, tactic 8): a new special tactic,
+# a copy of Absolute Barrier (wht30180: stuns the carrier and takes the ball) that weakens the defence of the rivals
+# instead of their attack.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90020"
+from = "wht30180"
+
+[add.cells]
+key = "wht90020"
+name_text = 0xC5D6FE16  # wht90020_name_text (texts.toml)
+desc_text = 0x350A7EFC  # wht90020_desc_text
+event_start = "ev65_80908"  # infinite_zero.animations.toml
+REF_EFFECT = { set = [
+  { effect = 0xDF6877FF },  # stuns the rival with the ball
+  { effect = 0xA86F4769 },  # the rival loses the ball
+  { effect = 0xA4AC1DDF, add_status = 10 },  # defence of the rival team -10 %
+] }

@@ -1,0 +1,128 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# The Wall (A) (Inazuma Eleven SD, ザ・ウォール in its Ares version, SD move 1300103): El muro (whd00010) staged as the SD move:
+# the defender leaps and strikes the pitch with both fists, a cliff of rock rises before him, leans over
+# and falls on the attacker, and the ball comes down at the feet of the defender. Before a shot the cliff leans
+# over the ball, which stops it as it falls and holds it up.
+# Its numbers (power, TP, recast), its element and its own effect are its base's; its series is Ares, as every move of the mods
+# named «(A)» (owner 2026-12-27). The players of Ares and Orion whose set had the base learn it in its place (owner 2026-12-28), and it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
+# The effect object ev63863000 holds the cliff, the stones and the dust: a frozen built asset beside this file, listed in
+# `_frozen_assets.tsv` (family `the_wall_ares`). The game's own wall (ev62000100) is hidden in every cut.
+[[add]]
+id = "The_Wall_Ares"
+series = "VR.Series.IEAres"
+base = "VR.Technique.The_Wall"
+growth_type = "infinity_z"
+manual = true
+event = "VictoryRoadDeluxe.Technique.The_Wall_Ares"
+fail_event = "VictoryRoadDeluxe.the_wall_ares_block"
+name = {
+  en = "The Wall (A)",
+  es = "El muro (A)",
+  fr = "Le Mur (A)",
+  de = "Die Mauer (A)",
+  it = "Muro di Roccia (A)",
+  pt = "O Muro (A)",
+  ja = "ザ・ウォール（A）",
+  zh_hans = "大岩壁（A）",
+  zh_hant = "大岩壁（A）",
+}
+description = {
+  en = "Strike the pitch with both fists and raise\na cliff that comes down on your rival.",
+  es = "Golpea el césped con los puños y levanta\nun acantilado que se desploma sobre el rival.",
+  fr = "Frappez le terrain des deux poings et dressez\nune falaise qui s'abat sur l'adversaire.",
+  de = "Schlag mit beiden Fäusten auf den Rasen und lass\neine Felswand auf den Gegner stürzen.",
+  it = "Colpisci il campo con i pugni e innalza\nuna parete di roccia che crolla sul rivale.",
+  pt = "Golpeie o gramado com os punhos e erga\num penhasco que desaba sobre o rival.",
+  ja = "両こぶしで大地を打ち、そびえ立つ岩壁を\n相手に向かって倒す！",
+  zh_hans = "双拳猛击地面，升起巨大岩壁，\n向对手轰然倒下。",
+  zh_hant = "雙拳猛擊地面，升起巨大岩壁，\n向對手轟然倒下。",
+}
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.Technique.The_Wall_Ares"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0020"
+clips = { c0020 = "leap" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.Technique.The_Wall_Ares"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0030"
+clips = { c0030 = "slam" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.Technique.The_Wall_Ares"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0040"
+clips = { c0040 = "rise" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.Technique.The_Wall_Ares"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0050"
+clips = { c0050 = "lean" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.Technique.The_Wall_Ares"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0060"
+clips = { c0060 = "fall" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.Technique.The_Wall_Ares"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0070"
+clips = { c0070 = "end" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.the_wall_ares_block"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0020"
+clips = { c0020 = "leap" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.the_wall_ares_block"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0030"
+clips = { c0030 = "slam" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.the_wall_ares_block"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0040"
+clips = { c0040 = "rise" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.the_wall_ares_block"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0050"
+clips = { c0050 = "lean" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[add.event_effect]]
+event = "VictoryRoadDeluxe.the_wall_ares_block"
+object = "effect/event/ev63/ev63863000/ev63863000.objbin"
+actor = "the_wall_ares_rock"
+cut = "c0060"
+clips = { c0060 = "hold" }
+attach = { point = "point_eff", locator = "evp_eff01" }

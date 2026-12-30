@@ -1,0 +1,20 @@
+type = "VRFW.Game.TableEdit"
+# Optical Fibre (Inazuma Eleven GO Galaxy, tactic 21): a new special tactic,
+# a copy of Bounce and Trounce (wht30420: passes nobody cuts, linked by its pass formation) that strengthens the moves
+# of several players instead of rewarding focus wins.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[add]]
+id = "wht90100"
+from = "wht30420"
+
+[add.cells]
+key = "wht90100"
+name_text = 0xF47BB90C  # wht90100_name_text (texts.toml)
+desc_text = 0x04A739E6  # wht90100_desc_text
+event_start = "ev65_80921"  # optical_fibre.animations.toml
+REF_EFFECT = { set = [
+  { effect = 0xF4AD85F3, add_status = 0xCCA98071 },  # passes are not intercepted, with the base's pass formation
+  { effect = 0xB25A5F1F, add_status = 20 },  # power of the moves of several players +20 %
+] }

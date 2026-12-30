@@ -85,7 +85,7 @@ local ORDER_NUMBERS, NOTICE_AT = 3, 50
 local ACTIVE, WAITS, NO_ORDER = 1, 2, 6
 -- Why an order was refused, as the notice says it (a waiting one shows its name and its seconds).
 local WHY = {[3] = 3709331416, [4] = 536941386, [5] = 2546939766}
-local PLACE_KEYS = {"folded_x", "folded_x_beside", "open_x", "centre_y", "plate_scale", "side_x", "up_y", "notice_y"}
+local PLACE_KEYS = {"folded_x", "folded_x_beside", "open_x", "centre_y", "centre_y_panels", "plate_scale", "side_x", "up_y", "notice_y"}
 
 Hud.feed = Hud.feed or {}
 
@@ -163,7 +163,8 @@ end
 local function draw_wheel(at, dir)
   local menu = VRFW.host.menu_command
   local x = dir ~= nil and (dir > 0 and at.open_x or Hud.beside and at.folded_x_beside or at.folded_x) or nil
-  local seen = dir ~= nil and dir .. " " .. x or nil
+  local y = Hud.panels and at.centre_y_panels or at.centre_y
+  local seen = dir ~= nil and dir .. " " .. x .. " " .. y or nil
   if seen == Hud.wheel then
     return
   end
@@ -173,7 +174,7 @@ local function draw_wheel(at, dir)
     menu(711242136, WHEEL, 0, false)
     return
   end
-  VRFW.tactics_hud.place(WHEEL, x, at.centre_y, 1)
+  VRFW.tactics_hud.place(WHEEL, x, y, 1)
   menu(VRFW.commands.SET_SPRITE, WHEEL, ATLAS, WHEEL_SPRITE[dir], 3944247612, 0, 0)
   if appear then
     menu(3405944500, WHEEL, 1457127177, true, 0)
@@ -260,6 +261,10 @@ function Hud.step()
     if not VRFW.menu_event.listen(FEED, OWNER, Hud.heard) then
       log("no menu feed reaches this menu: no wheel")
     end
+    -- the panels of a local multiplayer match take the corner under the wheel
+    VRFW.menu_event.listen("VRFW.local_panels", OWNER .. ".panels", function(...)
+      Hud.panels, Hud.due = select("#", ...) > 0, true
+    end)
   end
   if Hud.due then
     Hud.due = false

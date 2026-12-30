@@ -63,6 +63,8 @@ do
                 [2113285063] = true, [VRFW.commands.TEAM_DIRECTOR] = true,
                 [VRFW.commands.TEAM_AI_ROLE] = true, [VRFW.commands.TEAM_BUILD_TYPE] = true},
     FRAME_LABELS = VRFW.menu_keys.FORMATION_FRAME_LABELS,
+    FIELD5_LABELS = {VRFW.crc32("evt_b5_leader"), VRFW.crc32("evt_b5_leader_blank")},   -- the places' are added below
+    LAST_PLACE = 18,     -- last place of a team: the third manager
     HIDE = {[3966159602] = true,     -- soccer11_40_synergy_attachment_button_pillar
             [212184996] = true},     -- soccer11_40_synergy_attachment_button_flag
     REFUSE = {[2722879973] = true, [3966159602] = true, [212184996] = true},
@@ -70,6 +72,11 @@ do
     on = false, dock = nil, logs = 0,
   }
   VictoryRoadDeluxe.friendly_bank = PB
+  for place = 0, PB.LAST_PLACE do
+    for _, label in ipairs({"evt_b5_card_%02d", "evt_b5_blank_%02d"}) do
+      PB.FIELD5_LABELS[#PB.FIELD5_LABELS + 1] = VRFW.crc32(label:format(place))
+    end
+  end
   -- The 5v5 pitch opens and closes with the bank (its group row keeps the default flags) and stays hidden outside the
   -- 5v5 view. Retail's formation UI opens the formation layer by hand when it is not open yet (OpenCommonSoccerFormationUI)
   -- and the bank never closes it; outside the group the pitch would sit outside the bank's close and hold it.
@@ -162,7 +169,7 @@ end
   end
 
   function PB.free_slot(set)
-    for pos = 0, 18 do
+    for pos = 0, PB.LAST_PLACE do
       local ok, idx = funcLuaCommand(VRFW.commands.TEAM_POSITION_MEMBER, set, 1, pos)
       if not ok or type(idx) ~= "number" then
         idx = pos
@@ -252,11 +259,22 @@ end
     end
   end)
 
+  -- Both pitches of the bank are open and both hang the same card instances on their own locators, so the pitch not in
+  -- use lets go of them; left on, the hidden 5v5 pitch pulls the 11v11 cards to its places.
+  local function release(pitch, labels)
+    for _, label in ipairs(labels) do
+      VRFW.host.menu_command(1774843228, pitch, 0, label, false)
+    end
+  end
+  -- At its setup, before it opens: its object does not detach a card already hung (no m_isDettachParentTraceOff).
+  on("OnSetupLayer", "after", function(_, layer)
+    if not PB.on and layer == PB.LAYER then
+      release(PB.LAYER, PB.FIELD5_LABELS)
+    end
+  end)
   on("OnOpenLayer", "before", function(layer)
     if PB.on and layer == PB.FRAME then
-      for _, label in ipairs(PB.FRAME_LABELS) do
-        VRFW.host.menu_command(1774843228, PB.FRAME, 0, label, false)
-      end
+      release(PB.FRAME, PB.FRAME_LABELS)
     end
   end)
   on("OnOpenLayer", "after", function(_, layer)

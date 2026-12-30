@@ -29,8 +29,6 @@ P.C = {
   CHARA_INFO = VRFW.commands.CHARA_STATUS,        -- (handle, 0): level
   FORMATION_INFO = @crc:CMND_GET_SOCCER_FORMATION_INFO@,
   TEXT_OF_ID = VRFW.commands.TEXT_OF_ID,   -- (text id) -> the string (the formation's name)
-  MENU_CTRL = @crc:MENU_CTRL@,
-  POINTER = VRFW.commands.POINTER_POSITION,      -- the pointer's screen px (y down)
   ENTER_CLICK = @crc:CMD_ENTER_CLICK@,        -- mouse, Enter, A
   ENTER = @crc:CMD_ENTER@,              -- Enter, A (so a click is ENTER_CLICK without ENTER)
   SE = @crc:CMND_SND_PLAY_SE@, SE_DECIDE = @crc:sy0000@,
@@ -517,14 +515,14 @@ function P.open_team_dock()
 end
 
 local function button_clicked()
-  local held = VRFW.input_news.down(P.C.ENTER_CLICK, P.C.MENU_CTRL)
-    and not VRFW.input_news.down(P.C.ENTER, P.C.MENU_CTRL)
+  local held = VRFW.input_news.down(P.C.ENTER_CLICK)
+    and not VRFW.input_news.down(P.C.ENTER)
   local pressed = held and not P.click_prev
   P.click_prev = held
   if not pressed or P.button == nil then
     return false
   end
-  local mx, my = VRFW.host.menu_command(P.C.POINTER)
+  local mx, my = VRFW.screen_space.pointer()
   if type(mx) ~= "number" or type(my) ~= "number" then
     return false
   end

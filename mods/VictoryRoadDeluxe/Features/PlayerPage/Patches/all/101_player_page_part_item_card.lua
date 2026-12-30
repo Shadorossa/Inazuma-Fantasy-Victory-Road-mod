@@ -48,7 +48,7 @@ function VictoryRoadDeluxe.player_page_part_item_card(E)
         HostHide(...)
       end
       for _, l in ipairs({G.EQ_ICON, G.EQ_DOTS, G.EQ_YPAGE}) do
-        if l ~= nil and Exists(l) then
+        if Exists(l) then
           for k = 0, IC.icon_instances_max - 1 do
             if Opened(l, k) == true then
               Cmd(C.VIS, l, k, false)
@@ -76,7 +76,7 @@ function VictoryRoadDeluxe.player_page_part_item_card(E)
 
     G.icPage, G.icPages, G.icBonus = 1, {}, ""
     function G.item_card_paged()
-      return type(IC.paged) == "table" and #G.icPages > 1
+      return IC.pager ~= nil and #G.icPages > 1
     end
 
     -- The card's rect and its row count.
@@ -87,6 +87,46 @@ function VictoryRoadDeluxe.player_page_part_item_card(E)
       end
       local h = P.first_row + (P.max_rows - 1) * P.row_pitch + P.bottom
       return {IC.rect[1], IC.rect[2], IC.rect[3], IC.rect[2] + h}, P.max_rows
+    end
+
+    -- The height of each section of a stacked card (`stack`), nil for a section the item does not have.
+    local function SectionHeights()
+      local S = IC.stack
+      local tiers = G.icEffect ~= nil and type(G.icEffect.tiers) == "table" and #G.icEffect.tiers > 0
+        and type(G.icSet) == "table"
+      return {
+        stats = G.icStatPage ~= nil and S.stats or nil,
+        effect = G.icEffectPage ~= nil and (tiers and S.effect or S.effect_one) or nil,
+        set = G.icSetPage ~= nil and S.set or nil,
+      }
+    end
+
+    -- What the card draws, top to bottom: { kind = "stats" | "effect" | "set", rect, line = the y of the line over it }.
+    -- A stacked card shows every section of the item, spread over the body, which grows upwards by stack.extra when they
+    -- need it (second answer); any other card the shown page alone.
+    function G.item_card_sections()
+      local rect = G.item_card_rect()
+      if IC.stack == nil then
+        local kind = G.icPage == G.icStatPage and "stats" or G.icPage == G.icEffectPage and "effect"
+          or G.icPage == G.icSetPage and "set" or nil
+        return {{kind = kind, rect = rect}}, false
+      end
+      local heights, out, total = SectionHeights(), {}, 0
+      for _, kind in ipairs({"stats", "effect", "set"}) do
+        if heights[kind] ~= nil then
+          out[#out + 1] = {kind = kind}
+          total = total + heights[kind]
+        end
+      end
+      local tall = total > rect[4] - rect[2]
+      local y = rect[2] - (tall and IC.stack.extra or 0)
+      local air = #out > 0 and (rect[4] - y - total) / #out or 0
+      for i, section in ipairs(out) do
+        section.line = i > 1 and y or nil
+        section.rect = {rect[1], y + air / 2, rect[3], y + air / 2 + heights[section.kind]}
+        y = y + air + heights[section.kind]
+      end
+      return out, tall
     end
 
     -- The items the shown player wears (none on a card without a player), the hovered item in its slot's place.

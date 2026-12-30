@@ -18,6 +18,8 @@ local WON_KEY = "free_match_pachanga.won."
 
 local PLAN = nil
 local FIVES = nil
+-- the job that reads the rival fives once the game runs
+local FIVES_JOB = "free match pachanga fives"
 
 -- the declared pachanga (the last mod's declaration wins)
 local function plan()
@@ -40,14 +42,11 @@ end
 
 -- free match team id -> the id of its five-a-side team: the teams of the plan's [[VRFW.FormationFitTeams]] rule, each one
 -- keyed `<KeyPrefix><source key>`, also for the framework's free-match copy `<source key>_flat` of a source team
-local function fives()
-  if FIVES ~= nil then
-    return FIVES
-  end
-  FIVES = {}
+local function read_fives()
+  local out = {}
   local p = plan()
   if not p or type(p.rivals) ~= "string" then
-    return FIVES
+    return out
   end
   local prefix = nil
   for _, file in ipairs(VRFW.files.declarations(TEAM_TYPE, RULE_KEY)) do
@@ -61,29 +60,41 @@ local function fives()
   end
   if prefix == nil then
     warn("rival fives: no [[VRFW.FormationFitTeams]] rule " .. p.rivals .. ": a pachanga has no rival")
-    return FIVES
+    return out
   end
   local rows, why = VRFW.catalogue.pool({ key_prefix = prefix, columns = { "id", "key" } })
   if not rows then
     warn("rival fives: team_config not readable (" .. tostring(why) .. ")")
-    return FIVES
+    return out
   end
   for _, r in ipairs(rows) do
     local key, id = r.key or r[2], r.id or r[1]
     if type(key) == "string" and type(id) == "number" then
       local source = key:sub(#prefix + 1)
-      FIVES[VRFW.crc32(source)] = VRFW.ids.unsigned(id)
-      FIVES[VRFW.crc32(source .. FLAT_SUFFIX)] = VRFW.ids.unsigned(id)
+      out[VRFW.crc32(source)] = VRFW.ids.unsigned(id)
+      out[VRFW.crc32(source .. FLAT_SUFFIX)] = VRFW.ids.unsigned(id)
     end
   end
   info(string.format("rival fives of %s: %d", p.rivals, #rows))
+  return out
+end
+
+-- the rival fives; the rest of the job runs now when it has not ended yet
+local function fives()
+  if FIVES == nil and VRFW.job.running(FIVES_JOB) then VRFW.job.finish(FIVES_JOB) end
+  if FIVES == nil then FIVES = read_fives() end
   return FIVES
 end
 
 -- the declared pachanga read here at load, not in the free match list's first frame (issues.log 2026-11-26: the first
 -- CMND_VICTORYROADDELUXE_FREE_MATCH_PACHANGA_FIVE spent 43.7 ms reading the declarations); the rival fives need the
--- game's team_config, read at their first use
+-- game's team_config, read by a job (owner log 2026-12-28: 951 ms in the list's first frame, 925 of them the team files,
+-- which the next start walks ahead on its background threads)
 plan()
+VRFW.job.start(FIVES_JOB, function()
+  local read = read_fives()
+  FIVES = FIVES or read
+end)
 
 -- (free match team id) -> the id of the five-a-side team a pachanga against it plays, or nil when it has none
 function VictoryRoadDeluxe.FreeMatchPachangaFive(team)
@@ -91,6 +102,15 @@ function VictoryRoadDeluxe.FreeMatchPachangaFive(team)
     return nil
   end
   return fives()[VRFW.ids.unsigned(team)]
+end
+
+-- -> the game and the difficulty of the match a pachanga plays, nil without a declaration
+function VictoryRoadDeluxe.FreeMatchPachangaRow()
+  local p = plan()
+  if not p then
+    return nil
+  end
+  return VRFW.crc32(p.game), tonumber(p.difficulty) or 1
 end
 
 local function key_of(game, class)

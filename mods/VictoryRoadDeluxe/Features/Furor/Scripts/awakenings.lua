@@ -1,10 +1,13 @@
--- vrfw: read_order = "Furor", if_option = "furor"
+-- vrfw: read_order = "Furor"
+-- (no `switch`: while the row `furor` is off the gauge sends no form_start and no phase, and the end of a form that ran is
+-- still heard, so `running` never keeps one)
 -- Furor > the awakenings on the furor gauge: each running awakening drains its team's gauge at a share of the phase's drain,
 -- the team's furor phase ends the awakenings of that team, and a save by a keeper who runs the save awakening adds furor (match-resource.md §7c; the start gate is data in
 -- gauge.toml [add.form], the refusal during the phase is Furor/awakenings.toml; the awakenings' own effects hold with Furor
 -- on or off: Awakening/awakening_effects.toml).
 
 local GAUGE = "VictoryRoadDeluxe.furor_gauge"
+local FRAMEWORK, PHASE_DRAIN = "VRFW", "TeamMomentum.PhaseDrain"
 local PREFIX = "match:resource:" .. GAUGE .. ":"
 local setting = VRFW.settings.of_type   -- options.toml [config.furor_awakenings], an error when missing
 local DIVISOR = setting("furor_awakenings.drain_divisor", "number", 1, 1000)
@@ -19,7 +22,7 @@ local _, warn = VRFW.logger("furor_awakenings")
 -- An awakening started on the gauge: it drains the phase's drain / DIVISOR per live second while it runs.
 VRFW.on(PREFIX .. "form_start", function(ev)
   if not (ev.actor and ev.actor.handle) then return nil end
-  local phase = TeamMomentum and TeamMomentum.PhaseDrain(GAUGE)
+  local phase = VRFW.call_export(FRAMEWORK, PHASE_DRAIN, GAUGE)
   if phase == nil then
     warn(string.format("actor 0x%X: %s has no phase drain, the awakening keeps the gauge as it is", ev.actor.handle, GAUGE))
     return nil

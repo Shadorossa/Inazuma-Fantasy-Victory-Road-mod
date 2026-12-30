@@ -74,139 +74,118 @@ write = "[[state(VictoryRoadDeluxe.battle_bay_draft.party) + Party.MatchTeams]:u
 
 # ------------------------------------------------------------------------------------------------ commands
 
-# -> ok, team, phase (0 none, 1 picking, 2 complete, 3 Campaign), places filled, places
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_INFO"
-handler = "VictoryRoadDeluxe.BattleBayDraftInfo"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_"
+handlers = "VictoryRoadDeluxe"
+needs = [
+  "battle_bay_enjoy_table",
+  "BattleBayEnjoyTable",
+  "BattleBayEnjoyRow",
+  "TeamRecord",
+  "MemberRow",
+]
+list = [
+  # -> ok, team, phase (0 none, 1 picking, 2 complete, 3 Campaign), places filled, places
+  "BATTLE_BAY_DRAFT_INFO",
 
-# (row, -1 = read; direction) -> ok, scouts, gender, random moves (1 = on; on while chaos is), chaos mode (1 = on), whether
-# the filtered pool fills a draft, its size
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FILTERS"
-handler = "VictoryRoadDeluxe.BattleBayDraftFilters"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # (row, -1 = read; direction) -> ok, scouts, gender, random moves (1 = on; on while chaos is), chaos mode (1 = on), whether
+  # the filtered pool fills a draft, its size
+  "BATTLE_BAY_DRAFT_FILTERS",
 
-# (1 = with the panel's filters and «Random special moves») -> ok, places: a new draft (the placeholders written back first)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_BEGIN"
-handler = "VictoryRoadDeluxe.BattleBayDraftBegin"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # (1 = with the panel's filters and «Random special moves») -> ok, places: a new draft (the placeholders written back first)
+  "BATTLE_BAY_DRAFT_BEGIN",
 
-# -> ok, the number of places
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SLOTS"
-handler = "VictoryRoadDeluxe.BattleBayDraftSlots"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # -> ok, the number of places
+  "BATTLE_BAY_DRAFT_SLOTS",
 
-# (place) -> ok, slot, position, x, y, pick or 0, placeholder, role label text ids left / right ([config.draft.roles], 0 =
-# none) (one place per call: the answers are capped)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SLOT"
-handler = "VictoryRoadDeluxe.BattleBayDraftSlot"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # (place) -> ok, slot, position, x, y, pick or 0, placeholder, role label text ids left / right ([config.draft.roles], 0 =
+  # none), whether the captain is on it (one place per call: the answers are capped)
+  "BATTLE_BAY_DRAFT_SLOT",
 
-# (place) -> ok, place, slot, position, n, (card, position, team) x n: the place's offer (kept until picked)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_CANDIDATES"
-handler = "VictoryRoadDeluxe.BattleBayDraftCandidates"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # (place) -> ok, place, slot, position, n, (card, position, team) x n: the place's offer (kept until picked)
+  "BATTLE_BAY_DRAFT_CANDIDATES",
 
-# (place, candidate) -> ok, done, slot, card, places filled: the candidate taken, the rows written
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_PICK"
-handler = "VictoryRoadDeluxe.BattleBayDraftPick"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # (place, candidate) -> ok, done, slot, card, places filled: the candidate taken, the rows written
+  "BATTLE_BAY_DRAFT_PICK",
 
-# -> ok, done, places filled: every open place takes a candidate of its normal offer ([config.draft] auto_pick)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_AUTO"
-handler = "VictoryRoadDeluxe.BattleBayDraftAuto"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # -> ok, n, (card, position, team) x n: the captain's pack, while the draft has no pick yet ([config.draft] captain_first)
+  "BATTLE_BAY_DRAFT_CAPTAINS",
 
-# -> true: the placeholders back, no draft (a running drafted Campaign is kept)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_ABANDON"
-handler = "VictoryRoadDeluxe.BattleBayDraftAbandon"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # (candidate) -> ok, place, card: the captain on the first open starter place of his position, the rows written
+  "BATTLE_BAY_DRAFT_CAPTAIN_PICK",
 
-# (slot) -> true when the free match's Draft tile was decided with the drafted squad
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_DECIDE"
-handler = "VictoryRoadDeluxe.BattleBayDraftDecide"
-needs = ["BattleBay.EnjoyMenuDecide", "BattleBayGridMenu", "BattleBayGridSlot", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # -> ok, done, places filled: every open place takes a candidate of its normal offer ([config.draft] auto_pick)
+  "BATTLE_BAY_DRAFT_AUTO",
 
-# (start) -> ok, count, current formation, up to 12 formations of the draft's offer from `start`
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FORMATIONS"
-handler = "VictoryRoadDeluxe.BattleBayDraftFormations"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # -> true: the player leaves the Draft screen or its grid: the draft not played yet waits in the save slot, the placeholders
+  # go back on the rows
+  "BATTLE_BAY_DRAFT_LEAVE",
 
-# (formation) -> ok: the draft plays it (the starters' places move, the picks stay on their slots)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SET_FORMATION"
-handler = "VictoryRoadDeluxe.BattleBayDraftSetFormation"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # (slot) -> true when the free match's Draft tile was decided with the drafted squad
+  {
+    name = "BATTLE_BAY_DRAFT_DECIDE",
+    needs = [
+      "BattleBay.EnjoyMenuDecide",
+      "BattleBayGridMenu",
+      "BattleBayGridSlot",
+      "battle_bay_enjoy_table",
+      "BattleBayEnjoyTable",
+      "BattleBayEnjoyRow",
+      "TeamRecord",
+      "MemberRow",
+    ],
+  },
 
-# (formation, slot) -> ok, position, x, y: a starter's place in a formation
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_FORMATION_PLACE"
-handler = "VictoryRoadDeluxe.BattleBayDraftFormationPlace"
+  # (start) -> ok, count, current formation, up to 12 formations of the draft's offer from `start`
+  "BATTLE_BAY_DRAFT_FORMATIONS",
 
-# (part) -> ok, a part of the pack opening's look ([config.draft.pack]): 0 timings, sizes and sounds, 1 the effects,
-# 2 the rarity glows (count, swatches)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_PACK"
-handler = "VictoryRoadDeluxe.BattleBayDraftPack"
+  # (formation) -> ok: the draft plays it (the starters' places move, the picks stay on their slots)
+  "BATTLE_BAY_DRAFT_SET_FORMATION",
 
-# (part 0 / 1) -> ok, that part of the left panel's layout ([config.draft.side]: 0 kit unit and tactic plates, 1 panel,
-# headers, bands, staff headers, pitch labels)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SIDE"
-handler = "VictoryRoadDeluxe.BattleBayDraftSide"
+  # (formation, slot) -> ok, position, x, y: a starter's place in a formation
+  { name = "BATTLE_BAY_DRAFT_FORMATION_PLACE", needs = [] },
 
-# -> ok, how the starters' cards fit the Draft's pitch ([config.draft.pitch])
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_PITCH"
-handler = "VictoryRoadDeluxe.BattleBayDraftPitch"
+  # (part) -> ok, a part of the pack opening's look ([config.draft.pack]): 0 timings, sizes and sounds, 1 the effects,
+  # 2 the rarity glows (count, swatches)
+  { name = "BATTLE_BAY_DRAFT_PACK", needs = [] },
 
-# -> ok, whether the pointer selects and confirms on the Draft screen ([config.draft] mouse)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_MOUSE"
-handler = "VictoryRoadDeluxe.BattleBayDraftMouse"
+  # (part 0 / 1) -> ok, that part of the left panel's layout ([config.draft.side]: 0 kit unit and tactic plates, 1 panel,
+  # headers, bands, staff headers, pitch labels)
+  { name = "BATTLE_BAY_DRAFT_SIDE", needs = [] },
 
-# -> the Draft's phase: the top menu sync of the drafted squad with the saved Campaign
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SYNC"
-handler = "VictoryRoadDeluxe.BattleBayDraftSync"
-needs = ["battle_bay_session", "BattleBaySession", "battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # -> ok, how the starters' cards fit the Draft's pitch ([config.draft.pitch])
+  { name = "BATTLE_BAY_DRAFT_PITCH", needs = [] },
 
-# -> ok, kit uniform (0 = the team's own), tactic slots, the drafted tactic of each slot (0 = none)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_LOADOUT"
-handler = "VictoryRoadDeluxe.BattleBayDraftLoadout"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # -> ok, whether the pointer selects and confirms on the Draft screen ([config.draft] mouse)
+  { name = "BATTLE_BAY_DRAFT_MOUSE", needs = [] },
 
-# (start) -> ok, kits, (item, uniform) of up to 8 kits from `start`: every kit item of the game (the screen keeps the
-# ones the player owns)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_KITS"
-handler = "VictoryRoadDeluxe.BattleBayDraftKits"
+  # -> the Draft's phase: the top menu sync of the drafted squad with the saved Campaign
+  {
+    name = "BATTLE_BAY_DRAFT_SYNC",
+    needs = [
+      "battle_bay_session",
+      "BattleBaySession",
+      "battle_bay_enjoy_table",
+      "BattleBayEnjoyTable",
+      "BattleBayEnjoyRow",
+      "TeamRecord",
+      "MemberRow",
+    ],
+  },
 
-# (uniform, 0 = the team's own) -> ok: the kit the drafted team wears in its matches
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_SET_KIT"
-handler = "VictoryRoadDeluxe.BattleBayDraftSetKit"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # -> ok, kit uniform (0 = the team's own), tactic slots, the drafted tactic of each slot (0 = none)
+  "BATTLE_BAY_DRAFT_LOADOUT",
 
-# (tactic slot) -> ok, slot, n, (special tactic, rarity) x n: the slot's offer, once every player is drafted
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_TACTIC_CANDIDATES"
-handler = "VictoryRoadDeluxe.BattleBayDraftTacticCandidates"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # (start) -> ok, kits, (item, uniform) of up to 8 kits from `start`: every kit item of the game (the screen keeps the
+  # ones the player owns)
+  { name = "BATTLE_BAY_DRAFT_KITS", needs = [] },
 
-# (tactic slot, candidate) -> ok, special tactic, every tactic drafted
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_TACTIC_PICK"
-handler = "VictoryRoadDeluxe.BattleBayDraftTacticPick"
-needs = ["battle_bay_enjoy_table", "BattleBayEnjoyTable", "BattleBayEnjoyRow", "TeamRecord", "MemberRow"]
+  # (uniform, 0 = the team's own) -> ok: the kit the drafted team wears in its matches
+  "BATTLE_BAY_DRAFT_SET_KIT",
+
+  # (tactic slot) -> ok, slot, n, (special tactic, rarity) x n: the slot's offer, once every player is drafted
+  "BATTLE_BAY_DRAFT_TACTIC_CANDIDATES",
+
+  # (tactic slot, candidate) -> ok, special tactic, every tactic drafted
+  "BATTLE_BAY_DRAFT_TACTIC_PICK",
+]

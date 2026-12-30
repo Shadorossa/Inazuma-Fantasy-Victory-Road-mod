@@ -19,6 +19,8 @@ local UNGRADED = "VictoryRoadDeluxe.HissatsuGrades.Ungraded"
 -- the slot whose grades are in the table, nil while none is
 local ready_slot = nil
 local ungraded_filled = false
+-- the moves the table holds of each player: { [handle] = { [move] = true } }
+local held = {}
 
 -- the moves without grades (Records.has_grades false), filled once: the aura and spirit tables do not change in a session
 local function fill_ungraded()
@@ -35,7 +37,7 @@ end
 --- are read); answers true when it is.
 function M.fill(st)
   Native.table_clear(READY)
-  ready_slot = nil
+  ready_slot, held = nil, {}
   if not st or st.waiting or not Keys.ready() then
     Native.table_clear(GRADES)
     return false
@@ -48,7 +50,11 @@ function M.fill(st)
       for sk, e in pairs(moves) do
         local s = tonumber(sk, 16)
         local g = s and type(e) == "table" and Records.grade_for(s, tonumber(e[2]) or 0) or 0
-        if g > 0 then entries[#entries + 1] = { { st.slot, hdl, s }, g } end
+        if g > 0 then
+          entries[#entries + 1] = { { st.slot, hdl, s }, g }
+          held[hdl] = held[hdl] or {}
+          held[hdl][s] = true
+        end
       end
     end
   end
@@ -70,7 +76,19 @@ end
 function M.set(st, c, s, g)
   if ready_slot == nil or ready_slot ~= st.slot then return end
   local want = Records.grade_for(s, g)
-  Native.table_set(GRADES, { st.slot, u32(c), u32(s) }, want > 0 and want or nil)
+  c, s = u32(c), u32(s)
+  Native.table_set(GRADES, { st.slot, c, s }, want > 0 and want or nil)
+  held[c] = held[c] or {}
+  held[c][s] = want > 0 or nil
+end
+
+--- A new card took handle `c`: the grades of the released card that held it leave the table. A new card has a card id of
+--- its own (docs/framework/card-id.md), so the store has none for it yet. The rest of the table stays: filling it again
+--- walked every card of the store at each join (14 ms each, 236 ms for the 16 of a team dock, owner log 2026-12-22).
+function M.joined(c)
+  c = u32(c)
+  for s in pairs(ready_slot ~= nil and held[c] or {}) do Native.table_set(GRADES, { ready_slot, c, s }, nil) end
+  held[c] = nil
 end
 
 return M

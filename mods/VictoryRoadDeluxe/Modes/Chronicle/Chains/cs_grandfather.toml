@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "cs_grandfather"` in chain_cs_grandfather_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "cs_grandfather"
@@ -9,6 +7,7 @@ difficulty = 4
 single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasGo2"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "Grandfather's Taisen Route",
@@ -25,7 +24,6 @@ title = {
 # (plan: docs/plans/mods/vrd-chain-stadium-walk.md).
 board = { layout = "hex", cols = 5, rows = 3 }
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)

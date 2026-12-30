@@ -1,0 +1,873 @@
+type = "VRFW.DailyBoard"
+
+# The missions a day of the Daily screen can have (daily.toml: how many of each tier): only what any player does in an
+# ordinary match, none that needs a spirit, a mode or an item. Missions of one group never come on the same day.
+
+# ---- element: 15 points, only what the players of one element do counts ----
+
+[[mission]]
+id = "element_goals_2"
+board = "daily"
+tier = "element"
+group = "goal"
+points = 15
+on = "VR.Event.Goal"
+count = 2
+player = "element"
+among = ["wind", "forest", "fire", "mountain"]
+text = {
+  en = "{2} players: score {1} goals",
+  es = "Jugadores de {2}: marca {1} goles",
+  fr = "Joueurs d'élément {2} : marque {1} buts",
+  de = "{2}-Spieler: erziele {1} Tore",
+  it = "Giocatori di elemento {2}: segna {1} gol",
+  pt = "Jogadores do elemento {2}: marque {1} gols",
+  ja = "{2}属性の選手でゴールを{1}回決める",
+  zh_hans = "用{2}属性球员攻入{1}球",
+  zh_hant = "用{2}屬性球員攻入{1}球",
+}
+
+[[mission]]
+id = "element_techniques_3"
+board = "daily"
+tier = "element"
+group = "technique"
+points = 15
+on = "VR.Event.Technique_Performed"
+count = 3
+player = "element"
+among = ["wind", "forest", "fire", "mountain"]
+text = {
+  en = "{2} players: use {1} Special Moves",
+  es = "Jugadores de {2}: usa {1} supertécnicas",
+  fr = "Joueurs d'élément {2} : utilise {1} techniques spéciales",
+  de = "{2}-Spieler: setze {1} Spezialtechniken ein",
+  it = "Giocatori di elemento {2}: usa {1} tecniche speciali",
+  pt = "Jogadores do elemento {2}: use {1} técnicas especiais",
+  ja = "{2}属性の選手で必殺技を{1}回使う",
+  zh_hans = "用{2}属性球员使用{1}次必杀技",
+  zh_hant = "用{2}屬性球員使用{1}次必殺技",
+}
+
+[[mission]]
+id = "element_duels_4"
+board = "daily"
+tier = "element"
+group = "duel"
+points = 15
+on = "VR.Event.Duel_Won"
+count = 4
+player = "element"
+among = ["wind", "forest", "fire", "mountain"]
+text = {
+  en = "{2} players: win {1} duels",
+  es = "Jugadores de {2}: gana {1} duelos",
+  fr = "Joueurs d'élément {2} : gagne {1} duels",
+  de = "{2}-Spieler: gewinne {1} Duelle",
+  it = "Giocatori di elemento {2}: vinci {1} duelli",
+  pt = "Jogadores do elemento {2}: vença {1} duelos",
+  ja = "{2}属性の選手でデュエルに{1}回勝つ",
+  zh_hans = "用{2}属性球员赢得{1}次对决",
+  zh_hant = "用{2}屬性球員贏得{1}次對決",
+}
+
+[[mission]]
+id = "element_dribbles_2"
+board = "daily"
+tier = "element"
+group = "dribble"
+points = 15
+on = "VR.Event.Dribble_Won"
+count = 2
+player = "element"
+among = ["wind", "forest", "fire", "mountain"]
+text = {
+  en = "{2} players: dribble past {1} rivals",
+  es = "Jugadores de {2}: regatea a {1} rivales",
+  fr = "Joueurs d'élément {2} : dribble {1} adversaires",
+  de = "{2}-Spieler: dribble an {1} Gegnern vorbei",
+  it = "Giocatori di elemento {2}: dribbla {1} avversari",
+  pt = "Jogadores do elemento {2}: drible {1} rivais",
+  ja = "{2}属性の選手で相手を{1}回かわす",
+  zh_hans = "用{2}属性球员过掉{1}次对手",
+  zh_hant = "用{2}屬性球員過掉{1}次對手",
+}
+
+[[mission]]
+id = "element_steals_2"
+board = "daily"
+tier = "element"
+group = "steal"
+points = 15
+on = "VR.Event.Block_Won"
+count = 2
+player = "element"
+among = ["wind", "forest", "fire", "mountain"]
+text = {
+  en = "{2} players: take the ball from {1} rivals",
+  es = "Jugadores de {2}: quita el balón a {1} rivales",
+  fr = "Joueurs d'élément {2} : prends le ballon à {1} adversaires",
+  de = "{2}-Spieler: nimm {1} Gegnern den Ball ab",
+  it = "Giocatori di elemento {2}: togli la palla a {1} avversari",
+  pt = "Jogadores do elemento {2}: tome a bola de {1} rivais",
+  ja = "{2}属性の選手で相手から{1}回ボールを奪う",
+  zh_hans = "用{2}属性球员从对手脚下抢断{1}次",
+  zh_hant = "用{2}屬性球員從對手腳下搶斷{1}次",
+}
+
+# ---- position: 20 points, only what the players of one position (that of their card) do counts ----
+
+[[mission]]
+id = "position_goals_3"
+board = "daily"
+tier = "position"
+group = "goal"
+points = 20
+on = "VR.Event.Goal"
+count = 3
+player = "position"
+among = ["FW", "MF"]
+text = {
+  en = "{2}: score {1} goals",
+  es = "{2}: marca {1} goles",
+  fr = "{2} : marque {1} buts",
+  de = "{2}: erziele {1} Tore",
+  it = "{2}: segna {1} gol",
+  pt = "{2}: marque {1} gols",
+  ja = "{2}でゴールを{1}回決める",
+  zh_hans = "用{2}攻入{1}球",
+  zh_hant = "用{2}攻入{1}球",
+}
+
+[[mission]]
+id = "position_techniques_4"
+board = "daily"
+tier = "position"
+group = "technique"
+points = 20
+on = "VR.Event.Technique_Performed"
+count = 4
+player = "position"
+among = ["DF", "MF", "FW"]
+text = {
+  en = "{2}: use {1} Special Moves",
+  es = "{2}: usa {1} supertécnicas",
+  fr = "{2} : utilise {1} techniques spéciales",
+  de = "{2}: setze {1} Spezialtechniken ein",
+  it = "{2}: usa {1} tecniche speciali",
+  pt = "{2}: use {1} técnicas especiais",
+  ja = "{2}で必殺技を{1}回使う",
+  zh_hans = "用{2}使用{1}次必杀技",
+  zh_hant = "用{2}使用{1}次必殺技",
+}
+
+[[mission]]
+id = "position_duels_5"
+board = "daily"
+tier = "position"
+group = "duel"
+points = 20
+on = "VR.Event.Duel_Won"
+count = 5
+player = "position"
+among = ["DF", "MF", "FW"]
+text = {
+  en = "{2}: win {1} duels",
+  es = "{2}: gana {1} duelos",
+  fr = "{2} : gagne {1} duels",
+  de = "{2}: gewinne {1} Duelle",
+  it = "{2}: vinci {1} duelli",
+  pt = "{2}: vença {1} duelos",
+  ja = "{2}でデュエルに{1}回勝つ",
+  zh_hans = "用{2}赢得{1}次对决",
+  zh_hant = "用{2}贏得{1}次對決",
+}
+
+[[mission]]
+id = "position_dribbles_3"
+board = "daily"
+tier = "position"
+group = "dribble"
+points = 20
+on = "VR.Event.Dribble_Won"
+count = 3
+player = "position"
+among = ["MF", "FW"]
+text = {
+  en = "{2}: dribble past {1} rivals",
+  es = "{2}: regatea a {1} rivales",
+  fr = "{2} : dribble {1} adversaires",
+  de = "{2}: dribble an {1} Gegnern vorbei",
+  it = "{2}: dribbla {1} avversari",
+  pt = "{2}: drible {1} rivais",
+  ja = "{2}で相手を{1}回かわす",
+  zh_hans = "用{2}过掉{1}次对手",
+  zh_hant = "用{2}過掉{1}次對手",
+}
+
+[[mission]]
+id = "position_steals_3"
+board = "daily"
+tier = "position"
+group = "steal"
+points = 20
+on = "VR.Event.Block_Won"
+count = 3
+player = "position"
+among = ["DF", "MF"]
+text = {
+  en = "{2}: take the ball from {1} rivals",
+  es = "{2}: quita el balón a {1} rivales",
+  fr = "{2} : prends le ballon à {1} adversaires",
+  de = "{2}: nimm {1} Gegnern den Ball ab",
+  it = "{2}: togli la palla a {1} avversari",
+  pt = "{2}: tome a bola de {1} rivais",
+  ja = "{2}で相手から{1}回ボールを奪う",
+  zh_hans = "用{2}从对手脚下抢断{1}次",
+  zh_hant = "用{2}從對手腳下搶斷{1}次",
+}
+
+# ---- team: 30 points, only what the players of one team, whatever their season do counts ----
+
+[[mission]]
+id = "team_goals_3"
+board = "daily"
+tier = "team"
+group = "goal"
+points = 30
+on = "VR.Event.Goal"
+count = 3
+player = "team"
+among = [
+  "VR.BelongTeam.Raimon",
+  "VR.BelongTeam.Royal_Academy",
+  "VR.BelongTeam.Alpine",
+  "VR.BelongTeam.Zeus",
+  "VR.BelongTeam.Occult",
+  "VR.BelongTeam.Inazuma_National",
+  "VR.BelongTeam.Kirkwood",
+  "VR.BelongTeam.Dragon_Link",
+  "VR.BelongTeam.Chrono_Storm",
+  "VR.BelongTeam.Perfect_Cascade",
+  "VR.BelongTeam.Mnt_Nagumohara",
+]
+text = {
+  en = "{2} players: score {1} goals",
+  es = "Jugadores de {2}: marca {1} goles",
+  fr = "Joueurs de {2} : marque {1} buts",
+  de = "Spieler von {2}: erziele {1} Tore",
+  it = "Giocatori di {2}: segna {1} gol",
+  pt = "Jogadores de {2}: marque {1} gols",
+  ja = "{2}の選手でゴールを{1}回決める",
+  zh_hans = "用{2}的球员攻入{1}球",
+  zh_hant = "用{2}的球員攻入{1}球",
+}
+
+[[mission]]
+id = "team_techniques_6"
+board = "daily"
+tier = "team"
+group = "technique"
+points = 30
+on = "VR.Event.Technique_Performed"
+count = 6
+player = "team"
+among = [
+  "VR.BelongTeam.Raimon",
+  "VR.BelongTeam.Royal_Academy",
+  "VR.BelongTeam.Alpine",
+  "VR.BelongTeam.Zeus",
+  "VR.BelongTeam.Occult",
+  "VR.BelongTeam.Inazuma_National",
+  "VR.BelongTeam.Kirkwood",
+  "VR.BelongTeam.Dragon_Link",
+  "VR.BelongTeam.Chrono_Storm",
+  "VR.BelongTeam.Perfect_Cascade",
+  "VR.BelongTeam.Mnt_Nagumohara",
+]
+text = {
+  en = "{2} players: use {1} Special Moves",
+  es = "Jugadores de {2}: usa {1} supertécnicas",
+  fr = "Joueurs de {2} : utilise {1} techniques spéciales",
+  de = "Spieler von {2}: setze {1} Spezialtechniken ein",
+  it = "Giocatori di {2}: usa {1} tecniche speciali",
+  pt = "Jogadores de {2}: use {1} técnicas especiais",
+  ja = "{2}の選手で必殺技を{1}回使う",
+  zh_hans = "用{2}的球员使用{1}次必杀技",
+  zh_hant = "用{2}的球員使用{1}次必殺技",
+}
+
+[[mission]]
+id = "team_duels_8"
+board = "daily"
+tier = "team"
+group = "duel"
+points = 30
+on = "VR.Event.Duel_Won"
+count = 8
+player = "team"
+among = [
+  "VR.BelongTeam.Raimon",
+  "VR.BelongTeam.Royal_Academy",
+  "VR.BelongTeam.Alpine",
+  "VR.BelongTeam.Zeus",
+  "VR.BelongTeam.Occult",
+  "VR.BelongTeam.Inazuma_National",
+  "VR.BelongTeam.Kirkwood",
+  "VR.BelongTeam.Dragon_Link",
+  "VR.BelongTeam.Chrono_Storm",
+  "VR.BelongTeam.Perfect_Cascade",
+  "VR.BelongTeam.Mnt_Nagumohara",
+]
+text = {
+  en = "{2} players: win {1} duels",
+  es = "Jugadores de {2}: gana {1} duelos",
+  fr = "Joueurs de {2} : gagne {1} duels",
+  de = "Spieler von {2}: gewinne {1} Duelle",
+  it = "Giocatori di {2}: vinci {1} duelli",
+  pt = "Jogadores de {2}: vença {1} duelos",
+  ja = "{2}の選手でデュエルに{1}回勝つ",
+  zh_hans = "用{2}的球员赢得{1}次对决",
+  zh_hant = "用{2}的球員贏得{1}次對決",
+}
+
+[[mission]]
+id = "team_dribbles_4"
+board = "daily"
+tier = "team"
+group = "dribble"
+points = 30
+on = "VR.Event.Dribble_Won"
+count = 4
+player = "team"
+among = [
+  "VR.BelongTeam.Raimon",
+  "VR.BelongTeam.Royal_Academy",
+  "VR.BelongTeam.Alpine",
+  "VR.BelongTeam.Zeus",
+  "VR.BelongTeam.Occult",
+  "VR.BelongTeam.Inazuma_National",
+  "VR.BelongTeam.Kirkwood",
+  "VR.BelongTeam.Dragon_Link",
+  "VR.BelongTeam.Chrono_Storm",
+  "VR.BelongTeam.Perfect_Cascade",
+  "VR.BelongTeam.Mnt_Nagumohara",
+]
+text = {
+  en = "{2} players: dribble past {1} rivals",
+  es = "Jugadores de {2}: regatea a {1} rivales",
+  fr = "Joueurs de {2} : dribble {1} adversaires",
+  de = "Spieler von {2}: dribble an {1} Gegnern vorbei",
+  it = "Giocatori di {2}: dribbla {1} avversari",
+  pt = "Jogadores de {2}: drible {1} rivais",
+  ja = "{2}の選手で相手を{1}回かわす",
+  zh_hans = "用{2}的球员过掉{1}次对手",
+  zh_hant = "用{2}的球員過掉{1}次對手",
+}
+
+# ---- easy: 15 points each ----
+
+[[mission]]
+id = "play_1"
+board = "daily"
+tier = "easy"
+group = "match"
+points = 15
+on = "VR.Event.Match_Result"
+text = {
+  en = "Play a match",
+  es = "Juega un partido",
+  fr = "Joue un match",
+  de = "Spiele ein Spiel",
+  it = "Gioca una partita",
+  pt = "Jogue uma partida",
+  ja = "試合を1回する",
+  zh_hans = "进行1场比赛",
+  zh_hant = "進行1場比賽",
+}
+
+[[mission]]
+id = "goals_2"
+board = "daily"
+tier = "easy"
+group = "goal"
+points = 15
+on = "VR.Event.Goal"
+count = 2
+text = {
+  en = "Score {1} goals",
+  es = "Marca {1} goles",
+  fr = "Marque {1} buts",
+  de = "Erziele {1} Tore",
+  it = "Segna {1} gol",
+  pt = "Marque {1} gols",
+  ja = "ゴールを{1}回決める",
+  zh_hans = "攻入{1}球",
+  zh_hant = "攻入{1}球",
+}
+
+[[mission]]
+id = "techniques_3"
+board = "daily"
+tier = "easy"
+group = "technique"
+points = 15
+on = "VR.Event.Technique_Performed"
+count = 3
+text = {
+  en = "Use {1} Special Moves",
+  es = "Usa {1} supertécnicas",
+  fr = "Utilise {1} techniques spéciales",
+  de = "Setze {1} Spezialtechniken ein",
+  it = "Usa {1} tecniche speciali",
+  pt = "Use {1} técnicas especiais",
+  ja = "必殺技を{1}回使う",
+  zh_hans = "使用{1}次必杀技",
+  zh_hant = "使用{1}次必殺技",
+}
+
+[[mission]]
+id = "saves_1"
+board = "daily"
+tier = "easy"
+group = "save"
+points = 15
+on = "VR.Event.Save"
+text = {
+  en = "Stop a shot with your goalkeeper",
+  es = "Para un tiro con tu portero",
+  fr = "Arrête un tir avec ton gardien",
+  de = "Halte einen Schuss mit deinem Torwart",
+  it = "Para un tiro con il tuo portiere",
+  pt = "Defenda um chute com o seu goleiro",
+  ja = "キーパーでシュートを1回止める",
+  zh_hans = "用守门员挡下1次射门",
+  zh_hant = "用守門員擋下1次射門",
+}
+
+[[mission]]
+id = "duels_5"
+board = "daily"
+tier = "easy"
+group = "duel"
+points = 15
+on = "VR.Event.Duel_Won"
+count = 5
+text = {
+  en = "Win {1} duels",
+  es = "Gana {1} duelos",
+  fr = "Gagne {1} duels",
+  de = "Gewinne {1} Duelle",
+  it = "Vinci {1} duelli",
+  pt = "Vença {1} duelos",
+  ja = "デュエルに{1}回勝つ",
+  zh_hans = "赢得{1}次对决",
+  zh_hant = "贏得{1}次對決",
+}
+
+[[mission]]
+id = "dribbles_2"
+board = "daily"
+tier = "easy"
+group = "dribble"
+points = 15
+on = "VR.Event.Dribble_Won"
+count = 2
+text = {
+  en = "Dribble past {1} rivals",
+  es = "Regatea a {1} rivales",
+  fr = "Dribble {1} adversaires",
+  de = "Dribble an {1} Gegnern vorbei",
+  it = "Dribbla {1} avversari",
+  pt = "Drible {1} rivais",
+  ja = "相手を{1}回かわす",
+  zh_hans = "过掉{1}次对手",
+  zh_hant = "過掉{1}次對手",
+}
+
+[[mission]]
+id = "steals_2"
+board = "daily"
+tier = "easy"
+group = "steal"
+points = 15
+on = "VR.Event.Block_Won"
+count = 2
+text = {
+  en = "Take the ball from {1} rivals",
+  es = "Quita el balón a {1} rivales",
+  fr = "Prends le ballon à {1} adversaires",
+  de = "Nimm {1} Gegnern den Ball ab",
+  it = "Togli la palla a {1} avversari",
+  pt = "Tome a bola de {1} rivais",
+  ja = "相手から{1}回ボールを奪う",
+  zh_hans = "从对手脚下抢断{1}次",
+  zh_hant = "從對手腳下搶斷{1}次",
+}
+
+# ---- medium: 20 points each ----
+
+[[mission]]
+id = "win_1"
+board = "daily"
+tier = "medium"
+group = "match"
+points = 20
+on = "VR.Event.Match_Result"
+outcome = "win"
+text = {
+  en = "Win a match",
+  es = "Gana un partido",
+  fr = "Gagne un match",
+  de = "Gewinne ein Spiel",
+  it = "Vinci una partita",
+  pt = "Vença uma partida",
+  ja = "試合に1回勝つ",
+  zh_hans = "赢得1场比赛",
+  zh_hant = "贏得1場比賽",
+}
+
+[[mission]]
+id = "goals_4"
+board = "daily"
+tier = "medium"
+group = "goal"
+points = 20
+on = "VR.Event.Goal"
+count = 4
+text = {
+  en = "Score {1} goals",
+  es = "Marca {1} goles",
+  fr = "Marque {1} buts",
+  de = "Erziele {1} Tore",
+  it = "Segna {1} gol",
+  pt = "Marque {1} gols",
+  ja = "ゴールを{1}回決める",
+  zh_hans = "攻入{1}球",
+  zh_hant = "攻入{1}球",
+}
+
+[[mission]]
+id = "shots_8"
+board = "daily"
+tier = "medium"
+group = "shot"
+points = 20
+on = "VR.Event.Shot"
+count = 8
+text = {
+  en = "Shoot {1} times",
+  es = "Tira a puerta {1} veces",
+  fr = "Tire {1} fois",
+  de = "Schieße {1}-mal aufs Tor",
+  it = "Tira {1} volte",
+  pt = "Chute {1} vezes",
+  ja = "シュートを{1}回打つ",
+  zh_hans = "射门{1}次",
+  zh_hant = "射門{1}次",
+}
+
+[[mission]]
+id = "techniques_8"
+board = "daily"
+tier = "medium"
+group = "technique"
+points = 20
+on = "VR.Event.Technique_Performed"
+count = 8
+text = {
+  en = "Use {1} Special Moves",
+  es = "Usa {1} supertécnicas",
+  fr = "Utilise {1} techniques spéciales",
+  de = "Setze {1} Spezialtechniken ein",
+  it = "Usa {1} tecniche speciali",
+  pt = "Use {1} técnicas especiais",
+  ja = "必殺技を{1}回使う",
+  zh_hans = "使用{1}次必杀技",
+  zh_hant = "使用{1}次必殺技",
+}
+
+[[mission]]
+id = "technique_wins_4"
+board = "daily"
+tier = "medium"
+group = "technique_win"
+points = 20
+on = "VR.Event.Technique_Won"
+count = 4
+text = {
+  en = "Beat a rival with a Special Move {1} times",
+  es = "Supera a un rival con una supertécnica {1} veces",
+  fr = "Bats un rival avec une technique spéciale {1} fois",
+  de = "Besiege {1}-mal einen Gegner mit einer Spezialtechnik",
+  it = "Supera un avversario con una tecnica speciale {1} volte",
+  pt = "Supere um rival com uma técnica especial {1} vezes",
+  ja = "必殺技で相手に{1}回勝つ",
+  zh_hans = "用必杀技战胜对手{1}次",
+  zh_hant = "用必殺技戰勝對手{1}次",
+}
+
+[[mission]]
+id = "saves_3"
+board = "daily"
+tier = "medium"
+group = "save"
+points = 20
+on = "VR.Event.Save"
+count = 3
+text = {
+  en = "Stop {1} shots with your goalkeeper",
+  es = "Para {1} tiros con tu portero",
+  fr = "Arrête {1} tirs avec ton gardien",
+  de = "Halte {1} Schüsse mit deinem Torwart",
+  it = "Para {1} tiri con il tuo portiere",
+  pt = "Defenda {1} chutes com o seu goleiro",
+  ja = "キーパーでシュートを{1}回止める",
+  zh_hans = "用守门员挡下{1}次射门",
+  zh_hant = "用守門員擋下{1}次射門",
+}
+
+[[mission]]
+id = "duels_10"
+board = "daily"
+tier = "medium"
+group = "duel"
+points = 20
+on = "VR.Event.Duel_Won"
+count = 10
+text = {
+  en = "Win {1} duels",
+  es = "Gana {1} duelos",
+  fr = "Gagne {1} duels",
+  de = "Gewinne {1} Duelle",
+  it = "Vinci {1} duelli",
+  pt = "Vença {1} duelos",
+  ja = "デュエルに{1}回勝つ",
+  zh_hans = "赢得{1}次对决",
+  zh_hant = "贏得{1}次對決",
+}
+
+[[mission]]
+id = "dribbles_5"
+board = "daily"
+tier = "medium"
+group = "dribble"
+points = 20
+on = "VR.Event.Dribble_Won"
+count = 5
+text = {
+  en = "Dribble past {1} rivals",
+  es = "Regatea a {1} rivales",
+  fr = "Dribble {1} adversaires",
+  de = "Dribble an {1} Gegnern vorbei",
+  it = "Dribbla {1} avversari",
+  pt = "Drible {1} rivais",
+  ja = "相手を{1}回かわす",
+  zh_hans = "过掉{1}次对手",
+  zh_hant = "過掉{1}次對手",
+}
+
+[[mission]]
+id = "steals_5"
+board = "daily"
+tier = "medium"
+group = "steal"
+points = 20
+on = "VR.Event.Block_Won"
+count = 5
+text = {
+  en = "Take the ball from {1} rivals",
+  es = "Quita el balón a {1} rivales",
+  fr = "Prends le ballon à {1} adversaires",
+  de = "Nimm {1} Gegnern den Ball ab",
+  it = "Togli la palla a {1} avversari",
+  pt = "Tome a bola de {1} rivais",
+  ja = "相手から{1}回ボールを奪う",
+  zh_hans = "从对手脚下抢断{1}次",
+  zh_hant = "從對手腳下搶斷{1}次",
+}
+
+# ---- hard: 30 points each ----
+
+[[mission]]
+id = "win_2"
+board = "daily"
+tier = "hard"
+group = "match"
+points = 30
+on = "VR.Event.Match_Result"
+count = 2
+outcome = "win"
+text = {
+  en = "Win {1} matches",
+  es = "Gana {1} partidos",
+  fr = "Gagne {1} matchs",
+  de = "Gewinne {1} Spiele",
+  it = "Vinci {1} partite",
+  pt = "Vença {1} partidas",
+  ja = "試合に{1}回勝つ",
+  zh_hans = "赢得{1}场比赛",
+  zh_hant = "贏得{1}場比賽",
+}
+
+[[mission]]
+id = "win_by_2"
+board = "daily"
+tier = "hard"
+group = "result"
+points = 30
+on = "VR.Event.Match_Result"
+outcome = "win"
+goal_difference = 2
+text = {
+  en = "Win a match by 2 goals or more",
+  es = "Gana un partido por 2 goles o más",
+  fr = "Gagne un match avec 2 buts d'écart ou plus",
+  de = "Gewinne ein Spiel mit mindestens 2 Toren Vorsprung",
+  it = "Vinci una partita con almeno 2 gol di scarto",
+  pt = "Vença uma partida por 2 gols ou mais",
+  ja = "2点差以上で試合に勝つ",
+  zh_hans = "以2球或以上的优势赢得比赛",
+  zh_hant = "以2球或以上的優勢贏得比賽",
+}
+
+[[mission]]
+id = "clean_sheet"
+board = "daily"
+tier = "hard"
+group = "result"
+points = 30
+on = "VR.Event.Match_Result"
+outcome = "win"
+conceded_at_most = 0
+text = {
+  en = "Win a match without conceding a goal",
+  es = "Gana un partido sin que te marquen",
+  fr = "Gagne un match sans encaisser de but",
+  de = "Gewinne ein Spiel ohne Gegentor",
+  it = "Vinci una partita senza subire gol",
+  pt = "Vença uma partida sem sofrer gols",
+  ja = "無失点で試合に勝つ",
+  zh_hans = "零失球赢得1场比赛",
+  zh_hant = "零失球贏得1場比賽",
+}
+
+[[mission]]
+id = "goals_6"
+board = "daily"
+tier = "hard"
+group = "goal"
+points = 30
+on = "VR.Event.Goal"
+count = 6
+text = {
+  en = "Score {1} goals",
+  es = "Marca {1} goles",
+  fr = "Marque {1} buts",
+  de = "Erziele {1} Tore",
+  it = "Segna {1} gol",
+  pt = "Marque {1} gols",
+  ja = "ゴールを{1}回決める",
+  zh_hans = "攻入{1}球",
+  zh_hant = "攻入{1}球",
+}
+
+[[mission]]
+id = "techniques_14"
+board = "daily"
+tier = "hard"
+group = "technique"
+points = 30
+on = "VR.Event.Technique_Performed"
+count = 14
+text = {
+  en = "Use {1} Special Moves",
+  es = "Usa {1} supertécnicas",
+  fr = "Utilise {1} techniques spéciales",
+  de = "Setze {1} Spezialtechniken ein",
+  it = "Usa {1} tecniche speciali",
+  pt = "Use {1} técnicas especiais",
+  ja = "必殺技を{1}回使う",
+  zh_hans = "使用{1}次必杀技",
+  zh_hant = "使用{1}次必殺技",
+}
+
+[[mission]]
+id = "technique_wins_8"
+board = "daily"
+tier = "hard"
+group = "technique_win"
+points = 30
+on = "VR.Event.Technique_Won"
+count = 8
+text = {
+  en = "Beat a rival with a Special Move {1} times",
+  es = "Supera a un rival con una supertécnica {1} veces",
+  fr = "Bats un rival avec une technique spéciale {1} fois",
+  de = "Besiege {1}-mal einen Gegner mit einer Spezialtechnik",
+  it = "Supera un avversario con una tecnica speciale {1} volte",
+  pt = "Supere um rival com uma técnica especial {1} vezes",
+  ja = "必殺技で相手に{1}回勝つ",
+  zh_hans = "用必杀技战胜对手{1}次",
+  zh_hant = "用必殺技戰勝對手{1}次",
+}
+
+[[mission]]
+id = "saves_6"
+board = "daily"
+tier = "hard"
+group = "save"
+points = 30
+on = "VR.Event.Save"
+count = 6
+text = {
+  en = "Stop {1} shots with your goalkeeper",
+  es = "Para {1} tiros con tu portero",
+  fr = "Arrête {1} tirs avec ton gardien",
+  de = "Halte {1} Schüsse mit deinem Torwart",
+  it = "Para {1} tiri con il tuo portiere",
+  pt = "Defenda {1} chutes com o seu goleiro",
+  ja = "キーパーでシュートを{1}回止める",
+  zh_hans = "用守门员挡下{1}次射门",
+  zh_hant = "用守門員擋下{1}次射門",
+}
+
+[[mission]]
+id = "duels_18"
+board = "daily"
+tier = "hard"
+group = "duel"
+points = 30
+on = "VR.Event.Duel_Won"
+count = 18
+text = {
+  en = "Win {1} duels",
+  es = "Gana {1} duelos",
+  fr = "Gagne {1} duels",
+  de = "Gewinne {1} Duelle",
+  it = "Vinci {1} duelli",
+  pt = "Vença {1} duelos",
+  ja = "デュエルに{1}回勝つ",
+  zh_hans = "赢得{1}次对决",
+  zh_hant = "贏得{1}次對決",
+}
+
+[[mission]]
+id = "dribbles_9"
+board = "daily"
+tier = "hard"
+group = "dribble"
+points = 30
+on = "VR.Event.Dribble_Won"
+count = 9
+text = {
+  en = "Dribble past {1} rivals",
+  es = "Regatea a {1} rivales",
+  fr = "Dribble {1} adversaires",
+  de = "Dribble an {1} Gegnern vorbei",
+  it = "Dribbla {1} avversari",
+  pt = "Drible {1} rivais",
+  ja = "相手を{1}回かわす",
+  zh_hans = "过掉{1}次对手",
+  zh_hant = "過掉{1}次對手",
+}

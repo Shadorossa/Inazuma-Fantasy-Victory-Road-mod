@@ -782,6 +782,10 @@ function Hud.Looks(side, ratio, phase, full, trend)
   -- the nearest fill step; every fill-type piece is its one sprite cut to that step and drawn at the cut's own width in
   -- the trough's box (never stretched; the width comes with the cut, Hud.Clip)
   local step = Hud.FillStep(share)
+  -- a phase that still runs shows at least one step, however little is left (it stands still outside open play)
+  if phase and share > 0 then
+    step = math.max(step, 1)
+  end
   local base, glow, stripes = off, off, off
   if step >= 1 then
     local clip, height = step / VictoryRoadDeluxe.Furor.hud.STEPS, sizes.box[2]
@@ -1128,24 +1132,34 @@ function Hud.Step()
 end
 
 -- Runs every frame of the match HUD.
--- frame-calls: a quiet frame returns on the kept layer version, the dirty flag the gauge feed (and the technique menu, the glyph's layer) sets and the busy flag a full step leaves (an ease, stripes, a Max pulse with its sparks, a start share blink, a fill, a placing, the glyph moving); only those run the full step (read, looks, slots). A drawn glow's alpha pulse is the only per-frame work left between them (Hud.PulseOnly: the frame clock and one CMND_SET_PRIM_ALPHA a side, sent only on a change): its prim lookup is the CMenuCreatePrimitiveComponent getter 0xAE7B0 (no unique pattern), so VRFW.layer_pulse cannot take it; with no fill and no gauge nothing runs
+-- frame-calls: a quiet frame returns on the kept layer version, the dirty flag the gauge feed (and the technique menu, the glyph's layer) sets and the busy flag a full step leaves (an ease, stripes, a Max pulse with its sparks, a start share blink, a fill, a placing, the glyph moving); only those run the full step (read, looks, slots). A drawn glow's alpha pulse is the only per-frame work left between them (Hud.PulseOnly: the frame clock and one CMND_SET_PRIM_ALPHA a side, sent only on a change): its prim lookup is the CMenuCreatePrimitiveComponent getter 0xAE890 (no unique pattern), so VRFW.layer_pulse cannot take it; with no fill and no gauge nothing runs
 -- Advanced: VRFW hud:frame
 VRFW.hud_frame = VRFW.hud_frame or {}
 if UpdateScoreboardKeeperHp == nil or UpdateScoreboardKeeperHp ~= VRFW.hud_frame.wrapper then
   local previous = UpdateScoreboardKeeperHp
+  if VRFW.hud_frame.game == nil and type(previous) == "function" then
+    --- Internal: the game's function under the frame hook; a patch that replaces it here leaves the subscribers alone.
+    VRFW.hud_frame.game = previous
+    previous = function(...)
+      return VRFW.hud_frame.game(...)
+    end
+  end
   local list = {}
   --- Internal: List of the functions run on every HUD frame after the previous hook.
   VRFW.hud_frame.subscribers = list
-  --- Internal: Runs the previous frame hook, then every subscriber; answers the previous hook's results.
-  VRFW.hud_frame.wrapper = function(...)
-    local r = {n = 0}
-    if type(previous) == "function" then
-      r = table.pack(previous(...))
-    end
+  -- Runs every subscriber and hands the previous hook's results on (no table: it runs every frame).
+  local function after(...)
     for i = 1, #list do
       pcall(list[i])
     end
-    return table.unpack(r, 1, r.n)
+    return ...
+  end
+  --- Internal: Runs the previous frame hook, then every subscriber; answers the previous hook's results.
+  VRFW.hud_frame.wrapper = function(...)
+    if type(previous) == "function" then
+      return after(previous(...))
+    end
+    return after()
   end
   UpdateScoreboardKeeperHp = VRFW.hud_frame.wrapper
   --- Advanced: Adds f to the functions called every HUD frame.

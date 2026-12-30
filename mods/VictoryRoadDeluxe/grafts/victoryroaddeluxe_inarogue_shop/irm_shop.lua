@@ -40,10 +40,6 @@ do
   VictoryRoadDeluxe.InaRogue.shop_extra.shop = {
     text = function() return T(SHOP_LABEL) end,
     open = function()
-      if type(SL) == "table" and not SL.rogue and type(IRM.EnterRogue) == "function" then
-        IRM.EnterRogue()
-        return
-      end
       VictoryRoadDeluxe.InaRogue.rewards_flush("shop")
       if type(OpenChild) == "function" then
         OpenChild(SH.MENU, T(SH.MISSING))

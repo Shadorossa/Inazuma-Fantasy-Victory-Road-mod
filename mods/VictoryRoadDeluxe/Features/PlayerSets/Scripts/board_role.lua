@@ -291,8 +291,16 @@ local function set_in_use()
   return VRFW.squads.active(party)
 end
 
+-- Whether the active slot `slot` is a mode's own game whose teams play as the player's ([config.player_sets] role_games).
+local function role_game(slot)
+  for _, claim in ipairs(VRFW.config("player_sets.role_games") or {}) do
+    if VRFW.slots.claimed(claim) == slot then return true end
+  end
+  return false
+end
+
 -- Whether roles may change now: offline, out of a match, with the players of the active save slot in memory (not between
--- a game reset and the next load), on a slot no mode reserved.
+-- a game reset and the next load), on a slot no mode reserved or in a mode's own game that takes the roles.
 local function roles_follow_slots()
   if in_match or not ready() or not VRFW.character.card_ids_ready() then return false end
   local okn, online = pcall(VRFW.online_play)
@@ -300,7 +308,7 @@ local function roles_follow_slots()
   local ok, slot = pcall(VRFW.slots.active)
   if not ok or type(slot) ~= "number" or slot == 0 then return false end
   local okr, reserved = pcall(VRFW.slots.reserved, slot)
-  return not (okr and reserved)
+  return not (okr and reserved) or role_game(slot)
 end
 
 -- Gives every saved player the role of his slot in the squad in use: a member in a staff slot its medal, anyone else

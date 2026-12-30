@@ -9,7 +9,7 @@ VictoryRoadDeluxe.battle_bay_draft_layout = {
   SAME_SPOT_METRES = 1,
   -- Layout of this screen's pitch as drawn (screen pixels, y down).
   CX = 1150, TOP = 134, BOTTOM = 878, TOP_HALF = 307, BOTTOM_HALF = 417,
-  -- Defaults used when config.toml [draft.pitch] gives no answer.
+  -- Used when options.toml [config.draft.pitch] gives no answer.
   CARD_SCALE = 1.05, CARD_WIDTH = 106.6, CARD_HEIGHT = 96, CARD_GAP = 8, EDGE_MARGIN = 6, SAME_ROW_DISTANCE = 30,
   SYMMETRY_TOLERANCE = 40,
   ROUNDS = 200,
@@ -18,7 +18,7 @@ VictoryRoadDeluxe.battle_bay_draft_layout = {
   BOX_L = 1150 - 417, BOX_R = 1150 + 417, BOX_T = 134, BOX_B = 878,
 }
 
--- the tunables of config.toml [draft.pitch], once per menu
+-- the tunables of options.toml [config.draft.pitch], once per menu
 function VictoryRoadDeluxe.battle_bay_draft_pitch_look()
   local L, B = VictoryRoadDeluxe.battle_bay_draft_layout, VictoryRoadDeluxe.battle_bay_draft
   if L.asked then
@@ -406,6 +406,8 @@ function VictoryRoadDeluxe.battle_bay_draft_draw_slot(k)
   end
   if rec.param ~= 0 then
     VictoryRoadDeluxe.battle_bay_draft_filled_card(layer, i, rec.param, rec.pos)
+    local small = VictoryRoadDeluxe.battle_bay_draft_size(layer, i)
+    funcLuaMenuCommand(@crc:CMND_SET_MESH_VISIBLE@, layer, B.M_CAPTAIN[small], rec.captain == true, i)
   else
     local kind = 0
     if rec.field and B.formation ~= 0 then

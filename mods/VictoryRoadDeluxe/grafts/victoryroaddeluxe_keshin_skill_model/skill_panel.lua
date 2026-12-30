@@ -4,10 +4,12 @@
 -- [panel.image.empty]) and the preview key in its corner while the move can be previewed (the footer prompt of role
 -- [panel.glyph] role, VRFW.footer_prompts.shown_role), on the right the plain card itself, filled by the game and
 -- scaled as one piece to its column (card_place.lua S.set_plain), with its description on a dark box
--- ([panel.description]); under it the move's passive on one line across the box on a matte rectangle (its buff icon
--- and description, no name: an aura move's effect row, VictoryRoadDeluxe.keshin_passive_box.passive_of, else the
--- technique passive rules that name the move, CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS, [panel.band.rule] icon); at the
--- bottom the level row (level_box.lua). Option C (owner 2026-12-08): the top row is the picture's height, the card's
+-- ([panel.description]); under it, on a matte rectangle across the box, what each level of the move gives as a table
+-- (skill_table.lua, [panel.table]), and for a move whose levels give nothing or that has none its passive on one line
+-- (its buff icon and description, no name: an aura move's effect row, VictoryRoadDeluxe.keshin_passive_box.passive_of,
+-- else the technique passive rules that name the move, CMND_VICTORYROADDELUXE_MOVE_RULE_TEXTS, [panel.band.rule] icon);
+-- at the bottom the level row (level_box.lua; the table's last strip on a move with one) and under it the banner the match shows for the move (banner_box.lua).
+-- Option C (owner 2026-12-08): the top row is the picture's height, the card's
 -- top at the picture's top and its description box down to the picture's bottom (the description kept inside it,
 -- [panel.description.fit]); the whole stack centred between [panel] top and [card] bottom (layout_of). A move without
 -- a level row (talents, skills) has no picture and its card's column is the whole box; the band's place stays.
@@ -36,7 +38,7 @@ do
   local AXIS = { X = 0, Y = 1 }
   local PAINT = { IMAGE = "VictoryRoadDeluxe.skill_panel.image", BACK = "VictoryRoadDeluxe.skill_panel.back",
     DESCRIPTION = "VictoryRoadDeluxe.skill_panel.description", EMPTY = "VictoryRoadDeluxe.skill_panel.empty",
-    FAMILY = "VictoryRoadDeluxe.skill_panel.family" }
+    FAMILY = "VictoryRoadDeluxe.skill_panel.family", TELOP = "VictoryRoadDeluxe.skill_panel.telop" }
   local CARD_W, CARD_H = CARD.plain.size[1], CARD.plain.size[2]
   local IMAGE = { LAYER = VRFW.crc32(G.image.layer), PAGE = VRFW.crc32(G.image.page), NODE = VRFW.crc32(G.image.node),
     SLOT = VRFW.crc32(G.image.slot), W = G.image.size[1], H = G.image.size[2] }
@@ -66,6 +68,8 @@ do
   local DESCRIPTION = box(G.description.role, PAINT.DESCRIPTION, G.description.layer)
   -- the «Familia» section's box (family_box.lua, [family])
   local FAMILY_BOX = box(FAMILY_G.role, PAINT.FAMILY, FAMILY_G.back_layer)
+  -- the «Technique banner» panel's plate (banner_box.lua, [panel.telop])
+  local TELOP_BOX = box(G.telop.role, PAINT.TELOP, G.telop.layer)
   -- «Sin imagen»'s place: the picture layer's plate
   local EMPTY_BOX = box(G.image.empty.role, PAINT.EMPTY, G.image.layer)
   -- the card's description text and its fit in the description box ([panel.description.fit])
@@ -94,17 +98,20 @@ do
   end
 
   --- The panel's layout of each move shown on this opening: move -> { left, width (the box and the level row), levels
-  --- (its level cells, 0 = none), column (the card's column's left), scale (the card's), top, row_bottom (the top row),
+  --- (its level cells, 0 = none), given, boxes (what its levels give and their columns, level_box.lua L.given; nil: the
+  --- one-line band), band (the height of either), column (the card's column's left), scale (the card's), top, row_bottom (the top row),
   --- description_top, description_bottom (the description box: from the card's body down to the row's bottom; beside
   --- a picture [family] description_gap px under the body and [family] description px high, never under the
   --- picture's bottom), family (the «Familia» box under it down to the picture's bottom: { left, top, width, height },
-  --- nil without one), band_top, levels_top } on the anchor (layout px, y up).
+  --- nil without one), band_top, levels_top, telop_top (the «Technique banner» panel's; nil: the move keeps no place
+  --- for it) } on the anchor (layout px, y up).
   P.layouts = {}
 
   -- The layout of move `move` (P.layouts), made once per opening and move. The stack: the top row (a move with a level
   -- row: the picture and right of it the card's column, as high as the picture or the scaled card if taller; else the
-  -- card alone over the whole width, as high as the card), `gap`, the passive band's place, and on a move with a level
-  -- row `gap` and the level row; centred between [panel] top and [card] bottom (screen px).
+  -- card alone over the whole width, as high as the card), `gap`, the table's (the level row its last strip) or the band's
+  -- place, and on a move with a level row and no table `gap` and the level row; centred between [panel] top and [card] bottom (screen px), and raised as much as the
+  -- «Technique banner» panel under it needs to end at [panel.telop] bottom.
   local function layout_of(move)
     local known = P.layouts[move]
     if known ~= nil then
@@ -120,8 +127,17 @@ do
     if levels > 0 then
       row = math.max(IMAGE.H, row)
     end
-    local stack = row + G.gap + BAND_HEIGHT + (levels > 0 and G.gap + LEVELS.height or 0)
+    local given, boxes = VictoryRoadDeluxe.level_box.given(move, left, width)
+    -- the table's box holds the level row as its last strip
+    local band = given ~= nil and G.table.height + LEVELS.height or BAND_HEIGHT
+    local stack = row + G.gap + band + (given == nil and levels > 0 and G.gap + LEVELS.height or 0)
     local top = CARD.centre[2] - (G.top + (CARD.bottom - G.top - stack) / 2)
+    local has_telop = VictoryRoadDeluxe.telop_box.has_place(move)
+    if has_telop then
+      local lowest = CARD.centre[2] - G.telop.bottom + G.telop.height + G.telop.gap
+      top = math.min(top + math.max(0, lowest - (top - stack)), CARD.centre[2] - G.top)
+    end
+    local telop_top = has_telop and top - stack - G.telop.gap or nil
     local band_top = top - row - G.gap
     -- the top row lifted off the band: `row_gap` px over it instead of `gap` (owner 2026-12-08: «sube un poco la parte
     -- de arriba para que no esté pegada a la pasiva»), the band and the level row where they were, never over [panel] top
@@ -146,15 +162,15 @@ do
     end
     known = { left = left, width = width, levels = levels, column = column, scale = scale, top = top,
       row_bottom = top - row, description_top = description_top, description_bottom = description_bottom,
-      family = family, band_top = band_top,
-      levels_top = band_top - BAND_HEIGHT - G.gap }
+      family = family, given = given, boxes = boxes, band = band, band_top = band_top,
+      levels_top = given ~= nil and band_top - G.table.height + G.table.strip.edge / 2 or band_top - band - G.gap,
+      telop_top = telop_top }
     P.layouts[move] = known
     return known
   end
 
   --- The panel's state on this opening: nil = not built, else { move = the move shown (nil: hidden), image = the move
-  --- whose picture shows (nil: none), place = the picture's place shows, empty = it shows «Sin imagen», band = the
-  --- band shows, glyph = the key shows, pictures = move -> { path, atlas, sprite } or false, passives = move -> passive
+  --- whose picture shows (nil: none), place = the picture's place shows, empty = it shows «Sin imagen», glyph = the key shows, pictures = move -> { path, atlas, sprite } or false, passives = move -> passive
   --- or false }.
   P.state = nil
 
@@ -205,7 +221,7 @@ do
     menu(VRFW.commands.NODE_SIZE, BAND.LAYER, 0, BAND.ICON, G.band.icon, G.band.icon)
     menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.ICON, AXIS.X, G.band.pad)
     menu(VRFW.commands.NODE_POSITION, BAND.LAYER, 0, BAND.ICON, AXIS.Y, -(BAND_HEIGHT - G.band.icon) / 2)
-    P.state = { move = nil, image = nil, place = false, empty = false, band = false, glyph = false, pictures = {},
+    P.state = { move = nil, image = nil, place = false, empty = false, glyph = false, pictures = {},
       passives = {} }
     return P.state
   end
@@ -364,14 +380,27 @@ do
     end
   end
 
-  -- Shows the band of passive `p` `width` px wide with its top left at `left`, `top` on the anchor (nil `left` hides
-  -- it): the layer shown with its background (show_square), then its icon, sent on the shown layer as the squares'.
-  local function show_band(state, p, left, top, width)
-    state.band = left ~= nil
-    show_square(BACK, left, top, width, BAND_HEIGHT)
-    if left ~= nil then
-      paint_icon(p)
+  -- Shows the band of passive `p` on the place of layout `L` (nil hides it): the layer shown with its background
+  -- (show_square), then its icon, sent on the shown layer as the squares'.
+  local function show_band(p, L)
+    VictoryRoadDeluxe.skill_table.hide()
+    if p == nil then
+      return show_square(BACK, nil)
     end
+    fill_band(p, L.width)
+    show_square(BACK, L.left, L.band_top, L.width, L.band)
+    paint_icon(p)
+  end
+
+  -- Shows what the levels of move `move` give on the place of layout `L`: the band's plate alone, the table over it.
+  local function show_table(move, L)
+    show_square(BACK, L.left, L.band_top, L.width, L.band)
+    menu(VRFW.commands.NODE_VISIBLE, BAND.LAYER, BAND.ICON, false, 0)
+    for _, node in ipairs(BAND.TEXT_NODES) do
+      menu(C.TEXT, BAND.LAYER, node, "", 0)
+    end
+    VictoryRoadDeluxe.skill_table.show(L.given, BAND.LAYER, CARD.centre[1] + L.left, CARD.centre[2] - L.band_top, L.width,
+      L.boxes, VictoryRoadDeluxe.level_box.player_column(move, L.given), LEVELS.height)
   end
 
   --- Shows the preview key in the picture's corner while the screen's guide shows the prompt of role [panel.glyph]
@@ -397,6 +426,7 @@ do
   --- Hides the panel and puts the card back at its retail place (an aura move, another tab, an empty list, Back).
   function P.hide()
     VictoryRoadDeluxe.level_box.hide()
+    VictoryRoadDeluxe.telop_box.hide()
     VictoryRoadDeluxe.skill_family.hide()
     VictoryRoadDeluxe.skill_card.set_plain(nil)
     local state = P.state
@@ -406,7 +436,7 @@ do
     state.move = nil
     show_image(state, nil, nil, nil)
     show_square(DESCRIPTION, nil)
-    show_band(state, nil, nil)
+    show_band(nil)
     P.glyph()
   end
 
@@ -417,8 +447,7 @@ do
     end
     local state = build()
     state.move = move
-    local pic, passive = picture_of(state, move), passive_of(state, move)
-    local L = layout_of(move)
+    local pic, L = picture_of(state, move), layout_of(move)
     -- the top row: the picture on the left (a move with a level row), the card's top at the row's top, its right edge
     -- at the box's right edge, its description box down to the picture's bottom (the row's without a picture)
     local right = CARD_W / 2
@@ -433,16 +462,23 @@ do
     else
       VictoryRoadDeluxe.skill_family.hide()
     end
-    if passive ~= nil then
-      fill_band(passive, L.width)
-      show_band(state, passive, L.left, L.band_top, L.width)
+    if L.given ~= nil then
+      show_table(move, L)
     else
-      show_band(state, nil, nil)
+      show_band(passive_of(state, move), L)
     end
     if L.levels > 0 then
-      VictoryRoadDeluxe.level_box.focus(move, { left = L.left, top = L.levels_top, width = L.width })
+      VictoryRoadDeluxe.level_box.focus(move, { left = L.left, top = L.levels_top, width = L.width,
+        strip = L.given ~= nil and VictoryRoadDeluxe.skill_table.strip or nil })
     else
       VictoryRoadDeluxe.level_box.hide()
+    end
+    if L.telop_top ~= nil then
+      VictoryRoadDeluxe.telop_box.focus(move, { left = L.left, top = L.telop_top, width = L.width }, function(width, height)
+        paint_box(TELOP_BOX, width, height)
+      end)
+    else
+      VictoryRoadDeluxe.telop_box.hide()
     end
     P.glyph()
   end

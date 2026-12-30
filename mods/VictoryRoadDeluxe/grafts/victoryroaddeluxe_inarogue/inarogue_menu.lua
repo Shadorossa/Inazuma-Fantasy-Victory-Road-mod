@@ -9,22 +9,20 @@ local TXT = {
   START = {@crc:VictoryRoadDeluxe.InaRogue.menu.start@},
   CONTINUE = {@crc:VictoryRoadDeluxe.InaRogue.menu.continue@},
   ENTER = {@crc:VictoryRoadDeluxe.InaRogue.menu.enter@},
-  NO_SLOTS = {@crc:VictoryRoadDeluxe.InaRogue.menu.no_slots@},
   NO_MAP = {@crc:VictoryRoadDeluxe.InaRogue.menu.no_map@},
   NO_LOADER_RUN = {@crc:VictoryRoadDeluxe.InaRogue.menu.no_loader_run@},
   RUN_ERROR = {@crc:VictoryRoadDeluxe.InaRogue.menu.run_error@},
   GIFT = {@crc:VictoryRoadDeluxe.InaRogue.menu.gift@},
   ALBUM = {@crc:VictoryRoadDeluxe.InaRogue.menu.album@},
   NO_ALBUM = {@crc:VictoryRoadDeluxe.InaRogue.menu.no_album@},
-  MATCH_GO = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_go@},
   MATCH_FAIL = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_fail@},
   MATCH_WON_ONE = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_won_one@},
   MATCH_WON = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_won@},
-  MATCH_WON_BOSS_ONE = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_won_boss_one@},
-  MATCH_WON_BOSS = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_won_boss@},
+  FORMATION_WON = {@crc:inarogue_rmap_form@},
   MATCH_LOST = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_lost@},
   MATCH_AGAIN = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_again@},
   MATCH_REVIVED = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_revived@},
+  LIFE_SPENT = {@crc:VictoryRoadDeluxe.InaRogue.menu.life_spent@},
   MATCH_NO_RESULT = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_no_result@},
   MATCH_DRAW = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_draw@},
   MATCH_ERROR = {@crc:VictoryRoadDeluxe.InaRogue.menu.match_error@},
@@ -53,17 +51,20 @@ local VS = {
   KEY = @crc:inarogue_ir_vs_node@,
   KEY_RESULT = @crc:inarogue_ir_vs_result@,
 }
-local KEY_MAP_RESULT = @crc:evt_rogue_map_result@   -- 0 back, 2 abandoned, 3 a match is reserved (launched here)
+local KEY_MAP_RESULT = @crc:evt_rogue_map_result@   -- 0 back, 2 abandoned, 4 a match chosen (its VS preview opens here)
 local RL_RESUME = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_RESUME@
 local RL_RESULT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_RESULT@
 local RL_RECORDED = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_RECORDED@  -- () -> result, gf, ga recorded at the match's end (0 none)
-local RL_NEXT = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_NEXT_PHASE@   -- () -> code, phase
 -- Texts come from the script, in the game's language.
 local RL_OUTRO = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_OUTRO@
 local RL_SUMMARY = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_SUMMARY@  -- () -> text ("" = none)
-local RL_OFFER = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_OFFER@
--- Run command ids; the options command returns ok (cleared) for op 6.
-local RL_OPTIONS = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_OPTIONS@
+-- The screen of the next run's challenges, the parameter it sets when the run starts, and the command of its options.
+local CHALLENGES = {
+  MENU = @crc:inarogue_challenges_menu@,
+  START = "VictoryRoadDeluxe.InaRogue.Challenges.Start",
+  OPTIONS = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_OPTIONS@,
+  MISSING = {@crc:VictoryRoadDeluxe.InaRogue.challenges_missing@},
+}
 local RL_LAUNCH = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_LAUNCH@     -- (op 0 read / 1 set / 2 clear) -> pending
 local RL_RESERVE = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_RESERVE@
 local RL_SQUAD = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_SQUAD@       -- (slot) -> ok, uid, param, hdl, tier, cost
@@ -73,24 +74,10 @@ local RL_PARTY_HDL = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_PARTY_HDL@
 local RL_NO_ROLE_ALL = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_NO_ROLE_ALL@     -- () -> cleared (-1 off / not INAROGUE's slot)
 local RL_ROLE_CARRY = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_ROLE_CARRY@
 local MT = {
-  PRE_MATCH = @crc:CMND_SET_PRE_MATCH_SOCCER_GAME_ID@,      -- CMND_SET_PRE_MATCH_SOCCER_GAME_ID (game)
-  RESERVE = @crc:CMND_RESERVE_SOCCER@,        -- CMND_RESERVE_SOCCER (game, stadium, difficulty)
   SET_BYTE = @crc:CMND_SET_GLOBAL_BYTE_FLAG@, GET_BYTE = @crc:CMND_GET_GLOBAL_BYTE_FLAG@,
   F_STATE = @crc:VictoryRoadDeluxe.InaRogue.state@,        -- VictoryRoadDeluxe.InaRogue.state (byte 600): 2 = match pending (mirror of the run file)
 }
 local KEY_RESULT = 3558246415
--- (the scratch repo's rogue_play_text_build.py), the literal is the fallback
-local LT = {
-  CMD = @crc:CMND_VICTORYROADDELUXE_INAROGUE_RL_RUN_LOOT@,
-  SALT_BOSS = 2,
-  ADD = @crc:CMND_ADD_ITEM_ONLY@, ITEM_GET = @crc:sysmes_item_get@,
-  BOSS = {@crc:inarogue_ir_loot_boss@},
-  FORM = {@crc:inarogue_rmap_form@},
-  FULL = {@crc:inarogue_rmap_full@},
-  USE_GEAR = {@crc:inarogue_rmap_use_gear@},
-  USE_MOVE = {@crc:inarogue_rmap_use_move@},
-}
-
 local L_MID = @crc:mainmenu90_11_chronicle_top_list_item_middle@
 local L_SMALL = @crc:mainmenu90_12_list_item_small@       -- mainmenu90_12_list_item_small (7 instances in the setting, 1 used)
 local L_LOC = @crc:vsroute04_02_chronicle_top_locator@
@@ -137,7 +124,6 @@ local GRID = {
 }
 local SHOP_LABEL = {@crc:inarogue_ir_shop_label@}
 local ITEMS = {}
-local ITEM_DEFS = {}
 
 local ARC = {
   CX = 960, ROW_W = 1280, GAP = 22, SLANT = 14 * (874 / 524) / 85,
@@ -551,7 +537,6 @@ local function ShowOwnLayers(visible)
     funcLuaMenuCommand(C.LAYER_VISIBLE, l[1], l[2], visible)
   end
 end
-VictoryRoadDeluxe.InaRogue.show_own_layers = ShowOwnLayers
 
 -- Restores this menu's layers after a child menu or the VS preview.
 local function RestoreOwnLayers()
@@ -609,8 +594,6 @@ end
 
 @IR_SQUAD@
 
-@IR_PROGRESS@
-
 @IR_RUN@
 
 function IRM.FadeOut()
@@ -636,8 +619,8 @@ end
 @IR_WELCOME@
 
 function IRM.FirstEntry()
-  local changed = IRM.UnlockProgress()
-  changed = changed + IRM.MarkHelpsSeen()
+  local changed = VictoryRoadDeluxe.mode_progress.unlock(Log)
+  changed = changed + VictoryRoadDeluxe.mode_progress.mark_helps_seen(Log)
   DK.dress(Int(Call(DK.GET_VS)))
   if not SL.has or changed > 0 then
     -- Progress written by story or Chronicle unlocks and help pages is saved too.

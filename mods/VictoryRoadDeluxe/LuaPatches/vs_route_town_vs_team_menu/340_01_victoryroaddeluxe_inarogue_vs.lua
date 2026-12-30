@@ -630,7 +630,7 @@ do
         end
       end
       if not leader then
-        UpdateLeaderCharaByCharaStHdl(0, a4, 0, level)
+        UpdateLeaderCharaByCharaStHdl(0, a4, 0, 0)
       end
     end
   end)

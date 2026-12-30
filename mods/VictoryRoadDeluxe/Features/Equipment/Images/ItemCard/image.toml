@@ -1,305 +1,110 @@
 type = "VRFW.Image"
-read_order = "Equipment"
 atlas = "#/menu/102_team/team05/victoryroaddeluxe_item_card/victoryroaddeluxe_item_card.g4tx"
 # The item card's own atlas (the game has none: the texture below creates it): its section icons, chips, piece bars,
 # element and position badges, stat icons, the worn slot icons, the stats panel's raise / lower marks and the neutral
 # technique ball of a chip whose moves have several elements.
 
+VRFW.ImageRecipe = [
+  # The neutral technique ball: the game's wind ball with its glyph covered by its own blank columns, without colour.
+  { id = "victoryroaddeluxe_item_card_ball_wind", game = "#/menu/200_icon/15_icon_common/icon_common.g4tx", sprite = "icon_cmd_type01" },
+  { id = "victoryroaddeluxe_item_card_ball_strip", from = "victoryroaddeluxe_item_card_ball_wind", ops = [
+    { op = "crop", box = [8, 0, 10, 64] },
+    { op = "resize", size = [46, 64] },
+  ] },
+  { id = "victoryroaddeluxe_item_card_ball_neutral", from = "victoryroaddeluxe_item_card_ball_wind", ops = [
+    { op = "paste", image = "victoryroaddeluxe_item_card_ball_strip", at = [9, 0] },
+    { op = "saturate", factor = 0.0 },
+  ] },
+  # The tall bodies of the inventory's and the shops' item card (player_page_layout.toml, stack): the game's own pictures.
+  # inventory: rows 36 to 92 of the game's body, a plain gradient, 140 px taller.
+  { id = "victoryroaddeluxe_item_card_body_inventory_top", game = "#/menu/102_team/team00/team00_20/team00_20.g4tx", sprite = "win_item01", ops = [
+    { op = "crop", box = [0, 0, 924, 36] },
+  ] },
+  { id = "victoryroaddeluxe_item_card_body_inventory_middle", game = "#/menu/102_team/team00/team00_20/team00_20.g4tx", sprite = "win_item01", ops = [
+    { op = "crop", box = [0, 36, 924, 92] },
+    { op = "resize", size = [924, 196] },
+  ] },
+  { id = "victoryroaddeluxe_item_card_body_inventory_bottom", game = "#/menu/102_team/team00/team00_20/team00_20.g4tx", sprite = "win_item01", ops = [
+    { op = "crop", box = [0, 92, 924, 444] },
+  ] },
+  { id = "victoryroaddeluxe_item_card_body_inventory", canvas = [924, 584], ops = [
+    { op = "paste", image = "victoryroaddeluxe_item_card_body_inventory_top", at = [0, 0] },
+    { op = "paste", image = "victoryroaddeluxe_item_card_body_inventory_middle", at = [0, 36] },
+    { op = "paste", image = "victoryroaddeluxe_item_card_body_inventory_bottom", at = [0, 232] },
+  ] },
+  # shop: rows 140 to 200 of the game's body, a plain gradient, 140 px taller.
+  { id = "victoryroaddeluxe_item_card_body_shop_top", game = "#/menu/150_shop/shop01/shop01_05/shop01_05.g4tx", sprite = "win_item01", ops = [
+    { op = "crop", box = [0, 0, 924, 140] },
+  ] },
+  { id = "victoryroaddeluxe_item_card_body_shop_middle", game = "#/menu/150_shop/shop01/shop01_05/shop01_05.g4tx", sprite = "win_item01", ops = [
+    { op = "crop", box = [0, 140, 924, 200] },
+    { op = "resize", size = [924, 200] },
+  ] },
+  { id = "victoryroaddeluxe_item_card_body_shop_bottom", game = "#/menu/150_shop/shop01/shop01_05/shop01_05.g4tx", sprite = "win_item01", ops = [
+    { op = "crop", box = [0, 200, 924, 552] },
+  ] },
+  { id = "victoryroaddeluxe_item_card_body_shop", canvas = [924, 692], ops = [
+    { op = "paste", image = "victoryroaddeluxe_item_card_body_shop_top", at = [0, 0] },
+    { op = "paste", image = "victoryroaddeluxe_item_card_body_shop_middle", at = [0, 140] },
+    { op = "paste", image = "victoryroaddeluxe_item_card_body_shop_bottom", at = [0, 340] },
+  ] },
+]
+
 [[VRFW.ImageTexture]]
 id = "victoryroaddeluxe_item_card"
 size = [2048, 192]
+sprites = [
+  { id = "victoryroaddeluxe_item_card_ball_neutral", x = 1920, y = 128, size = [64, 64], recipe = "victoryroaddeluxe_item_card_ball_neutral" },
+  { png = "victoryroaddeluxe_item_card_bar_off.png", x = 1656, y = 128 },
+  { png = "victoryroaddeluxe_item_card_bar_on.png", x = 1704, y = 128 },
+  { png = "victoryroaddeluxe_item_card_bar_white.png", x = 1752, y = 128 },
+  { png = "victoryroaddeluxe_item_card_bond.png" },
+  { png = "victoryroaddeluxe_item_card_check.png", x = 368, y = 128 },
+  { png = "victoryroaddeluxe_item_card_chip_blue.png", x = 420, y = 128 },
+  { png = "victoryroaddeluxe_item_card_chip_green.png", x = 668, y = 128 },
+  { png = "victoryroaddeluxe_item_card_chip_off.png", x = 916, y = 128 },
+  { png = "victoryroaddeluxe_item_card_el01.png", x = 1584 },
+  { png = "victoryroaddeluxe_item_card_el01_off.png", x = 1656 },
+  { png = "victoryroaddeluxe_item_card_el02.png", x = 1728 },
+  { png = "victoryroaddeluxe_item_card_el02_off.png", x = 1800 },
+  { png = "victoryroaddeluxe_item_card_el03.png", x = 1872 },
+  { png = "victoryroaddeluxe_item_card_el03_off.png", x = 1944 },
+  { png = "victoryroaddeluxe_item_card_el04.png", y = 128 },
+  { png = "victoryroaddeluxe_item_card_el04_off.png", x = 72, y = 128 },
+  { png = "victoryroaddeluxe_item_card_emblem.png", x = 128 },
+  { png = "victoryroaddeluxe_item_card_equip.png", x = 280 },
+  { png = "victoryroaddeluxe_item_card_pos01_off.png", x = 1104 },
+  { png = "victoryroaddeluxe_item_card_pos02_off.png", x = 1224 },
+  { png = "victoryroaddeluxe_item_card_pos03_off.png", x = 1344 },
+  { png = "victoryroaddeluxe_item_card_pos04_off.png", x = 1464 },
+  { png = "victoryroaddeluxe_item_card_sep.png", x = 1548, y = 128 },
+  { png = "victoryroaddeluxe_item_card_stat01.png", x = 432 },
+  { png = "victoryroaddeluxe_item_card_stat02.png", x = 528 },
+  { png = "victoryroaddeluxe_item_card_stat03.png", x = 624 },
+  { png = "victoryroaddeluxe_item_card_stat04.png", x = 720 },
+  { png = "victoryroaddeluxe_item_card_stat05.png", x = 816 },
+  { png = "victoryroaddeluxe_item_card_stat06.png", x = 912 },
+  { png = "victoryroaddeluxe_item_card_stat07.png", x = 1008 },
+  { png = "victoryroaddeluxe_item_card_delta_up.png", x = 1608, y = 128 },
+  { png = "victoryroaddeluxe_item_card_delta_down.png", x = 1560, y = 128 },
+  { png = "victoryroaddeluxe_item_card_pos04_on.png", x = 1800, y = 128 },
+  { png = "victoryroaddeluxe_item_card_bond_light.png", x = 1160, y = 68 },
+  { png = "victoryroaddeluxe_item_card_emblem_light.png", x = 1228, y = 68 },
+  { png = "victoryroaddeluxe_item_card_equip_light.png", x = 1328, y = 68 },
+  { png = "victoryroaddeluxe_item_card_row_raise.png", x = 1356, y = 128 },
+  { png = "victoryroaddeluxe_item_card_row_lower.png", x = 1164, y = 128 },
+  { png = "victoryroaddeluxe_item_card_slot01_worn.png", x = 144, y = 128 },
+  { png = "victoryroaddeluxe_item_card_slot02_worn.png", x = 200, y = 128 },
+  { png = "victoryroaddeluxe_item_card_slot03_worn.png", x = 256, y = 128 },
+  { png = "victoryroaddeluxe_item_card_slot04_worn.png", x = 312, y = 128 },
+]
 
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_ball_neutral"
-x = 1920
-y = 128
-size = [64, 64]
-recipe = "victoryroaddeluxe_item_card_ball_neutral"
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_item_card_body_inventory"
+size = [924, 584]
+sprites = [{ id = "victoryroaddeluxe_item_card_body_inventory", size = [924, 584], recipe = "victoryroaddeluxe_item_card_body_inventory" }]
 
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_bar_off"
-png = "victoryroaddeluxe_item_card_bar_off.png"
-x = 1656
-y = 128
-size = [40, 6]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_bar_on"
-png = "victoryroaddeluxe_item_card_bar_on.png"
-x = 1704
-y = 128
-size = [40, 6]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_bar_white"
-png = "victoryroaddeluxe_item_card_bar_white.png"
-x = 1752
-y = 128
-size = [40, 6]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_bond"
-png = "victoryroaddeluxe_item_card_bond.png"
-size = [120, 120]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_check"
-png = "victoryroaddeluxe_item_card_check.png"
-x = 368
-y = 128
-size = [44, 44]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_chip_blue"
-png = "victoryroaddeluxe_item_card_chip_blue.png"
-x = 420
-y = 128
-size = [240, 36]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_chip_green"
-png = "victoryroaddeluxe_item_card_chip_green.png"
-x = 668
-y = 128
-size = [240, 36]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_chip_off"
-png = "victoryroaddeluxe_item_card_chip_off.png"
-x = 916
-y = 128
-size = [240, 36]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_el01"
-png = "victoryroaddeluxe_item_card_el01.png"
-x = 1584
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_el01_off"
-png = "victoryroaddeluxe_item_card_el01_off.png"
-x = 1656
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_el02"
-png = "victoryroaddeluxe_item_card_el02.png"
-x = 1728
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_el02_off"
-png = "victoryroaddeluxe_item_card_el02_off.png"
-x = 1800
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_el03"
-png = "victoryroaddeluxe_item_card_el03.png"
-x = 1872
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_el03_off"
-png = "victoryroaddeluxe_item_card_el03_off.png"
-x = 1944
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_el04"
-png = "victoryroaddeluxe_item_card_el04.png"
-y = 128
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_el04_off"
-png = "victoryroaddeluxe_item_card_el04_off.png"
-x = 72
-y = 128
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_emblem"
-png = "victoryroaddeluxe_item_card_emblem.png"
-x = 128
-size = [144, 96]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_equip"
-png = "victoryroaddeluxe_item_card_equip.png"
-x = 280
-size = [144, 96]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_pos01_off"
-png = "victoryroaddeluxe_item_card_pos01_off.png"
-x = 1104
-size = [112, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_pos02_off"
-png = "victoryroaddeluxe_item_card_pos02_off.png"
-x = 1224
-size = [112, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_pos03_off"
-png = "victoryroaddeluxe_item_card_pos03_off.png"
-x = 1344
-size = [112, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_pos04_off"
-png = "victoryroaddeluxe_item_card_pos04_off.png"
-x = 1464
-size = [112, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_sep"
-png = "victoryroaddeluxe_item_card_sep.png"
-x = 1548
-y = 128
-size = [4, 32]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_stat01"
-png = "victoryroaddeluxe_item_card_stat01.png"
-x = 432
-size = [88, 88]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_stat02"
-png = "victoryroaddeluxe_item_card_stat02.png"
-x = 528
-size = [88, 88]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_stat03"
-png = "victoryroaddeluxe_item_card_stat03.png"
-x = 624
-size = [88, 88]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_stat04"
-png = "victoryroaddeluxe_item_card_stat04.png"
-x = 720
-size = [88, 88]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_stat05"
-png = "victoryroaddeluxe_item_card_stat05.png"
-x = 816
-size = [88, 88]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_stat06"
-png = "victoryroaddeluxe_item_card_stat06.png"
-x = 912
-size = [88, 88]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_stat07"
-png = "victoryroaddeluxe_item_card_stat07.png"
-x = 1008
-size = [88, 88]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_delta_up"
-png = "victoryroaddeluxe_item_card_delta_up.png"
-x = 1608
-y = 128
-size = [40, 16]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_delta_down"
-png = "victoryroaddeluxe_item_card_delta_down.png"
-x = 1560
-y = 128
-size = [40, 16]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_pos04_on"
-png = "victoryroaddeluxe_item_card_pos04_on.png"
-x = 1800
-y = 128
-size = [112, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_bond_light"
-png = "victoryroaddeluxe_item_card_bond_light.png"
-x = 1160
-y = 68
-size = [64, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_emblem_light"
-png = "victoryroaddeluxe_item_card_emblem_light.png"
-x = 1228
-y = 68
-size = [96, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_equip_light"
-png = "victoryroaddeluxe_item_card_equip_light.png"
-x = 1328
-y = 68
-size = [96, 64]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_row_raise"
-png = "victoryroaddeluxe_item_card_row_raise.png"
-x = 1356
-y = 128
-size = [184, 32]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_row_lower"
-png = "victoryroaddeluxe_item_card_row_lower.png"
-x = 1164
-y = 128
-size = [184, 32]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_slot01_worn"
-png = "victoryroaddeluxe_item_card_slot01_worn.png"
-x = 144
-y = 128
-size = [48, 52]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_slot02_worn"
-png = "victoryroaddeluxe_item_card_slot02_worn.png"
-x = 200
-y = 128
-size = [48, 52]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_slot03_worn"
-png = "victoryroaddeluxe_item_card_slot03_worn.png"
-x = 256
-y = 128
-size = [48, 52]
-
-[[VRFW.ImageTexture.sprites]]
-id = "victoryroaddeluxe_item_card_slot04_worn"
-png = "victoryroaddeluxe_item_card_slot04_worn.png"
-x = 312
-y = 128
-size = [48, 52]
-
-# The neutral technique ball: the game's wind ball with its glyph covered by its own blank columns, without colour.
-[[VRFW.ImageRecipe]]
-id = "victoryroaddeluxe_item_card_ball_wind"
-game = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
-sprite = "icon_cmd_type01"
-
-[[VRFW.ImageRecipe]]
-id = "victoryroaddeluxe_item_card_ball_strip"
-from = "victoryroaddeluxe_item_card_ball_wind"
-ops = [{ op = "crop", box = [8, 0, 10, 64] }, { op = "resize", size = [46, 64] }]
-
-[[VRFW.ImageRecipe]]
-id = "victoryroaddeluxe_item_card_ball_neutral"
-from = "victoryroaddeluxe_item_card_ball_wind"
-ops = [{ op = "paste", image = "victoryroaddeluxe_item_card_ball_strip", at = [9, 0] }, { op = "saturate", factor = 0.0 }]
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_item_card_body_shop"
+size = [924, 692]
+sprites = [{ id = "victoryroaddeluxe_item_card_body_shop", size = [924, 692], recipe = "victoryroaddeluxe_item_card_body_shop" }]

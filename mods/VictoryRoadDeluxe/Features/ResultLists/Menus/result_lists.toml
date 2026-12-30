@@ -11,114 +11,73 @@ type = "VRFW.Menu"
 # ------------------------------------------------------------------------------------------------ layers
 [[VRFW.MenuPatch]]
 menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_technique_list", object = "victoryroaddeluxe_result_technique_list", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }], focus = {} }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_currency_list", object = "victoryroaddeluxe_result_currency_list", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }], focus = {} }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_technique", object = "victoryroaddeluxe_result_technique", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 0, 0] }], focus = {} }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_technique_add_info", object = "soccer22_17_p1_result_token_add_info", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_get_technique_effect", object = "soccer22_18_result_get_effect", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 0, 0, 0, 0, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_technique_name_pop", object = "soccer22_14_result_token_name_pop", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_technique_cursor", object = "cmn05_01_cursor", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_currency", object = "victoryroaddeluxe_result_currency", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 0, 0] }], focus = {} }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_currency_add_info", object = "soccer22_17_p1_result_token_add_info", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_get_currency_effect", object = "soccer22_18_result_get_effect", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 0, 0, 0, 0, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_currency_name_pop", object = "soccer22_14_result_token_name_pop", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_currency_cursor", object = "cmn05_01_cursor", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] }
-
-# the page counter of each list («<L1> 1/2 <R1>» at the right end of its header row; shown only on a list of more
-# than one page), instance i = list i of the patch's order (Objetos, Espíritus, Supertécnicas, Divisas)
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-add_layer = { name = "victoryroaddeluxe_result_page", object = "team00_40_change_page_guide", count = 4, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] }
-
-# the headers' and icons' own atlases (Images/result_lists.toml)
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-resources = ["#/menu/00_soccer/soccer22/victoryroaddeluxe_result_lists/<LG>/victoryroaddeluxe_result_lists.g4tx", "#/menu/00_soccer/soccer22/victoryroaddeluxe_result_lists/victoryroaddeluxe_result_icons.g4tx"]
-
-# ------------------------------------------------------------------------------------------------ input
-# The d-pad of the four lists runs the patch (OnFunction): left / right walk a row and step to the list beside, up /
-# down step to the list above or below. The game's rows come off the two game lists: their up / down walked the lines
-# and their left / right ended on the game's own «Objetos» <-> «Espíritus» jump. L1 / R1 turn the page (the list's
-# line move: one line of 5 is one page). The new lists also take «Objetos»' other rows: the press and the item text
-# balloons (FUNC4 = usage 0x56D526AB, FUNC3 = flavour 0xDFF12948, the ids the game's OnFunction reads).
-[[VRFW.MenuPatch]]
-menu = "soccer_result_menu"
-remove_commands = [
-    { layer = "soccer22_16_result_token_list", input = "CMD_UP", command = "CMD_FCS_BACK" },
-    { layer = "soccer22_16_result_token_list", input = "CMD_DOWN", command = "CMD_FCS_NEXT" },
-    { layer = "soccer22_16_result_token_list", input = "CMD_RIGHT", command = "CMD_FCS_PAGE_NEXT" },
-    { layer = "soccer22_16_result_token_list", input = "CMD_LEFT", command = "CMD_FCS_PAGE_BACK" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_UP", command = "CMD_FCS_BACK" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_DOWN", command = "CMD_FCS_NEXT" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_RIGHT", command = "CMD_FCS_PAGE_NEXT" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_LEFT", command = "CMD_FCS_PAGE_BACK" },
-]
-add_commands = [
-    { layer = "soccer22_16_result_token_list", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_up" },
-    { layer = "soccer22_16_result_token_list", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_down" },
-    { layer = "soccer22_16_result_token_list", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_left" },
-    { layer = "soccer22_16_result_token_list", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_right" },
-    { layer = "soccer22_16_result_token_list", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
-    { layer = "soccer22_16_result_token_list", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_up" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_down" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_left" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_right" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
-    { layer = "soccer22_16_result_spirit_list", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_up" },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_down" },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_left" },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_right" },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_ENTER", command = "CMD_ENTER" },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_ENTER_CLICK", command = "CMD_ENTER" },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0x56D526AB },
-    { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xDFF12948 },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_up" },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_down" },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_left" },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_right" },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_ENTER", command = "CMD_ENTER" },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_ENTER_CLICK", command = "CMD_ENTER" },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0x56D526AB },
-    { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xDFF12948 },
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_result_technique_list", object = "victoryroaddeluxe_result_technique_list", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }], focus = {} } },
+  { add_layer = { name = "victoryroaddeluxe_result_currency_list", object = "victoryroaddeluxe_result_currency_list", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }], focus = {} } },
+  { add_layer = { name = "victoryroaddeluxe_result_technique", object = "victoryroaddeluxe_result_technique", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 0, 0] }], focus = {} } },
+  { add_layer = { name = "victoryroaddeluxe_result_technique_add_info", object = "soccer22_17_p1_result_token_add_info", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_result_get_technique_effect", object = "soccer22_18_result_get_effect", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 0, 0, 0, 0, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_result_technique_name_pop", object = "soccer22_14_result_token_name_pop", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_result_technique_cursor", object = "cmn05_01_cursor", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_result_currency", object = "victoryroaddeluxe_result_currency", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 0, 0] }], focus = {} } },
+  { add_layer = { name = "victoryroaddeluxe_result_currency_add_info", object = "soccer22_17_p1_result_token_add_info", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_result_get_currency_effect", object = "soccer22_18_result_get_effect", count = 20, groups = [{ group = "soccer_result_menu_item", flags = [0, 0, 0, 0, 0, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_result_currency_name_pop", object = "soccer22_14_result_token_name_pop", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_result_currency_cursor", object = "cmn05_01_cursor", groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] } },
+  # the page counter of each list («<L1> 1/2 <R1>» at the right end of its header row; shown only on a list of more
+  # than one page), instance i = list i of the patch's order (Objetos, Espíritus, Supertécnicas, Divisas)
+  { add_layer = { name = "victoryroaddeluxe_result_page", object = "team00_40_change_page_guide", count = 4, groups = [{ group = "soccer_result_menu_item", flags = [0, 1, 1, 0, 1, 0] }] } },
+  # the headers' and icons' own atlases (Images/result_lists.toml)
+  { resources = ["#/menu/00_soccer/soccer22/victoryroaddeluxe_result_lists/<LG>/victoryroaddeluxe_result_lists.g4tx", "#/menu/00_soccer/soccer22/victoryroaddeluxe_result_lists/victoryroaddeluxe_result_icons.g4tx"] },
+  # ------------------------------------------------------------------------------------------------ input
+  # The d-pad of the four lists runs the patch (OnFunction): left / right walk a row and step to the list beside, up /
+  # down step to the list above or below. The game's rows come off the two game lists: their up / down walked the lines
+  # and their left / right ended on the game's own «Objetos» <-> «Espíritus» jump. L1 / R1 turn the page (the list's
+  # line move: one line of 5 is one page). The new lists also take «Objetos»' other rows: the press and the item text
+  # balloons (FUNC4 = usage 0x56D526AB, FUNC3 = flavour 0xDFF12948, the ids the game's OnFunction reads).
+  { remove_commands = [
+      { layer = "soccer22_16_result_token_list", input = "CMD_UP", command = "CMD_FCS_BACK" },
+      { layer = "soccer22_16_result_token_list", input = "CMD_DOWN", command = "CMD_FCS_NEXT" },
+      { layer = "soccer22_16_result_token_list", input = "CMD_RIGHT", command = "CMD_FCS_PAGE_NEXT" },
+      { layer = "soccer22_16_result_token_list", input = "CMD_LEFT", command = "CMD_FCS_PAGE_BACK" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_UP", command = "CMD_FCS_BACK" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_DOWN", command = "CMD_FCS_NEXT" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_RIGHT", command = "CMD_FCS_PAGE_NEXT" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_LEFT", command = "CMD_FCS_PAGE_BACK" },
+  ], add_commands = [
+      { layer = "soccer22_16_result_token_list", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_up" },
+      { layer = "soccer22_16_result_token_list", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_down" },
+      { layer = "soccer22_16_result_token_list", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_left" },
+      { layer = "soccer22_16_result_token_list", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_right" },
+      { layer = "soccer22_16_result_token_list", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
+      { layer = "soccer22_16_result_token_list", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_up" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_down" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_left" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_right" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
+      { layer = "soccer22_16_result_spirit_list", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_up" },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_down" },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_left" },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_right" },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_ENTER", command = "CMD_ENTER" },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_ENTER_CLICK", command = "CMD_ENTER" },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0x56D526AB },
+      { layer = "victoryroaddeluxe_result_technique_list", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xDFF12948 },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_UP", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_up" },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_down" },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_left" },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "victoryroaddeluxe_result_right" },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_FUNCL1", command = "CMD_FCS_BACK" },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_FUNCR1", command = "CMD_FCS_NEXT" },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_ENTER", command = "CMD_ENTER" },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_ENTER_CLICK", command = "CMD_ENTER" },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0x56D526AB },
+      { layer = "victoryroaddeluxe_result_currency_list", input = "CMD_FUNC3", command = "CMD_FUNCTION", arg = 0xDFF12948 },
+  ] },
 ]
 
 # ------------------------------------------------------------------------------------------------ objects
@@ -190,85 +149,28 @@ add = [
 # each column) and the page counters' places (right end of each header row: the counter's plate ends at its origin)
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer22/soccer22_15/soccer22_15.g4pkm"
-joint = "_atc_technique01"
-parent = "_pos_base01"
-translate = [65.0, -440.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_15/soccer22_15.g4pkm"
-joint = "_atc_currency01"
-parent = "_pos_base01"
-translate = [989.0, -440.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_15/soccer22_15.g4pkm"
-joint = "_atc_page01"
-parent = "_pos_base01"
-translate = [900.0, -185.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_15/soccer22_15.g4pkm"
-joint = "_atc_page02"
-parent = "_pos_base01"
-translate = [1824.0, -185.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_15/soccer22_15.g4pkm"
-joint = "_atc_page03"
-parent = "_pos_base01"
-translate = [900.0, -417.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_15/soccer22_15.g4pkm"
-joint = "_atc_page04"
-parent = "_pos_base01"
-translate = [1824.0, -417.0, 0.0]
+joints = [
+  { joint = "_atc_technique01", parent = "_pos_base01", translate = [65.0, -440.0, 0.0] },
+  { joint = "_atc_currency01", parent = "_pos_base01", translate = [989.0, -440.0, 0.0] },
+  { joint = "_atc_page01", parent = "_pos_base01", translate = [900.0, -185.0, 0.0] },
+  { joint = "_atc_page02", parent = "_pos_base01", translate = [1824.0, -185.0, 0.0] },
+  { joint = "_atc_page03", parent = "_pos_base01", translate = [900.0, -417.0, 0.0] },
+  { joint = "_atc_page04", parent = "_pos_base01", translate = [1824.0, -417.0, 0.0] },
+]
 
 # soccer22_16 (the four lists): one row shown. The line locators keep the game's pitch (158) with line 01 (the first
 # shown, mViewStart 1) 76 below the list's top; the clip box, the scroll bar and the header (400 x 64 for the longer
 # headers of the own atlas) follow.
 [[VRFW.MenuLayout]]
 file = "common/menu/00_soccer/soccer22/soccer22_16/soccer22_16.g4pkm"
-joint = "_pos_atc_list00"
-translate = [102.0, 82.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_16/soccer22_16.g4pkm"
-joint = "_pos_atc_list01"
-translate = [102.0, -76.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_16/soccer22_16.g4pkm"
-joint = "_pos_atc_list02"
-translate = [102.0, -234.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_16/soccer22_16.g4pkm"
-joint = "_pos_atc_list03"
-translate = [102.0, -392.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_16/soccer22_16.g4pkm"
-joint = "_scissor_list01"
-translate = [-18.0, -4.0, 0.0]
-scale = [874.0, 148.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_16/soccer22_16.g4pkm"
-joint = "_pos_scr_base01"
-translate = [802.0, -10.0, 0.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_16/soccer22_16.g4pkm"
-joint = "_scr_line01"
-scale = [24.0, 132.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_16/soccer22_16.g4pkm"
-joint = "_scr_obj01"
-scale = [24.0, 132.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/00_soccer/soccer22/soccer22_16/soccer22_16.g4pkm"
-joint = "_gtxt_list01"
-scale = [400.0, 64.0, 1.0]
+joints = [
+  { joint = "_pos_atc_list00", translate = [102.0, 82.0, 0.0] },
+  { joint = "_pos_atc_list01", translate = [102.0, -76.0, 0.0] },
+  { joint = "_pos_atc_list02", translate = [102.0, -234.0, 0.0] },
+  { joint = "_pos_atc_list03", translate = [102.0, -392.0, 0.0] },
+  { joint = "_scissor_list01", translate = [-18.0, -4.0, 0.0], scale = [874.0, 148.0, 1.0] },
+  { joint = "_pos_scr_base01", translate = [802.0, -10.0, 0.0] },
+  { joint = "_scr_line01", scale = [24.0, 132.0, 1.0] },
+  { joint = "_scr_obj01", scale = [24.0, 132.0, 1.0] },
+  { joint = "_gtxt_list01", scale = [400.0, 64.0, 1.0] },
+]

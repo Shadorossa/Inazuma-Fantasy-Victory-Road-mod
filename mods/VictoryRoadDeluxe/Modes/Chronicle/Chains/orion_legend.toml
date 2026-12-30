@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "orion_legend"` in chain_orion_legend_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "orion_legend"
@@ -23,7 +21,6 @@ title = {
 }
 board = { layout = "hex", cols = 6, rows = 3 }  # the honeycomb of the GO boards (owner 2026-11-25: every board isometric like GO); its row and column links stay neighbours
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -249,7 +246,7 @@ id = "c_new1"
 kind = "chest"
 at = [6, 2]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # supertechnique upgrade (an ability manual or a move VR lacks)
+  { item = "VR.Tactic.The_General" },  # super tactic of Inazuma Braves; no other source gives it
 ]
 
 # a new lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -266,6 +263,5 @@ id = "c_new2"
 kind = "chest"
 at = [5, 3]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Mine_Games" },  # super tactic of Orion Apex; no other source gives it
 ]

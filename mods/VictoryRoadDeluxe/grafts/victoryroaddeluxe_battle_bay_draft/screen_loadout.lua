@@ -591,9 +591,16 @@ function VictoryRoadDeluxe.battle_bay_draft_tactic_decide()
   VictoryRoadDeluxe.battle_bay_draft_show_guide()
 end
 
--- Step: the next tactic pack opens once the last one's card has landed.
+-- Step: the captain's pack opens after the first formation, the next tactic pack once the last one's card has landed.
 function VictoryRoadDeluxe.battle_bay_draft_side_step()
   local B = VictoryRoadDeluxe.battle_bay_draft
+  if B.nextCaptain and B.pk == nil and B.mode == "pitch" and B.quitCo == nil and B.autoCo == nil then
+    B.nextCaptain = false
+    if VictoryRoadDeluxe.battle_bay_draft_captain_open() then
+      VictoryRoadDeluxe.battle_bay_draft_cursor()
+      VictoryRoadDeluxe.battle_bay_draft_show_guide()
+    end
+  end
   if B.nextTactic and B.pk == nil and B.mode == "pitch" and B.quitCo == nil and B.autoCo == nil then
     B.nextTactic = false
     local slot = VictoryRoadDeluxe.battle_bay_draft_tactic_next()

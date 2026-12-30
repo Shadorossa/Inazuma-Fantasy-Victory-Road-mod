@@ -1,0 +1,63 @@
+type = "VRFW.Image"
+# The «Diario» card's pictures (../../daily_card.toml): the two ends of the game card's own plate (info01_03
+# info_banner_base01, 640 x 212) joined at 320 wide, 17 px down, and picture.png over it: Raika (her Inazuma Eleven Cross
+# login bonus drawing), whose head rises over the plate. One picture per number of
+# missions done, 0 to 6 (the day's tiers in ../../daily.toml add up to 6): the ring at the right.
+atlas = "#/menu/55_information/info01/victoryroaddeluxe_daily_card/victoryroaddeluxe_daily_card.g4tx"
+
+VRFW.ImageRecipe = [
+  { id = "daily_card_plate", game = "#/menu/55_information/info01/info01_03/info01_03.g4tx", sprite = "info_banner_base01" },
+  { id = "daily_card_plate_left", from = "daily_card_plate", ops = [{ op = "crop", box = [0, 0, 160, 212] }] },
+  { id = "daily_card_plate_right", from = "daily_card_plate", ops = [{ op = "crop", box = [480, 0, 640, 212] }] },
+  { id = "daily_card_person", png = "picture.png" },
+  { id = "daily_card_picture", canvas = [320, 229], ops = [
+    { op = "paste", image = "daily_card_plate_left", at = [0, 17] },
+    { op = "paste", image = "daily_card_plate_right", at = [160, 17] },
+    { op = "paste", image = "daily_card_person", at = [0, 0] },
+  ] },
+  { id = "daily_card_ring_0", png = "ring/0.png" },
+  { id = "daily_card_picture_0", from = "daily_card_picture", ops = [{ op = "paste", image = "daily_card_ring_0", at = [214, 50] }] },
+  { id = "daily_card_ring_1", png = "ring/1.png" },
+  { id = "daily_card_picture_1", from = "daily_card_picture", ops = [{ op = "paste", image = "daily_card_ring_1", at = [214, 50] }] },
+  { id = "daily_card_ring_2", png = "ring/2.png" },
+  { id = "daily_card_picture_2", from = "daily_card_picture", ops = [{ op = "paste", image = "daily_card_ring_2", at = [214, 50] }] },
+  { id = "daily_card_ring_3", png = "ring/3.png" },
+  { id = "daily_card_picture_3", from = "daily_card_picture", ops = [{ op = "paste", image = "daily_card_ring_3", at = [214, 50] }] },
+  { id = "daily_card_ring_4", png = "ring/4.png" },
+  { id = "daily_card_picture_4", from = "daily_card_picture", ops = [{ op = "paste", image = "daily_card_ring_4", at = [214, 50] }] },
+  { id = "daily_card_ring_5", png = "ring/5.png" },
+  { id = "daily_card_picture_5", from = "daily_card_picture", ops = [{ op = "paste", image = "daily_card_ring_5", at = [214, 50] }] },
+  { id = "daily_card_ring_6", png = "ring/6.png" },
+  { id = "daily_card_picture_6", from = "daily_card_picture", ops = [{ op = "paste", image = "daily_card_ring_6", at = [214, 50] }] },
+]
+
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_daily_card"
+size = [1344, 496]
+sprites = [
+  { id = "victoryroaddeluxe_daily_card_picture_0", recipe = "daily_card_picture_0", x = 0, y = 0, size = [320, 229] },
+  { id = "victoryroaddeluxe_daily_card_picture_1", recipe = "daily_card_picture_1", x = 336, y = 0, size = [320, 229] },
+  { id = "victoryroaddeluxe_daily_card_picture_2", recipe = "daily_card_picture_2", x = 672, y = 0, size = [320, 229] },
+  { id = "victoryroaddeluxe_daily_card_picture_3", recipe = "daily_card_picture_3", x = 1008, y = 0, size = [320, 229] },
+  { id = "victoryroaddeluxe_daily_card_picture_4", recipe = "daily_card_picture_4", x = 0, y = 248, size = [320, 229] },
+  { id = "victoryroaddeluxe_daily_card_picture_5", recipe = "daily_card_picture_5", x = 336, y = 248, size = [320, 229] },
+  { id = "victoryroaddeluxe_daily_card_picture_6", recipe = "daily_card_picture_6", x = 672, y = 248, size = [320, 229] },
+]
+
+# The word in the technique banners' letter («Inazuma Custom», owner 2026-12-25), one picture per language: 280 x 60 inside
+# the margin the card masks (docs/framework/title-card.md).
+[[VRFW.ImageTexture]]
+id = "victoryroaddeluxe_daily_word"
+atlas = "#/menu/55_information/info01/victoryroaddeluxe_daily_card/<LG>/victoryroaddeluxe_daily_word.g4tx"
+size = [312, 100]
+sprites = [
+  { lang = "", id = "victoryroaddeluxe_daily_word", png = "word/ja.png" },
+  { lang = "en", id = "victoryroaddeluxe_daily_word", png = "word/en.png" },
+  { lang = "es", id = "victoryroaddeluxe_daily_word", png = "word/es.png" },
+  { lang = "fr", id = "victoryroaddeluxe_daily_word", png = "word/fr.png" },
+  { lang = "de", id = "victoryroaddeluxe_daily_word", png = "word/de.png" },
+  { lang = "it", id = "victoryroaddeluxe_daily_word", png = "word/it.png" },
+  { lang = "pt", id = "victoryroaddeluxe_daily_word", png = "word/pt.png" },
+  { lang = "zh_hans", id = "victoryroaddeluxe_daily_word", png = "word/zh_hans.png" },
+  { lang = "zh_hant", id = "victoryroaddeluxe_daily_word", png = "word/zh_hant.png" },
+]

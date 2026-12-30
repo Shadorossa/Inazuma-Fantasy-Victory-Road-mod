@@ -5,7 +5,8 @@ type = "VRFW.Menu"
 # time (else at the main gate). Pressed on the main menu over the school, it walks again. Its order puts it right after
 # «Game modes» (250) and before Kizuna Station (300).
 # Locked for now (owner 2026-11-26: the school cannot be played yet): the button shows greyed and a press only buzzes and
-# says so. `state = "shown"` (or deleting the line) opens it again; everything else stays as it is.
+# says so. The setting `south_cirrus.open` (options.toml), which the debug flag `south_cirrus` turns on, opens it for
+# tests (owner 2026-12-25); deleting the `locked` line opens it for everyone.
 # Its label under the row is the short text `<text key>Label` (the game wraps a longer label into two lines that leave the bar).
 # It lives here, not in Modes/SouthCirrus/: the button belongs to the main menu, not to the mode (2026-12-04: it was
 # gone while the install left the mode folder out).
@@ -17,9 +18,9 @@ text = "VictoryRoadDeluxe.SchoolHub"
 icon = "title00_07:basicqol_school_hub_icon_btn"
 order = 260
 action = { command = "CMND_VRFW_MENU_SCENE_WALK" }
-state = "locked"
 
 [add.title]
+locked = "VictoryRoadDeluxe.south_cirrus_button.locked"
 plate = ["basicqol_school_hub_btn_base_on", "basicqol_school_hub_btn_base_off"]
 flavor = "VictoryRoadDeluxe.SchoolHubFlavor"
 players = 1
@@ -45,12 +46,7 @@ text = {
 [[add.embed.add]]
 id = "VictoryRoadDeluxe.SchoolHubLabel"
 text = {
-  en = "South Cirrus",
-  es = "South Cirrus",
-  fr = "South Cirrus",
-  de = "South Cirrus",
-  it = "South Cirrus",
-  pt = "South Cirrus",
+  all = "South Cirrus",
   ja = "南雲原中",
   zh_hans = "南云原中学",
   zh_hant = "南雲原中學",

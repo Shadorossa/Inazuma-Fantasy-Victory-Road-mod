@@ -135,7 +135,7 @@ function VictoryRoadDeluxe.battle_bay_draft_filters_step()
   if not ok then
     VictoryRoadDeluxe.battle_bay_draft_log("filter panel error", tostring(err))
     B.filterCo = nil
-    pcall(VictoryRoadDeluxe.battle_bay_draft_exit, true)
+    pcall(VictoryRoadDeluxe.battle_bay_draft_exit)
   elseif coroutine.status(B.filterCo) == "dead" then
     B.filterCo = nil
   end

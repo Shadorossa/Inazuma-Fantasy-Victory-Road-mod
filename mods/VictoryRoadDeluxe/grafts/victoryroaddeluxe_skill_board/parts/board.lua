@@ -35,6 +35,7 @@ local KEY = {
   ROW_ACTION = 3918588344,       -- CMD_FUNC1
   X_ACTION = 1141890006,         -- CMD_FUNC4
   L2_ACTION = @crc:VictoryRoadDeluxe.board_l2_action@,
+  SHOUT = @crc:VictoryRoadDeluxe.board_shout@,
 }
 -- The footer guide: the key commands and their glyphs.
 local GUIDE = {
@@ -45,9 +46,11 @@ local GUIDE = {
   FUNC3 = {command = @crc:CMD_FUNC3@, icon = 3794706590},
   FUNC4 = {command = @crc:CMD_FUNC4@, icon = 2085238077},
   FUNCL2 = {command = @crc:CMD_FUNCL2@, icon = 619948187},
+  FUNC6 = {command = @crc:CMD_FUNC6@, icon = @crc:VictoryRoadDeluxe.SkillBoardShoutKey@},
 }
 local TEXT = {
   MOVE_GUIDE = @crc:VictoryRoadDeluxe.SkillBoardMoveGuide@,
+  SHOUT = @crc:VictoryRoadDeluxe.SkillBoardShout@,
   LOCKED_GUIDE = @crc:VictoryRoadDeluxe.SkillBoardLockedGuide@,
   SPIRIT_GUIDE = @crc:VictoryRoadDeluxe.SkillBoardSpiritGuide@,
   MIX_GUIDE = @crc:VictoryRoadDeluxe.SkillBoardMixGuide@,
@@ -523,6 +526,14 @@ local function entry(text, key)
   return {text = text, icon = key.icon, command = key.command, offset = VRFW.footer_prompts.STEP}
 end
 
+--- The move of row `row` when the shown player shouts it, or nil (a row without a move too, the Spirit / Mix row 0).
+function Board.shout_of(row)
+  local move = row ~= nil and row >= 1 and Board.move_at(row) or 0
+  if move ~= nil and move ~= 0 and VRFW.shout.has(Board.chara(), move) then
+    return move
+  end
+end
+
 --- The footer guide of the focused row or button.
 function Board.guide()
   local row = Board.focused_row()
@@ -534,6 +545,9 @@ function Board.guide()
   if editable_row then
     -- Y (reset) and the level-up key are not in the guide line: the focused row shows them beside it (parts/key_hints.lua)
     Board.add_row_guides(list, row, {{Board.HOST.ROW, GUIDE.FUNC1}, {Board.HOST.X, GUIDE.FUNC4}, {Board.HOST.L2, GUIDE.FUNCL2}})
+  end
+  if Board.shout_of(row) ~= nil then
+    list[#list + 1] = entry(TEXT.SHOUT, GUIDE.FUNC6)
   end
   if list[1] ~= nil then
     list[1].offset = 0
@@ -610,6 +624,7 @@ function Board.look_changed()
 end
 
 function Board.player_changed()
+  VRFW.shout.release()
   spirit_half = 0
   read_board()
   Board.draw_rows()
@@ -823,6 +838,11 @@ function Board.on_function(key)
   elseif key == KEY.RESET then
     if editable(row) then
       Board.run(change, row)
+    end
+  elseif key == KEY.SHOUT then
+    local move = Board.shout_of(row)
+    if move ~= nil then
+      Board.run(VRFW.shout.play, Board.chara(), move, coroutine.yield)
     end
   elseif key == KEY.ROW_ACTION or key == KEY.X_ACTION or key == KEY.L2_ACTION then
     -- a padlocked row refuses the row actions (raise, partners, power) with the refusal sound; its guide line already

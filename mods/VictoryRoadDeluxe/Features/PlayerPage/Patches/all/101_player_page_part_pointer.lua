@@ -8,6 +8,7 @@ function VictoryRoadDeluxe.player_page_part_pointer(E)
   local Log, On, Exists = E.Log, E.On, E.Exists
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
   --@lib vrfw_menu_kit.lua#Pointer
+  G.PTR_ANCHOR = {"right", 0.2}         -- the plate's align and scale in its menu
   G.PTR_DOT = {x0 = 1321, dx = 28, y = 895, h = 50}
   G.PTR_Q, G.PTR_E = {1258, 893, 62, 54}, {1551, 893, 56, 54}
   G.BANKS = {VRFW.name_ids.chara_bank_menu_for_search, VRFW.name_ids.chara_bank_menu}
@@ -67,6 +68,7 @@ function VictoryRoadDeluxe.player_page_part_pointer(E)
     end
     G.ptrNews = news
     P.begin()
+    P.anchor(G.PTR_ANCHOR[1], G.PTR_ANCHOR[2])
     local D = G.PTR_DOT
     -- the slot pages the dots were last drawn with (G.dots at every page change), kept until the next draw
     G.ptrPages = G.ptrPages or G.slot_pages()

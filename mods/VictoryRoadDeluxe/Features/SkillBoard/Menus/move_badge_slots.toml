@@ -22,11 +22,10 @@ add = [
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_badge_slot2_board", object = "vrfw_badge_slot2_plate", count = 7, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_skill_board_row_plate", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_skill_board_row_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_badge_slot3_board", object = "vrfw_badge_slot3_plate", count = 7, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_board", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_badge_slot2_board" }] }
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_badge_slot2_board", object = "vrfw_badge_slot2_plate", count = 7, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_skill_board_row_plate", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_skill_board_row_plate" }] } },
+  { add_layer = { name = "victoryroaddeluxe_badge_slot3_board", object = "vrfw_badge_slot3_plate", count = 7, align = [1, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_board", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_badge_slot2_board" }] } },
+]
 
 # ---- Builds screen plates: one slot instance per build plate instance
 
@@ -40,18 +39,10 @@ add = [
 
 [[VRFW.MenuPatch]]
 menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_badge_slot2_build", object = "vrfw_badge_slot2_plate", count = 8, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_build_plate", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_player_sets_build_plate" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_badge_slot3_build", object = "vrfw_badge_slot3_plate", count = 8, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_build", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_badge_slot2_build" }] }
-
-# ---- move panel row: VRFW's plate slot objects, hung by cr_ph_move_row's own attach rows
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_badge_slot2_move_row", object = "vrfw_badge_slot2_plate", count = 1, align = [3, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_skill_board_move_panel_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_skill_board_move_panel_row" }] }
-
-[[VRFW.MenuPatch]]
-menu = "victoryroaddeluxe_skill_board_menu"
-add_layer = { name = "victoryroaddeluxe_badge_slot3_move_row", object = "vrfw_badge_slot3_plate", count = 1, align = [3, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_move_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_badge_slot2_move_row" }] }
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_badge_slot2_build", object = "vrfw_badge_slot2_plate", count = 8, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_player_sets_build_plate", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_player_sets_build_plate" }] } },
+  { add_layer = { name = "victoryroaddeluxe_badge_slot3_build", object = "vrfw_badge_slot3_plate", count = 8, align = ["left", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_build", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_badge_slot2_build" }] } },
+  # ---- move panel row: VRFW's plate slot objects, hung by cr_ph_move_row's own attach rows
+  { add_layer = { name = "victoryroaddeluxe_badge_slot2_move_row", object = "vrfw_badge_slot2_plate", count = 1, align = [3, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_skill_board_move_panel_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_skill_board_move_panel_row" }] } },
+  { add_layer = { name = "victoryroaddeluxe_badge_slot3_move_row", object = "vrfw_badge_slot3_plate", count = 1, align = [3, 8], scale = 0.20000000298023224, after = "victoryroaddeluxe_badge_slot2_move_row", groups = [{ group = "victoryroaddeluxe_skill_board_menu", after = "victoryroaddeluxe_badge_slot2_move_row" }] } },
+]

@@ -146,6 +146,12 @@ function M.write_saved_rank(hdl, skill, pick)
   return nil
 end
 
+--- The character handle match actor `handle` plays (an event's `actor.handle`), 0 when he is not on the pitch.
+function M.actor_chara(handle)
+  local a = VRFW.players.of(handle, { chara = true })
+  return a and u32(a.chara or 0) or 0
+end
+
 --- The saved character a match unit plays.
 function M.unit_chara(unit) return u32(read("u32", unit + F.unit_chara) or 0) end
 

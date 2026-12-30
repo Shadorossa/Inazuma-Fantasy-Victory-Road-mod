@@ -1,6 +1,11 @@
 type = "VRFW.Game.LuaPatch"
-# The move panel's «Familia» cards on «Habilidades» (graft victoryroaddeluxe_keshin_skill_model, family_box.lua): their
-# layer hidden at each instance's setup until the graft shows it (100_family_cards.lua; Keshin/Menus/family_box.toml).
+# The layers the graft victoryroaddeluxe_keshin_skill_model adds to «Habilidades» (Keshin/Menus/family_box.toml and
+# aura_users.toml) are hidden at each instance's setup until the graft shows them (100_family_cards.lua). They open with
+# the menu's layer group under both of its scripts: ability_list_menu_on_bluebg (the title list of «Equipamiento») shows
+# none of them, and one it opened unhidden drew the layer's default (white boxes, a dark plate) over the screen.
 
 [[add]]
 script = "ability_list_menu"
+
+[[add]]
+script = "ability_list_menu_on_bluebg"

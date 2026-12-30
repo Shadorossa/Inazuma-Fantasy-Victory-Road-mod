@@ -1,0 +1,110 @@
+type = "VRFW.Character"
+
+# Ranto Kirigakure: midfielder, wind, on the retail c000101 (normal) skeleton, wearing his own clothes (Content/Characters/Series/IEYokaiWatch/c90700000_Ranto_Kirigakure/Kits/ranto_outfit.toml; force_kit 1: no team kit replaces them).
+# Authored stats, inside the range of the 15 midfielder cards of this mod: technique, intelligence and agility in their upper half, the rest in their lower half.
+[[add]]
+id = "Ranto"
+template = "VR.Character.Luke_Triton"
+
+[add.base]
+name = {
+  all = "Ranto Kirigakure",
+}
+short = {
+  all = "Ranto",
+}
+upper = {
+  all = "RANTO KIRIGAKURE",
+}
+description = {
+  en = """
+A boy who moves hidden in the mist:
+by the time you notice him, the ball is gone.""",
+  es = """
+Un chico que se mueve oculto en la niebla:
+cuando lo ves, ya se ha llevado el balón.""",
+  fr = """
+Un garçon qui se déplace caché dans la brume :
+quand on le remarque, le ballon a disparu.""",
+  de = """
+Ein Junge, der sich im Nebel verborgen bewegt:
+wenn man ihn bemerkt, ist der Ball schon weg.""",
+  it = """
+Un ragazzo che si muove nascosto nella nebbia:
+quando lo noti, la palla è già sparita.""",
+  pt = """
+Um garoto que se move escondido na névoa:
+quando damos por ele, a bola já se foi.""",
+  ja = """
+[霧/きり]に[隠/かく]れて[動/うご]く[少年/しょうねん]。
+[気/き]づいた[時/とき]にはもうボールを[運/はこ]んでいる。""",
+  zh_hans = """
+隐身于雾中行动的少年，
+察觉到他时，球已被带走。""",
+  zh_hant = """
+隱身於霧中行動的少年，
+察覺到他時，球已被帶走。""",
+}
+team = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"
+list_after = "YokaiEleven.Character.Enma_Awoken"
+
+[add.model]
+from = "c05029720"
+body = "c90700000_body"
+clothes = "YokaiEleven.Kit.Ranto_Outfit"
+skin = "#F7DFC6"
+shoes = 0
+force_kit = 1
+
+[add.param]
+from = "VR.Character.Luke_Triton"
+element = "wind"
+position = "mf"
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 262, technique = 290, pressure = 180, physical = 165, intelligence = 270, agility = 215, stamina = 193, luck = 200, freedom = 139 }
+
+[add.skills]
+techniques = {
+  "VR.Technique.Whirlwind_Cut" = 1,
+  "VR.Technique.Parkour_Power" = 20,
+  "VR.Technique.Heavens_Time" = 38,
+  "VR.Technique.Twister_Tornado" = 60,
+}
+
+# Ranto Kirigakure: Hidden in the Mist — holding the ball in the rival half, his dribble technique power +8 %
+[add.passive]
+name = {
+  en = "Hidden in the Mist",
+  es = "Oculto en la niebla",
+  fr = "Caché dans la brume",
+  de = "Im Nebel verborgen",
+  it = "Nascosto nella nebbia",
+  pt = "Escondido na névoa",
+  ja = "霧隠れ",
+  zh_hans = "雾隐",
+  zh_hant = "霧隱",
+}
+effects = { dribble_power = "+8%", if = { ball = "self", zone = "rival_half" } }
+
+[[add.embed]]
+type = "VRFW.Passive"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.VRFW.CharacterTags]]
+tags = ["mystic", "rookie"]
+
+# His dark blue-grey hair is the hair colour, his pale skin the face and body skin, and the teal iris his iris (each the most
+# common colour of its zone, measured by the model build).
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+hair = "#39384A"
+face = "#F7DFC6"
+iris = "#5AB6A5"
+skin = "#F7DFC6"
+# The painted zones of his head: skin and eyes on the face atlas, the hair on the head texture.
+zones = { face = "c90700000_face.png", hair = "c90700000_hair.png" }

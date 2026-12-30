@@ -80,6 +80,16 @@ local function migrate(v, slot)
   return { version = STORE_VERSION, next_number = v.next_number, notices = notices, orphans = orphans }
 end
 
+-- The moves of `list` (ids) the skill table lacks: the ones the user stays told of.
+local function still_gone(list)
+  local out = {}
+  for _, m in ipairs(type(list) == "table" and list or {}) do
+    m = u32(m)
+    if m ~= 0 and not VRFW.move_kinds.exists(m) then out[#out + 1] = m end
+  end
+  return out
+end
+
 -- Every notice gets a number above all the others (a notice stored before numbers existed gets one here).
 local function number_notices(st)
   for _, n in ipairs(st.notices) do
@@ -97,14 +107,16 @@ local STORE = VRFW.save.doc.new(STORE_FILE, {
   version = STORE_VERSION,
   card_keys = true,
   migrate = migrate,
-  default = function() return { version = STORE_VERSION, next_number = 0, notices = {}, orphans = {} } end,
+  default = function() return { version = STORE_VERSION, next_number = 0, notices = {}, orphans = {}, told = {} } end,
   decode = function(v)
     local notices = {}
     for _, n in ipairs(type(v.notices) == "table" and v.notices or {}) do
       notices[#notices + 1] = decode_notice(n)
     end
     return number_notices({ version = STORE_VERSION, next_number = tonumber(v.next_number) or 0, notices = notices,
-      orphans = type(v.orphans) == "table" and v.orphans or {} })
+      orphans = type(v.orphans) == "table" and v.orphans or {},
+      -- the moves of a mod that is gone whose notice was queued: said once, until the move is back (still_gone)
+      told = still_gone(v.told) })
   end,
 })
 
@@ -152,12 +164,13 @@ function Gone.Sweep()
 end
 
 --- Queues one notice with text `key` (a text id of the mod), unless one with that text waits already: true when it
---- waits now. The skill board queues its notices here, so the menus show them through the same source.
-function Gone.Queue(key)
+--- waits now. The skill board queues its notices here, so the menus show them through the same source. `write`: the store
+--- changed besides, so it is written though the notice waits already.
+function Gone.Queue(key, write)
   if type(key) ~= "string" or key == "" then return false end
   local st = STORE:get()
   for _, n in ipairs(st.notices) do
-    if n.text == key then return true end
+    if n.text == key then return not write or STORE:put(st, nil, true) == true end
   end
   st.next_number = st.next_number + 1
   st.notices[#st.notices + 1] = { number = st.next_number, partner_chara = 0, system = 0, text = key }
@@ -166,10 +179,21 @@ function Gone.Queue(key)
   return ok == true
 end
 
---- Queues the one notice of moves taken off because their mod is gone (Gone.Queue of the skill board's text): the
---- skill board and the player builds queue it here.
-function Gone.QueueMovesRemoved()
-  return Gone.Queue(MOVES_REMOVED_TEXT)
+--- Queues the one notice of moves taken off because their mod is gone (Gone.Queue of the skill board's text) when `moves`
+--- ("HEX;HEX") has one the user was not told of: the skill board and the player builds queue it here. The told moves are
+--- written with the notice at once: what took them off may be dropped with an unsaved game and done again (owner 2026-12-28:
+--- the notice came back at every start).
+function Gone.QueueMovesRemoved(moves)
+  local st = STORE:get()
+  local known, new = {}, false
+  for _, m in ipairs(st.told) do known[m] = true end
+  for word in tostring(moves or ""):gmatch("%x+") do
+    local m = u32(tonumber(word, 16) or 0)
+    if m ~= 0 and not known[m] then
+      st.told[#st.told + 1], known[m], new = m, true, true
+    end
+  end
+  return new and Gone.Queue(MOVES_REMOVED_TEXT, true)
 end
 
 --- () -> number of the oldest notice not shown yet (0 = none), its text, base card (the handle it holds now, 0 when it

@@ -1,0 +1,68 @@
+type = "VRFW.Menu"
+
+# The screen «Change ball», victoryroaddeluxe_ball_menu (its script is the graft of that name beside this folder;
+# docs/framework/ball.md «The ball of a team»), opened by the square «Ball» of the team dock. A list screen (preset
+# VRFW.list_screen): every cell, mark and box is a plate, every text a text line, every ball its item's own icon (24
+# cells and the big picture that stands in for the 3D ball while it loads).
+[[VRFW.MenuScreen]]
+name = "victoryroaddeluxe_ball_menu"
+preset = "VRFW.list_screen"
+script = "victoryroaddeluxe_ball_menu.lua"   # the graft's whole script, placed here by vrfw build
+
+[VRFW.MenuScreen.rows]
+pools = [
+    { layer = "victoryroaddeluxe_ball_word", object = "vrfw_pc_plate", count = 1 },
+    { layer = "victoryroaddeluxe_ball_plate", object = "vrfw_pc_plate", count = 40 },
+    { layer = "victoryroaddeluxe_ball_icon", object = "vrfw_pick_overlay", count = 25 },
+    { layer = "victoryroaddeluxe_ball_text", object = "save01_02_list_item", count = 24 },
+]
+# The arrows choose a ball, Accept makes it the team's, Alt / FUNC1 filters, Back / right click leave. L2 / R2 and the
+# right stick turn the ball (read by the script).
+commands = [
+    { layer = "save01_02_list_item", input = "CMD_ENTER", command = "CMD_ENTER", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_MOUSE_RIGHT_CLICK", command = "CMD_BACK", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_UP", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.team_ball_up", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_DOWN", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.team_ball_down", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.team_ball_left", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.team_ball_right", flag = 1 },
+    { layer = "save01_02_list_item", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.team_ball_filter", flag = 1 },
+]
+# the plain shapes, the header, the cells, the ball's pictures, the game's cursor and tick, and the big word
+resources = [
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+    "#/menu/100_mainmenu/mainmenu90/mainmenu90_01/<LG>/mainmenu90_01.g4tx",
+    "#/menu/220_img/vrfw_honeycomb/vrfw_honeycomb.g4tx",
+    "#/menu/220_img/team_ball_ui/team_ball_ui.g4tx",
+    "#/menu/20_cmn/cmn05/cmn05_01/cmn05_01.g4tx",
+    "#/menu/107_vs/vs01/vs01_43/vs01_43.g4tx",
+    "#/menu/220_img/team_ball_word/<LG>/team_ball_word.g4tx",
+]
+
+# The 3D ball: the game's minimal model layer without its render to texture, with the camera and light of the player
+# page's model (as Features/Keshin/Menus/skill_model.toml), so it draws in the 3D pass, over the team dock's background
+# and under every 2D layer. The script opens it, sizes and places it.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_ball_model"
+from = "rpg99_99_chara_model_only_view"
+set = [
+    { parameter = "SkeletonAnime", values = { 1 = "common/menu/102_team/team01/team01_01/team01_01.g4pkm" } },
+    { parameter = "m_lightObjDataPathName", values = { 1 = "Menu_2dLight" } },
+    { parameter = "m_menuCameraNameCrc", values = { 1 = 935586083 } },
+    { parameter = "m_isRotateSelf", values = { 1 = 0 } },
+    { parameter = "m_drawPriority", values = { 1 = 30 } },
+]
+remove = [
+    { parameter = "m_isShareRenderTexture" },
+    { parameter = "m_isEnablePreBuildResource" },
+]
+add = [
+    { block = "CMenuCharaModelComponent", parameter = "m_startX", values = [0.0] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startY", values = [0.0] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startZ", values = [0.0] },
+    { block = "CMenuCharaModelComponent", parameter = "m_startRotY", values = [0.0] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "victoryroaddeluxe_ball_menu"
+add_layer = { name = "victoryroaddeluxe_ball_model", object = "victoryroaddeluxe_ball_model", count = 1, groups = [{ group = "victoryroaddeluxe_ball_menu", flags = [0, 0, 0, 0, 1, 0] }] }

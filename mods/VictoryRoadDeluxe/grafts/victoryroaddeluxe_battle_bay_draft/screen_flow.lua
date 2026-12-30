@@ -30,6 +30,7 @@ function VictoryRoadDeluxe.battle_bay_draft_close_layers()
   end
   pcall(VictoryRoadDeluxe.battle_bay_draft_pack_end)
   B.cands = {}
+  B.captain, B.nextCaptain = false, false
   B.mode = nil
   B.reapply = nil
   B.probe = nil
@@ -157,8 +158,13 @@ function VictoryRoadDeluxe.battle_bay_draft_start(tile)
   end
   B.tile = tile
   B.used = true
-  if phase >= 2 and VictoryRoadDeluxe.battle_bay_draft_free() then
-    -- Decides the tile automatically in a free match with a complete draft.
+  if phase == 2 and VictoryRoadDeluxe.battle_bay_draft_loadout_read() and VictoryRoadDeluxe.battle_bay_draft_tactic_next() ~= nil then
+    -- a draft left between its players and its tactics
+    VictoryRoadDeluxe.battle_bay_draft_begin(tile, false, false)
+    return
+  end
+  if phase == 2 and VictoryRoadDeluxe.battle_bay_draft_free() then
+    -- Decides the tile automatically in a free match with a complete draft (a run's squad, phase 3, is not one).
     B.autoDecide = true
     B.refresh = 1
     return
@@ -194,7 +200,7 @@ function VictoryRoadDeluxe.battle_bay_draft_begin(tile, fresh, filtered)
   end
   if not VictoryRoadDeluxe.battle_bay_draft_load_slots() then
     VictoryRoadDeluxe.battle_bay_draft_log("no slots from the loader")
-    funcLuaCommand(B.ABANDON)
+    funcLuaCommand(B.LEAVE)
     return
   end
   B.refresh = nil
@@ -212,6 +218,8 @@ function VictoryRoadDeluxe.battle_bay_draft_begin(tile, fresh, filtered)
   VictoryRoadDeluxe.battle_bay_draft_mouse_open()
   VictoryRoadDeluxe.battle_bay_draft_log("screen", #B.slots, "slots, formation", B.formation)
   B.quitTo = nil
+  -- the players of a resumed draft are all picked: the next tactic pack opens
+  B.nextTactic = not fresh and VictoryRoadDeluxe.battle_bay_draft_filled() >= #B.slots and VictoryRoadDeluxe.battle_bay_draft_tactic_next() ~= nil
   if not (fresh and VictoryRoadDeluxe.battle_bay_draft_formation_open("start")) then
     VictoryRoadDeluxe.battle_bay_draft_formation_render()
   end
@@ -268,6 +276,49 @@ function VictoryRoadDeluxe.battle_bay_draft_next_empty(from)
   return from
 end
 
+-- The cards of a pack in a command's answer `r`, three values each from place `first` on: card, position class, team.
+function VictoryRoadDeluxe.battle_bay_draft_read_cands(r, first, count)
+  local cards = {}
+  for i = 0, count - 1 do
+    cards[i + 1] = {param = r[first + 3 * i], pos = r[first + 1 + 3 * i], team = r[first + 2 + 3 * i]}
+  end
+  return cards
+end
+
+-- Opens the captain's pack when the draft waits for its captain; whether it did.
+function VictoryRoadDeluxe.battle_bay_draft_captain_open()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  if VictoryRoadDeluxe.battle_bay_draft_filled() > 0 then
+    return false
+  end
+  local r = table.pack(VRFW.host.command(B.CAPTAINS))
+  if r[1] ~= true then
+    return false
+  end
+  B.captain, B.k = true, B.sel
+  B.cands = VictoryRoadDeluxe.battle_bay_draft_read_cands(r, 3, r[2] or 0)
+  B.mode, B.csel = "cands", 0
+  VictoryRoadDeluxe.battle_bay_draft_pack_start()
+  return true
+end
+
+-- Takes the focused card of the open player pack -> ok, whether it was the last one, its card; the captain's pack says
+-- the place he plays on (B.k).
+function VictoryRoadDeluxe.battle_bay_draft_take()
+  local B = VictoryRoadDeluxe.battle_bay_draft
+  if B.captain then
+    local ok, place, param = funcLuaCommand(B.CAPTAIN_PICK, B.csel)
+    if ok ~= true then
+      return false
+    end
+    B.captain, B.k = false, place
+    B.slots[place + 1].captain = true
+    return true, false, param
+  end
+  local ok, done, _, param = funcLuaCommand(B.PICK, B.k, B.csel)
+  return ok, done, param
+end
+
 -- Handles Enter.
 function VictoryRoadDeluxe.battle_bay_draft_decide()
   local B = VictoryRoadDeluxe.battle_bay_draft
@@ -288,6 +339,8 @@ function VictoryRoadDeluxe.battle_bay_draft_decide()
         VictoryRoadDeluxe.battle_bay_draft_tactics_unavailable(slot)
       end
       B.mode = "start"
+    elseif VictoryRoadDeluxe.battle_bay_draft_captain_open() then
+      B.nextCaptain = false
     elseif B.slots[B.sel + 1].param == 0 then
       local r = table.pack(funcLuaCommand(B.CANDS, B.sel))
       if r[1] ~= true then
@@ -295,10 +348,7 @@ function VictoryRoadDeluxe.battle_bay_draft_decide()
         return
       end
       B.k = r[2]
-      B.cands = {}
-      for i = 0, (r[5] or 0) - 1 do
-        B.cands[i + 1] = {param = r[6 + 3 * i], pos = r[7 + 3 * i], team = r[8 + 3 * i]}
-      end
+      B.cands = VictoryRoadDeluxe.battle_bay_draft_read_cands(r, 6, r[5] or 0)
       B.mode = "cands"
       B.csel = 0
       VictoryRoadDeluxe.battle_bay_draft_pack_start()
@@ -315,10 +365,10 @@ function VictoryRoadDeluxe.battle_bay_draft_decide()
       VictoryRoadDeluxe.battle_bay_draft_tactic_decide()
       return
     end
-    local ok, done, slot, param = funcLuaCommand(B.PICK, B.k, B.csel)
+    local ok, done, param = VictoryRoadDeluxe.battle_bay_draft_take()
     if ok ~= true then
       VictoryRoadDeluxe.battle_bay_draft_log("pick refused", B.k, B.csel)
-      VictoryRoadDeluxe.battle_bay_draft_exit(true)
+      VictoryRoadDeluxe.battle_bay_draft_exit()
       VictoryRoadDeluxe.battle_bay_draft_guide(VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_ERROR))
       return
     end
@@ -365,7 +415,7 @@ function VictoryRoadDeluxe.battle_bay_draft_back()
     local what = B.TXT_PICK_TACTIC
     if B.mode == "cands" then
       local rec = B.slots[B.k + 1]
-      what = B.TXT_POS[rec and rec.pos or 0]
+      what = B.captain and B.TXT_PICK_CAPTAIN or B.TXT_POS[rec and rec.pos or 0]
     end
     VictoryRoadDeluxe.battle_bay_draft_guide(VictoryRoadDeluxe.battle_bay_draft_text(what) .. ": " .. VictoryRoadDeluxe.battle_bay_draft_text(B.TXT_PICK_ONE))
     VictoryRoadDeluxe.battle_bay_draft_log("pick open: back refused", B.mode, B.k, B.tslot)
@@ -420,8 +470,8 @@ function VictoryRoadDeluxe.battle_bay_draft_quit_step()
     return
   end
   if yes == true then
-    VictoryRoadDeluxe.battle_bay_draft_log("abandoned with", VictoryRoadDeluxe.battle_bay_draft_filled(), "picks")
-    VictoryRoadDeluxe.battle_bay_draft_exit(true)
+    VictoryRoadDeluxe.battle_bay_draft_log("left with", VictoryRoadDeluxe.battle_bay_draft_filled(), "picks")
+    VictoryRoadDeluxe.battle_bay_draft_exit()
     return
   end
   B.mode = B.quitTo or "pitch"
@@ -492,7 +542,7 @@ function VictoryRoadDeluxe.battle_bay_draft_auto_fill()
     local q = table.pack(funcLuaCommand(B.SLOT_INFO, k))
     local rec = B.slots[k + 1]
     if q[1] == true and type(q[6]) == "number" and q[6] ~= rec.param then
-      rec.param = q[6]
+      rec.param, rec.captain = q[6], q[10] == true
       VictoryRoadDeluxe.battle_bay_draft_draw_slot(k)
     end
   end
@@ -503,12 +553,9 @@ function VictoryRoadDeluxe.battle_bay_draft_auto_fill()
   end
 end
 
--- Leaves the Draft screen.
-function VictoryRoadDeluxe.battle_bay_draft_exit(abandon)
-  local B = VictoryRoadDeluxe.battle_bay_draft
-  if abandon then
-    funcLuaCommand(B.ABANDON)
-  end
+-- Leaves the Draft screen; the draft waits in the save slot.
+function VictoryRoadDeluxe.battle_bay_draft_exit()
+  funcLuaCommand(VictoryRoadDeluxe.battle_bay_draft.LEAVE)
   VictoryRoadDeluxe.battle_bay_draft_close_layers()
   VictoryRoadDeluxe.battle_bay_draft_grid_back()
   VictoryRoadDeluxe.battle_bay_draft_panel_back()

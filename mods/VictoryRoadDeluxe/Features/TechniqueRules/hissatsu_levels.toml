@@ -45,45 +45,40 @@ game = "Technique.MatchSkillInstall"
 kind = "function"
 post_when = { value = "mask(ret, 0xFF)", not = 0 }
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_USES"  # (chara, move) -> uses, grade, uses for the next grade
-handler = "VictoryRoadDeluxe.HissatsuLevels.Uses"
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_"
+handlers = "VictoryRoadDeluxe.HissatsuLevels"
+list = [
+  # (chara, move) -> uses, grade, uses for the next grade
+  { name = "HISSATSU_USES", handler = "Uses" },
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_POWER"  # (chara, move[, power]) -> answer, chosen power (0 = none), at the last grade, choices "40;50;…", their tension squares "1;1;…", the chosen power and the choices as they play for him at the last grade
-handler = "VictoryRoadDeluxe.HissatsuLevels.Power"
+  # (chara, move[, power]) -> answer, chosen power (0 = none), at the last grade, choices "40;50;…", their tension squares "1;1;…", the chosen power and the choices as they play for him at the last grade
+  { name = "HISSATSU_POWER", handler = "Power" },
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_POWERS"  # (chara[, powers "MOVE=N;…"]) -> true, chosen powers "MOVE=N;…" | false, reason
-handler = "VictoryRoadDeluxe.HissatsuLevels.Powers"
+  # (chara[, powers "MOVE=N;…"]) -> true, chosen powers "MOVE=N;…" | false, reason
+  { name = "HISSATSU_POWERS", handler = "Powers" },
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_BANNER"  # (move) -> pending, grade: the level-up banner of a move, taken once
-handler = "VictoryRoadDeluxe.HissatsuLevels.Banner"
+  # (move) -> pending, grade: the level-up banner of a move, taken once
+  { name = "HISSATSU_BANNER", handler = "Banner" },
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LAST_GRADE"  # (move) -> the last grade of the move, 0 = it has none
-handler = "VictoryRoadDeluxe.HissatsuLevels.LastGrade"
+  # (move) -> the last grade of the move, 0 = it has none
+  { name = "HISSATSU_LAST_GRADE", handler = "LastGrade" },
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM"  # (chara, move, apply) -> result, old grade, new grade, the item, how many it takes, the move's uses
-handler = "VictoryRoadDeluxe.HissatsuLevels.UseItem"
+  # (chara, move, apply) -> result, old grade, new grade, the item, how many it takes, the move's uses
+  { name = "HISSATSU_LEVEL_ITEM", handler = "UseItem" },
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_ITEM_AT"  # (move, grade[, uses]) -> result, new grade, the item, how many it takes: what takes the move from that grade with those uses (none: the grade's) to the next one
-handler = "VictoryRoadDeluxe.HissatsuLevels.ItemAt"
+  # (move, grade[, uses]) -> result, new grade, the item, how many it takes: what takes the move from that grade with those uses (none: the grade's) to the next one
+  { name = "HISSATSU_LEVEL_ITEM_AT", handler = "ItemAt" },
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_GRADE_COLOR"  # (grade) -> r, g, b 0..255, nil when none is declared
-handler = "VictoryRoadDeluxe.HissatsuLevels.GradeColor"
+  # (grade) -> r, g, b 0..255, nil when none is declared
+  { name = "HISSATSU_GRADE_COLOR", handler = "GradeColor" },
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS"  # (move) -> { count, [i] = { level (the grade, from 1), item, cost, texts } }
-handler = "VictoryRoadDeluxe.HissatsuLevels.LevelEffects"
+  # (move) -> { count, [i] = { level (the grade, from 1), item, cost, texts } }
+  { name = "HISSATSU_LEVEL_EFFECTS", handler = "LevelEffects" },
 
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MOVE_VALUES"  # (move[, chara]) -> recast in seconds (0 = none), TP cost: at its first grade, or at the player's stored grade with the technique power he chose
-handler = "VictoryRoadDeluxe.HissatsuLevels.MoveValues"
+  # (move[, chara]) -> recast in seconds (0 = none), TP cost: at its first grade, or at the player's stored grade with the technique power he chose
+  "MOVE_VALUES",
+]
 
 [[VRFW.CommandFilter]]
 name = "VictoryRoadDeluxe.SetSkillGrade"

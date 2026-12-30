@@ -16,19 +16,73 @@ label = {
   es = "Descripción",
 }
 
-[add.field.points]
+[add.field.weekly]
 label = {
-  en = "Points it pays",
-  es = "Puntos que da",
+  en = "In the weekly run",
+  es = "En la partida semanal",
+}
+help = {
+  en = "Off: the weekly run never has it.",
+  es = "Quitado: la partida semanal nunca lo trae.",
 }
 
-[add.field.rules]
+[add.field.ranks]
+label = {
+  en = "Ranks",
+  es = "Grados",
+}
+help = {
+  en = "The easiest first.",
+  es = "El más fácil primero.",
+}
+
+[add.field."ranks.heat"]
+label = {
+  en = "Heat",
+  es = "Calor",
+}
+help = {
+  en = "What it adds to the heat of the run. More heat, more points for each stage cleared.",
+  es = "Lo que suma al calor de la partida. Más calor, más puntos por cada fase superada.",
+}
+
+[add.field."ranks.value"]
+label = {
+  en = "Number in the text",
+  es = "Número del texto",
+}
+help = {
+  en = "It takes the place of {1} in the description.",
+  es = "Ocupa el sitio de {1} en la descripción.",
+}
+
+[add.field."ranks.description"]
+label = {
+  en = "Its own text",
+  es = "Texto propio",
+}
+help = {
+  en = "Instead of the description of the challenge.",
+  es = "En vez de la descripción del desafío.",
+}
+
+[add.field."ranks.from_ascension"]
+label = {
+  en = "Old Ascension level",
+  es = "Ascensión antigua",
+}
+help = {
+  en = "Runs saved with this Ascension level or more have this rank.",
+  es = "Las partidas guardadas con esta ascensión o más tienen este grado.",
+}
+
+[add.field."ranks.rules"]
 label = {
   en = "Rules",
   es = "Reglas",
 }
 
-[add.field."rules.rival_levels"]
+[add.field."ranks.rules.rival_levels"]
 label = {
   en = "Levels of every rival",
   es = "Niveles de los rivales",
@@ -38,7 +92,7 @@ help = {
   es = "Se suma al nivel de todos los rivales; por debajo de 0, resta.",
 }
 
-[add.field."rules.boss_levels"]
+[add.field."ranks.rules.boss_levels"]
 label = {
   en = "Levels of every boss",
   es = "Niveles de los jefes",
@@ -48,7 +102,57 @@ help = {
   es = "Se suma al nivel de todos los jefes.",
 }
 
-[add.field."rules.elite_weight"]
+[add.field."ranks.rules.elite_levels"]
+label = {
+  en = "Levels of every elite",
+  es = "Niveles de los élites",
+}
+help = {
+  en = "Added to the level of every elite.",
+  es = "Se suma al nivel de todos los élites.",
+}
+
+[add.field."ranks.rules.rival_power"]
+label = {
+  en = "Rivals: % more stats per stage",
+  es = "Rivales: % más por fase",
+}
+help = {
+  en = "At stage 5, five times this number.",
+  es = "En la fase 5, cinco veces este número.",
+}
+
+[add.field."ranks.rules.boss_trial"]
+label = {
+  en = "Bosses with a special rule",
+  es = "Jefes con regla especial",
+}
+help = {
+  en = "Every boss is played under a trial drawn at random.",
+  es = "Cada jefe se juega con un desafío de partido al azar.",
+}
+
+[add.field."ranks.rules.lives"]
+label = {
+  en = "Extra lives",
+  es = "Vidas de más",
+}
+help = {
+  en = "Added to the lost matches the run lets you play again.",
+  es = "Se suma a los partidos perdidos que la partida deja repetir.",
+}
+
+[add.field."ranks.rules.tired"]
+label = {
+  en = "Tired start of a stage: % fewer stats",
+  es = "Inicio de fase cansado: % menos",
+}
+help = {
+  en = "Of your team, in the first match of each stage.",
+  es = "De tu equipo, en el primer partido de cada fase.",
+}
+
+[add.field."ranks.rules.elite_weight"]
 label = {
   en = "More elite spaces",
   es = "Más casillas de élite",
@@ -58,7 +162,7 @@ help = {
   es = "Cuanto más alto, más salen en el mapa.",
 }
 
-[add.field."rules.recruit_offers"]
+[add.field."ranks.rules.recruit_offers"]
 label = {
   en = "Players to pick from",
   es = "Jugadores a elegir",
@@ -68,7 +172,7 @@ help = {
   es = "Se suma a los jugadores que se ofrecen tras ganar.",
 }
 
-[add.field."rules.recruit_stars"]
+[add.field."ranks.rules.recruit_stars"]
 label = {
   en = "Stars of the players",
   es = "Estrellas de los fichajes",
@@ -78,7 +182,7 @@ help = {
   es = "Se suma a las estrellas que puede tener como mucho un jugador ofrecido.",
 }
 
-[add.field."rules.item_slots"]
+[add.field."ranks.rules.item_slots"]
 label = {
   en = "Item slots",
   es = "Huecos para objetos",
@@ -88,7 +192,7 @@ help = {
   es = "Se suma a los objetos que se pueden llevar.",
 }
 
-[add.field."rules.item_offers"]
+[add.field."ranks.rules.item_offers"]
 label = {
   en = "Items to pick from",
   es = "Objetos a elegir",
@@ -98,19 +202,19 @@ help = {
   es = "Se suma a los objetos que se ofrecen de premio.",
 }
 
-[add.field."rules.shop_items"]
+[add.field."ranks.rules.shop_items"]
 label = {
   en = "Items in the shop",
   es = "Objetos en la tienda",
 }
 
-[add.field."rules.shop_players"]
+[add.field."ranks.rules.shop_players"]
 label = {
   en = "Players in the shop",
   es = "Jugadores en la tienda",
 }
 
-[add.field."rules.rerolls"]
+[add.field."ranks.rules.rerolls"]
 label = {
   en = "Free shop redraws",
   es = "Renovar la tienda gratis",
@@ -120,7 +224,7 @@ help = {
   es = "Cuántas veces se puede cambiar gratis lo que vende cada tienda.",
 }
 
-[add.field."rules.rare_items_mult"]
+[add.field."ranks.rules.rare_items_mult"]
 label = {
   en = "Luck with rare items",
   es = "Suerte con objetos raros",
@@ -130,7 +234,7 @@ help = {
   es = "1 = como siempre; 2 = el doble de veces; 0 = solo comunes mientras queden.",
 }
 
-[add.field."rules.start_coins"]
+[add.field."ranks.rules.start_coins"]
 label = {
   en = "Coins at the start",
   es = "Monedas al empezar",
@@ -140,60 +244,44 @@ help = {
   es = "Se suma a las monedas con las que se empieza.",
 }
 
-[add.field."rules.coins_mult"]
+[add.field."ranks.rules.coins_mult"]
 label = {
   en = "Coins won ×",
   es = "Monedas ganadas ×",
 }
 
-[add.field."rules.price_mult"]
+[add.field."ranks.rules.price_mult"]
 label = {
   en = "Prices ×",
   es = "Precios ×",
 }
 
-[add.field."rules.no_shop"]
+[add.field."ranks.rules.no_shop"]
 label = {
   en = "No shops",
   es = "Sin tiendas",
 }
 
-[add.field."rules.no_recruit"]
+[add.field."ranks.rules.no_recruit"]
 label = {
   en = "No signings",
   es = "Sin fichajes",
 }
 
-[add.field."rules.no_items"]
+[add.field."ranks.rules.no_items"]
 label = {
   en = "No items",
   es = "Sin objetos",
 }
 
-[add.field."rules.no_talents"]
+[add.field."ranks.rules.no_talents"]
 label = {
   en = "No talents",
   es = "Sin talentos",
 }
 
-[add.field."rules.no_events"]
+[add.field."ranks.rules.no_events"]
 label = {
   en = "No events",
   es = "Sin eventos",
-}
-
-[add.field."rules.elites_needed"]
-label = {
-  en = "Elites to beat",
-  es = "Élites que hay que ganar",
-}
-
-[add.field."rules.clean_sheets_needed"]
-label = {
-  en = "Wins without conceding",
-  es = "Victorias sin encajar",
-}
-help = {
-  en = "How many the run needs for the challenge to count.",
-  es = "Cuántas hacen falta para que el desafío cuente.",
 }

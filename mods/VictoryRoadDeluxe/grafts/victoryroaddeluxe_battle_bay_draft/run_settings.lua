@@ -174,15 +174,6 @@ function VictoryRoadDeluxe.battle_bay_run_settings_move_focus(from, to)
   end
 end
 
--- The grid's tiles and the top bar button take clicks or not.
-function VictoryRoadDeluxe.battle_bay_run_settings_clicks(on)
-  local S = VictoryRoadDeluxe.battle_bay_run_settings
-  for i = 0, (funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, S.GRID) or 0) - 1 do
-    funcLuaMenuCommand(@crc:CMND_END_BLY_DETAIL_TITLE@ --[[click zone]], S.GRID, i, on)
-  end
-  funcLuaMenuCommand(@crc:CMND_END_BLY_DETAIL_TITLE@ --[[click zone]], S.BUTTON, 0, on)
-end
-
 -- Whether the window may open now: no Draft, squad viewer, run start or open window.
 function VictoryRoadDeluxe.battle_bay_run_settings_free()
   local S = VictoryRoadDeluxe.battle_bay_run_settings
@@ -201,7 +192,7 @@ function VictoryRoadDeluxe.battle_bay_run_settings_open()
   funcLuaMenuCommand(@crc:CMND_OPEN_LAYER_ARRAY@, S.ROWS)
   funcLuaMenuCommand(@crc:CMND_OPEN_LAYER@, S.BLACKBG)
   VictoryRoadDeluxe.battle_bay_run_settings_move_focus(S.GRID, S.ROWS)
-  VictoryRoadDeluxe.battle_bay_run_settings_clicks(false)
+  VictoryRoadDeluxe.battle_bay_local_sides_grid_clicks(false)
   pcall(UpdateButtonGuide, S.MENU, S.GUIDE, false)
   VictoryRoadDeluxe.battle_bay_run_settings_log("settings window opened")
   return true
@@ -221,7 +212,7 @@ function VictoryRoadDeluxe.battle_bay_run_settings_close()
   local cur = VRFW.focus.get(S.GRID) or 0
   funcLuaMenuCommand(@crc:CMND_LAYER_SET_FOCUS@, S.GRID, cur, true)
   funcLuaMenuCommand(@crc:CMND_SET_CURSOR_LOCATOR@, S.GRID, S.CURSOR, cur, funcLuaMenuCommand(@crc:CMND_GET_CREATE_LAYER_NUM@, S.GRID) or 0)
-  VictoryRoadDeluxe.battle_bay_run_settings_clicks(true)
+  VictoryRoadDeluxe.battle_bay_local_sides_grid_clicks(true)
   funcLuaCommand(@crc:CMND_SND_PLAY_SE@, S.CLOSE_SOUND)
   pcall(UpdateButtonGuide, S.MENU, S.GUIDE, false)
   VictoryRoadDeluxe.battle_bay_run_settings_log("settings window closed")
@@ -423,9 +414,10 @@ function VictoryRoadDeluxe.battle_bay_run_settings_draw_button(i)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_ATTACH_LOCATOR_TRACE@, S.BUTTON, i, S.CURSOR, false)
 end
 
--- Shows or hides the top bar button (hidden while the Draft or the squad viewer is up).
+-- Shows or hides the top bar button and the local sides button beside it (hidden while the Draft or the squad viewer is up).
 function VictoryRoadDeluxe.battle_bay_run_settings_button(on)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, VictoryRoadDeluxe.battle_bay_run_settings.BUTTON, 0, on)
+  VictoryRoadDeluxe.battle_bay_local_sides_button(on)
 end
 
 -- The key guide shows no «Ajustes» (owner 2026-12-09: the Campaign, Tournament and League team pick keeps the game's

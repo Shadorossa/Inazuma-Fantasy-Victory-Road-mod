@@ -9,7 +9,7 @@ do
   local GUIDE_LINE, GUIDE_NODE = @crc:mainmenu90_05_content_guide_line01@, @crc:_text_guide01@   -- mainmenu90_05_content_guide_line01 / _text_guide01
   local SET_HEADER, HEADER_TEXT = VRFW.commands.SET_HEADER_TEXT, VRFW.menu_keys.TEXT_TEAM_ROSTER -- retail header text "Plantilla de equipo"
   local DOCK_SWITCH_KEYS = {@crc:CMD_FUNCL1@, @crc:CMD_FUNCR1@, @crc:CMD_FUNC3@}   -- the guide entries of the team switch and the active team
-  local DOCK_MENU, COMMON_TOP = @crc:soccer_team_dock_menu@, @crc:team_dock_common_top_menu@      -- soccer_team_dock_menu / team_dock_common_top_menu
+  local DOCK_MENU = @crc:soccer_team_dock_menu@
   local KEY_KIND = VRFW.menu_keys.LINEUP_TEAM_TYPE                            -- retail team kind the dock opens with (1 = 5v5)
   local PLAYED = 23
   local M = {
@@ -156,6 +156,14 @@ do
     end
   end
 
+  -- the match could not start: nothing is in flight, and the pre-match dock is shown for another try
+  local function launch_failed()
+    call(IRD.SET_BYTE, M.STATE, 1)
+    IRD.why = 3
+    funcLuaCommand(M.FADE, 0, 0.3)
+    ask(IRD.tx(TM.FAIL), false)
+  end
+
   -- Reserves the pending match and hands the scene to the engine.
   local function launch()
     write_slots()
@@ -167,7 +175,7 @@ do
     call(IRD.SET_BYTE, M.STATE, 2)
     if type(VRFW.friendly_match) ~= "table" then
       IRD.log("match: no pachanga engine (graft pachanga_core missing)")
-      ask(IRD.tx(TM.FAIL), false)
+      launch_failed()
       return
     end
     local ok = VRFW.friendly_match.start(IRD.kind == 1 and "inarogue_5v5" or "inarogue_11v11", {
@@ -183,7 +191,7 @@ do
     })
     IRD.log("match: pachanga", tostring(IRD.game), tostring(IRD.stadium), tostring(IRD.diff), "->", tostring(ok))
     if not ok then
-      ask(IRD.tx(TM.FAIL), false)
+      launch_failed()
     end
   end
 
@@ -231,14 +239,14 @@ do
       end
       if IRD.check() then
         local p = call(IRD.GET_BYTE, IRD.F_DOCK)
-        IRD.after = p == PLAYED
-        if IRD.after then
+        IRD.from_match = p == PLAYED
+        if IRD.from_match then
           funcLuaCommand(M.FADE, 1, 0)
           IRD.log("after the match: back to the title")
         else
           IRD.seen()
         end
-        if not IRD.after then
+        if not IRD.from_match then
           local okF, nf = pcall(IRD.fix_forms)
           if not okF then
             IRD.log("formation fix error", tostring(nf))
@@ -246,7 +254,7 @@ do
           local ok, n = pcall(IRD.link5)
           IRD.log("open: 5v5 linked to the 11v11", ok and tostring(n) or ("error " .. tostring(n)))
         end
-        if (IRD.why == 3 or IRD.why == 5) and not IRD.after then
+        if (IRD.why == 3 or IRD.why == 5) and not IRD.from_match then
           local stage, _, kind, _, _, game, diff, stadium, level, rival = call(IRD.RESUME)
           IRD.kind, IRD.game, IRD.diff, IRD.stadium = kind or 0, game or 0, diff or 0, stadium or 0
           IRD.level, IRD.rival = level or 0, type(rival) == "string" and rival or "?"
@@ -275,7 +283,7 @@ do
 
   IRD.wrap("OnFunction", function(orig)
     return function(a1, a2, ...)
-      if IRD.on and (BLOCKED[a1] or IRD.co ~= nil or IRD.after) then
+      if IRD.on and (BLOCKED[a1] or IRD.co ~= nil or IRD.from_match) then
         funcLuaCommand(IRD.SE, IRD.SE_NG)
         return
       end
@@ -318,7 +326,7 @@ do
 
   IRD.wrap("FuncOnBack", function(orig)
     return function(...)
-      if IRD.on and (IRD.why == 3 or IRD.why == 5) and not IRD.after and not IRD.leaving then
+      if IRD.on and (IRD.why == 3 or IRD.why == 5) and not IRD.from_match and not IRD.leaving then
         if IRD.co == nil and not IRD.launched then
           IRD.co = coroutine.create(prematch)
         end
@@ -363,7 +371,7 @@ do
         end
       end
       -- Once the dock is open, the black goes away (a no-op when nothing is black).
-      if not IRD.faded and not IRD.auto and not IRD.after and IRD.co == nil and IRD.frames >= 8 then
+      if not IRD.faded and not IRD.auto and not IRD.from_match and IRD.co == nil and IRD.frames >= 8 then
         IRD.faded = true
         funcLuaCommand(M.FADE, 0, 0.3)
       end
@@ -372,7 +380,7 @@ do
         funcLuaCommand(M.FADE, 1, 0)
         IRD.co = coroutine.create(autoplay)
       end
-      if IRD.after then
+      if IRD.from_match then
         if not IRD.backing and IRD.frames > 45 then
           IRD.backing = true
           IRD.leaving = true

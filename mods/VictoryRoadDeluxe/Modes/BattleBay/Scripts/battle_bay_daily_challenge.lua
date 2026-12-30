@@ -389,9 +389,7 @@ function VictoryRoadDeluxe.BattleBayDailySync()
   local doc = record()
   local r = doc.run
   if type(r) ~= "table" or not r.loaded then
-    if Block.has_snapshot(LENT_DOCUMENT) then
-      Block.restore(LENT_DOCUMENT)
-    end
+    Block.restore(LENT_DOCUMENT)
     return { event = "none" }
   end
   local b = Block.read()

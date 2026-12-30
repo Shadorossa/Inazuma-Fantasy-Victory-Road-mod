@@ -13,6 +13,8 @@ VictoryRoadDeluxe.battle_bay_tournament = VictoryRoadDeluxe.battle_bay_tournamen
   CAMPAIGN = 1267047957,
   SUB_WINDOW = 968210065,
   TRIES = 90,
+  CLOSE_STEPS = 300, -- the Steps a closing sub window may take
+  SETTLE_STEPS = 6,  -- the Steps between its end and the next window
 }
 -- The logger is created on first use.
 function VictoryRoadDeluxe.battle_bay_tournament_logger()
@@ -134,21 +136,20 @@ end
 
 -- Sub window open size argument per row count.
 VictoryRoadDeluxe.battle_bay_tournament_choose_size = { [1] = 5, [2] = 5, [3] = 1, [4] = 2, [5] = 6, [6] = 3 }
+-- Waits, in a coroutine, until the sub window is fully gone (else the closing one reads as a cancel); answers whether it is
+-- gone and the Steps waited.
+function VictoryRoadDeluxe.battle_bay_tournament_window_gone()
+  local T = VictoryRoadDeluxe.battle_bay_tournament
+  return VRFW.menu.wait_closed(T.SUB_WINDOW, T.CLOSE_STEPS, T.SETTLE_STEPS)
+end
+
 -- Retail sub window list of text ids, in a coroutine
 function VictoryRoadDeluxe.battle_bay_tournament_choose(ids, cursor, keep, x, texts)
   local enabled = {}
   for i = 1, #ids do
     enabled[i] = 1
   end
-  -- Wait for the previous window to close and the new one to open, else the closing one reads as a cancel.
-  local g = 0
-  while funcLuaMenuCommand(2231168902, VictoryRoadDeluxe.battle_bay_tournament.SUB_WINDOW) == true and g < 300 do
-    g = g + 1
-    coroutine.yield()
-  end
-  for _ = 1, 6 do
-    coroutine.yield()
-  end
+  local _, g = VictoryRoadDeluxe.battle_bay_tournament_window_gone()
   VRFW.param.clear(2336025989)
   VRFW.param.set(2336025989, #ids)
   VRFW.param.clear(3321099423)
@@ -575,6 +576,9 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick_tile(tile)
     or ("refused " .. tostring(r.why)), "count", pk.n)
 end
 
+-- The Steps the marks follow the tiles closely after a pick or a page turn, and the Steps between two looks when idle.
+local P_SETTLE, MARKS_EVERY = 45, 15
+
 -- Picker for `need` teams (the player's included), in the options coroutine
 function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
   local G = VictoryRoadDeluxe.battle_bay_tournament_grid
@@ -584,7 +588,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
     return nil
   end
   G.new_picks = false
-  local pk = { order = {}, n = r.n or 1, max = r.max or need, done = nil, prev = true }
+  local pk = { order = {}, n = r.n or 1, max = r.max or need, done = nil, prev = true, frames = 0, moving = P_SETTLE }
   VictoryRoadDeluxe.battle_bay_tournament_grid_pick_order(pk, r.teams)
   G.pick = pk
   VictoryRoadDeluxe.battle_bay_tournament_grid_cursor(true)
@@ -592,7 +596,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
   local answer = nil
   while answer == nil do
     while pk.done == nil do
-      local key = VRFW.input_news.down(VictoryRoadDeluxe.battle_bay_tournament_picker.KEY, 1332654303)
+      local key = VRFW.input_news.down(VictoryRoadDeluxe.battle_bay_tournament_picker.KEY)
       if key and not pk.prev then
         if pk.n >= pk.max then
           pk.done = "full"
@@ -601,7 +605,11 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
         end
       end
       pk.prev = key
-      pcall(VictoryRoadDeluxe.battle_bay_tournament_grid_pick_marks, true)
+      -- the tiles move only after a key (a pick, a page turn): the marks follow them then, else now and then
+      pk.frames, pk.moving = pk.frames + 1, pk.moving - 1
+      if pk.moving > 0 or pk.frames % MARKS_EVERY == 0 then
+        pcall(VictoryRoadDeluxe.battle_bay_tournament_grid_pick_marks, true)
+      end
       coroutine.yield()
     end
     if pk.done ~= "full" then
@@ -684,8 +692,7 @@ end
 -- Handles a failed start.
 function VictoryRoadDeluxe.battle_bay_tournament_grid_fail(why)
   VictoryRoadDeluxe.battle_bay_tournament_log("start failed:", tostring(why))
-  -- Two rows (message and Accept)
-  pcall(VictoryRoadDeluxe.battle_bay_tournament_choose, { VictoryRoadDeluxe.battle_bay_tournament_id("start_failed"), VictoryRoadDeluxe.battle_bay_tournament_id("pick_accept") }, 1)
+  pcall(VictoryRoadDeluxe.battle_bay_tournament_window, VictoryRoadDeluxe.battle_bay_tournament_id("start_failed"))
 end
 
 do
@@ -696,6 +703,7 @@ do
       if VictoryRoadDeluxe.battle_bay_tournament_grid.pick.asking then
         return 1
       end
+      VictoryRoadDeluxe.battle_bay_tournament_grid.pick.moving = P_SETTLE
       if a1 == VictoryRoadDeluxe.battle_bay_tournament.GRID then
         pcall(VictoryRoadDeluxe.battle_bay_tournament_grid_pick_tile, a2)
       else
@@ -735,6 +743,13 @@ do
       end
     end
     return decide(a1, a2, ...)
+  end })
+
+  -- A page turn moves the tiles under the picker's marks.
+  Wrap("VictoryRoadDeluxe.battle_bay_tournament_grid", "OnFunction", { before = function()
+    if VictoryRoadDeluxe.battle_bay_tournament_grid.pick then
+      VictoryRoadDeluxe.battle_bay_tournament_grid.pick.moving = P_SETTLE
+    end
   end })
 
   Wrap("VictoryRoadDeluxe.battle_bay_tournament_grid", "OnBack", { around = function(back, a1, ...)
@@ -828,6 +843,8 @@ VictoryRoadDeluxe.battle_bay_tournament_mode_selector = {
 }
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.BG], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.PILL], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TXT] = 1, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES + 1
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TEXT = 378156699
+-- The change-page plate is right-anchored: from its origin to its text's centre, at scale 1.
+VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TEXT_CX = 102
 -- Commands this file sends in either menu.
 VictoryRoadDeluxe.battle_bay_tournament.DISARM = VictoryRoadDeluxe.battle_bay_tournament.DISARM or 3574095405
 VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT = VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT or 962770085
@@ -880,8 +897,7 @@ local function text(i, s, cx, y, scale, show, alpha)
   if not show then
     return
   end
-  -- the change-page plate is right-anchored: its origin sits the tab bar caps' TEXT_CX (scaled) right of the centre
-  funcLuaMenuCommand(1389957207, M.TXT, cx + VRFW.tab_bar_caps.TEXT_CX * scale, -y, 0, i)
+  funcLuaMenuCommand(1389957207, M.TXT, cx + M.TEXT_CX * scale, -y, 0, i)
   funcLuaMenuCommand(3778714801, M.TXT, scale, scale, 1, i)
   funcLuaMenuCommand(1491630496, M.TXT, i, M.PRIO_TXT, true)
   funcLuaMenuCommand(1083631230, M.TXT, M.BTN, "", i)

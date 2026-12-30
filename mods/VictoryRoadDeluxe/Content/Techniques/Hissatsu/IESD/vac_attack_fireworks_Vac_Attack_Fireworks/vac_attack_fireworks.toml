@@ -1,0 +1,47 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Vac Attack Fireworks (Inazuma Eleven SD, 真空魔[花火], SD move 171311800): Golpe de vacío (whd00640):
+# the vacuum's cut-in with the SD move's fireworks.
+# Its numbers (power, TP, recast, growth) are its base's; its element is the SD move's (wind) and its series
+# (Inazuma Eleven SD) its own. Nobody learns it: it is sold in the Special Moves shop
+# (Content/Items/Shops/technique_shop.toml).
+
+# The effect object ev62860640 is the base's ev62006400 with the SD move's meshes, pictures and curves: a frozen built asset
+# beside this file, listed in `_frozen_assets.tsv` (family `vac_attack_fireworks`).
+[[add]]
+id = "Vac_Attack_Fireworks"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Vac_Attack"
+growth_type = "infinity_z"
+manual = true
+element = "wind"
+event = "VictoryRoadDeluxe.Technique.Vac_Attack_Fireworks"
+fail_event = "VictoryRoadDeluxe.vac_attack_fireworks_fail"
+name = {
+  en = "Vac Attack (Fireworks)",
+  es = "Golpe de vacío (Fuegos artificiales)",
+  fr = "Aspir-attaque (Feu d'artifice)",
+  de = "Saugstauber (Feuerwerk)",
+  it = "Attacco Volante (Fuochi d'artificio)",
+  pt = "Cova do Demônio (Fogos)",
+  ja = "[真空魔/しんくうま][花火]",
+  zh_hans = "真空魔（烟花）",
+  zh_hant = "真空魔（煙火）",
+}
+description = {
+  en = "Carve a vacuum in the air that swallows the ball\nas fireworks burst all around.",
+  es = "Abre un vacío en el aire que se traga el balón\nentre fuegos artificiales.",
+  fr = "Ouvre un vide dans l'air qui avale le ballon\nau milieu des feux d'artifice.",
+  de = "Reiß ein Vakuum in die Luft, das den Ball verschluckt,\nwährend ringsum Feuerwerk explodiert.",
+  it = "Apri un vuoto nell'aria che inghiotte il pallone\ntra i fuochi d'artificio.",
+  pt = "Abre um vácuo no ar que engole a bola\nentre fogos de artifício.",
+  ja = "空を裂いて真空を生み、\n花火の舞う中でボールを吸いこむ！",
+  zh_hans = "撕裂空气制造真空，\n在漫天烟花中吸走足球。",
+  zh_hant = "撕裂空氣製造真空，\n在漫天煙火中吸走足球。",
+}
+
+# The event loads it in place of the base's object.
+[[add.event_command]]
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev62006400"]
+set = ["ev62006400", "common/effect/event/ev62/ev62860640/ev62860640.objbin"]

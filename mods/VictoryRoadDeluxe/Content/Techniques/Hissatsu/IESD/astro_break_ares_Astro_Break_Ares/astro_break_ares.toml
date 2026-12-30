@@ -1,0 +1,38 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Astro Break (A) (Inazuma Eleven SD, アストロブレイク in its Ares version, SD move 1108503): Astrorremate (whs00500) staged as the
+# SD move: the ball rises, becomes a dark sphere with a bright core, and is kicked with both feet from the sky.
+# Its numbers (power, TP, recast) are its base's; its element is mountain (owner 2026-12-27); its series is Ares, as every move of the mods named «(A)»
+# (owner 2026-12-27). The players of Ares and Orion whose set had the base learn it in its place (owner 2026-12-28), and it is sold in the Special Moves shop (Content/Items/Shops/technique_shop.toml).
+# The effect object ev63864200 holds the sphere, the lightning, the ribbons, the rocks and the space, with the pictures of the
+# SD move: a frozen built asset beside this file, listed in `_frozen_assets.tsv` (family `astro_break_ares`).
+[[add]]
+id = "Astro_Break_Ares"
+series = "VR.Series.IEAres"
+base = "VR.Technique.Astro_Break"
+growth_type = "infinity_z"
+manual = true
+element = "mountain"
+event = "VictoryRoadDeluxe.Technique.Astro_Break_Ares"
+name = {
+  en = "Astro Break (A)",
+  es = "Astrorremate (A)",
+  fr = "Tir astral (A)",
+  de = "Astro-Knaller (A)",
+  it = "Cometa Astrale (A)",
+  pt = "Asteroide Destruidor (A)",
+  ja = "アストロブレイク（A）",
+  zh_hans = "星云爆破（A）",
+  zh_hant = "星雲爆破（A）",
+}
+description = {
+  en = "The ball rises, swallows the light of the stars\nand falls on the goal like a dark sun.",
+  es = "El balón se eleva, absorbe la luz de las estrellas\ny cae sobre la portería como un sol oscuro.",
+  fr = "Le ballon s'élève, absorbe la lumière des étoiles\net s'abat sur le but comme un soleil noir.",
+  de = "Der Ball steigt auf, verschlingt das Licht der Sterne\nund stürzt wie eine dunkle Sonne aufs Tor.",
+  it = "Il pallone si alza, assorbe la luce delle stelle\ne si abbatte sulla porta come un sole oscuro.",
+  pt = "A bola sobe, absorve a luz das estrelas\ne cai sobre o gol como um sol negro.",
+  ja = "宙に浮いたボールが星々の光を飲みこみ、\n暗黒の太陽となってゴールへ落ちる！",
+  zh_hans = "足球升空，吞噬群星之光，\n化作黑暗的太阳砸向球门。",
+  zh_hant = "足球升空，吞噬群星之光，\n化作黑暗的太陽砸向球門。",
+}

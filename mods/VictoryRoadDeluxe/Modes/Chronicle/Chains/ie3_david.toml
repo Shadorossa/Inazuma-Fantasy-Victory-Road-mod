@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "ie3_david"` in chain_ie3_david_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "ie3_david"
@@ -10,6 +8,7 @@ single_ranked = true  # one difficulty per tile, the ranked one at the tile's le
 allow_adjacent_chests = true  # the 3DS original's clear chest beside its S chest at the end of each road, kept (owner 2026-11-25: as it was before)
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasFirst"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "Dave's Ultimate Tournament",
@@ -24,7 +23,6 @@ title = {
 }
 board = { layout = "hex", cols = 8, rows = 3 }  # the honeycomb of the GO boards (owner 2026-11-25: every board isometric like GO), one page
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -114,25 +112,22 @@ drops = {
   "VR.Technique.Zigzag_Flame" = 15,  # «Zigzag Flame» (a move this team plays)
 }
 
-# chest: IE3 reward «Fuerza ofensiva» (no VR item: empty)
-# filled: Friendship and Passion Points (the IE3 chest has no VR twin)
+# chest: IE3 reward «Fuerza ofensiva»
 [[add.tile]]
 id = "dv_chest_1"
 kind = "chest"
 at = [6, 1]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VictoryRoadDeluxe.Technique.Offensive_Force" },  # the original chest's «Fuerza ofensiva»
 ]
 
-# the S chest (every match of its branch won with rank S): IE3 reward «Fuerza veloz» (no VR item: empty)
-# filled: supertechnique upgrade (the IE3 S chest has no VR twin, owner 2026-11-20)
+# the S chest (every match of its branch won with rank S): IE3 reward «Fuerza veloz»
 [[add.tile]]
 id = "dv_s_chest_1"
 kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
 at = [6, 2]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # supertechnique upgrade (the IE3 S chest has no VR twin, owner 2026-11-20)
+  { item = "VictoryRoadDeluxe.Technique.Full_Throttle" },  # the closest Talent to the original «Fuerza veloz»
 ]
 
 # 6: Memos Imperiales / The Dork Emperors (IE3 level 35): ダミーエンペラーズ, its own team and crest, not Dark Emperors (owner 2026-11-24)
@@ -243,7 +238,7 @@ at = [7, 3]
 links = ["dv_chest_2"]
 team = "VictoryRoadDeluxe.Team.Ct_Wk_Narikiri_Sentai"
 level = 147
-challenge = "VictoryRoadDeluxe.BoysOnly"  # IE3 Team Ogre board condition (ClearCondition 6): boys only
+challenge = "VictoryRoadDeluxe.OnlyBoys"  # IE3 Team Ogre board condition (ClearCondition 6): boys only
 drops = {
   "VR.Technique.Sliding_Goal" = 15,  # «Sliding Goal» (a move this team plays)
   "VR.Technique.Blazing_Knuckle" = 15,  # «Blazing Knuckle» (a move this team plays)
@@ -253,24 +248,22 @@ drops = {
   "VR.Technique.Stone_Prison" = 15,  # «Stone Prison» (a usual drop of the same game)
 }
 
-# chest: IE3 reward «Fuerza defensiva» (no VR item: empty)
-# filled: plain boots (boots VR lacks) (the IE3 chest has no VR twin)
+# chest: IE3 reward «Fuerza defensiva»
 [[add.tile]]
 id = "dv_chest_2"
 kind = "chest"
 at = [8, 3]
 rewards = [
-  { item = "VR.Equipment.Plain_Boots" },  # plain boots (boots VR lacks) (the IE3 chest has no VR twin)
+  { item = "VictoryRoadDeluxe.Technique.Block_Sense" },  # the closest Talent to the original «Fuerza defensiva»
 ]
 
-# the S chest (every match of its branch won with rank S): IE3 reward «Fuerza de tiro» (no VR item: empty)
-# filled: supertechnique upgrade (the IE3 S chest has no VR twin, owner 2026-11-20)
+# the S chest (every match of its branch won with rank S): IE3 reward «Fuerza de tiro»
 [[add.tile]]
 id = "dv_s_chest_2"
 kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
 at = [8, 1]  # was [8, 2]: lock dv_lock_2 took that cell (owner 2026-12-01)
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # no in-match drops in this chain's matches (the rewards are the end-of-match win prizes above); VictoryRoadDeluxe.OnlyEarth / OnlyWind / OnlyFire: declared by chain_ie1_sonny.toml; GirlsOnly / BoysOnly: chain_ares_legend.toml; supertechnique upgrade (the IE3 S chest has no VR twin, owner 2026-11-20)
+  { item = "VictoryRoadDeluxe.Technique.Shot_Force" },  # the original chest's «Fuerza de tiro»
 ]
 
 # the start («Inicio»)

@@ -1,0 +1,12 @@
+type = "VRFW.Game.Code"
+
+# `entries` is version 1 ({ handle, move, uses }), still migrated.
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.MoveUseIds"
+file = "skill_uses.json"
+ids = [
+  { at = "players.<key>", space = "chara", form = "card_id" },
+  { at = "players.*.<key>", space = "skill", form = "hex" },
+  { at = "orphans.*.<key>", space = "skill", form = "hex" },
+  { at = "entries.*.1", space = "skill", form = "number" },
+]

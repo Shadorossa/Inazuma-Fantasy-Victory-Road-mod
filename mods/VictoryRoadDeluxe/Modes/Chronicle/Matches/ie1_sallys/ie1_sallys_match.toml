@@ -1,0 +1,249 @@
+type = "VRFW.MatchFlow"
+# The Chronicle battle against the Street Sally's (side node `ie1_sallys`), owner 2026-12-24: Sam's goal always goes in,
+# and an objective left undone is a defeat.
+#
+# Built like the game's own scripted matches (Occult Junior High, fbtl_cro01_030_010). First half: three passes, a focus
+# battle with Sam, her Comet Shot goes in, Kevin's shot is stopped. Second half: Mark stops a shot, Kevin and Axel score
+# with Dragon Tornado; from there on the match is free.
+# The whistle of the first half ends the match when its objectives are not done, as in the game's own ones; at full time
+# the rival goes ahead when the others are not.
+#
+# Member ids: Raimon's are the game's `cro01_01_para_<character>`; the Sally's are those of VR.Team.Street_Sallys, which
+# the team of the match keeps: Suzanne 0x23C3F8D3, Sam 0xEB1A72DB, Mitch 0x3B1AA3A5.
+# SetSoccerParamForceWin values: 1 / 2 the duels, 3 / 9 / 7 the shot, 6 the keeper.
+name = "vrfw_node_ie1_sallys"
+quest = "VictoryRoadDeluxe.Quest.IE1_Sallys"
+
+# ---- first half ----
+
+# The Heroic battle is the same game without the objective list: this event, and so every other one, stays out of it.
+# Suzanne stops every shot until Dragon Tornado.
+[[event]]
+id = "setup"
+when = "match_start"
+if = { quest_running = "VictoryRoadDeluxe.Quest.IE1_Sallys" }
+do = [
+    { kind = "command", id = 142314591, args = "1, true" },
+    { kind = "command", id = 142314591, args = "0, true" },
+    { kind = "command", id = 142314591, args = "2, true" },
+    { call = "SetAllMemberPositionLock", args = [{ team = "user" }, true] },
+    { call = "SetSoccerFormationLock", args = [{ team = "user" }, true, 0] },
+    { call = "SetSoccerSkillEnable", args = [false, { id = "cro01_01_para_c01000110" }, { id = "VR.Technique.Dragon_Tornado" }, { team = "user" }] },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 6, { team = "rival" }] },
+]
+
+[[event]]
+id = "opening"
+when = "kickoff"
+if = { half = 1 }
+after = ["setup"]
+
+# Objective 0. The rival wins the next duels.
+[[event]]
+id = "passes"
+when = { on = "passes", n = 3 }
+if = { half = 1 }
+after = ["opening"]
+do = [
+    { kind = "quest_add", line = 0 },
+    { kind = "quest_open", line = 1 },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 1, { team = "rival" }] },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 2, { team = "rival" }] },
+]
+
+# Objective 1. Sam keeps the ball.
+[[event]]
+id = "sam_duel"
+when = { on = "focus_done", member = "0xEB1A72DB" }
+if = { half = 1 }
+after = ["passes"]
+do = [
+    { kind = "quest_add", line = 1 },
+    { kind = "enemy_boost", team = "rival", on = true },
+    { kind = "gather_ball", member = "0xEB1A72DB", team = "rival", on = true },
+    { call = "SetSoccerEnableNoPassExec", args = [{ id = "0xEB1A72DB" }, true, { team = "rival" }] },
+]
+
+# Her Comet Shot goes in.
+[[event]]
+id = "sam_run"
+when = { on = "area_enter", member = "0xEB1A72DB" }
+if = { half = 1 }
+after = ["sam_duel"]
+do = [
+    { call = "ReserveSoccerForceSkill", args = [{ id = "0xEB1A72DB" }, { id = "VR.Technique.Comet_Shot" }, { team = "rival" }] },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 3, { team = "rival" }] },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 9, { team = "rival" }] },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 7, { team = "rival" }] },
+]
+
+[[event]]
+id = "sam_scores"
+when = { on = "after_goal", team = "rival" }
+if = { half = 1 }
+after = ["sam_run"]
+do = [
+    { call = "SetSoccerParamAllForceWinByTeam", args = [false, { team = "rival" }] },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 6, { team = "rival" }] },
+    { kind = "enemy_boost", team = "rival", on = false },
+    { kind = "gather_ball", member = "0xEB1A72DB", team = "rival", on = false },
+    { call = "SetSoccerEnableNoPassExec", args = [{ id = "0xEB1A72DB" }, false, { team = "rival" }] },
+    { kind = "quest_open", line = 2 },
+]
+
+# Objective 2: the shot counts, Suzanne stops it.
+[[event]]
+id = "kevin_shot"
+when = { on = "shot_by", member = "cro01_01_para_c01000110" }
+if = { half = 1 }
+after = ["sam_scores"]
+do = [{ kind = "quest_add", line = 2 }]
+
+[[event]]
+id = "suzanne_save"
+when = { on = "save", keeper = "0x23C3F8D3" }
+after = ["kevin_shot"]
+
+# An objective of the first half is not done: the rival goes ahead and the match ends here
+# (command 0x18A83978, what the game's own scripts call at this whistle).
+[[event]]
+id = "first_half_undone"
+once = false
+when = "period_whistle"
+if = { half = 1, quest_line_open = 2 }
+after = ["setup"]
+do = [
+    { kind = "goal_until_lead", team = "rival", max = 20 },
+    { kind = "command", id = 413677944, args = "true" },
+]
+
+[[event]]
+id = "interval"
+when = "half_time"
+if = { quest_line_done = 2 }
+after = ["sam_scores"]
+
+# ---- second half ----
+
+# The rival attacks through Mitch; Mark stops whatever comes until his objective is done.
+[[event]]
+id = "second_half"
+when = "kickoff"
+if = { half = 2 }
+after = ["kevin_shot"]
+do = [
+    { call = "SetSoccerParamAllForceWinByTeam", args = [false, { team = "rival" }] },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 6, { team = "rival" }] },
+    { kind = "quest_open", line = 3 },
+    { kind = "enemy_boost", team = "rival", on = true },
+    { kind = "gather_ball", member = "0x3B1AA3A5", team = "rival", on = true },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 1, { team = "rival" }] },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 2, { team = "rival" }] },
+    { call = "SetSoccerParamForceWin", args = [true, 6, { id = "cro01_01_para_c01000010" }, { team = "user" }] },
+]
+
+[[event]]
+id = "mitch_run"
+when = { on = "area_enter", member = "0x3B1AA3A5" }
+if = { half = 2 }
+after = ["second_half"]
+do = [
+    { call = "ReserveSoccerForceSkill", args = [{ id = "0x3B1AA3A5" }, { id = "VR.Technique.Grenade_Shot" }, { team = "rival" }] },
+    { call = "FullRecoverTeamTensionPower", args = [{ team = "user" }] },
+    { call = "SetSoccerSkillSelectableAll", args = [false, { id = "cro01_01_para_c01000010" }, { team = "user" }] },
+    { call = "SetSoccerSkillSelectable", args = [true, { id = "cro01_01_para_c01000010" }, { id = "VR.Technique.God_Hand" }, { team = "user" }] },
+    { call = "SetSoccerSkillForceWin", args = [true, { id = "cro01_01_para_c01000010" }, { id = "VR.Technique.God_Hand" }, { team = "user" }] },
+]
+
+# Objective 3, whatever technique he uses. Kevin gets Dragon Tornado.
+[[event]]
+id = "mark_save"
+when = { on = "save", keeper = "cro01_01_para_c01000010" }
+after = ["second_half"]
+do = [
+    { kind = "quest_add", line = 3 },
+    { kind = "quest_open", line = 4 },
+    { call = "SetSoccerParamForceWin", args = [false, 6, { id = "cro01_01_para_c01000010" }, { team = "user" }] },
+    { call = "SetSoccerSkillForceWin", args = [false, { id = "cro01_01_para_c01000010" }, { id = "VR.Technique.God_Hand" }, { team = "user" }] },
+    { call = "SetSoccerSkillSelectableAll", args = [true, { id = "cro01_01_para_c01000010" }, { team = "user" }] },
+    { call = "SetSoccerParamAllForceWinByTeam", args = [false, { team = "rival" }] },
+    { call = "SetSoccerParamForceWinByTeam", args = [true, 6, { team = "rival" }] },
+    { kind = "enemy_boost", team = "rival", on = false },
+    { kind = "gather_ball", member = "0x3B1AA3A5", team = "rival", on = false },
+    { call = "UpdateSoccerSkillSlot", args = [{ id = "cro01_01_para_c01000110" }, { id = "VR.Technique.Dragon_Tornado" }, 1] },
+    { call = "SetSoccerSkillEnable", args = [true, { id = "cro01_01_para_c01000110" }, { id = "VR.Technique.Dragon_Tornado" }, { team = "user" }] },
+]
+
+[[event]]
+id = "kevin_run"
+when = { on = "area_enter", member = "cro01_01_para_c01000110" }
+if = { half = 2 }
+after = ["mark_save"]
+do = [
+    { call = "FullRecoverTeamTensionPower", args = [{ team = "user" }] },
+    { call = "SetSoccerSkillSelectableAll", args = [false, { id = "cro01_01_para_c01000110" }, { team = "user" }] },
+    { call = "SetSoccerSkillSelectable", args = [true, { id = "cro01_01_para_c01000110" }, { id = "VR.Technique.Dragon_Tornado" }, { team = "user" }] },
+    { call = "SetSoccerSkillForceWin", args = [true, { id = "cro01_01_para_c01000110" }, { id = "VR.Technique.Dragon_Tornado" }, { team = "user" }] },
+    { call = "SetSoccerParamForceWin", args = [true, 9, { id = "cro01_01_para_c01000110" }, { team = "user" }] },
+    { call = "SetSoccerParamForceWin", args = [true, 3, { id = "cro01_01_para_c01000110" }, { team = "user" }] },
+    { call = "SetSoccerParamForceWin", args = [true, 7, { id = "cro01_01_para_c01000110" }, { team = "user" }] },
+]
+
+# Suzanne plays like any keeper from here on.
+[[event]]
+id = "tornado_shot"
+when = { on = "shot_by", member = "cro01_01_para_c01000110", technique = "VR.Technique.Dragon_Tornado" }
+after = ["kevin_run"]
+do = [{ call = "SetSoccerParamAllForceWinByTeam", args = [false, { team = "rival" }] }]
+
+# Objective 4.
+[[event]]
+id = "tornado_goal"
+when = { on = "goal_by", member = "cro01_01_para_c01000110", technique = "VR.Technique.Dragon_Tornado" }
+after = ["tornado_shot"]
+do = [{ kind = "quest_add", line = 4 }]
+
+# The match is free.
+[[event]]
+id = "level_again"
+when = { on = "after_goal", team = "user" }
+after = ["tornado_goal"]
+do = [
+    { call = "SetSoccerParamAllForceWin", args = [false, { id = "cro01_01_para_c01000110" }, { team = "user" }] },
+    { call = "SetSoccerSkillForceWin", args = [false, { id = "cro01_01_para_c01000110" }, { id = "VR.Technique.Dragon_Tornado" }, { team = "user" }] },
+    { call = "SetSoccerSkillSelectableAll", args = [true, { id = "cro01_01_para_c01000110" }, { team = "user" }] },
+]
+
+# ---- the end ----
+
+# Objective 5.
+[[event]]
+id = "won"
+once = false
+when = "full_time"
+if = { score = "lead", quest_line_done = 4 }
+after = ["setup"]
+do = [{ kind = "quest_add", line = 5 }]
+
+[[event]]
+id = "drawn"
+once = false
+when = "full_time"
+if = { score = "tie", quest_line_done = 4 }
+after = ["setup"]
+
+[[event]]
+id = "lost"
+once = false
+when = "full_time"
+if = { score = "behind" }
+after = ["setup"]
+
+# An objective of the second half is not done: the rival goes ahead, so the match is lost whatever the score.
+[[event]]
+id = "second_half_undone"
+once = false
+when = "full_time"
+if = { score = "not_behind", quest_line_open = 4 }
+after = ["setup"]
+do = [{ kind = "goal_until_lead", team = "rival", max = 20 }]

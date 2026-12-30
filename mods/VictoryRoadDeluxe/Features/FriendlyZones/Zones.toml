@@ -2,9 +2,9 @@ type = "VictoryRoadDeluxe.FriendlyZone"
 # The friendly zones: 50 zones of 511 5v5 friendlies («pachangas») against the teams of Teams/zone_teams.toml (each
 # friendly names its team: the players and the name come from it), the music of each saga and how the levels scale.
 # Since 2026-12-03 the friendlies no longer stand in the South Cirrus school: the scout pachangas replace them
-# (Modes/SouthCirrus/ScoutPachangas.toml, built by the scout_pachangas builder from this file: each pachanga takes the
-# stadium and music of a zone of its leader's saga, the median of that zone's levels and the kit of its teams; the
-# teams these friendlies name count as no roster). Scripts/friendly_zones.lua reads the zones, the music and the level
+# (Modes/SouthCirrus/pachangas.toml: each pachanga names the zone whose stadium and music it has). The friendlies are
+# only read by the scout_pachangas builder, for a new pachanga: its level is the median of its zone's friendly levels,
+# and the teams these friendlies name count as no roster. Scripts/friendly_zones.lua reads the zones, the music and the level
 # rule; the zones' `after` games no longer gate anything. Schema Framework/Schemas/friendly_zone.toml.
 
 [VictoryRoadDeluxe.FriendlyLevel]
@@ -95,15 +95,9 @@ game = "ie2"
 after = "VR.Match.Super_Triple_C"
 after_won = [1]
 title = {
-  en = "Osaka (Naniwa)",
-  es = "Osaka (Naniwa)",
-  fr = "Osaka (Naniwa)",
-  de = "Osaka (Naniwa)",
-  it = "Osaka (Naniwa)",
-  pt = "Osaka (Naniwa)",
+  all = "Osaka (Naniwa)",
   ja = "大阪（ナニワ）",
-  zh_hans = "大阪（浪速）",
-  zh_hant = "大阪（浪速）",
+  zh = "大阪（浪速）",
 }
 stadium = "VR.Stadium.Naniwa_Football_Pitch"
 
@@ -113,12 +107,7 @@ game = "ie2"
 after = "VR.Match.Fauxshore"
 after_won = [1]
 title = {
-  en = "Fukuoka",
-  es = "Fukuoka",
-  fr = "Fukuoka",
-  de = "Fukuoka",
-  it = "Fukuoka",
-  pt = "Fukuoka",
+  all = "Fukuoka",
   ja = "福岡",
   zh_hans = "福冈",
   zh_hant = "福岡",
@@ -131,15 +120,9 @@ game = "ie2"
 after = "VR.Match.Alpine@IE2"
 after_won = [1]
 title = {
-  en = "Hokkaido",
-  es = "Hokkaido",
-  fr = "Hokkaido",
-  de = "Hokkaido",
-  it = "Hokkaido",
-  pt = "Hokkaido",
+  all = "Hokkaido",
   ja = "北海道",
-  zh_hans = "北海道",
-  zh_hant = "北海道",
+  zh = "北海道",
 }
 stadium = "VR.Stadium.Alpine_Pitch"
 
@@ -149,12 +132,7 @@ game = "ie2"
 after = "VR.Match.Royal_Academy_Redux"
 after_won = [1]
 title = {
-  en = "Ehime",
-  es = "Ehime",
-  fr = "Ehime",
-  de = "Ehime",
-  it = "Ehime",
-  pt = "Ehime",
+  all = "Ehime",
   ja = "愛媛",
   zh_hans = "爱媛",
   zh_hant = "愛媛",
@@ -167,12 +145,7 @@ game = "ie2"
 after = "VR.Match.Mary_Times"
 after_won = [1]
 title = {
-  en = "Okinawa",
-  es = "Okinawa",
-  fr = "Okinawa",
-  de = "Okinawa",
-  it = "Okinawa",
-  pt = "Okinawa",
+  all = "Okinawa",
   ja = "沖縄",
   zh_hans = "冲绳",
   zh_hant = "沖繩",
@@ -185,15 +158,11 @@ game = "ie2"
 after = "VR.Match.Cloister_Divinity"
 after_won = [1]
 title = {
-  en = "Kyoto",
+  all = "Kyoto",
   es = "Kioto",
-  fr = "Kyoto",
-  de = "Kyoto",
-  it = "Kyoto",
   pt = "Quioto",
   ja = "京都",
-  zh_hans = "京都",
-  zh_hant = "京都",
+  zh = "京都",
 }
 stadium = "VR.Stadium.Cloister_Divinity_Pitch"
 
@@ -221,15 +190,9 @@ game = "ie2"
 after = "VR.Match.Secret_Service"
 after_won = [1]
 title = {
-  en = "Nara",
-  es = "Nara",
-  fr = "Nara",
-  de = "Nara",
-  it = "Nara",
-  pt = "Nara",
+  all = "Nara",
   ja = "奈良",
-  zh_hans = "奈良",
-  zh_hant = "奈良",
+  zh = "奈良",
 }
 stadium = "VR.Stadium.Deer_Park"
 
@@ -239,15 +202,13 @@ game = "ie3"
 after = "VR.Match.Team_Jude"
 after_won = [1]
 title = {
+  all = "日本（IE3）",
   en = "Japan (IE3)",
   es = "Japón (IE3)",
   fr = "Japon (IE3)",
   de = "Japan (IE3)",
   it = "Giappone (IE3)",
   pt = "Japão (IE3)",
-  ja = "日本（IE3）",
-  zh_hans = "日本（IE3）",
-  zh_hant = "日本（IE3）",
 }
 stadium = "VR.Stadium.Youthful_Riverside_Pitch"
 
@@ -455,11 +416,7 @@ game = "go"
 after = "VR.Match.Royal_Academy@GO1"
 after_won = [1]
 title = {
-  en = "Royal Academy",
-  es = "Royal Academy",
-  fr = "Royal Academy",
-  de = "Royal Academy",
-  it = "Royal Academy",
+  all = "Royal Academy",
   pt = "Instituto Imperial",
   ja = "[帝国学園/ていこくがくえん]",
   zh_hans = "帝国",
@@ -671,12 +628,7 @@ game = "cs"
 after = "VR.Match.Protocol_Omega_Football_Lost"
 after_won = [1]
 title = {
-  en = "Okinawa (CS)",
-  es = "Okinawa (CS)",
-  fr = "Okinawa (CS)",
-  de = "Okinawa (CS)",
-  it = "Okinawa (CS)",
-  pt = "Okinawa (CS)",
+  all = "Okinawa (CS)",
   ja = "沖縄（CS）",
   zh_hans = "冲绳（CS）",
   zh_hant = "沖繩（CS）",
@@ -797,12 +749,10 @@ game = "cs"
 after = "VR.Match.Perfect_Cascade_Terrifying_Mode_Change"
 after_won = [1]
 title = {
+  all = "El Dorado (futuro)",
   en = "El Dorado (Future)",
-  es = "El Dorado (futuro)",
   fr = "El Dorado (futur)",
   de = "El Dorado (Zukunft)",
-  it = "El Dorado (futuro)",
-  pt = "El Dorado (futuro)",
   ja = "エルドラド（未来）",
   zh_hans = "黄金国（未来）",
   zh_hant = "黃金國（未來）",
@@ -905,12 +855,8 @@ game = "galaxy"
 after = "VR.Match.Falam_Medius"
 after_won = [1]
 title = {
+  all = "Falam Orbius",
   en = "Faram Orbius",
-  es = "Falam Orbius",
-  fr = "Falam Orbius",
-  de = "Falam Orbius",
-  it = "Falam Orbius",
-  pt = "Falam Orbius",
   ja = "ファラム・オービアス",
   zh_hans = "法拉姆奥比亚斯",
   zh_hant = "法拉姆奧比亞斯",

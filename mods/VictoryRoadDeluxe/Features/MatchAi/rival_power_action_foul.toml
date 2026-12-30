@@ -2,11 +2,11 @@ type = "VRFW.Rule.Behaviour"
 # The rival's power actions (Carga Potente / Bloqueo Potente in a focus duel) foul at 5 %, yours at the game's 15 %
 # (owner 2026-12-03). The game prices both at one value, focusFoulBaseRatePowerAction (retail 0.15), in Match.FoulRate:
 # the rival's chance is a third of it; his talents and passives (foul_mult,
-# foul_rate_down) still multiply it.
+# foul_rate_down) still multiply it. A rival a person plays fouls at the game's 15 % too.
 
 [[add]]
 id = "rival_power_action_foul"
 online_policy = "off"
 on = "VR.Event.Foul_Chance:power_action"
-when = { team = "rival" }
+when = { team = "rival", rival_driver = "cpu" }
 do = { foul = "-66.67%" }

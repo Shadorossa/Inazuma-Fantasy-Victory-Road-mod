@@ -10,15 +10,20 @@ do
   B.DOCK_LIST = 1511698598
   B.DOCK_READY = 468922544
   B.RUN_SET = 2950376322
-  B.TILE_RUN = 189943844
+  B.TILE_RUNS = 476600642
   B.TILE_PLAYS = 516703204
+  B.TILE_SIDE = 3218291176
+  B.TILE_DECIDE = 1429634337
+  B.SIDE_NONE, B.SIDE_RIVAL = 0, 2                      -- the answers of TILE_SIDE this file reads
   B.SYNC = 3165339745
   B.PAGE_HIDE = 2446152270
   B.VS_SET = 3713813716
   B.MEMBER = 1720957768 --[[team set member (set, team type, i, 0 handle / 1 position)]]
   B.SET_INFO = 1033065575 --[[(set, team type, field, …)]]
-  B.OWNER = "VictoryRoadDeluxe.battle_bay"              -- the template owner of a saved Campaign's Personal Teams tile
-  B.MATCH_OWNER = "VictoryRoadDeluxe.battle_bay_match"  -- the owner of a template picked on another tile while a Campaign is saved
+  B.RUN_OWNER = "VictoryRoadDeluxe.battle_bay."         -- + mode: the owner of the template that mode's running run plays
+  B.MATCH_OWNER = "VictoryRoadDeluxe.battle_bay_match"  -- the owner of a template picked on the grid, until a run keeps it
+  B.RIVAL_OWNER = "VictoryRoadDeluxe.battle_bay_rival"  -- the owner of the template the rival's side of a free match plays
+  B.runs = {}                   -- tile team -> the template a running run plays on it (battle_bay_personal_runs_hold)
   B.page = 0                    -- the shown page of the Personal Teams section (0-based)
   B.TEAM_TYPE = 0               -- the 11-a-side team of a team set
   B.MEMBERS = 29                -- member indexes of a team set (the team dock's 29 slots)
@@ -181,8 +186,8 @@ do
     return true
   end
 
-  -- The templates the Personal Teams section offers, in the template service's order, except the `skip` ones, as
-  -- { template, panel data }; nil when templates cannot be used now.
+  -- The templates the Personal Teams section offers, in the template service's order: the ones with every starter place
+  -- filled, except the `skip` ones, as { template, panel data }; nil when templates cannot be used now.
   function VictoryRoadDeluxe.battle_bay_personal_templates(skip)
     if VRFW.team_templates.info() ~= true then
       return nil
@@ -190,34 +195,52 @@ do
     local offered = {}
     for _, t in ipairs(VRFW.team_templates.list()) do
       local d = not skip[t] and VictoryRoadDeluxe.battle_bay_template_read(t) or nil
-      if d ~= nil then
+      if VictoryRoadDeluxe.battle_bay_template_fields(d) then
         offered[#offered + 1] = { template = t, data = d }
       end
     end
     return offered
   end
 
-  -- Keeps the template of a saved Campaign in a dock and points its tile at it; the templates no Campaign plays are let go.
-  function VictoryRoadDeluxe.battle_bay_personal_run_hold(why)
-    B.run = nil
-    VRFW.team_templates.let_go(B.MATCH_OWNER)
-    local team, t = VRFW.host.command(B.TILE_RUN)
-    if type(team) == "number" and type(t) == "number" then
-      -- the Campaign's tile shows its template even when the dock is refused now (the next opening asks again)
-      B.run = { team = team, template = t }
-      local set, code = VRFW.team_templates.use(t, B.OWNER)
-      if type(set) == "number" and VRFW.host.command(B.TILE_PLAYS, team, set, t) == true then
-        VictoryRoadDeluxe.battle_bay_active_team_log("run (" .. tostring(why) .. "): template " .. t .. " kept in team set " .. set)
-      else
-        VictoryRoadDeluxe.battle_bay_active_team_log("run (" .. tostring(why) .. "): template " .. t .. " not kept (code " .. tostring(code) .. ")")
-      end
-      return B.run
+  -- Keeps the template each running run plays (Campaign, Tournament, League) in a dock and points its tile at it; the
+  -- templates no run plays are let go.
+  function VictoryRoadDeluxe.battle_bay_personal_runs_hold(why)
+    local list = VRFW.host.command(B.TILE_RUNS)
+    if type(list) ~= "string" then
+      VictoryRoadDeluxe.battle_bay_active_team_log("runs (" .. tostring(why) .. "): not read, the kept templates stay")
+      return
     end
-    VRFW.team_templates.let_go(B.OWNER)
-    return nil
+    B.runs = {}
+    for mode, team, t in list:gmatch("(%a+):(%d+):(%d+)") do
+      local owner = B.RUN_OWNER .. mode
+      team, t = tonumber(team), tonumber(t)
+      if team == 0 then
+        VRFW.team_templates.let_go(owner)
+      else
+        -- the run's tile shows its template even when the dock is refused now (the next opening asks again)
+        B.runs[team] = t
+        local set, code = VRFW.team_templates.use(t, owner)
+        local kept = type(set) == "number" and VRFW.host.command(B.TILE_PLAYS, team, set, t) == true
+        VictoryRoadDeluxe.battle_bay_active_team_log(string.format("%s (%s): template %d %s", mode, tostring(why), t,
+          kept and "kept in team set " .. set or "not kept (code " .. tostring(code) .. ")"))
+      end
+    end
+    -- last, so a template the grid picked for a run that started since stays in its dock
+    VRFW.team_templates.let_go(B.MATCH_OWNER)
+    VRFW.team_templates.let_go(B.RIVAL_OWNER)
   end
 
-  -- Mirrors the templates of the shown page onto the Personal Teams tiles; empty templates and the active one are hidden.
+  -- The Personal Teams tiles that turn with the pages: a tile a running run plays shows its team on every page.
+  function VictoryRoadDeluxe.battle_bay_personal_free_tiles()
+    local free = 0
+    for _, e in ipairs(B.docks or {}) do
+      free = free + (B.runs[e.team] == nil and 1 or 0)
+    end
+    return free
+  end
+
+  -- Mirrors the templates of the shown page onto the Personal Teams tiles; a tile whose team has no 11 starters and
+  -- the active team's are hidden, the tile of a running run never for its starters.
   -- `keep` reuses the templates listed when the section opened (a page turn), else they are listed again.
   function VictoryRoadDeluxe.battle_bay_personal_docks_sync(why, keep)
     local docks = VictoryRoadDeluxe.battle_bay_tiles()
@@ -229,11 +252,15 @@ do
     local usable = VRFW.team_templates.info() == true
     local active = usable and VRFW.team_templates.of_dock(active_set) or active_set
     if not keep then
-      B.offered = usable and VictoryRoadDeluxe.battle_bay_personal_templates({ [active or -1] = true, [B.run and B.run.template or 0] = true }) or nil
+      local skip = { [active or -1] = true }
+      for _, t in pairs(B.runs) do
+        skip[t] = true
+      end
+      B.offered = usable and VictoryRoadDeluxe.battle_bay_personal_templates(skip) or nil
     end
     local offered = B.offered
     local shown = 0
-    local next_entry = B.page * #docks
+    local next_entry = B.page * VictoryRoadDeluxe.battle_bay_personal_free_tiles()
     for _, e in ipairs(docks) do
       local t, d
       if offered == nil then
@@ -241,8 +268,8 @@ do
         if e.set >= 0 then
           t, d = e.set, VictoryRoadDeluxe.battle_bay_active_team_read(e.set)
         end
-      elseif B.run ~= nil and B.run.team == e.team then
-        t = B.run.template
+      elseif B.runs[e.team] ~= nil then
+        t = B.runs[e.team]
         d = VictoryRoadDeluxe.battle_bay_template_read(t)
       else
         next_entry = next_entry + 1
@@ -264,7 +291,7 @@ do
           end
         end
       end
-      local show = d ~= nil and t ~= active
+      local show = d ~= nil and t ~= active and (ready or B.runs[e.team] ~= nil)
       VRFW.host.command(B.PAGE_HIDE, e.team, show and 0 or 1)
       shown = shown + (show and 1 or 0)
     end
@@ -287,9 +314,16 @@ do
     end
   end
 
-  -- Plays the template of a picked Personal Teams tile: it is put in a dock and the tile plays that team set. Answers false
-  -- when the pick is refused (the template cannot be lined up or the template service refused it).
-  function VictoryRoadDeluxe.battle_bay_personal_pick(team)
+  -- The players wear the sets of the team the Campaign's fields name now (a Personal Teams tile's), else the active team's.
+  function VictoryRoadDeluxe.battle_bay_play_run_sets(why)
+    local set = VRFW.host.command(B.RUN_SET)
+    VictoryRoadDeluxe.battle_bay_play_sets((type(set) == "number" and set >= 0) and set or nil, why)
+  end
+
+  -- Plays the template of a picked Personal Teams tile: it is put in a dock, kept there for the player's side or the
+  -- `rival`'s, and the tile plays that team set. Answers false when the pick is refused (the template cannot be lined up
+  -- or the template service refused it).
+  function VictoryRoadDeluxe.battle_bay_personal_pick(team, rival)
     local t = B.tile_template ~= nil and B.tile_template[team] or nil
     if t == nil then
       return true
@@ -298,8 +332,7 @@ do
       VictoryRoadDeluxe.battle_bay_active_team_log("template " .. t .. " not selectable: it has no 11 starters")
       return false
     end
-    local owner = (B.run ~= nil and B.run.team ~= team) and B.MATCH_OWNER or B.OWNER
-    local set, code = VRFW.team_templates.use(t, owner)
+    local set, code = VRFW.team_templates.use(t, rival and B.RIVAL_OWNER or B.MATCH_OWNER)
     if type(set) ~= "number" then
       VictoryRoadDeluxe.battle_bay_active_team_log("template " .. t .. " refused by the template service (code " .. tostring(code) .. ")")
       return false
@@ -309,7 +342,7 @@ do
       return false
     end
     B.dock_data[team].set = set
-    VictoryRoadDeluxe.battle_bay_active_team_log("template " .. t .. " picked: team set " .. set .. ", kept for " .. owner)
+    VictoryRoadDeluxe.battle_bay_active_team_log("template " .. t .. " picked: team set " .. set)
     return true
   end
 end
@@ -378,14 +411,15 @@ function VictoryRoadDeluxe.battle_bay_personal_before_turn(d, mode)
   return d
 end
 
--- Opens the section on page 1 with one page per tile count of offered templates (one page while a saved Campaign plays a tile).
+-- Opens the section on page 1 with as many pages as the offered templates need on the tiles no running run plays.
 function VictoryRoadDeluxe.battle_bay_personal_pages_open()
   local B = VictoryRoadDeluxe.battle_bay_active_team
-  VictoryRoadDeluxe.battle_bay_personal_run_hold("grid opened")
+  VictoryRoadDeluxe.battle_bay_personal_runs_hold("grid opened")
   B.page = 0
   local tiles = VictoryRoadDeluxe.battle_bay_personal_docks_sync("grid opened")
   local count = B.offered ~= nil and #B.offered or nil
-  B.pages = (count ~= nil and B.run == nil and B.docks ~= nil and #B.docks > 0) and math.max(1, math.ceil(count / #B.docks)) or 1
+  local free = VictoryRoadDeluxe.battle_bay_personal_free_tiles()
+  B.pages = (count ~= nil and free > 0) and math.max(1, math.ceil(count / free)) or 1
   if B.pages > 1 then
     VRFW.battle_bay_pages.set_before_turn(VictoryRoadDeluxe.battle_bay_personal_before_turn)
   end
@@ -402,23 +436,43 @@ Wrap("VictoryRoadDeluxe.battle_bay_active_team", "OnInit", { around = function(i
   return init(...)
 end })
 
--- A picked Personal Teams tile plays its template; a template that cannot be lined up is not selectable.
+-- Puts the team of the picked tile `team` in play; false when it is refused. A Personal Teams tile plays its template, and
+-- the players wear that team's sets on the player's side only (a player has one set of them, on both sides of a match).
+function VictoryRoadDeluxe.battle_bay_tile_picked(team, rival)
+  local B = VictoryRoadDeluxe.battle_bay_active_team
+  local tile = B.dock_data ~= nil and B.dock_data[team] or nil
+  if tile ~= nil then
+    local ok, picked = pcall(VictoryRoadDeluxe.battle_bay_personal_pick, team, rival)
+    if not ok then
+      VictoryRoadDeluxe.battle_bay_active_team_log("pick error", tostring(picked))
+    end
+    if not ok or picked ~= true then
+      return false
+    end
+  end
+  if not rival and tile ~= nil then
+    VictoryRoadDeluxe.battle_bay_play_sets(tile.set, "battle bay tile")
+  elseif not rival and team == B.TEAM then
+    VictoryRoadDeluxe.battle_bay_play_sets(nil, "battle bay active team tile")
+  end
+  return true
+end
+
+-- A picked tile's team is put in play first. The free match grid only asks here (TILE_SIDE): the tile is then decided by
+-- TILE_DECIDE; the Campaign's grid goes on as the game does.
 Wrap("VictoryRoadDeluxe.battle_bay_active_team", "OnDecideFocus", { around = function(decide, a1, a2, ...)
   local B = VictoryRoadDeluxe.battle_bay_active_team
-  if a1 == B.GRID and B.tile_template ~= nil then
+  if a1 == B.GRID then
+    local side = VRFW.host.command(B.TILE_SIDE)
     local team = VRFW.host.command(B.PAGE_SLOT, a2)
-    if type(team) == "number" and B.dock_data ~= nil and B.dock_data[team] ~= nil then
-      local ok, picked = pcall(VictoryRoadDeluxe.battle_bay_personal_pick, team)
-      if not ok then
-        VictoryRoadDeluxe.battle_bay_active_team_log("pick error", tostring(picked))
-        return
+    if type(team) == "number" and not VictoryRoadDeluxe.battle_bay_tile_picked(team, side == B.SIDE_RIVAL) then
+      return
+    end
+    if type(side) == "number" and side ~= B.SIDE_NONE then
+      if VRFW.host.command(B.TILE_DECIDE) ~= true then
+        VictoryRoadDeluxe.battle_bay_active_team_log("the picked tile was not decided")
       end
-      if picked ~= true then
-        return
-      end
-      VictoryRoadDeluxe.battle_bay_play_sets(B.dock_data[team].set, "battle bay tile")
-    elseif team == B.TEAM then
-      VictoryRoadDeluxe.battle_bay_play_sets(nil, "battle bay active team tile")
+      return
     end
   end
   return decide(a1, a2, ...)

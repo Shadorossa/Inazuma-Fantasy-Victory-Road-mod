@@ -1,0 +1,10 @@
+type = "VRFW.Framework.Param"
+# The game's two match rolls that ignore power never happen: the breach (a shot forced through a block, replaced by «Crítico») and
+# the save («Parada»: the keeper stops any shot).
+
+[edit.game_param.SoccerBattleGlobalParam]
+forceWinShootPercentage = 0
+criticalCatchPercentage = 0
+# The save is rolled only while the keeper's bar holds at least this share of its maximum. A bar never passes 1.0, so the points
+# and multipliers of tactics, spirits and passives cannot bring the save back.
+criticalCatchKeeperHpRateMin = 2.0

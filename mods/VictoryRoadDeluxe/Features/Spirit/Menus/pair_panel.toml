@@ -1,5 +1,4 @@
 type = "VRFW.Menu"
-read_order = "Spirit"
 # The miximax pair panel (CharacterReforged's pair confirmation, ported): the partner bank's miximax question shows both
 # cards, the Mix-Max glyph, the Ideal / Normal word, the passed move on the game's move plate and the stats the pair adds.
 # The panel is its own display-only screen victoryroaddeluxe_pair_panel_menu, owned by the pair dialog
@@ -96,35 +95,19 @@ add = [
 [[VRFW.MenuLayout]]
 file = "common/menu/51_save/save01/victoryroaddeluxe_pair_text/victoryroaddeluxe_pair_text.g4pkm"
 from = "common/menu/51_save/save01/save01_02/save01_02.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/victoryroaddeluxe_pair_text/victoryroaddeluxe_pair_text.g4pkm"
-joint = "_text_list01_on"
-translate = [-56.0, 20.0, 0.0]
-scale = [112.0, 40.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/victoryroaddeluxe_pair_text/victoryroaddeluxe_pair_text.g4pkm"
-joint = "_text_list01_off"
-translate = [-56.0, 20.0, 0.0]
-scale = [112.0, 40.0, 1.0]
+joints = [
+  { joint = "_text_list01_on", translate = [-56.0, 20.0, 0.0], scale = [112.0, 40.0, 1.0] },
+  { joint = "_text_list01_off", translate = [-56.0, 20.0, 0.0], scale = [112.0, 40.0, 1.0] },
+]
 
 # the same row for the team that plays the pair (the box: M.UI.TEAM_NAME_W of the script)
 [[VRFW.MenuLayout]]
 file = "common/menu/51_save/save01/victoryroaddeluxe_pair_team/victoryroaddeluxe_pair_team.g4pkm"
 from = "common/menu/51_save/save01/save01_02/save01_02.g4pkm"
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/victoryroaddeluxe_pair_team/victoryroaddeluxe_pair_team.g4pkm"
-joint = "_text_list01_on"
-translate = [0.0, 20.0, 0.0]
-scale = [330.0, 40.0, 1.0]
-
-[[VRFW.MenuLayout]]
-file = "common/menu/51_save/save01/victoryroaddeluxe_pair_team/victoryroaddeluxe_pair_team.g4pkm"
-joint = "_text_list01_off"
-translate = [0.0, 20.0, 0.0]
-scale = [330.0, 40.0, 1.0]
+joints = [
+  { joint = "_text_list01_on", translate = [0.0, 20.0, 0.0], scale = [330.0, 40.0, 1.0] },
+  { joint = "_text_list01_off", translate = [0.0, 20.0, 0.0], scale = [330.0, 40.0, 1.0] },
+]
 
 # The panel's screen: every layer opens and closes with it (its layer group); the script parks each instance hidden at
 # its setup and draws it once the window says where it stands. `like` and the input priority: the contract's.
@@ -145,8 +128,8 @@ layer = [
     { layer = "victoryroaddeluxe_pair_text", object = "victoryroaddeluxe_pair_text", count = 28 },
     { layer = "victoryroaddeluxe_pair_team", object = "victoryroaddeluxe_pair_team", count = 2 },
     { layer = "victoryroaddeluxe_pair_plate", object = "victoryroaddeluxe_pair_plate", count = 1 },
-    { layer = "victoryroaddeluxe_badge_slot2_pair_plate", object = "victoryroaddeluxe_pair_badge2", count = 1, align = [1, 8], scale = 0.2 },
-    { layer = "victoryroaddeluxe_badge_slot3_pair_plate", object = "victoryroaddeluxe_pair_badge3", count = 1, align = [1, 8], scale = 0.2 },
+    { layer = "victoryroaddeluxe_badge_slot2_pair_plate", object = "victoryroaddeluxe_pair_badge2", count = 1, align = ["center", "middle"] },
+    { layer = "victoryroaddeluxe_badge_slot3_pair_plate", object = "victoryroaddeluxe_pair_badge3", count = 1, align = ["center", "middle"] },
 ]
 resources = [
     "#/menu/200_icon/15_icon_common/icon_common.g4tx",

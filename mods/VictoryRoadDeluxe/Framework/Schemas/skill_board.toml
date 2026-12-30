@@ -4,7 +4,7 @@ type = "VRFW.Framework.DeclSchema"
 [[add]]
 id = "VictoryRoadDeluxe.SkillBoard"
 version = 1
-kind_folder = "SkillBoard"
+kind_folder = "Features/SkillBoard"
 label = {
   en = "Skill board",
   es = "Tabla de habilidades",
@@ -32,7 +32,7 @@ doc = "key <mod>.<name> (a-z 0-9 _)"
 [[add]]
 id = "VictoryRoadDeluxe.MoveSlotLevels"
 version = 1
-kind_folder = "SkillBoard"
+kind_folder = "Features/SkillBoard"
 label = {
   en = "Move slot levels",
   es = "Niveles de las ranuras de técnicas",
@@ -48,6 +48,29 @@ cards = { type = "ids", required = true, doc = "the cards (chara_param ids, 0x�
 levels = { type = "ints", min = 1, required = true, doc = "the player level each of the six move slots opens at, slot 1 first" }
 
 [add.entry.MoveSlotLevels.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+
+[[add]]
+id = "VictoryRoadDeluxe.ChangedSetMove"
+version = 1
+kind_folder = "Features/SkillBoard"
+label = {
+  en = "Changed set move",
+  es = "Técnica de serie cambiada",
+}
+doc = {
+  en = "A set move that gave way to another one in the learn lists of some cards: their saved players change once, on their board and in their team builds.",
+  es = "Una técnica de serie que dejó paso a otra en las listas de algunas cartas: sus jugadores guardados cambian una vez, en su tabla y en sus equipos guardados.",
+}
+
+[add.entry.ChangedSetMove]
+doc = "a set move and the one that took its place"
+before = { type = "string", ref = "move", required = true, doc = "the move those cards learned" }
+now = { type = "string", ref = "move", required = true, doc = "the move they learn in its place; a card that learns both, or not this one, changes nothing" }
+
+[add.entry.ChangedSetMove.id]
 type = "name"
 required = true
 doc = "key <mod>.<name> (a-z 0-9 _)"

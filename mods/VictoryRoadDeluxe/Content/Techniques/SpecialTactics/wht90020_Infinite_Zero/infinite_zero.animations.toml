@@ -1,0 +1,18 @@
+type = "VRFW.Animation"
+owner = "match"
+# The opening of Infinite Zero: its 3DS scene (Inazuma Eleven GO Galaxy) on the game's players, then the shots of the game event
+# after its first one.
+
+[[add]]
+id = "infinite_zero"
+base = "VictoryRoadDeluxe.tactic_charge"
+game_id = "ev65_80908"
+telop = "wht90020"
+blank = true
+opponents = 1
+sound_cue = "ev65_80908_me"
+voices = [{ cue = "1_03_TACTICS" }]
+cuts = [
+  { glb = "clips/infinite_zero_c0010.glb", action = "c0010", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+  { glb = "clips/infinite_zero_c0020.glb", action = "c0020", slot = "c0010", effects = false, hide = ["ega0001"], copies = { s04 = "s02" }, bring = ["b000001_s00_p<VARIATION>", "point_s90"], bring_from = { event = "ev60_00370", cut = "c0010" } },
+]

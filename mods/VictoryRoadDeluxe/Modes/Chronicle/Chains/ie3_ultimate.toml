@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "ie3_ultimate"` in chain_ie3_ultimate_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "ie3_ultimate"
@@ -9,6 +7,7 @@ difficulty = 4
 single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasFirst"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "Ultimate Allstars",
@@ -23,7 +22,6 @@ title = {
 }
 board = { layout = "hex", cols = 21, rows = 5 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -198,8 +196,6 @@ drops = {
   "VR.Technique.The_Wall" = 15,  # «The Wall» (a move this team plays)
   "VR.Technique.Matador_Feint" = 15,  # «Matador Feint» (a usual drop of the same game)
 }
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 # 1: Horda de Frikis (ie3_05 p1, original level 40; new team)
 [[add.tile]]
@@ -424,8 +420,6 @@ drops = {
   "VR.Technique.Cyclone" = 15,  # «Cyclone» (a usual drop of the same game)
 }
 
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
-
 # a new lock before the chest c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
 [[add.tile]]
 id = "l_new1"
@@ -441,7 +435,7 @@ kind = "chest"
 at = [1, 2]
 links = ["l_new1"]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # supertechnique upgrade (an ability manual or a move VR lacks)
+  { item = "VR.Tactic.Box_Lock" },  # super tactic of the IE3 era; no other source gives it
 ]
 
 # a new lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -458,8 +452,7 @@ kind = "chest"
 at = [3, 1]
 links = ["l_new2"]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Dual_Typhoon" },  # super tactic of the IE3 era; no other source gives it
 ]
 
 # a new lock before the chest jl_c_new1: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -477,7 +470,7 @@ kind = "chest"
 at = [16, 4]
 links = ["jl_l_new1"]
 rewards = [
-  { item = "VR.Equipment.Plain_Boots" },  # plain boots (boots VR lacks)
+  { item = "VR.Tactic.Enchanted_Forest" },  # super tactic of The Clown Princes; no other source gives it
 ]
 
 # a new lock before the chest jl_c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -513,5 +506,5 @@ kind = "chest"
 at = [14, 3]
 links = ["jl_l_new3"]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # victory star (a collectible or key)
+  { item = "VR.Tactic.Caucus_Race" },  # super tactic of The Clown Princes; no other source gives it
 ]

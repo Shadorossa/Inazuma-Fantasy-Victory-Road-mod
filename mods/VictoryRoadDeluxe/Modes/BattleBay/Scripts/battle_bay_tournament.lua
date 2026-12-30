@@ -27,10 +27,9 @@ local Tiles = require "lib/battle_bay/tiles"
 local Tn = Shared.Tn
 local info, warn = Shared.info, Shared.warn
 
--- The state keys other scripts read (Features\battle_bay_tournament.toml): 1 while a run is armed, and the running run's
--- player team (0 = none).
+-- The state keys other scripts read (Code/battle_bay_tournament.toml): 1 while a run is armed, and the player team of
+-- each mode's running run (0 = none).
 local Keys = require "lib/battle_bay/state_keys"
-local ARMED_KEY, PLAYER_TEAM_KEY = Keys.TOURNAMENT_ARMED, Keys.TOURNAMENT_PLAYER_TEAM
 
 -- The Tournament starts drawn this session (a word of each draw's seed).
 local draws = 0
@@ -39,11 +38,14 @@ local draws = 0
 -- when one of them changed, so the grid asks the run's INFO again only then.
 local STATE_FEED = "VictoryRoadDeluxe.battle_bay_tournament_state"
 
--- Writes the armed flag and the running run's player team for the Campaign and Draft scripts, and the grid's feed.
+-- Writes the armed flag and the player team of the running Tournament and League for the scripts that read them, and the
+-- grid's feed.
 local function publish()
-  pcall(VRFW.state.set, ARMED_KEY, Tn.armed() and 1 or 0)
-  local ok, team = pcall(Tn.player_team)
-  pcall(VRFW.state.set, PLAYER_TEAM_KEY, ok and team or 0)
+  pcall(VRFW.state.set, Keys.TOURNAMENT_ARMED, Tn.armed() and 1 or 0)
+  for kind, key in pairs(Keys.RUN_TEAM) do
+    local ok, team = pcall(Tn.player_team, kind)
+    pcall(VRFW.state.set, key, ok and team or 0)
+  end
   local armed = Shared.ARMED
   pcall(VRFW.menu_feed.set, STATE_FEED, { armed ~= nil and 1 or 0, armed ~= nil and armed.configured == true and 1 or 0,
     Shared.PENDING ~= nil and 1 or 0, Shared.failures })
@@ -68,27 +70,30 @@ end)
 -- A run started with the Draft team keeps the drafted squad for the run (the Draft script's own store).
 Tn.on_started = function(run)
   if run.player_team == Tiles.draft_team() then
-    pcall(VRFW.signal, "VictoryRoadDeluxe.battle_bay_draft_run_started")
+    pcall(VRFW.signal, Keys.draft_run_started(Shared.kind_of(run.fmt)))
   end
 end
 
--- Before a run's match with the Draft team, the drafted squad goes back on the Draft tile's rows.
+-- Before a run's match or its screens with the Draft team, its drafted squad goes back on the Draft tile's rows.
 Tn.before_match = function(run)
   local team = Tiles.draft_team()
   if team ~= 0 and run.player_team == team then
-    pcall(VRFW.signal, "VictoryRoadDeluxe.battle_bay_draft_run_match")
+    pcall(VRFW.signal, Keys.draft_run_squad(Shared.kind_of(run.fmt)))
   end
 end
 
 -- The Draft script lost a drafted squad that is not stored: a running run with the Draft team ends.
-VRFW.on("script:signal:VictoryRoadDeluxe.battle_bay_draft_lost", function()
-  local team = Tiles.draft_team()
-  if team ~= 0 and Tn.player_team() == team then
-    VictoryRoadDeluxe.BattleBayTournamentAbandon()
-    info("top menu sync: the running Tournament with the Draft team ended (its drafted squad is not stored)")
-  end
-  return nil
-end)
+for kind in pairs(Keys.RUN_TEAM) do
+  VRFW.on("script:signal:" .. Keys.draft_lost(kind), function()
+    local team = Tiles.draft_team()
+    if team ~= 0 and Tn.player_team(kind) == team then
+      Tn.abandon(kind)
+      publish()
+      info("top menu sync: the running " .. kind .. " with the Draft team ended (its drafted squad is not stored)")
+    end
+    return nil
+  end)
+end
 
 -- The decide of the Campaign grid's start button while a run is armed: the run is drawn from every unlocked team instead of
 -- the Campaign's rivals, and the game's own start is skipped (the grid starts the run's first match after the difficulty).
@@ -121,6 +126,11 @@ VRFW.on("hook:BattleBayDecide", function(ev)
   local ok, answer = pcall(decide_start, ev.args[1], ev.args[2])
   if not ok then
     warn("start check failed: " .. tostring(answer))
+    if Tn.armed() then
+      -- the game's own Campaign never starts in a run's place
+      Tn.fail(answer)
+      return { skip = true, ret = 0 }
+    end
     return nil
   end
   return answer

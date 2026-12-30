@@ -279,59 +279,13 @@ function Change.Get(b)
   return true, c.partner_param, c.partner_chara, Keys.handle(c.partner_card) or 0, label, in_team
 end
 
--- { [character] = the character of his mode form } from the game's mode change pairs (character/chara_mode_change:
--- card -> card of its mode form), read once: the first pair of each character counts (his cards of every rarity turn
--- into the same character).
-local FORMS = nil
-local function forms()
-  if FORMS then return FORMS end
-  FORMS = {}
-  local Pairing = VictoryRoadDeluxe.Pairing
-  for _, row in ipairs(VRFW.table.rows("character/chara_mode_change")) do
-    local from = Pairing.CharacterOf(u32(row[1] or 0))
-    local to = Pairing.CharacterOf(u32(row[2] or 0))
-    if from ~= 0 and to ~= 0 and FORMS[from] == nil then FORMS[from] = to end
-  end
-  return FORMS
-end
-
---- (character) -> the character of his mode form (0 = he has none): the «Habilidades» screen's Mode change model.
-function Change.Form(chara)
-  return forms()[u32(chara or 0)] or 0
-end
-
--- The skill board's read of a player's six moves (its own VM: VRFW.call_script, as miximax.lua reads them).
-local BOARD_MOVES = "VictoryRoadDeluxe.SkillBoard.Moves"
--- the most moves a partner's list gives (his six board slots)
-local PARTNER_MOVES = 6
-
---- (character) -> n, move1..moveN: the moves of the change partner of the club's player of `character` (the
---- «Habilidades» Mode change tab's «Supertécnica» box, owner 2026-12-06: «el set de supertécnicas que le da cada
---- jugador»): the first stored pair, by base handle, whose base is that character and whose partner card is still in the
---- bank; his board moves (empty slots left out), at most PARTNER_MOVES. 0 when no player of `character` has a partner.
-function Change.PartnerMoves(chara)
-  chara = u32(chara or 0)
-  if chara == 0 then return 0 end
-  local Pairing = VictoryRoadDeluxe.Pairing
-  local pairs_list = Change.Pairs()
-  table.sort(pairs_list, function(x, y) return x.base < y.base end)
-  for _, pair in ipairs(pairs_list) do
-    local card = pair.partner ~= 0 and Pairing.Card(pair.base) or nil
-    if card and u32(card.chara) == chara then
-      local ok, moves = pcall(VRFW.call_script, BOARD_MOVES, pair.partner)
-      if not ok or type(moves) ~= "table" then
-        warn(string.format("partner moves of %s: %s", hex(pair.partner), tostring(moves)))
-        return 0
-      end
-      local out = {}
-      for _, m in ipairs(moves) do
-        local move = u32(m)
-        if move ~= 0 and #out < PARTNER_MOVES then out[#out + 1] = move end
-      end
-      return #out, table.unpack(out)
-    end
-  end
-  return 0
+--- (move, base) -> the change partner of card `base` when `move` is the change carrier, 0 when he has none in the bank;
+--- nil when `move` is another move (a mode change of the game or of a character).
+function Change.CarrierPartner(move, base)
+  local carrier = carrier_id()
+  if carrier == 0 or u32(move or 0) ~= carrier then return nil end
+  local _, _, _, partner = Change.Get(base or 0)
+  return u32(partner)
 end
 
 --- (base, partner) -> ok, code.

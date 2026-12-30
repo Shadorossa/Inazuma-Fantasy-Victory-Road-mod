@@ -13,6 +13,8 @@ VictoryRoadDeluxe.battle_bay_tournament = VictoryRoadDeluxe.battle_bay_tournamen
   CAMPAIGN = 1267047957,
   SUB_WINDOW = 968210065,
   TRIES = 90,
+  CLOSE_STEPS = 300, -- the Steps a closing sub window may take
+  SETTLE_STEPS = 6,  -- the Steps between its end and the next window
 }
 -- The logger is created on first use.
 function VictoryRoadDeluxe.battle_bay_tournament_logger()
@@ -134,21 +136,20 @@ end
 
 -- Sub window open size argument per row count.
 VictoryRoadDeluxe.battle_bay_tournament_choose_size = { [1] = 5, [2] = 5, [3] = 1, [4] = 2, [5] = 6, [6] = 3 }
+-- Waits, in a coroutine, until the sub window is fully gone (else the closing one reads as a cancel); answers whether it is
+-- gone and the Steps waited.
+function VictoryRoadDeluxe.battle_bay_tournament_window_gone()
+  local T = VictoryRoadDeluxe.battle_bay_tournament
+  return VRFW.menu.wait_closed(T.SUB_WINDOW, T.CLOSE_STEPS, T.SETTLE_STEPS)
+end
+
 -- Retail sub window list of text ids, in a coroutine
 function VictoryRoadDeluxe.battle_bay_tournament_choose(ids, cursor, keep, x, texts)
   local enabled = {}
   for i = 1, #ids do
     enabled[i] = 1
   end
-  -- Wait for the previous window to close and the new one to open, else the closing one reads as a cancel.
-  local g = 0
-  while funcLuaMenuCommand(2231168902, VictoryRoadDeluxe.battle_bay_tournament.SUB_WINDOW) == true and g < 300 do
-    g = g + 1
-    coroutine.yield()
-  end
-  for _ = 1, 6 do
-    coroutine.yield()
-  end
+  local _, g = VictoryRoadDeluxe.battle_bay_tournament_window_gone()
   VRFW.param.clear(2336025989)
   VRFW.param.set(2336025989, #ids)
   VRFW.param.clear(3321099423)
@@ -204,7 +205,7 @@ VictoryRoadDeluxe.battle_bay_tournament.ARM = 2756430481
 VictoryRoadDeluxe.battle_bay_tournament.DISARM = 3574095405
 VictoryRoadDeluxe.battle_bay_tournament.SYNC = 1729311881
 VictoryRoadDeluxe.battle_bay_tournament.VIEW = 3049613949
-VictoryRoadDeluxe.battle_bay_tournament.ABANDON = 1447911841
+VictoryRoadDeluxe.battle_bay_tournament.SIM = 316634645
 VictoryRoadDeluxe.battle_bay_tournament.CLOSE = 210778731
 VictoryRoadDeluxe.battle_bay_tournament.STEP = 142688207
 VictoryRoadDeluxe.battle_bay_tournament.PREPARE = 3204515155
@@ -265,6 +266,7 @@ VictoryRoadDeluxe.battle_bay_tournament.TOP = 85255651
 VictoryRoadDeluxe.battle_bay_tournament.ANCHOR = 2554286897
 VictoryRoadDeluxe.battle_bay_tournament.FN_PREV = 4280386187
 VictoryRoadDeluxe.battle_bay_tournament.FN_NEXT = 2157047953
+VictoryRoadDeluxe.battle_bay_tournament.FN_WATCH = 824407807
 -- Overlay layers (content\menus\bb_tournament.toml).
 VictoryRoadDeluxe.battle_bay_tournament.L = {
   bg = 751755006,
@@ -348,13 +350,16 @@ VictoryRoadDeluxe.battle_bay_tournament_host = {
   open_grid = function()
     return VictoryRoadDeluxe.battle_bay_tournament_open_grid_as_campaign()
   end,
-  -- While the overlay is up the footer shows only the retail Accept prompt
+  -- While the overlay is up the footer shows the retail Accept prompt, and «Watch a match» where its key works
   guide = function(open)
     local GUIDE = 1138543975
     if open then
       funcLuaMenuCommand(711242136, GUIDE, 0, true)
-      VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu,
-        { {text = VRFW.menu_keys.TEXT_ACCEPT --[[Accept]], icon = VRFW.menu_keys.GLYPH_ENTER --[[<CMD_ENTER>]], command = 1981080283} },
+      local prompts = { {text = VRFW.menu_keys.TEXT_ACCEPT --[[Accept]], icon = VRFW.menu_keys.GLYPH_ENTER --[[<CMD_ENTER>]], command = 1981080283} }
+      if VictoryRoadDeluxe.battle_bay_tournament_can_watch() then
+        prompts[#prompts + 1] = VictoryRoadDeluxe.battle_bay_tournament_watch_prompt()
+      end
+      VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu, prompts,
         {guide = GUIDE, declared = false})
     elseif type(UpdateButtonGuide) == "function" then
       UpdateButtonGuide(true)
@@ -403,6 +408,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_sync()
   VictoryRoadDeluxe.battle_bay_tournament_log("sync", r.event, r.show)
   if r.show then
     VictoryRoadDeluxe.battle_bay_tournament_state.want = true
+    VictoryRoadDeluxe.battle_bay_tournament_state.want_page = r.page
     VictoryRoadDeluxe.battle_bay_tournament_state.frames = 0
   end
   -- An armed tournament that never started (grid left without a start) is disarmed here.
@@ -798,6 +804,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_champion_open(v)
   VictoryRoadDeluxe.battle_bay_tournament_state.champ = { t = 0, team = v.champion }
   VictoryRoadDeluxe.battle_bay_tournament_state.champ_done = true
   pcall(VictoryRoadDeluxe.battle_bay_tournament_tree_hide, "the champion screen")
+  pcall(VictoryRoadDeluxe.battle_bay_tournament_groups_hide)
   VictoryRoadDeluxe.battle_bay_tournament_begin()
   -- Shows the crest.
   local i = VRFW.bracket.take(VictoryRoadDeluxe.battle_bay_tournament_state, L.row_l, VictoryRoadDeluxe.battle_bay_tournament.ROW_CHAMP)
@@ -848,10 +855,13 @@ function VictoryRoadDeluxe.battle_bay_tournament_draw(page, animate)
     VictoryRoadDeluxe.battle_bay_tournament_log("view unavailable", tostring(v))
     return false
   end
+  VRFW.team.plays_sets(v.team_sets)
   -- A finished tournament opens on its champion first (once per overlay opening).
   VictoryRoadDeluxe.battle_bay_tournament_state.champ = nil
   if (v.champion or 0) ~= 0 and (v.outcome or "") ~= "" and not VictoryRoadDeluxe.battle_bay_tournament_state.champ_done and (page == nil or page < 0) then
-    return VictoryRoadDeluxe.battle_bay_tournament_champion_open(v)
+    local shown = VictoryRoadDeluxe.battle_bay_tournament_champion_open(v)
+    pcall(VictoryRoadDeluxe.battle_bay_tournament_host.guide, true)
+    return shown
   end
   VictoryRoadDeluxe.battle_bay_tournament_state.view, VictoryRoadDeluxe.battle_bay_tournament_state.page = v, v.page
   VictoryRoadDeluxe.battle_bay_tournament_state.hub_zones = nil
@@ -902,6 +912,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_draw(page, animate)
     title = title .. "  ·  " .. tail
   end
   pcall(VictoryRoadDeluxe.battle_bay_tournament_host.title, title)
+  pcall(VictoryRoadDeluxe.battle_bay_tournament_host.guide, true)
   return true
 end
 
@@ -941,7 +952,6 @@ function VictoryRoadDeluxe.battle_bay_tournament_open(page)
   funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_tournament.C.VISIBLE, VictoryRoadDeluxe.battle_bay_tournament.ANCHOR, 0, false)
   VictoryRoadDeluxe.battle_bay_tournament_focus_anchor()
   VictoryRoadDeluxe.battle_bay_tournament_state.focus_watch = 0
-  pcall(VictoryRoadDeluxe.battle_bay_tournament_host.guide, true)
   if not VictoryRoadDeluxe.battle_bay_tournament_draw(page) then
     VictoryRoadDeluxe.battle_bay_tournament_close()
     return false
@@ -1079,7 +1089,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_turn(d)
 end
 
 -- The rounds that have a name, counted from the final (VictoryRoadDeluxe.battle_bay_tournament_round_<n> texts).
-local NAMED_ROUNDS = 3
+local NAMED_ROUNDS = 6
 
 -- Shows the next match's round on Discord: a knockout round by its name, else the matchday.
 local function ShowRoundOnDiscord()
@@ -1097,16 +1107,69 @@ local function ShowRoundOnDiscord()
   end
 end
 
--- Starts the next match.
-function VictoryRoadDeluxe.battle_bay_tournament_play_next()
-  ShowRoundOnDiscord()
-  -- Write the tournament's match into the campaign block (CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PREPARE).
-  local prep = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.PREPARE)
-  if type(prep) ~= "table" or not prep.ok then
-    VictoryRoadDeluxe.battle_bay_tournament_log("next match: not prepared", type(prep) == "table" and "refused" or "busy")
+-- The player's next match simulated (the League hub's «Simulate», a walkover): the screen a played match opens on shows it.
+-- Answers whether it was.
+function VictoryRoadDeluxe.battle_bay_tournament_sim_next()
+  local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  local r = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.SIM)
+  if type(r) ~= "table" or not r.ok then
+    VictoryRoadDeluxe.battle_bay_tournament_log("match not simulated:", type(r) == "table" and tostring(r.why) or "no answer")
     funcLuaCommand(1917805374, 2086672038)
-    return
+    return false
   end
+  funcLuaCommand(1917805374, 3848881948)
+  VictoryRoadDeluxe.battle_bay_tournament_log("match simulated:", r.gf, r.ga, r.event)
+  S.hub, S.hub_focus = nil, nil
+  VictoryRoadDeluxe.battle_bay_tournament_groups_hide()
+  if not VictoryRoadDeluxe.battle_bay_tournament_draw(-1) then
+    VictoryRoadDeluxe.battle_bay_tournament_close()
+  end
+  return true
+end
+
+-- What the player is told about a match PREPARE refused, by its `why`.
+local REFUSED_TEXT = { lineup = "lineup_missing", walkover = "walkover" }
+
+-- A match PREPARE refused: the player is told why, and the match of a rival that is no team of the game now is recorded.
+-- Answers whether its results show now.
+local function refused(prep)
+  local why = type(prep) == "table" and prep.why or nil
+  VictoryRoadDeluxe.battle_bay_tournament_log("next match: not prepared:", type(prep) == "table" and tostring(why) or "busy")
+  if REFUSED_TEXT[why] == nil then
+    funcLuaCommand(1917805374, 2086672038)
+    return false
+  end
+  VictoryRoadDeluxe.battle_bay_tournament_window(VictoryRoadDeluxe.battle_bay_tournament_id(REFUSED_TEXT[why]))
+  return why == "walkover" and VictoryRoadDeluxe.battle_bay_tournament_sim_next()
+end
+
+-- Enter on the next match: `play_next` in the menu's coroutine, once however often Enter comes while it runs.
+function VictoryRoadDeluxe.battle_bay_tournament_play_start()
+  if not VictoryRoadDeluxe.battle_bay_tournament_state.playing then
+    VictoryRoadDeluxe.battle_bay_tournament_state.co = coroutine.create(VictoryRoadDeluxe.battle_bay_tournament_play_next)
+  end
+end
+
+-- Gives the lent match back: the game did not take it.
+local function not_started()
+  VictoryRoadDeluxe.battle_bay_tournament_state.lent = nil
+  VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.UNLOAD)
+  VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, "")
+  VictoryRoadDeluxe.battle_bay_play_run_sets("a run's match not started")
+end
+
+-- Starts the player's next match, or with `watched` (a row of the view's `watch`) that match of other teams to watch.
+-- Answers true when no match starts and its results show instead (a walkover).
+local function start_match(watched)
+  -- Write the tournament's match into the campaign block (CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PREPARE).
+  local place = watched and { watched.group, watched.index } or {}
+  local prep = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.PREPARE, table.unpack(place))
+  if type(prep) ~= "table" or not prep.ok then
+    return refused(prep)
+  end
+  VictoryRoadDeluxe.battle_bay_tournament_state.lent = true
+  ShowRoundOnDiscord()
+  VictoryRoadDeluxe.battle_bay_play_run_sets("a run's match")
   VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, prep.rules or "")
   -- the run's settings for this match (graft victoryroaddeluxe_battle_bay_draft, run_match.lua; none for an older run)
   VictoryRoadDeluxe.battle_bay_run_match(prep.settings)
@@ -1115,9 +1178,9 @@ function VictoryRoadDeluxe.battle_bay_tournament_play_next()
   local ret = funcLuaMenuCommand(VictoryRoadDeluxe.battle_bay_run_match_ids.NEXT_MATCH)
   VictoryRoadDeluxe.battle_bay_tournament_log("next match requested", tostring(ret), prep.rules or "")
   if not ret then
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.UNLOAD)
-  end
-  if ret then
+    not_started()
+  else
+    VictoryRoadDeluxe.battle_bay_tournament_state.lent = nil
     -- The host's mark for the way back.
     pcall(VictoryRoadDeluxe.battle_bay_tournament_host.before_match)
     if type(BrightFadeAllMenu) == "function" then
@@ -1129,6 +1192,73 @@ function VictoryRoadDeluxe.battle_bay_tournament_play_next()
     end
     funcLuaCommand(320421347, 811496143)
   end
+end
+
+-- `start_match`, one at a time (the League hub's Play and Enter on a page may both ask).
+function VictoryRoadDeluxe.battle_bay_tournament_play_next(watched)
+  local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  if S.playing then
+    return false
+  end
+  S.playing = true
+  local ok, answer = pcall(start_match, watched)
+  S.playing = false
+  if not ok then
+    if S.lent then
+      not_started()
+    end
+    error(answer, 0)
+  end
+  return answer
+end
+
+-- The open matches of other teams the shown view lists (scripts: view_model.lua V.watchable).
+local function watch_list()
+  local v = VictoryRoadDeluxe.battle_bay_tournament_state.view
+  return v and v.watch or {}
+end
+
+-- Whether «Watch a match» works on the shown page: not over the champion screen, nor inside the League hub, whose
+-- dashboard has its own prompt and action.
+function VictoryRoadDeluxe.battle_bay_tournament_can_watch()
+  local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  return not S.hub and not S.champ and #watch_list() > 0
+end
+
+-- The footer prompt of «Watch a match».
+function VictoryRoadDeluxe.battle_bay_tournament_watch_prompt()
+  return { text = VictoryRoadDeluxe.battle_bay_tournament_id("hub_watch"), icon = VictoryRoadDeluxe.battle_bay_tournament_id("key_watch"),
+    command = 637335895, offset = 0 }
+end
+
+-- The window that lists the open matches of the round, in a coroutine. Answers the picked one; nil on Back or when the
+-- round has none.
+function VictoryRoadDeluxe.battle_bay_tournament_watch_pick()
+  local list, rows = watch_list(), {}
+  for i, match in ipairs(list) do
+    rows[i] = { label = tostring(VRFW.team.name(match.a)) .. " - " .. tostring(VRFW.team.name(match.b)) }
+  end
+  if #rows == 0 then
+    return nil
+  end
+  funcLuaCommand(1917805374, 2086672038)
+  local pick = VRFW.list_panel.show({ frame = "message", title = VictoryRoadDeluxe.battle_bay_tournament_text("watch_title"), rows = rows,
+    focus = 1, marked = 0, buttons = { VictoryRoadDeluxe.battle_bay_tournament_id("hub_watch"), VRFW.menu_keys.TEXT_BACK } })
+  return pick ~= nil and list[pick] or nil
+end
+
+-- «Watch a match» on a page outside the League hub: the list and the picked match, in the menu's coroutine.
+function VictoryRoadDeluxe.battle_bay_tournament_watch_start()
+  local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  if S.co ~= nil or S.playing or VRFW.bracket.busy() or not VictoryRoadDeluxe.battle_bay_tournament_can_watch() then
+    return
+  end
+  S.co = coroutine.create(function()
+    local match = VictoryRoadDeluxe.battle_bay_tournament_watch_pick()
+    if match ~= nil then
+      VictoryRoadDeluxe.battle_bay_tournament_play_next(match)
+    end
+  end)
 end
 
 function VictoryRoadDeluxe.battle_bay_tournament_on_enter()
@@ -1189,7 +1319,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_on_enter()
     return
   end
   if (v.next or 0) ~= 0 then
-    VictoryRoadDeluxe.battle_bay_tournament_state.co = coroutine.create(VictoryRoadDeluxe.battle_bay_tournament_play_next)
+    VictoryRoadDeluxe.battle_bay_tournament_play_start()
     return
   end
   VictoryRoadDeluxe.battle_bay_tournament_close()
@@ -1231,7 +1361,6 @@ VictoryRoadDeluxe.battle_bay_tournament.HUB = {
   FN_CLICK = 1831940686,
   -- Y or a click on the next match's second button simulates the match.
   FN_SIM = 3062409697,
-  SIM = 316634645,
   GUIDE = 1138543975,
   SQUAD_PAGE = 8,               -- scripts/lib/tourney_view.lua V.SQUAD
   -- The league team in the game's team dock (VictoryRoadDeluxe.battle_bay_tournament_hub_team_editor).
@@ -1261,7 +1390,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_hub_team_editor()
       return false
     end
   end
-  local _, name = VRFW.host.command(VRFW.commands.TEAM_INFO, sq.team, 2)
+  local name = VRFW.team.name(sq.team)
   VictoryRoadDeluxe.battle_bay_tournament_close()
   -- The top menu's own layers stay closed / hidden under the dock as under the overlay
   VictoryRoadDeluxe.battle_bay_tournament_switch_layers(VictoryRoadDeluxe.battle_bay_tournament_host.close, false)
@@ -1274,7 +1403,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_hub_team_editor()
   local own = sq.kind == "own"
   local res, why = VRFW.team_editor.run({
     owner = "VictoryRoadDeluxe", host = VictoryRoadDeluxe.battle_bay_tournament_host.menu, own = own, foreign = not own, members = sq.members,
-    formation = sq.formation, level = sq.level, emblem = sq.emblem, name = type(name) == "string" and name or nil,
+    formation = sq.formation, level = sq.level, emblem = sq.emblem, name = name ~= "" and name or nil,
     coach = sq.coach, kit = sq.kit, tactics = sq.tactics, synergies = sq.synergies, stadium = sq.stadium,
     -- The list offers the lineup, synergy links and hyper technique commands.
     rows = (VRFW.team_editor.ROW ~= nil) and { VRFW.team_editor.ROW.LINEUP, VRFW.team_editor.ROW.BONDS,
@@ -1351,13 +1480,16 @@ end
 VRFW.pointer = VRFW.pointer or {}
 --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst, point), position, at, poll, reset and use_stick.
 VRFW.pointer.new = VRFW.pointer.new or function()
-  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
-    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false}
-  local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.POINTER_POSITION, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
+  local P = {zones = {}, shift = 0, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
+    news = nil, news_zones = nil, rx = nil, ry = nil, stick = nil, by_stick = false,
+    taken = false, up_at = nil, RELEASE_MS = 150}
+  local MOVED, GPOS, CHECK, CTRL = 3272825600, VRFW.commands.LAYER_GLOBAL_POSITION, 4265778440, 1332654303
   local LEFT, CLICK = 749879980, 1651523701
   local W_UP, W_DOWN = 2649361876, 1098743808
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265}
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  -- the game keeps one menu controller on at a time: a pointer command is asked on each
+  local POINTER_CTRLS = {CTRLS[1], CTRLS[2], 3526778166}
   local STICK_X, STICK_Y = 2, 3        -- CMND_GET_ANALOG_VALUE indices of the right stick (y above 0 = up)
   -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
   local function News()
@@ -1378,10 +1510,12 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   local function In(cmd, ctrl)
     local news = VRFW.input_news
     if news ~= nil then
-      return news.down(cmd, ctrl or CTRL) == true
+      return news.down(cmd, ctrl or POINTER_CTRLS) == true
     end
-    local ok, r = pcall(funcLuaCommand, CHECK, ctrl or CTRL, cmd)
-    return ok and r == true
+    for _, c in ipairs(ctrl and {ctrl} or POINTER_CTRLS) do
+      if Ask(CHECK, c, cmd) == true then return true end
+    end
+    return false
   end
   local function Edge(cmd, ctrl)
     local key = ctrl and (tostring(ctrl) .. ":" .. tostring(cmd)) or cmd
@@ -1390,31 +1524,51 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     P.prev[key] = now
     return now and not was
   end
+  -- True while a left press the pointer answered (a zone's click) is down, and for RELEASE_MS after its release: the game
+  -- reports Accept (OnEnter / OnDecideFocus) again when the button goes up, and that one belongs to the same click.
+  local function Taken()
+    if not P.taken then return false end
+    if In(LEFT) then
+      P.up_at = nil
+      return true
+    end
+    local now = tonumber(Ask(VRFW.commands.VRFW_CLOCK_MS)) or 0
+    P.up_at = P.up_at or now
+    if now - P.up_at > P.RELEASE_MS then
+      P.taken, P.up_at = false, nil
+    end
+    return P.taken
+  end
   --- Starts a new list of pointer zones for this frame.
   function P.begin()
-    P.zones = {}
+    P.zones, P.shift = {}, 0
+  end
+  --- The zones added after it, until the next P.begin, sit on layers of this anchor and rate (VRFW.screen_space.shift);
+  --- without it they sit on centred layers.
+  function P.anchor(anchor, rate)
+    P.shift = VRFW.screen_space.shift(anchor, rate)
   end
   --- Adds a zone by top-left corner and size; `id` is what P.at answers, `edge` as in P.poll.
   function P.rect(x, y, w, h, id, edge)
+    x = x + P.shift
     P.zones[#P.zones + 1] = {x, y, x + w, y + h, id = id, edge = edge}
   end
   --- Adds a zone by centre and half sizes; `id` and `edge` as in P.rect.
   function P.box(cx, cy, hw, hh, id, edge)
-    P.zones[#P.zones + 1] = {cx - hw, cy - hh, cx + hw, cy + hh, id = id, edge = edge}
+    P.rect(cx - hw, cy - hh, 2 * hw, 2 * hh, id, edge)
   end
   --- Adds a zone that follows instance idx of a layer, with half sizes hw and hh.
   function P.inst(layer, idx, hw, hh, id, edge)
-    P.zones[#P.zones + 1] = {layer = layer, idx = idx, hw = hw, hh = hh, id = id, edge = edge}
+    P.zones[#P.zones + 1] = {layer = layer, idx = idx, shift = P.shift, hw = hw, hh = hh, id = id, edge = edge}
   end
   --- Adds a point zone (a node of a board drawn in perspective): the pointer takes the nearest point within `r` px.
   function P.point(cx, cy, r, id, edge)
+    cx = cx + P.shift
     P.zones[#P.zones + 1] = {cx - r, cy - r, cx + r, cy + r, cx = cx, cy = cy, r = r, id = id, edge = edge}
   end
-  --- The pointer position: x, y, or nil when it is not available.
+  --- The pointer position in the design px of centred layers: x, y, or nil when it is not available.
   function P.position()
-    local x, y = M(POS)
-    if type(x) == "number" and type(y) == "number" then return x, y end
-    return nil
+    return VRFW.screen_space.pointer()
   end
   -- The point zone nearest to (x, y) within its radius, or nil.
   local function NearestPoint(x, y)
@@ -1438,7 +1592,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       local z = P.zones[i]
       if z.layer ~= nil then
         local gx, gy = M(GPOS, z.layer, z.idx)
-        if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx) <= z.hw and math.abs(-y - gy) <= z.hh then
+        if type(gx) == "number" and type(gy) == "number" and math.abs(x - gx - z.shift) <= z.hw and math.abs(-y - gy) <= z.hh then
           return z
         end
       elseif z.r == nil and x >= z[1] and x < z[3] and y >= z[2] and y < z[4] then   -- point zones: NearestPoint
@@ -1458,9 +1612,10 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     P.stick = {speed = speed, dead = dead, margin = margin or 0, from = from, moving = false}
   end
   -- (Enter / A with the pointer resting on empty space is a key Accept on the current selection)
-  --- True when this press belongs to the pointer: a left click, or a click over a zone while the pointer is on.
+  --- True when this press belongs to the pointer: a left click (its release too, when it hit a zone), or a click over a
+  --- zone while the pointer is on.
   function P.owns()
-    return In(LEFT) or (P.on and In(CLICK) and P.at() ~= nil)
+    return In(LEFT) or Taken() or (P.on and In(CLICK) and P.at() ~= nil)
   end
   --- Clears the hovered zone.
   function P.forget()
@@ -1485,6 +1640,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       P.stick.moving = false
     end
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
+    P.taken, P.up_at = In(LEFT), nil      -- a button still down from the screen before: its release is no Accept here
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
     end
@@ -1581,6 +1737,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       P.on = false
     end
     local left, click = Edge(LEFT), Edge(CLICK)
+    local taken = Taken()                 -- read every news frame, so the release is timed from the frame it came
     if left then
       P.on, ev.left = true, true
     end
@@ -1592,12 +1749,13 @@ VRFW.pointer.new = VRFW.pointer.new or function()
       ev.hover = id
     end
     if left then
+      P.taken, P.up_at = z ~= nil, nil
       if z ~= nil then
         ev.click = id
       else
         ev.miss = true                 -- a mouse click on empty space: nothing
       end
-    elseif click and P.on then
+    elseif click and P.on and not taken then
       if z ~= nil then
         ev.click = id
       else
@@ -1706,6 +1864,12 @@ function VictoryRoadDeluxe.battle_bay_tournament_hub_key(kind, fn)
     VictoryRoadDeluxe.battle_bay_tournament_state.hub_act = "sim"
     return true
   end
+  if fn == VictoryRoadDeluxe.battle_bay_tournament.FN_WATCH then
+    if VictoryRoadDeluxe.battle_bay_tournament_hub_can_watch() then
+      VictoryRoadDeluxe.battle_bay_tournament_state.hub_act = "watch"
+    end
+    return true
+  end
   -- Returns the panel that has the focus inside the dashboard.
   local p = VictoryRoadDeluxe.battle_bay_tournament_state.hub_focus and H.PANELS[VictoryRoadDeluxe.battle_bay_tournament_state.hub_focus]
   if p then
@@ -1737,6 +1901,12 @@ function VictoryRoadDeluxe.battle_bay_tournament_hub_key(kind, fn)
   return true
 end
 
+-- Whether the matchday has open matches of other teams to watch.
+function VictoryRoadDeluxe.battle_bay_tournament_hub_can_watch()
+  local v = VictoryRoadDeluxe.battle_bay_tournament_state.view
+  return v ~= nil and #(v.watch or {}) > 0
+end
+
 -- Footer while the dashboard waits
 function VictoryRoadDeluxe.battle_bay_tournament_hub_guide(on)
   if VictoryRoadDeluxe.battle_bay_tournament_host.name ~= "bb_stadium_top_menu" then
@@ -1748,14 +1918,19 @@ function VictoryRoadDeluxe.battle_bay_tournament_hub_guide(on)
   end
   local G = VictoryRoadDeluxe.battle_bay_tournament.HUB.GUIDE
   funcLuaMenuCommand(711242136, G, 0, true)
-  VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu, {
+  local prompts = {
     {text = VRFW.menu_keys.TEXT_ACCEPT --[[Accept]], icon = VRFW.menu_keys.GLYPH_ENTER --[[<CMD_ENTER>]], command = 1981080283, offset = 0},
     {text = VictoryRoadDeluxe.battle_bay_tournament_id("hub_sim"), icon = VictoryRoadDeluxe.battle_bay_tournament_id("key_sim"), command = 3421673595, offset = 0},
     {text = VictoryRoadDeluxe.battle_bay_tournament_id("hub_exit"), icon = VictoryRoadDeluxe.battle_bay_tournament_id("key_back"), command = 3011112225, offset = 0},
-  }, {guide = G, declared = false})
+  }
+  if VictoryRoadDeluxe.battle_bay_tournament_hub_can_watch() then
+    table.insert(prompts, #prompts, VictoryRoadDeluxe.battle_bay_tournament_watch_prompt())
+  end
+  VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu, prompts,
+    {guide = G, declared = false})
 end
 
--- Next dashboard action ("play" | "calendar" | "competition" | "roster" | "new" | "exit")
+-- Next dashboard action ("play" | "watch" | "calendar" | "competition" | "roster" | "new" | "exit")
 function VictoryRoadDeluxe.battle_bay_tournament_hub_wait()
   VictoryRoadDeluxe.battle_bay_tournament_state.hub_act = nil
   VictoryRoadDeluxe.battle_bay_tournament_state.hub_wait = true
@@ -1954,27 +2129,24 @@ function VictoryRoadDeluxe.battle_bay_tournament_league_hub()
     elseif what == "play" then
       funcLuaCommand(1917805374, 3848881948)
       VictoryRoadDeluxe.battle_bay_tournament_state.hub = nil
-      VictoryRoadDeluxe.battle_bay_tournament_play_next()
-      if not VictoryRoadDeluxe.battle_bay_tournament_state.open then
+      if VictoryRoadDeluxe.battle_bay_tournament_play_next() or not VictoryRoadDeluxe.battle_bay_tournament_state.open then
         return
       end
       VictoryRoadDeluxe.battle_bay_tournament_state.hub = true
-    elseif what == "sim" then
-      local r = VictoryRoadDeluxe.battle_bay_tournament_call(H.SIM)
-      if type(r) == "table" and r.ok then
-        funcLuaCommand(1917805374, 3848881948)
-        VictoryRoadDeluxe.battle_bay_tournament_log("hub: match simulated:", r.gf, r.ga, r.event)
-        -- Open the pages a played match opens on (results or champion screen)
-        local S = VictoryRoadDeluxe.battle_bay_tournament_state
-        S.hub, S.hub_focus = nil, nil
-        VictoryRoadDeluxe.battle_bay_tournament_groups_hide()
-        if not VictoryRoadDeluxe.battle_bay_tournament_draw(-1) then
-          VictoryRoadDeluxe.battle_bay_tournament_close()
+    elseif what == "watch" then
+      local match = VictoryRoadDeluxe.battle_bay_tournament_watch_pick()
+      if match ~= nil then
+        VictoryRoadDeluxe.battle_bay_tournament_state.hub = nil
+        VictoryRoadDeluxe.battle_bay_tournament_play_next(match)
+        if not VictoryRoadDeluxe.battle_bay_tournament_state.open then
+          return
         end
+        VictoryRoadDeluxe.battle_bay_tournament_state.hub = true
+      end
+    elseif what == "sim" then
+      if VictoryRoadDeluxe.battle_bay_tournament_sim_next() then
         return
       end
-      VictoryRoadDeluxe.battle_bay_tournament_log("hub: match not simulated:", type(r) == "table" and tostring(r.why) or "no answer")
-      funcLuaCommand(1917805374, 2086672038)
     elseif what == "calendar" then
       funcLuaCommand(1917805374, 3848881948)
       VictoryRoadDeluxe.battle_bay_tournament_hub_calendar(v)
@@ -1999,13 +2171,11 @@ function VictoryRoadDeluxe.battle_bay_tournament_league_hub()
       funcLuaCommand(1917805374, 3848881948)
       local a = VictoryRoadDeluxe.battle_bay_tournament_choose({ VictoryRoadDeluxe.battle_bay_tournament_id("new_yes"), VictoryRoadDeluxe.battle_bay_tournament_id("new_no") }, 1)
       if a == 0 then
-        VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.ABANDON)
-        VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, "")
         if VictoryRoadDeluxe.battle_bay_tournament_state.open then
           VictoryRoadDeluxe.battle_bay_tournament_close()
         end
         VictoryRoadDeluxe.battle_bay_tournament_state.hub = nil
-        VictoryRoadDeluxe.battle_bay_tournament_log("hub: the running league abandoned, a new one")
+        VictoryRoadDeluxe.battle_bay_tournament_log("hub: a new league asked; the running one stays until it starts")
         return VictoryRoadDeluxe.battle_bay_tournament_new_run(2)
       end
     else
@@ -2074,8 +2244,8 @@ VictoryRoadDeluxe.battle_bay_tournament.CARD_OPEN_STEPS = 120
 --   * the Campaign card: the row's own decide, its question answered with the card's option (VRFW.row_choice), whatever
 --     Tournament or League is saved;
 --   * the Tournament or League card selects its mode; with its run saved, Continue opens the run's screen inside this
---     menu as the card's own screen (VRFW.direct_row.inside; Back from it returns to the hub) and New game drops it for
---     a new run of the card's format; with none, a new run. The saved Campaign is never touched.
+--     menu as the card's own screen (VRFW.direct_row.inside; Back from it returns to the hub) and New game opens the grid
+--     for a new run of the card's format, which takes its place when it starts; with none, a new run. The saved Campaign is never touched.
 function VictoryRoadDeluxe.battle_bay_tournament_card_start(card, retail)
   local T = VictoryRoadDeluxe.battle_bay_tournament
   local S = VictoryRoadDeluxe.battle_bay_tournament_state
@@ -2103,12 +2273,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_card_start(card, retail)
   end
   funcLuaCommand(1917805374, 3848881948)
   S.co = coroutine.create(function()
-    VictoryRoadDeluxe.battle_bay_tournament_entry_tournament(function()
-      if running then
-        VictoryRoadDeluxe.battle_bay_tournament_card_drop_run(info)
-      end
-      return VictoryRoadDeluxe.battle_bay_tournament_new_run(card.format, VictoryRoadDeluxe.battle_bay_tournament_card_new_screen)
-    end)
+    VictoryRoadDeluxe.battle_bay_tournament_entry_tournament(VictoryRoadDeluxe.battle_bay_tournament_new_run, card.format, VictoryRoadDeluxe.battle_bay_tournament_card_new_screen)
   end)
   return 1
 end
@@ -2132,18 +2297,6 @@ function VictoryRoadDeluxe.battle_bay_tournament_card_continue()
     return VictoryRoadDeluxe.battle_bay_tournament_league_hub()
   end
   VictoryRoadDeluxe.battle_bay_tournament_open(VictoryRoadDeluxe.battle_bay_tournament_entry_page())
-end
-
--- New game on a card: the running run is abandoned (an ended one put aside), as the stadium's New after its yes.
-function VictoryRoadDeluxe.battle_bay_tournament_card_drop_run(info)
-  if info.active then
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.ABANDON)
-    VictoryRoadDeluxe.battle_bay_tournament_log("hub card New game: the running run abandoned")
-  else
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.CLOSE)
-    VictoryRoadDeluxe.battle_bay_tournament_log("hub card New game: the ended run put aside")
-  end
-  VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, "")
 end
 
 -- Each Step of the top menu: once the card's screen inside this menu closed (or never opened), the card's
@@ -2211,7 +2364,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_entry_flow()
   end
 end
 
--- New tournament / league over the run in info
+-- New tournament / league over the run in info, which stays until the new one starts
 function VictoryRoadDeluxe.battle_bay_tournament_entry_new(info)
   if info.active then
     local a = VictoryRoadDeluxe.battle_bay_tournament_choose({ VictoryRoadDeluxe.battle_bay_tournament_id("new_yes"), VictoryRoadDeluxe.battle_bay_tournament_id("new_no") }, 1)
@@ -2219,13 +2372,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_entry_new(info)
     if a ~= 0 then
       return false
     end
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.ABANDON)
-    VictoryRoadDeluxe.battle_bay_tournament_log("new tournament: the running one abandoned")
-  else
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.CLOSE)
-    VictoryRoadDeluxe.battle_bay_tournament_log("new tournament: the ended one put aside")
   end
-  VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, "")
   if VictoryRoadDeluxe.battle_bay_tournament_state.open then
     VictoryRoadDeluxe.battle_bay_tournament_close()
   end
@@ -2243,9 +2390,12 @@ function VictoryRoadDeluxe.battle_bay_tournament_info_no_ended()
   return info
 end
 
--- Starts a new run of format `fmt` in its own mode's saved run (a saved Campaign stays as it is); `on_started`
--- (optional) runs once the grid closed with the run running, before its screen opens.
+-- Opens the team grid for a new run of format `fmt`. The run saved in its mode stays until the new one starts and takes its
+-- place: backing out of the grid keeps it (a saved Campaign stays as it is). `on_started` (optional) runs once the grid
+-- closed with the new run running, before its screen opens.
 function VictoryRoadDeluxe.battle_bay_tournament_new_run(fmt, on_started)
+  local before = VictoryRoadDeluxe.battle_bay_tournament_info().starts
+  VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, "")
   local armed, why = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.ARM, fmt or -1, 0, 0)
   if armed ~= true then
     VictoryRoadDeluxe.battle_bay_tournament_log("not armed", tostring(armed), tostring(why))
@@ -2268,16 +2418,20 @@ function VictoryRoadDeluxe.battle_bay_tournament_new_run(fmt, on_started)
   VictoryRoadDeluxe.battle_bay_tournament_log("new tournament: team grid closed")
   -- Handles going back from the grid.
   local i3 = VictoryRoadDeluxe.battle_bay_tournament_info()
-  if i3.active and on_started ~= nil then
-    on_started()
-  end
-  if i3.active and i3.fmt == 2 then
-    return VictoryRoadDeluxe.battle_bay_tournament_league_hub()
-  elseif i3.active then
-    VictoryRoadDeluxe.battle_bay_tournament_open(VictoryRoadDeluxe.battle_bay_tournament_entry_page())
-  elseif i3.armed then
+  if i3.armed then
     VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.DISARM)
   end
+  if not i3.active or i3.starts == before then
+    VictoryRoadDeluxe.battle_bay_tournament_log("new tournament: none started, the saved run stays")
+    return
+  end
+  if on_started ~= nil then
+    on_started()
+  end
+  if i3.fmt == 2 then
+    return VictoryRoadDeluxe.battle_bay_tournament_league_hub()
+  end
+  VictoryRoadDeluxe.battle_bay_tournament_open(VictoryRoadDeluxe.battle_bay_tournament_entry_page())
 end
 
 -- The campaign row of the list
@@ -2367,9 +2521,20 @@ end
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 
 
--- After a team grid this file did not open closes
+-- The Steps between two looks at the team grid, and the Steps the pressed row gets to open it.
+local GRID_LOOK = 10
+local GRID_OPENS = 60
+
+-- After a team grid the pressed Campaign row opened (the decide starts the watch, S.grid_watch) closes
 function VictoryRoadDeluxe.battle_bay_tournament_mode_after_grid()
   local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  if S.grid_watch == nil then
+    return
+  end
+  S.grid_watch = S.grid_watch + 1
+  if S.grid_watch % GRID_LOOK ~= 0 then
+    return
+  end
   local exists = funcLuaMenuCommand(2231168902, 786045682) == true
   if exists then
     if not S.grid_seen then
@@ -2380,9 +2545,13 @@ function VictoryRoadDeluxe.battle_bay_tournament_mode_after_grid()
     return
   end
   if not S.grid_seen then
+    -- the row's own question was answered with Back: the list has the keys again and no grid comes
+    if S.grid_watch >= GRID_OPENS and VictoryRoadDeluxe.battle_bay_tournament_host.ready() then
+      S.grid_watch = nil
+    end
     return
   end
-  S.grid_seen = false
+  S.grid_seen, S.grid_watch = false, nil
   if S.grid_own then
     return
   end
@@ -2510,6 +2679,7 @@ do
         if card ~= nil then
           local args = table.pack(a1, a2, ...)
           return VictoryRoadDeluxe.battle_bay_tournament_card_start(card, function()
+            VictoryRoadDeluxe.battle_bay_tournament_state.grid_watch = 0
             return decide(table.unpack(args, 1, args.n))
           end)
         end
@@ -2526,6 +2696,7 @@ do
           end
           return 1
         end
+        VictoryRoadDeluxe.battle_bay_tournament_state.grid_watch = 0
       end
     end
     return decide(a1, a2, ...)
@@ -2582,6 +2753,8 @@ do
         VictoryRoadDeluxe.battle_bay_tournament_turn(-1)
       elseif a1 == VictoryRoadDeluxe.battle_bay_tournament.FN_NEXT then
         VictoryRoadDeluxe.battle_bay_tournament_turn(1)
+      elseif a1 == VictoryRoadDeluxe.battle_bay_tournament.FN_WATCH then
+        VictoryRoadDeluxe.battle_bay_tournament_watch_start()
       end
       return 1
     end
@@ -2622,18 +2795,14 @@ do
     if not okt then
       VictoryRoadDeluxe.battle_bay_tournament_logger().once("tree_menu_error", "bracket menu error", tostring(errt))
     end
-    -- A bracket layer set up after the bracket opened (S.redraw)
-    if S.redraw then
-      S.redraw = false
-      if S.open and not S.champ then
-        local ok, err = pcall(VictoryRoadDeluxe.battle_bay_tournament_draw, S.page)
-        VictoryRoadDeluxe.battle_bay_tournament_log("late layer setup: page drawn again", S.page, ok and "" or tostring(err))
-      end
-    end
     if S.sync then
       S.sync_frames = S.sync_frames + 1
       local ok, done = pcall(VictoryRoadDeluxe.battle_bay_tournament_sync)
-      if (ok and done) or S.sync_frames > 600 then
+      if ok and done then
+        S.sync = false
+        -- the Campaign has its fields back only now
+        VictoryRoadDeluxe.battle_bay_play_run_sets("battle bay hub, late sync")
+      elseif S.sync_frames > 600 then
         S.sync = false
       end
     end
@@ -2677,7 +2846,7 @@ do
       elseif S.frames > (cover and 2 or 20) and VictoryRoadDeluxe.battle_bay_tournament_host.ready()
         and (cover or funcLuaCommand(1215256347) ~= true) then
         S.want = false
-        local ok, err = pcall(VictoryRoadDeluxe.battle_bay_tournament_open, -1)
+        local ok, err = pcall(VictoryRoadDeluxe.battle_bay_tournament_open, S.want_page or -1)
         if not ok then
           VictoryRoadDeluxe.battle_bay_tournament_log("overlay error", tostring(err))
         end
@@ -2719,6 +2888,8 @@ VictoryRoadDeluxe.battle_bay_tournament_mode_selector = {
 }
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.BG], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.PILL], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TXT] = 1, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES + 1
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TEXT = 378156699
+-- The change-page plate is right-anchored: from its origin to its text's centre, at scale 1.
+VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TEXT_CX = 102
 -- Commands this file sends in either menu.
 VictoryRoadDeluxe.battle_bay_tournament.DISARM = VictoryRoadDeluxe.battle_bay_tournament.DISARM or 3574095405
 VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT = VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT or 962770085
@@ -2771,8 +2942,7 @@ local function text(i, s, cx, y, scale, show, alpha)
   if not show then
     return
   end
-  -- the change-page plate is right-anchored: its origin sits the tab bar caps' TEXT_CX (scaled) right of the centre
-  funcLuaMenuCommand(1389957207, M.TXT, cx + VRFW.tab_bar_caps.TEXT_CX * scale, -y, 0, i)
+  funcLuaMenuCommand(1389957207, M.TXT, cx + M.TEXT_CX * scale, -y, 0, i)
   funcLuaMenuCommand(3778714801, M.TXT, scale, scale, 1, i)
   funcLuaMenuCommand(1491630496, M.TXT, i, M.PRIO_TXT, true)
   funcLuaMenuCommand(1083631230, M.TXT, M.BTN, "", i)

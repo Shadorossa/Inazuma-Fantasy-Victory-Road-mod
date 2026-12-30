@@ -1,0 +1,36 @@
+type = "VRFW.Sound"
+# The Wall (A): the tracks of The Wall (ev62_00010_1_me: the steal, its rock rises at 138 and falls from 222;
+# ev62_00010_2_me: the shot, the same up to 222, then the ball against the rock) cut to the shots of
+# the_wall_ares_The_Wall_Ares.animations.toml: the first roar falls on the blow of the fists (158), the second one on the
+# cliff that rises (190), a low rumble as it leans over, and the crash when it falls on the rival (324). In the block the
+# ball meets the falling cliff at 344, and the grinding of the rock goes on while it holds it up.
+
+[[add]]
+kind = "sfx"
+id = "ev62_86300_me"
+from = "ev62_00010_1_me"
+mix = [
+  { to = 62 },
+  { at = 62, from = 38, to = 62 },
+  { at = 86, from = 66, to = 170 },
+  { at = 190, from = 138, to = 217 },
+  { at = 269, from = 176, to = 222 },
+  { at = 315, from = 186, to = 194 },
+  { at = 323, from = 222, to = 346 },
+]
+
+[[add]]
+kind = "sfx"
+id = "ev62_86301_me"
+from = "ev62_00010_2_me"
+mix = [
+  { to = 62 },
+  { at = 62, from = 38, to = 62 },
+  { at = 86, from = 66, to = 170 },
+  { at = 190, from = 138, to = 217 },
+  { at = 269, from = 176, to = 222 },
+  { at = 315, from = 186, to = 195 },
+  { at = 324, from = 222, to = 275 },
+  { at = 377, from = 238, to = 271 },
+  { at = 410, from = 244, to = 292 },
+]

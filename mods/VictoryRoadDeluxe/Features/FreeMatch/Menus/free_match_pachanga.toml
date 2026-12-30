@@ -5,21 +5,20 @@ read_order = "Chronicle"
 
 [[VRFW.MenuPatch]]
 menu = "soccer_vs_cpu_list_menu"
-add_commands = [
-  { layer = "team05_03_soccer_cpu_opponent_list", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "chronicle_deluxe_free_match_mode" },
-  { layer = "mainmenu90_19_vs_cpu_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "chronicle_deluxe_free_match_mode" },
+changes = [
+  { add_commands = [
+    { layer = "team05_03_soccer_cpu_opponent_list", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "chronicle_deluxe_free_match_mode" },
+    { layer = "mainmenu90_19_vs_cpu_list_item", input = "CMD_FUNC2", command = "CMD_FUNCTION", arg = "chronicle_deluxe_free_match_mode" },
+  ] },
+  # The retail 5-a-side pitch of the team dock, for the team panel in Pachanga mode. The layer keeps the retail name: the
+  # formation INCLUDE's 5-a-side drawing reads its corners from the layer of that name (VRFW.formation.five_a_side_view).
+  # Both pitches attach the same 19 cards, blanks and coach, so only one may be open at a time: like the retail team
+  # docks (soccer_team_dock_menu, team_dock_menu), the 5-a-side pitch does not open with the group (flags 0, 0) and the
+  # panel opens it only in the five view (assets\lua\soccer_vs_cpu_list_menu\300_free_match_pachanga.lua). Outside the
+  # group, the list's close never closes it: the panel closes it before a pachanga starts (an open one kept the list
+  # closing for ever, 2026-12-04). The layer draws the copy below, not the retail object.
+  { add_layer = { name = "mainmenu04_10_formation_base", object = "victoryroaddeluxe_free_match_five_pitch", count = 1, align = ["center", "middle"], scale = 1, after = "soccer11_02_formation_frame", groups = [{ group = "soccer_vs_cpu_list_menu", flags = [0, 0, 0, 0, 1, 0], after = "soccer11_02_formation_frame" }] } },
 ]
-
-# The retail 5-a-side pitch of the team dock, for the team panel in Pachanga mode. The layer keeps the retail name: the
-# formation INCLUDE's 5-a-side drawing reads its corners from the layer of that name (VRFW.formation.five_a_side_view).
-# Both pitches attach the same 19 cards, blanks and coach, so only one may be open at a time: like the retail team
-# docks (soccer_team_dock_menu, team_dock_menu), the 5-a-side pitch does not open with the group (flags 0, 0) and the
-# panel opens it only in the five view (assets\lua\soccer_vs_cpu_list_menu\300_free_match_pachanga.lua). Outside the
-# group, the list's close never closes it: the panel closes it before a pachanga starts (an open one kept the list
-# closing for ever, 2026-12-04). The layer draws the copy below, not the retail object.
-[[VRFW.MenuPatch]]
-menu = "soccer_vs_cpu_list_menu"
-add_layer = { name = "mainmenu04_10_formation_base", object = "victoryroaddeluxe_free_match_five_pitch", count = 1, align = [1, 8], scale = 0.20000000298023224, after = "soccer11_02_formation_frame", groups = [{ group = "soccer_vs_cpu_list_menu", flags = [0, 0, 0, 0, 1, 0], after = "soccer11_02_formation_frame" }] }
 
 # The retail 5-a-side pitch object draws in the background pass (m_drawType 1, like the screen backgrounds): on this
 # screen the list's background covered its field lines and only the cards showed (owner, 2026-12-20). The copy draws

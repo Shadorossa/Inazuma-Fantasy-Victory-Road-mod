@@ -62,6 +62,8 @@ local function player_of(hdl, team)
     p = { hdl = hdl, team = team, chara = 0, card = 0, physical = 0, form_mult = 1.0, armour_before = false,
       forms = {}, run_open = false, run_armour = false, miximax_ended = false, track = Tired.new_track(),
       loco = nil, loco_ms = 0, pause = false, seen_step = 0 }
+    local stream = string.format("tired_run.%08X", hdl)
+    p.draw = function() return VRFW.random.float(stream) end
     players[hdl] = p
   end
   p.team = team
@@ -267,7 +269,7 @@ local function tired_step(p, pe, keepers, m, now)
   facts.eligible = (TM.keepers or not keepers[p.hdl]) and (TM.cpu or team_human(p.team))
   facts.ratio, facts.in_play, facts.now = pe.ratio, Live.in_play(m), now / 1000
   tired_hdl = p.hdl
-  local what = Tired.step(p.track, TM, facts, VRFW.random.float)
+  local what = Tired.step(p.track, TM, facts, p.draw)
   if what == "off" then
     tired_off(p)
   elseif what == "idle" then

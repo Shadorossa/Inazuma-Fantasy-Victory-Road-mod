@@ -1,6 +1,7 @@
--- Victory Road Deluxe, Battle Bay part: the Tournament's opponents: team levels and strength, the story teams and the filtered opponent list.
+-- Victory Road Deluxe, Battle Bay part: the Tournament's opponents: team levels, strength, the story teams and the filtered opponent list.
 local Shared = require "lib/battle_bay/tournament/context"
 local U = require "lib/battle_bay/tournament/util"
+local T = require "lib/battle_bay/tournament/rules"
 local Catalogue = Shared.Catalogue
 local Tn = Shared.Tn
 local info = Shared.info
@@ -36,14 +37,23 @@ local function levels()
       end
     end
   else
-    warn("team table not readable: team levels left out of the strength")
+    warn("team table not readable: no team levels (the minor teams filter)")
   end
   return LEVELS
 end
 
--- a team's strength: its level
+-- Whether `team` is no team of the game now: the mod that added it was removed since the run was drawn.
+function Tn.team_gone(team)
+  local known = levels()
+  return next(known) ~= nil and known[VRFW.ids.unsigned(team or 0)] == nil
+end
+T.team_gone = Tn.team_gone
+
+-- a team's strength in the simulated matches and the seeding: what its starters' stats are worth. The level of its team
+-- row does not count: every team of the Estadio BB plays at one level.
 local function strength(team)
-  return levels()[team] or 0
+  local stats = CFG.squad_points_per_strength > 0 and Tn.squad_stats(team) or nil
+  return stats and (stats - CFG.squad_reference) / CFG.squad_points_per_strength or 0
 end
 
 -- "Filter minor teams".
@@ -169,7 +179,7 @@ local function filtered_opponents(v, n)
     if is_story(t) then
       story[#story + 1] = t
     else
-      rest[#rest + 1] = { t = t, s = strength(t), k = #rest }
+      rest[#rest + 1] = { t = t, s = levels()[t] or 0, k = #rest }
     end
   end
   local out = {}

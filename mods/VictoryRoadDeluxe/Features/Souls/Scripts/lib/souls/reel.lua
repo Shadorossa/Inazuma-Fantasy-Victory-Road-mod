@@ -1,4 +1,4 @@
--- The totem reel: the totem's own move draws one of its 6 slots (the match's gameplay stream) at the move's command, and
+-- The totem reel: the totem's own move draws one of its 6 slots (his own gameplay stream) at the move's command, and
 -- the result lands later. The user's rolls are shown by the carousel screen (Menus/soul_reel): it opens when the first
 -- cut-in after the command starts, or over play when the move resolves without one; the result lands when the carousel
 -- reports its stop, at the latest when that cut-in ends. The rival team's rolls show on it too, marked with the rival
@@ -42,6 +42,9 @@ function M.reset()
   carousel.current, carousel.armed, carousel.busy_until = nil, nil, 0
 end
 
+-- The gameplay stream of player `p`'s draws for `what`: one per player, so both PCs of an online match draw the same.
+local function stream(what, p) return string.format("reel.%s.%08X", what, p.hdl) end
+
 -- A roll of player `p`'s totem `aura`: its slot is drawn now and lands later.
 function M.roll(p, aura, T, why)
   p.rolls = p.rolls + 1
@@ -50,7 +53,7 @@ function M.roll(p, aura, T, why)
   local rival = State.is_rival(p)
   local double = flag("double_pct", p.hdl)
   local item = { hdl = p.hdl, aura = aura, slot = slot, at = now + M.land_s, rival = rival,
-    double = double > 0 and VRFW.random.below(100) < double,
+    double = double > 0 and VRFW.random.below(100, stream("double", p)) < double,
     shown = options.reel and (State.is_user(p) or (rival and C.show_rival)), state = "armed", armed_at = now, taken = false }
   pending[#pending + 1] = item
   info(string.format("actor %s T%d: totem %s rolls slot %d/%d (%s) at the %s", hex(p.hdl), p.team, Auras.key(aura), slot,
@@ -58,14 +61,14 @@ function M.roll(p, aura, T, why)
   return item
 end
 
--- The slot of a roll of player `p`'s totem `T` (the match's gameplay stream): every slot weighs 1, a fail slot
+-- The slot of a roll of player `p`'s totem `T` (his own gameplay stream): every slot weighs 1, a fail slot
 -- 1 + his miss_pct flag / 100 (at least 0); a reel whose every slot weighs 0 draws them evenly.
 function M.draw(p, T)
   local miss = math.max(0, 1 + flag("miss_pct", p.hdl) / 100)
-  if miss == 1 then return VRFW.random.below(#T.slots) + 1 end
+  if miss == 1 then return VRFW.random.below(#T.slots, stream("slot", p)) + 1 end
   local w = {}
   for i, s in ipairs(T.slots) do w[i] = s.skill.effect == "none" and miss or 1 end
-  return VRFW.random.weighted(w) or (VRFW.random.below(#T.slots) + 1)
+  return VRFW.random.weighted(w, stream("slot", p)) or (VRFW.random.below(#T.slots, stream("slot", p)) + 1)
 end
 
 -- Arms roll `item` for the next cut-in.

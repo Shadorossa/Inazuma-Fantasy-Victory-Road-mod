@@ -154,7 +154,7 @@ end
 --@lib victoryroaddeluxe_inarogue_screen.lua#ButtonGuide
 
 local function DrawAll()
-  Kit.textured_quad(L_BG, 0, CRC32(ART.map), CRC32("rogue_map_bg"), 960, 540, 1920, 1080)
+  Kit.textured_quad(L_BG, 0, CRC32(ART.map), CRC32("rogue_map_bg"), 960, 540, VRFW.screen_space.cover())
   for s = 0, G.MAX_CARDS - 1 do
     if list[s + 1] ~= nil and pos[s + 1] ~= nil then
       DrawCard(s + 1)

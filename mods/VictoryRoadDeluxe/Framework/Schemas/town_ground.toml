@@ -1,0 +1,46 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of a place's ground (type VictoryRoadDeluxe.TownGround, Modes/InazumaTown/Ground; docs/mods/victoryroaddeluxe-inazuma-town.md):
+# generated files, read when the player first enters the town.
+
+[[add]]
+label = {
+  en = "Town ground",
+  es = "Suelo de la ciudad",
+}
+doc = {
+  en = "Where one can walk in a place of Inazuma town, and the pieces of its picture that stand up. Generated.",
+  es = "Por dónde se camina en un lugar de la ciudad Inazuma y las piezas de su dibujo que se levantan. Generado.",
+}
+id = "VictoryRoadDeluxe.TownGround"
+version = 1
+kind_folder = "Modes/InazumaTown/Ground"
+
+[add.entry.TownGround]
+label = {
+  en = "Ground",
+  es = "Suelo",
+}
+doc = {
+  en = "the ground of one place; x, y up and z in the units of the game's own maps, seen by its own camera",
+  es = "el suelo de un lugar",
+}
+unique = "place"
+size = { type = "ints", required = true, max_items = 2, doc = "[width, height] of the picture in px" }
+scale = { type = "number", required = true, doc = "px of the picture per unit" }
+origin = { type = "numbers", required = true, max_items = 2, doc = "[x, y] px taken off: picture x = right * scale - origin x, y = (front * sin - y * cos) * scale - origin y" }
+turn = { type = "numbers", required = true, max_items = 2, doc = "[cos, sin] of the camera's turn: right = x * cos - z * sin, front = x * sin + z * cos" }
+tilt = { type = "numbers", required = true, max_items = 2, doc = "[sin, cos] of the camera's tilt" }
+corner = { type = "numbers", required = true, max_items = 2, doc = "[x, z] of the first cell's left back corner" }
+cell = { type = "number", required = true, doc = "the side of a cell in units" }
+low = { type = "number", required = true, doc = "the height of level 0" }
+step = { type = "number", required = true, doc = "the height of each level over it" }
+climb = { type = "number", required = true, doc = "the highest step up or down a walker takes" }
+props = { type = "numbers", doc = "x, y, width, height (px of the picture) and depth (front) of each standing piece, one after another; depth 1000 = before every walker" }
+sheet_pieces = { type = "int", required = true, doc = "how many standing pieces each atlas has: the first ones are in the place's own, the next ones in <place>_more_1 and so on" }
+rows = { type = "strings", required = true, doc = "one row per z, from the back: a character per cell, `.` = nobody walks there, else its level 0-9 A-Z a-z" }
+veiled = { type = "strings", doc = "the same cells: `#` = a walker is lost there behind what stands before him; left out = nowhere" }
+
+[add.entry.TownGround.place]
+type = "name"
+required = true
+doc = "the id of the place"

@@ -1,0 +1,32 @@
+type = "VRFW.Animation"
+owner = "match"
+
+# The cut-in of Mount Fuji Sunrise: a copy of I Am the Almighty's event, whole (same motion, cameras, timing and sound).
+[[add]]
+id = "mount_fuji_sunrise"
+base = "VR.Technique.I_Am_The_Almighty"
+game_id = "ev60_95180"
+telop = "mount_fuji_sunrise"  # its own banner (Telops/mount_fuji_sunrise.toml)
+# the name call is the move's own: Zanark has Cross's line (c90000650), who has none says nothing
+voice_cues = { whs02340 = "whs95180" }
+
+# Cross films the shots with cameras of its own: its place, turn and vertical angle on every frame (cross_camera.glb, one action per cut)
+[[VRFW.AnimationCamera]]
+event = "VictoryRoadDeluxe.Technique.Mount_Fuji_Sunrise"
+cut = "c0010"
+glb = "cross_camera.glb"
+
+[[VRFW.AnimationCamera]]
+event = "VictoryRoadDeluxe.Technique.Mount_Fuji_Sunrise"
+cut = "c0020"
+glb = "cross_camera.glb"
+
+[[VRFW.AnimationCamera]]
+event = "VictoryRoadDeluxe.Technique.Mount_Fuji_Sunrise"
+cut = "c0030"
+glb = "cross_camera.glb"
+
+[[VRFW.AnimationCamera]]
+event = "VictoryRoadDeluxe.Technique.Mount_Fuji_Sunrise"
+cut = "c0040"
+glb = "cross_camera.glb"

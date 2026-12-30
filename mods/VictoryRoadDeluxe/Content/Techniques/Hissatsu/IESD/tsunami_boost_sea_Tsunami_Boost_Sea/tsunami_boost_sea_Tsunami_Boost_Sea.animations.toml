@@ -1,5 +1,4 @@
 type = "VRFW.Animation"
-read_order = "SDSeries"
 owner = "match"
 # The cut-in of Tsunami Boost (Sea): a copy of Remate tsunami's event (same motion, cameras and timing) with its own
 # banner; its effect object is swapped in Effects/tsunami_boost_sea.toml.
@@ -9,3 +8,18 @@ id = "tsunami_boost_sea"
 base = "VR.Technique.Tsunami_Boost"
 game_id = "ev60_86046"
 telop = "tsunami_boost_sea"
+
+# The base motion has no face in these cuts (eyes 3 = determined; mouth 0 = serious, 1 = smile, 3 = shout).
+[[VRFW.AnimationFace]]
+event = "tsunami_boost_sea"
+cut = "c0010"
+actor = "s00"
+eyes = 3
+mouth = 0
+
+[[VRFW.AnimationFace]]
+event = "tsunami_boost_sea"
+cut = "c0040"
+actor = "s00"
+eyes = 3
+mouth = 1

@@ -1,8 +1,8 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the VictoryRoadDeluxe.Rogue.Event type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Event"
+kind_folder = "Modes/InaRogue/Rogue"
 label = {
   en = "Run events",
   es = "Eventos de partida",
@@ -50,8 +50,8 @@ type = "records"
 doc = "what it gives or takes"
 
 [add.entry.Event.choice.fields.give.fields]
-kind = { type = "string", required = true, values = ["coins", "coins_share", "recruit", "item", "upgrade_item", "swap_item", "lose_item", "fuse", "power", "rivals", "frags", "points", "talent", "stats", "event"], doc = "lib/rogue/offers.lua GIVES" }
-value = { type = "int", doc = "coins, points, fragments, levels; a percent for coins_share, power and stats (below 0: lost)" }
+kind = { type = "string", required = true, values = ["coins", "coins_share", "recruit", "item", "upgrade_item", "swap_item", "lose_item", "fuse", "rivals", "frags", "points", "talent", "stats", "event"], doc = "lib/rogue/offers.lua GIVES" }
+value = { type = "int", doc = "coins, points, fragments, levels; a percent for coins_share and stats (below 0: lost)" }
 tier = { type = "ints", doc = "recruit: the fewest and the most stars" }
 source = { type = "string", values = ["chest", "shop", "elite", "boss"], doc = "item: the items of that place" }
 item = { type = "string", doc = "item: the id of that very item, in place of `source`" }
@@ -63,8 +63,8 @@ type = "records"
 doc = "what it gives or takes when `chance` fails"
 
 [add.entry.Event.choice.fields.fail.fields]
-kind = { type = "string", required = true, values = ["coins", "coins_share", "recruit", "item", "upgrade_item", "swap_item", "lose_item", "fuse", "power", "rivals", "frags", "points", "talent", "stats", "event"], doc = "lib/rogue/offers.lua GIVES" }
-value = { type = "int", doc = "coins, points, fragments, levels; a percent for coins_share, power and stats (below 0: lost)" }
+kind = { type = "string", required = true, values = ["coins", "coins_share", "recruit", "item", "upgrade_item", "swap_item", "lose_item", "fuse", "rivals", "frags", "points", "talent", "stats", "event"], doc = "lib/rogue/offers.lua GIVES" }
+value = { type = "int", doc = "coins, points, fragments, levels; a percent for coins_share and stats (below 0: lost)" }
 tier = { type = "ints", doc = "recruit: the fewest and the most stars" }
 source = { type = "string", values = ["chest", "shop", "elite", "boss"], doc = "item: the items of that place" }
 item = { type = "string", doc = "item: the id of that very item, in place of `source`" }

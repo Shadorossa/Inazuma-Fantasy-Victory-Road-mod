@@ -18,9 +18,9 @@
 -- The compact panel ([card.panel], owner 2026-12-06): while the band floats the card is [card.panel] width wide from
 -- its `left`; the band itself keeps its retail size and its pre-panel place (owner 2026-12-07: the top card is the one
 -- part that does not change size), so the root joint goes back left by the anchor's panel shift and the body's joints
--- right by as much (S.band_back); a long text a fill writes on a card page is written again within the panel
--- (set_lines); the miximax «Usuarios» page shows its users in one column, the card growing upward with the rows
--- ([card.users]).
+-- right by as much (S.band_back); the awakening card keeps only its band there ([card.banner] bare: its panels are
+-- awakening_panel.lua's); the «Usuarios» page shows every user on the graft's own plates (skill_users.lua), the card growing
+-- upward with them ([card.users]).
 -- Event-driven: the two modules set their part on the card fill, a tab focus, a filter and Back. No engine call while
 -- the chunk loads.
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
@@ -38,26 +38,19 @@ do
     MESH = @crc:CMND_SET_MESH_VISIBLE@,                   -- (layer, mesh, on, instance)
   }
   local AXIS = { X = 0, Y = 1 }
-  -- TEMP diagnostics (owner's next log, 2026-12-06): at most LOG_LINES a session.
-  local LOG_LINES = 20
-  local logs, logger = 0, nil
-
-  local function log(...)
-    if logs >= LOG_LINES then
-      return
-    end
-    logs = logs + 1
-    logger = logger or VRFW.logger.new("VictoryRoadDeluxe skill_card")
-    logger(...)
-  end
   local INFO = VictoryRoadDeluxe.skill_info
+  local W = VictoryRoadDeluxe.skill_screen
+  local AWAKENING = { G.awakening }
   -- the banner's cards, root joint, body joints ({ crc, retail x, retail y }) and plate by crc ([card.banner] names)
-  local CARDS, BODY = {}, {}
+  local CARDS, BODY, BARE = {}, {}, {}
   for i, name in ipairs(BANNER.layers) do
     CARDS[i] = VRFW.crc32(name)
   end
   for i, node in ipairs(BANNER.body) do
     BODY[i] = { VRFW.crc32(node[1]), node[2], node[3] }
+  end
+  for _, name in ipairs(BANNER.bare) do
+    BARE[VRFW.crc32(name)] = true
   end
   local BASE, PLATE = VRFW.crc32(BANNER.base), VRFW.crc32(BANNER.plate)
   local USERS_CARD = VRFW.crc32(G.users.card)
@@ -65,33 +58,6 @@ do
   -- from its retail place to the panel's `left`); the band goes back left by as much (S.band_back)
   local PANEL = G.panel
   local PANEL_SHIFT = PANEL.left - (G.centre[1] - G.size[1] / 2)
-  local POWER_NODE = VRFW.crc32(G.power.node)
-  -- the long texts a fill writes, by text node crc ([card.panel] texts), and the line fit of each
-  local PANEL_TEXTS = {}
-  for _, text in ipairs(PANEL.texts) do
-    PANEL_TEXTS[VRFW.crc32(text.node)] = { width = PANEL.right - text.left, lines = text.lines, styles = PANEL.styles,
-      ellipsis = PANEL.ellipsis }
-  end
-  -- the body technique bar of the panel's `bar_cards` (awakening): the box's bar geometry ([card.technique.bars]) with
-  -- its page at the card's x 0: joint (page px) so the plate's left is at content `left` and its centre at the retail
-  -- bar's, the plate as wide as the content (bar px), its right parts that many bar px further right
-  local BODY_BAR = { cards = {}, joint = VRFW.crc32(G.technique.bar), plate = VRFW.crc32(G.technique.bars.plate_node),
-    right = {} }
-  do
-    local bars, tech = G.technique.bars, G.technique
-    local b, box = bars.scale, bars.plate_box
-    BODY_BAR.scale, BODY_BAR.box = b, box
-    BODY_BAR.x = tech.left - b * box[1]
-    BODY_BAR.y = (1 - b) * (box[2] - box[4] / 2)
-    BODY_BAR.width = (tech.right - tech.left) / b
-    for i, name in ipairs(PANEL.bar_cards) do
-      BODY_BAR.cards[i] = VRFW.crc32(name)
-    end
-    for i, part in ipairs(bars.right_parts) do
-      -- { node crc, x in the panel, retail x }
-      BODY_BAR.right[i] = { VRFW.crc32(part[1]), part[2] + BODY_BAR.width - box[3], part[2] }
-    end
-  end
   -- the move-kind pill: the aura cards, its joint and its word ([card.pill])
   local PILL = { cards = {}, node = VRFW.crc32(G.pill.node), text = VRFW.crc32(G.pill.text) }
   for i, name in ipairs(G.pill.layers) do
@@ -116,8 +82,8 @@ do
   for i, mesh in ipairs(TECH.placeholders) do
     PLACEHOLDERS[i] = VRFW.crc32(mesh)
   end
-  -- what follows the band (functions of its lift; S.follow)
-  local followers = {}
+  -- what follows the band (functions of its lift; S.follow) and the cards when they leave the screen (S.follow_away)
+  local followers, away_followers = {}, {}
 
   --- The card's state on this opening: nil = untouched, else { anchor = retail local position {x, y, z},
   --- low = a model tab, hung = px hung under the card, down = px the card is moved down now, lift = px its
@@ -158,37 +124,31 @@ do
       local plate_top = not panel and half or card == USERS_CARD and G.users.plate_top or BANNER.plate_top
       x(card, BASE, -back)
       y(card, BASE, lift)
+      -- a bare card keeps only its band in the panel: its body waits off the screen
+      local aside = panel and BARE[card] and BANNER.park or 0
       for _, node in ipairs(BODY) do
-        x(card, node[1], node[2] + back)
+        x(card, node[1], node[2] + back + aside)
         y(card, node[1], node[3] - lift)
       end
       -- a quad's translation is its top left
-      x(card, PLATE, back - G.size[1] / 2)
+      x(card, PLATE, back - G.size[1] / 2 + aside)
       y(card, PLATE, plate_top - lift)
       VRFW.host.menu_command(VRFW.commands.NODE_SIZE, card, 0, PLATE, lift ~= 0 and PANEL.width or G.size[1],
         plate_top + half + (lift ~= 0 and grow or 0))
-      -- the «Hiperenergía» tag's right end at the panel's content edge (top_card.lua places it in its box instead)
-      x(card, POWER_NODE, (lift ~= 0 and PANEL.right - PANEL.power_right or 0) + back)
-    end
-    -- the body technique bar of the panel's bar cards: a box bar in the panel, the retail bar on the retail card
-    local on, bar = lift ~= 0, BODY_BAR
-    for _, card in ipairs(bar.cards) do
-      VRFW.host.menu_command(VRFW.commands.NODE_POSITION, card, 0, bar.joint, AXIS.X, on and bar.x or 0)
-      VRFW.host.menu_command(VRFW.commands.NODE_POSITION, card, 0, bar.joint, AXIS.Y, on and bar.y or 0)
-      VRFW.host.menu_command(VRFW.commands.NODE_SIZE, card, 0, bar.joint, on and bar.scale or 1, on and bar.scale or 1)
-      VRFW.host.menu_command(VRFW.commands.NODE_SIZE, card, 0, bar.plate, on and bar.width or bar.box[3], bar.box[4])
-      for _, part in ipairs(bar.right) do
-        VRFW.host.menu_command(VRFW.commands.NODE_POSITION, card, 0, part[1], AXIS.X, on and part[2] or part[3])
-      end
     end
   end
 
-  -- Moves the card where its state says: at the bottom (its stack ending at G.bottom) on a model tab or while
+  -- The lowest screen y of the card's stack: the screen's own (skill_screen.toml card_bottom), else [card] bottom.
+  local function bottom()
+    return W.card_bottom or G.bottom
+  end
+
+  -- Moves the card where its state says: at the bottom (its stack ending at bottom()) on a model tab or while
   -- something hangs under it, its band at BANNER.top; else at its retail place.
   local function apply(st)
     local down, lift = 0, 0
     if st.low or st.hung > 0 then
-      down = G.bottom - (G.size[2] + st.hung + st.grow) - retail_top()
+      down = bottom() - (G.size[2] + st.hung + st.grow) - retail_top()
       -- the band's top at screen y BANNER.top: the card's centre is at screen y G.centre[2] + down
       lift = G.centre[2] + down - BANNER.top - BANNER.band_top
     end
@@ -207,6 +167,7 @@ do
         follow(lift)
       end
     end
+    S.place_users()
   end
 
   --- The px the banner cards' root joint goes back left for band lift `lift` (the anchor's panel shift while the band
@@ -214,6 +175,15 @@ do
   --- that many px right of its card px.
   function S.band_back(lift)
     return lift ~= 0 and PANEL_SHIFT or 0
+  end
+
+  --- The screen y of the top of what stands at the bottom of the panel (px, y down): the «Usuarios» card's plate, or the
+  --- panel's bottom for a kind whose card body is hidden (`body` = false).
+  function S.body_top(body)
+    if not body then
+      return bottom()
+    end
+    return G.centre[2] + (S.state ~= nil and S.state.down or 0) - G.users.plate_top
   end
 
   --- The px the name band floats over the card now (0 = the retail card).
@@ -248,6 +218,15 @@ do
     st.away = dx
     st.down = nil
     apply(st)
+    for _, follow in ipairs(away_followers) do
+      follow(dx)
+    end
+  end
+
+  --- Calls function `follow(dx)` each time the cards are moved off the screen or back (S.set_away): for what is drawn
+  --- beside them on no layer of their anchor.
+  function S.follow_away(follow)
+    away_followers[#away_followers + 1] = follow
   end
 
   --- The card plate grows `px` upward over its compact size (the «Usuarios» page's rows; 0 = none).
@@ -314,9 +293,12 @@ do
   end
 
   --- Shows the technique page of aura card `card` (`on`) with only what the card keeps shown: no placeholder, no
-  --- move-kind pill; or hides it.
+  --- move-kind pill; or hides it. Its texts go with it: a text node keeps its own visibility, whatever its joint's is.
   function S.show_technique(card, on)
     VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, card, TECH_PAGE, on, 0)
+    for _, text in ipairs(TECH_TEXTS) do
+      VRFW.host.menu_command(VRFW.commands.TEXT_VISIBLE, card, text, on, 0)
+    end
     if on then
       S.hide_placeholders(card)
       hide_pill_on(card)
@@ -381,7 +363,9 @@ do
   end
 
   -- After a fill of a one-page card: no page dots, no page key guide; the miximax card shows its technique page again
-  -- (its texts and, through the retail UpdateChangeSkillPage, its technique bar) beside its «Usuarios» page.
+  -- (its texts and, through the retail UpdateChangeSkillPage, its technique bar) beside its «Usuarios» page. A kind with
+  -- `moves` has no technique of its own (the game answers the mode change itself): its page is hidden here and top_card.lua
+  -- shows it once it has moves to draw.
   local function one_page(kind, move, chara)
     VRFW.host.menu_command(C.VISIBLE, SINGLE.guide, 0, false)
     for _, node in ipairs(SINGLE.dots) do
@@ -390,27 +374,18 @@ do
     if kind.technique ~= true then
       return
     end
-    S.show_technique(kind.layer, true)
-    for _, text in ipairs(TECH_TEXTS) do
-      VRFW.host.menu_command(VRFW.commands.TEXT_VISIBLE, kind.layer, text, true, 0)
-    end
-    if type(UpdateChangeSkillPage) == "function" then
+    S.show_technique(kind.layer, kind.moves == nil)
+    if kind.moves == nil and type(UpdateChangeSkillPage) == "function" then
       UpdateChangeSkillPage(kind.layer, move, chara)
     end
   end
 
-  -- The miximax «Usuarios» page ([card.users]): the user plates' locators, row-major ({ node crc, row, retail x,
-  -- index }), the scissor, the scroll parts; the move whose users were laid out last and whether in the panel.
-  local USERS = G.users
-  local U = { card = VRFW.crc32(USERS.card), first = USERS.view_start * #USERS.columns, item = VRFW.crc32(USERS.item), scissor = VRFW.crc32(USERS.scissor.node),
-    slots = {}, hide = {}, hide_texts = {}, move = nil, compact = nil }
-  for r, row in ipairs(USERS.rows) do
-    for _, column in ipairs(USERS.columns) do
-      local index = #U.slots
-      U.slots[index + 1] = { node = VRFW.crc32(row .. column[1]), row = r - 1, x = column[2], index = index,
-        -- under its row's locator: the column's pitch steps from the first shown row, less the hidden rows' slots
-        y = -USERS.pitch * (index - (r - 1) - USERS.view_start * (#USERS.columns - 1)) }
-    end
+  -- The «Usuarios» page ([card.users]): the game's row joints, the scroll parts; the move whose users were laid out last
+  -- and whether in the panel, where the graft's own plates stand (skill_users.lua) and the game's are parked.
+  local USERS, PLAYERS = G.users, VictoryRoadDeluxe.skill_users
+  local U = { card = VRFW.crc32(USERS.card), rows = {}, hide = {}, hide_texts = {}, move = nil, compact = nil }
+  for i, row in ipairs(USERS.rows) do
+    U.rows[i] = VRFW.crc32(row)
   end
   for i, node in ipairs(USERS.hide) do
     U.hide[i] = VRFW.crc32(node)
@@ -419,74 +394,48 @@ do
     U.hide_texts[i] = VRFW.crc32(text)
   end
 
-  -- The users of miximax move `move` (the retail list command), at most one per locator.
-  local function users_of(move)
-    local ok, known, list = pcall(funcLuaCommand, USERS.command, move)
-    if not ok or not known or type(list) ~= "table" then
-      return 0
+  -- The plates of the move laid out, on the card where it stands now; none on another card or on the retail card.
+  function S.place_users()
+    local st = S.state
+    if U.move == nil or not U.compact or st == nil then
+      return PLAYERS.draw(nil)
     end
-    return math.min(#list, #U.slots - U.first)
+    PLAYERS.draw(U.move, G.centre[1] + PANEL_SHIFT + (st.away or 0), G.centre[2] + (st.down or 0))
   end
 
-  -- Lays the «Usuarios» page of move `move` out: in the panel (the band floats) one column of its users, the scissor
-  -- and the card plate as tall as the rows, no scroll parts; else the retail page.
+  -- Lays the «Usuarios» page of move `move` out: in the panel (the band floats) every user on a plate of the graft, the
+  -- card plate as tall as they need, no scroll parts; else, or when the users are not known, the retail page.
   local function lay_users(move)
-    local compact = S.lift() ~= 0
-    U.move, U.compact = move, compact
-    local n = compact and users_of(move) or 0
-    local rows = math.max(math.min(n, USERS.max_rows), USERS.retail_rows)
-    if n > USERS.max_rows then
-      log("TEMP users past the column", n, "shown", USERS.max_rows)
+    local height = S.lift() ~= 0 and PLAYERS.height(move) or nil
+    local compact = height ~= nil
+    U.move, U.compact, U.lift = move, compact, S.lift() ~= 0
+    for _, node in ipairs(U.rows) do
+      VRFW.host.menu_command(VRFW.commands.NODE_POSITION, U.card, 0, node, AXIS.X, compact and USERS.park or USERS.row_x)
     end
-    for _, slot in ipairs(U.slots) do
-      VRFW.host.menu_command(VRFW.commands.NODE_POSITION, U.card, 0, slot.node, AXIS.X, compact and 0 or slot.x)
-      VRFW.host.menu_command(VRFW.commands.NODE_POSITION, U.card, 0, slot.node, AXIS.Y, compact and slot.y or 0)
-    end
-    local box = USERS.scissor.box
-    VRFW.host.menu_command(VRFW.commands.NODE_SIZE, U.card, 0, U.scissor, compact and USERS.scissor.width or box[3],
-      box[4] + USERS.pitch * (rows - USERS.retail_rows))
     for _, node in ipairs(U.hide) do
       VRFW.host.menu_command(VRFW.commands.NODE_VISIBLE, U.card, node, not compact, 0)
     end
     for _, text in ipairs(U.hide_texts) do
       VRFW.host.menu_command(VRFW.commands.TEXT_VISIBLE, U.card, text, not compact, 0)
     end
-    S.set_grow(USERS.pitch * (rows - USERS.retail_rows))
+    S.set_grow(compact and height - USERS.retail_height or 0)
+    S.place_users()
   end
 
   -- the band floating or not changes the «Usuarios» layout of the move shown
   S.follow(function(lift)
-    if U.move ~= nil and (lift ~= 0) ~= U.compact then
+    if U.move ~= nil and (lift ~= 0) ~= U.lift then
       lay_users(U.move)
     end
   end)
-
-  -- A long text a fill writes on a banner card while the band floats is written in the panel's width instead
-  -- ([card.panel] texts); `rewriting` marks the panel's own write.
-  local CARD_SET = {}
-  for _, card in ipairs(CARDS) do
-    CARD_SET[card] = true
-  end
-  local rewriting = false
-  VRFW.host.hook_command(@crc:CMND_SET_MENU_TEXT_STRING@, function(nxt, id, layer, node, text, ...)
-    local fit = PANEL_TEXTS[node]
-    if rewriting or fit == nil or not CARD_SET[layer] or type(text) ~= "string" or S.lift() == 0 then
-      return nxt(id, layer, node, text, ...)
-    end
-    local box = VictoryRoadDeluxe.keshin_passive_box
-    rewriting = true
-    local ok, err = pcall(box.set_lines, layer, node, box.plain_text(text), fit)
-    rewriting = false
-    if not ok then
-      log("panel text failed:", tostring(err))
-      return nxt(id, layer, node, text, ...)
-    end
-  end, "VictoryRoadDeluxe.skill_card_panel_texts", { menu = true })
 
   -- every aura card fill (a move focused, a page turned with V) shows the pill again: hidden after it; a one-page kind
   -- is filled at its page
   VRFW.host.wrap("UpdateAuraSkillDetailInfo", function(game_fill)
     return function(move, chara, a3, team, page, ...)
+      if not W.on() then
+        return game_fill(move, chara, a3, team, page, ...)
+      end
       local kind = single_of(move)
       if kind ~= nil then
         page = kind.page
@@ -500,10 +449,27 @@ do
       elseif U.move ~= nil then
         U.move = nil
         S.set_grow(0)
+        S.place_users()
+      end
+      -- an awakening's card shows no page of its own (awakening_panel.lua): no page key guide either
+      if INFO.first(AWAKENING, move) ~= nil and not S.retail(move) then
+        VRFW.host.menu_command(C.VISIBLE, SINGLE.guide, 0, false)
       end
       hide_pill()
       hide_power()
       return table.unpack(r, 1, r.n)
+    end
+  end)
+
+  -- a move that fills no aura card (a talent, a plain move) leaves no user plate
+  VRFW.host.wrap("UpdateSkillDetailWindow", function(game_detail)
+    return function(move, ...)
+      if U.move ~= nil and not INFO.is_aura(move) then
+        U.move = nil
+        S.set_grow(0)
+        S.place_users()
+      end
+      return game_detail(move, ...)
     end
   end)
 

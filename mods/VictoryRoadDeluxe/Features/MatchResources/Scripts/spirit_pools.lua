@@ -34,6 +34,8 @@ local function cost_factor(hdl)
   local percent = flag("cost_pct", hdl)
   return percent > 0 and percent / 100 or 1.0
 end
+-- What the running form's own move costs player `p` now: the cost flag may change while the form runs.
+local function own_cost(p, form) return form.move_cost * cost_factor(p.hdl) end
 local function exempt(hdl) return flag("exempt", hdl) ~= 0 end
 local function armour_free(hdl) return flag("armour_free", hdl) ~= 0 end
 
@@ -116,7 +118,7 @@ end
 local function own_move_covered(p, form)
   if VRFW.match.kept_aura(p.hdl) == form.aura then return true end
   local partners = aura_rule("shared_partners", p.hdl, form.pool_aura) or {}
-  local share = form.move_cost / (1 + #partners)
+  local share = own_cost(p, form) / (1 + #partners)
   local v = Pools.get(p.hdl, form.pool_aura)
   if not Pools.covers(v and v.cur or 0, share) then return false end
   for _, h in ipairs(partners) do
@@ -144,7 +146,7 @@ local function publish(p)
   for move in pairs(own) do
     Records.set(Records.PAIR, { p.hdl, move }, "peg_cover", paid_by_pool and (covered and 1 or 0) or nil)
     Records.set(Records.PAIR, { p.hdl, move }, "own_blocked", move == keshin_move and 1 or nil)
-    Records.set(Records.PAIR, { p.hdl, move }, "cost", paid_by_pool and math.floor(form.move_cost + 0.5) or nil)
+    Records.set(Records.PAIR, { p.hdl, move }, "cost", paid_by_pool and math.floor(own_cost(p, form) + 0.5) or nil)
     if (paid_by_pool and not covered) or move == keshin_move then refused[move] = true end
   end
   p.own_moves = own
@@ -256,7 +258,7 @@ local function form_of(p, aura)
   end
   local armour, totem = Pools.is_armour(aura), Pools.is_totem(pool_aura)
   return { aura = aura, pool_aura = pool_aura, armour = armour, totem = totem, summoned = not armour,
-    free = armour and armour_free(p.hdl), max = pool.max, move_cost = (pool.move_cost or 0) * cost_factor(p.hdl) }
+    free = armour and armour_free(p.hdl), max = pool.max, move_cost = pool.move_cost or 0 }
 end
 
 -- What the framework runs the form with: the group's pools, the armour's drain, an armour's full time.
@@ -266,9 +268,18 @@ local function configure(key, p, form)
     local atk = Pools.row_value(form.pool_aura, "atk") or C.default_atk
     drain = Config.armour_drain_per_s(C, form.max, atk) * cost_factor(p.hdl)
   end
+  form.key, form.factor = key, cost_factor(p.hdl)
   local ok, code = VRFW.resource.form(key, p.hdl, { holders = group_of(p.hdl, form.pool_aura) or {}, drain_per_s = drain,
     full_time = form.free, steps = FEED_STEPS })
   if not ok then warn(string.format("actor %s: %s %s not run on its pool (code %s)", hex(p.hdl), key, Auras.key(form.aura), tostring(code))) end
+end
+
+-- A cost flag that changed while the form runs: the armour's drain and what the plates show follow it.
+local function follow_cost(p)
+  local form = p.form
+  if form == nil or form.factor == cost_factor(p.hdl) then return end
+  configure(form.key, p, form)
+  settle(p, form.pool_aura)
 end
 
 -- A form of the pool kinds started or changed (a keshin became its armour).
@@ -283,7 +294,7 @@ local function on_form_start(key, hdl, aura)
     if before and not before.touched then
       Pools.add(hdl, form.pool_aura, 0)
       info(string.format("actor %s T%d: %s %s = %.0f, its move costs %.0f", hex(hdl), p.team, form.totem and "SP bar" or "PEG pool",
-        Auras.key(form.pool_aura), form.max, form.move_cost))
+        Auras.key(form.pool_aura), form.max, own_cost(p, form)))
     end
     if form.armour and not (old and old.armour) then armour_started(p, form.pool_aura, aura) end
     if not form.armour and not form.totem and not (old and old.pool_aura == form.pool_aura) then
@@ -363,6 +374,7 @@ end
 VRFW.on("match:move_check", function(ev)
   local p = ev.actor and players[ev.actor.handle]
   if p == nil or ev.skill == nil then return nil end
+  follow_cost(p)
   if p.refused[ev.skill] then return { block = true } end
   if p.keshin_out_points ~= nil then
     local entry = VRFW.players.of(p.hdl)
@@ -428,7 +440,7 @@ VRFW.on("match:tension_pay:skill", function(ev)
   end
   if route ~= "spirit" then return nil end
   local partners = aura_rule("shared_partners", hdl, form.pool_aura) or {}
-  local share = form.move_cost / (1 + #partners)
+  local share = own_cost(p, form) / (1 + #partners)
   if quote then
     quote_pool(hdl, form.pool_aura, share)
     if C.move_tension_free then return { cost_mult = 0 } end

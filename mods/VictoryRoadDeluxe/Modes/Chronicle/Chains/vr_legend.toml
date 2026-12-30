@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "vr_legend"` in chain_vr_legend_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "vr_legend"
@@ -23,7 +21,6 @@ title = {
 }
 board = { layout = "hex", cols = 7, rows = 3 }  # the GO boards' isometric lattice (owner rule 2026-11-25): every link joins neighbouring cells, one page
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -165,7 +162,7 @@ kind = "chest"
 at = [6, 3]
 links = ["l_new1"]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # supertechnique upgrade (an ability manual or a move VR lacks)
+  { item = "VR.Tactic.Searing_Pace" },  # super tactic of Food Feasters; no other source gives it
 ]
 
 # a lock before the chest c_new2: opens once every earlier team is won with rank S (owner 2026-11-23)
@@ -183,6 +180,5 @@ kind = "chest"
 at = [3, 3]
 links = ["l_new2"]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Keshin.Victoria" },  # a spirit no Chronicle match drops (owner 2026-11-25: those go into chests)
 ]

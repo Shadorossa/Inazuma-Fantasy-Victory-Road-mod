@@ -55,66 +55,34 @@ set = [{ parameter = "m_drawPriority", match = { 1 = 580 }, values = { 1 = 304 }
 # ---- personal_plate_menu
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu"
-add_layer = { name = "cr_ph_move_row", object = "cr_ph_move_row", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "personal_plate_menu", after = "soccer11_09_formation_chara_skill" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "cr_ph_armour_tag", object = "cr_ph_armour_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "cr_ph_skill_detail_info", object = "cr_ph_skill_detail_info", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team02_02_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "team02_02_skill_detail_info" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "cr_ph_tension", object = "cr_ph_tension", count = 2, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "cr_ph_skill_detail_info" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "cr_ph_face", object = "cr_ph_face", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "team00_30_aura_keshin_detail_info", groups = [{ group = "personal_plate_menu", after = "team00_30_aura_keshin_detail_info" }] }
-
-# after cr_ph_tension of this menu: declared after it (patches apply in file order)
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_spirit_peg_pool", object = "cr_ph_tension", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_tension", groups = [{ group = "personal_plate_menu", after = "cr_ph_tension" }] }
-
-# The aura bands of the card (team00_30's atlas) and the page's cut bands and move row plates (its own atlas,
-# Menus/SpiritPage/spirit_page_bars/image.toml).
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-resources = [
-    { path = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", after = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx" },
-    { path = "#/menu/102_team/victoryroaddeluxe_spirit_page/victoryroaddeluxe_spirit_page.g4tx", after = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx" },
+changes = [
+  { add_layer = { name = "cr_ph_move_row", object = "cr_ph_move_row", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "personal_plate_menu", after = "soccer11_09_formation_chara_skill" }] } },
+  { add_layer = { name = "cr_ph_armour_tag", object = "cr_ph_armour_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] } },
+  { add_layer = { name = "cr_ph_skill_detail_info", object = "cr_ph_skill_detail_info", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team02_02_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "team02_02_skill_detail_info" }] } },
+  { add_layer = { name = "cr_ph_tension", object = "cr_ph_tension", count = 2, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "cr_ph_skill_detail_info" }] } },
+  { add_layer = { name = "cr_ph_face", object = "cr_ph_face", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "team00_30_aura_keshin_detail_info", groups = [{ group = "personal_plate_menu", after = "team00_30_aura_keshin_detail_info" }] } },
+  # after cr_ph_tension of this menu: declared after it (patches apply in file order)
+  { add_layer = { name = "victoryroaddeluxe_spirit_peg_pool", object = "cr_ph_tension", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_tension", groups = [{ group = "personal_plate_menu", after = "cr_ph_tension" }] } },
+  # The aura bands of the card (team00_30's atlas) and the page's cut bands and move row plates (its own atlas,
+  # Menus/SpiritPage/spirit_page_bars/image.toml).
+  { resources = [
+      { path = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", after = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx" },
+      { path = "#/menu/102_team/victoryroaddeluxe_spirit_page/victoryroaddeluxe_spirit_page.g4tx", after = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx" },
+  ] },
 ]
 
 # ---- personal_plate_menu_for_datafile
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "cr_ph_move_row", object = "cr_ph_move_row", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "personal_plate_menu", after = "soccer11_09_formation_chara_skill" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "cr_ph_armour_tag", object = "cr_ph_armour_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "cr_ph_skill_detail_info", object = "cr_ph_skill_detail_info", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team02_02_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "team02_02_skill_detail_info" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "cr_ph_tension", object = "cr_ph_tension", count = 2, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "cr_ph_skill_detail_info" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "cr_ph_face", object = "cr_ph_face", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "team00_30_aura_keshin_detail_info", groups = [{ group = "personal_plate_menu", after = "team00_30_aura_keshin_detail_info" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "victoryroaddeluxe_spirit_peg_pool", object = "cr_ph_tension", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_tension", groups = [{ group = "personal_plate_menu", after = "cr_ph_tension" }] }
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-resources = [
-    { path = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", after = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx" },
-    { path = "#/menu/102_team/victoryroaddeluxe_spirit_page/victoryroaddeluxe_spirit_page.g4tx", after = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx" },
+changes = [
+  { add_layer = { name = "cr_ph_move_row", object = "cr_ph_move_row", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "personal_plate_menu", after = "soccer11_09_formation_chara_skill" }] } },
+  { add_layer = { name = "cr_ph_armour_tag", object = "cr_ph_armour_tag", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_move_row", groups = [{ group = "personal_plate_menu", after = "cr_ph_move_row" }] } },
+  { add_layer = { name = "cr_ph_skill_detail_info", object = "cr_ph_skill_detail_info", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "team02_02_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "team02_02_skill_detail_info" }] } },
+  { add_layer = { name = "cr_ph_tension", object = "cr_ph_tension", count = 2, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_skill_detail_info", groups = [{ group = "personal_plate_menu", after = "cr_ph_skill_detail_info" }] } },
+  { add_layer = { name = "cr_ph_face", object = "cr_ph_face", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "team00_30_aura_keshin_detail_info", groups = [{ group = "personal_plate_menu", after = "team00_30_aura_keshin_detail_info" }] } },
+  { add_layer = { name = "victoryroaddeluxe_spirit_peg_pool", object = "cr_ph_tension", count = 3, align = ["right", "middle"], scale = 0.20000000298023224, after = "cr_ph_tension", groups = [{ group = "personal_plate_menu", after = "cr_ph_tension" }] } },
+  { resources = [
+      { path = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx", after = "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx" },
+      { path = "#/menu/102_team/victoryroaddeluxe_spirit_page/victoryroaddeluxe_spirit_page.g4tx", after = "#/menu/102_team/team00/team00_30/<LG>/team00_30.g4tx" },
+  ] },
 ]

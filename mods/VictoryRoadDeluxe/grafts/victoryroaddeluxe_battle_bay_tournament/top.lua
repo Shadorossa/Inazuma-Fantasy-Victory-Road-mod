@@ -4,7 +4,7 @@ VictoryRoadDeluxe.battle_bay_tournament.ARM = @crc:CMND_VICTORYROADDELUXE_BATTLE
 VictoryRoadDeluxe.battle_bay_tournament.DISARM = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_DISARM@
 VictoryRoadDeluxe.battle_bay_tournament.SYNC = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SYNC@
 VictoryRoadDeluxe.battle_bay_tournament.VIEW = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_VIEW@
-VictoryRoadDeluxe.battle_bay_tournament.ABANDON = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_ABANDON@
+VictoryRoadDeluxe.battle_bay_tournament.SIM = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_SIM@
 VictoryRoadDeluxe.battle_bay_tournament.CLOSE = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_CLOSE@
 VictoryRoadDeluxe.battle_bay_tournament.STEP = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_STEP@
 VictoryRoadDeluxe.battle_bay_tournament.PREPARE = @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_PREPARE@
@@ -65,6 +65,7 @@ VictoryRoadDeluxe.battle_bay_tournament.TOP = @crc:bb_stadium_top_menu@
 VictoryRoadDeluxe.battle_bay_tournament.ANCHOR = @crc:victoryroaddeluxe_battle_bay_tournament_anchor@
 VictoryRoadDeluxe.battle_bay_tournament.FN_PREV = @crc:victoryroaddeluxe_battle_bay_tournament_prev@
 VictoryRoadDeluxe.battle_bay_tournament.FN_NEXT = @crc:VictoryRoadDeluxe.battle_bay_tournament_next@
+VictoryRoadDeluxe.battle_bay_tournament.FN_WATCH = @crc:victoryroaddeluxe_battle_bay_tournament_watch@
 -- Overlay layers (content\menus\bb_tournament.toml).
 VictoryRoadDeluxe.battle_bay_tournament.L = {
   bg = @crc:vroad04_01_p1_bg@,
@@ -148,13 +149,16 @@ VictoryRoadDeluxe.battle_bay_tournament_host = {
   open_grid = function()
     return VictoryRoadDeluxe.battle_bay_tournament_open_grid_as_campaign()
   end,
-  -- While the overlay is up the footer shows only the retail Accept prompt
+  -- While the overlay is up the footer shows the retail Accept prompt, and «Watch a match» where its key works
   guide = function(open)
     local GUIDE = @crc:mainmenu01_06_base_button_guide@
     if open then
       funcLuaMenuCommand(@crc:CMND_SET_LAYER_VISIBLE@, GUIDE, 0, true)
-      VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu,
-        { {text = VRFW.menu_keys.TEXT_ACCEPT --[[Accept]], icon = VRFW.menu_keys.GLYPH_ENTER --[[<CMD_ENTER>]], command = @crc:CMD_ENTER@} },
+      local prompts = { {text = VRFW.menu_keys.TEXT_ACCEPT --[[Accept]], icon = VRFW.menu_keys.GLYPH_ENTER --[[<CMD_ENTER>]], command = @crc:CMD_ENTER@} }
+      if VictoryRoadDeluxe.battle_bay_tournament_can_watch() then
+        prompts[#prompts + 1] = VictoryRoadDeluxe.battle_bay_tournament_watch_prompt()
+      end
+      VRFW.footer_prompts.set(VictoryRoadDeluxe.battle_bay_tournament_host.name, VictoryRoadDeluxe.battle_bay_tournament_host.menu, prompts,
         {guide = GUIDE, declared = false})
     elseif type(UpdateButtonGuide) == "function" then
       UpdateButtonGuide(true)
@@ -203,6 +207,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_sync()
   VictoryRoadDeluxe.battle_bay_tournament_log("sync", r.event, r.show)
   if r.show then
     VictoryRoadDeluxe.battle_bay_tournament_state.want = true
+    VictoryRoadDeluxe.battle_bay_tournament_state.want_page = r.page
     VictoryRoadDeluxe.battle_bay_tournament_state.frames = 0
   end
   -- An armed tournament that never started (grid left without a start) is disarmed here.

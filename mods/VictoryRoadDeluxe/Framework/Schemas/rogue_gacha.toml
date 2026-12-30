@@ -1,23 +1,37 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the VictoryRoadDeluxe.Rogue.Gacha type: `vrfw check` validates its files with it and the ModManager draws their forms from it.
 
 [[add]]
 id = "VictoryRoadDeluxe.Rogue.Gacha"
+kind_folder = "Modes/InaRogue/Rogue"
 label = {
   en = "Rogue gacha",
   es = "Gacha roguelite",
 }
 
 [add.entry.Odds]
+label = {
+  en = "Odds",
+  es = "Probabilidades",
+}
 entry_table = "odds"
 single = true
-doc = "the weight of each list of a sign in a draw"
+doc = {
+  en = "the weight of each list of a sign in a draw",
+  es = "el peso de cada lista de un signo al sacar una carta",
+}
 top = { type = "int", min = 0, required = true }
 normal = { type = "int", min = 0, required = true }
 
 [add.entry.Sign]
+label = {
+  en = "Sign",
+  es = "Signo",
+}
 entry_table = "sign"
-doc = "a sign: the cards its coin gives; signs are numbered by their place"
+doc = {
+  en = "a sign: the cards its coin gives; signs are numbered by their place",
+  es = "un signo: las cartas que da su moneda",
+}
 id = { type = "int", required = true, doc = "the number the map's coin asks for" }
 top = { type = "cards", required = true, doc = "its advanced players" }
 normal = { type = "cards", required = true, doc = "its normal players" }

@@ -24,29 +24,17 @@ menus = ["personal_plate_menu", "personal_plate_menu_for_datafile"]
 
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu"
-layer = "soccer11_06_p1_formation_status_graph_param_num"
-count = 8
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-layer = "soccer11_07_formation_status_graph"
-count = 2
-
-# The eighth axis (Luck): its label layer beside the radar base.
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu"
-add_layer = { name = "cr_soccer11_06_9x_formation_status_graph_extra", object = "cr_soccer11_06_9x_formation_status_graph_extra", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_06_formation_status_graph_base", groups = [{ group = "personal_plate_menu", after = "soccer11_06_formation_status_graph_base" }] }
+changes = [
+  { layer = "soccer11_06_p1_formation_status_graph_param_num", count = 8 },
+  { layer = "soccer11_07_formation_status_graph", count = 2 },
+  # The eighth axis (Luck): its label layer beside the radar base.
+  { add_layer = { name = "cr_soccer11_06_9x_formation_status_graph_extra", object = "cr_soccer11_06_9x_formation_status_graph_extra", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_06_formation_status_graph_base", groups = [{ group = "personal_plate_menu", after = "soccer11_06_formation_status_graph_base" }] } },
+]
 
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu_for_datafile"
-layer = "soccer11_06_p1_formation_status_graph_param_num"
-count = 8
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-layer = "soccer11_07_formation_status_graph"
-count = 2
-
-[[VRFW.MenuPatch]]
-menu = "personal_plate_menu_for_datafile"
-add_layer = { name = "cr_soccer11_06_9x_formation_status_graph_extra", object = "cr_soccer11_06_9x_formation_status_graph_extra", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_06_formation_status_graph_base", groups = [{ group = "personal_plate_menu", flags = [0, 1, 0, 0, 1, 0], after = "soccer11_06_formation_status_graph_base" }] }
+changes = [
+  { layer = "soccer11_06_p1_formation_status_graph_param_num", count = 8 },
+  { layer = "soccer11_07_formation_status_graph", count = 2 },
+  { add_layer = { name = "cr_soccer11_06_9x_formation_status_graph_extra", object = "cr_soccer11_06_9x_formation_status_graph_extra", count = 1, align = ["right", "middle"], scale = 0.20000000298023224, after = "soccer11_06_formation_status_graph_base", groups = [{ group = "personal_plate_menu", flags = [0, 1, 0, 0, 1, 0], after = "soccer11_06_formation_status_graph_base" }] } },
+]

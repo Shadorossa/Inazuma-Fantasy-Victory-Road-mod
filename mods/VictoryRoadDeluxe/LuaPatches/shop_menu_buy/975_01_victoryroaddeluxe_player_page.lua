@@ -5,10 +5,10 @@
 -- data: player_page_layout.toml [item_detail] and the card's place on this screen ([item_detail_places]).
 -- The item card's shared spec: its data commands and the look of its pages; its data: player_page_layout.toml [item_card].
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
-VictoryRoadDeluxe.PLAYER_PAGE_ITEM_SPEC = {page_command = 3505855831, set_command = 2062936581, icon_instances_max = 92, stat_change_max = 9999, item_param_category = 2, plus_colour = "[CG]", minus_colour = "[CR]", bonus_gap = "   ", commands = {item_icon = 3508889864}, badges = {atlas = 2058213660, space_px = 9}, set_icons = {instances = 68, size = 34, gap = 6, group_gap = 20, margin = 40, row_cy = 140, page_instances = 44, slot_atlas = 1676671618, slot_swap = 3592622327, worn_atlas = 2077180352, slot_worn_sprites = {1372104589, 3613185315, 469763718, 17118782}, slot_size = {40, 44}, slot_sprites = {2346103015, 316662109, 1708708299, 4223419496}, slot_of_category = {[30] = 1, [40] = 2, [50] = 3, [60] = 4}}, effect = {atlas = 2077180352, ball_atlas = 502529699, row1 = 82, row2 = 134, left = 24, split = 478, right = 911, section = 28, sep = {4, 28}, sep_gap = 8, gap = 6, icon = 22, check = 14, badge = {42, 24}, slot = {22, 24}, chip_h = 30, chip_pad = 10, tier_min = 60, tier_gap = 12, bar_h = 4, bar_gap = 5, bar_pad = 12, text_scale = 0.6, plus = "+", stat_row = 40, stat_gap = 34, stat_scale = 0.7, title_y = 30, title_scale = 0.62, passive_w = 300, affinity_w = 270, tier_h = 36, tier_scale = 0.5, tier_scale_min = 0.36, reward_dy = -5, bar_dy = 9, stat_texts = {3905596903, 1084668705, 1047492482, 2352972234, 2604963209, 614355554, 2718198818, 1241387599}, prio_under = 552, prio_over = 556, elements = {wind = 1, forest = 2, fire = 3, mountain = 4}, element_texts = {wind = 450194284, forest = 1565306319, fire = 1660958301, mountain = 191660811}, positions = {FW = 1, MF = 2, DF = 3, GK = 4}, position_own = {GK = "victoryroaddeluxe_item_card_pos04_on"}, styles = {white = {node = 456522680, at = {-221, 15}, box_h = 50, char_px = 18, dy = 2}, ink = {node = 3138144965, at = {-229, -59}, box_h = 50, char_px = 17}}, sprites_on_dark = {bond = "victoryroaddeluxe_item_card_bond_light", emblem = "victoryroaddeluxe_item_card_emblem_light", equip = "victoryroaddeluxe_item_card_equip_light"}, sprites = {bond = "victoryroaddeluxe_item_card_bond", emblem = "victoryroaddeluxe_item_card_emblem", equip = "victoryroaddeluxe_item_card_equip", sep = "victoryroaddeluxe_item_card_sep", check = "victoryroaddeluxe_item_card_check", chip_on = "victoryroaddeluxe_item_card_chip_green", chip_blue = "victoryroaddeluxe_item_card_chip_blue", chip_off = "victoryroaddeluxe_item_card_chip_off", bar_on = "victoryroaddeluxe_item_card_bar_on", bar_off = "victoryroaddeluxe_item_card_bar_off", bar_white = "victoryroaddeluxe_item_card_bar_white", element = "victoryroaddeluxe_item_card_el%02d", element_off = "victoryroaddeluxe_item_card_el%02d_off", ball = "icon_cmd_type%02d", ball_neutral = "victoryroaddeluxe_item_card_ball_neutral", position = "icon_param2_position%02d", position_off = "victoryroaddeluxe_item_card_pos%02d_off"}}}
-VictoryRoadDeluxe.PLAYER_PAGE_HOST = {name = "item_detail", pages = false, item_only = true, fixed = 9, frame_hook = "Step", chart = false, item_card = {layers = {3627613836, 1510257498, 2939475108}, no_player = true, relayout = false, rows = false, text_on_icons = true, stat_page = true, prio_above_card = true, base = 1517329426, card_h = 130, text_x = 56, paged = {first_row = 30, row_pitch = 50, bottom = 20, max_rows = 2}, effect_at = {row1 = 30, row2 = 86, left = 20, split = 440, right = 858, passive_w = 270, affinity_w = 240}, set_icons_at = {instances = 44, page_instances = 44, row_cy = 82, margin = 30}}}
+VictoryRoadDeluxe.PLAYER_PAGE_ITEM_SPEC = {page_command = 3505855831, set_command = 2062936581, icon_instances_max = 110, stat_change_max = 9999, item_param_category = 2, plus_colour = "[CG]", minus_colour = "[CR]", bonus_gap = "   ", commands = {item_icon = 3508889864}, badges = {atlas = 2058213660, space_px = 9}, set_icons = {instances = 68, size = 34, gap = 6, group_gap = 20, margin = 40, row_cy = 140, page_instances = 44, slot_atlas = 1676671618, slot_swap = 3592622327, worn_atlas = 2077180352, slot_worn_sprites = {1372104589, 3613185315, 469763718, 17118782}, slot_size = {40, 44}, slot_sprites = {2346103015, 316662109, 1708708299, 4223419496}, slot_of_category = {[30] = 1, [40] = 2, [50] = 3, [60] = 4}}, effect = {atlas = 2077180352, ball_atlas = 502529699, row1 = 82, row2 = 134, left = 24, split = 478, right = 911, section = 28, sep = {4, 28}, sep_gap = 8, gap = 6, icon = 22, check = 14, badge = {42, 24}, slot = {22, 24}, chip_h = 30, chip_pad = 10, tier_min = 60, tier_gap = 12, bar_h = 4, bar_gap = 5, bar_pad = 12, text_scale = 0.6, plus = "+", stat_row = 40, stat_gap = 34, stat_scale = 0.7, title_y = 30, title_scale = 0.62, passive_w = 300, affinity_w = 270, tier_h = 36, tier_scale = 0.5, tier_scale_min = 0.36, reward_dy = -5, bar_dy = 9, stat_texts = {3905596903, 1084668705, 1047492482, 2352972234, 2604963209, 614355554, 2718198818, 1241387599}, prio_under = 552, prio_over = 556, elements = {wind = 1, forest = 2, fire = 3, mountain = 4}, element_texts = {wind = 450194284, forest = 1565306319, fire = 1660958301, mountain = 191660811}, positions = {FW = 1, MF = 2, DF = 3, GK = 4}, position_own = {GK = "victoryroaddeluxe_item_card_pos04_on"}, styles = {white = {node = 456522680, at = {-221, 15}, box_h = 50, char_px = 18, dy = 2}, ink = {node = 3138144965, at = {-229, -59}, box_h = 50, char_px = 17}}, sprites_on_dark = {bond = "victoryroaddeluxe_item_card_bond_light", emblem = "victoryroaddeluxe_item_card_emblem_light", equip = "victoryroaddeluxe_item_card_equip_light"}, sprites = {bond = "victoryroaddeluxe_item_card_bond", emblem = "victoryroaddeluxe_item_card_emblem", equip = "victoryroaddeluxe_item_card_equip", sep = "victoryroaddeluxe_item_card_sep", check = "victoryroaddeluxe_item_card_check", chip_on = "victoryroaddeluxe_item_card_chip_green", chip_blue = "victoryroaddeluxe_item_card_chip_blue", chip_off = "victoryroaddeluxe_item_card_chip_off", bar_on = "victoryroaddeluxe_item_card_bar_on", bar_off = "victoryroaddeluxe_item_card_bar_off", bar_white = "victoryroaddeluxe_item_card_bar_white", element = "victoryroaddeluxe_item_card_el%02d", element_off = "victoryroaddeluxe_item_card_el%02d_off", ball = "icon_cmd_type%02d", ball_neutral = "victoryroaddeluxe_item_card_ball_neutral", position = "icon_param2_position%02d", position_off = "victoryroaddeluxe_item_card_pos%02d_off"}}}
+VictoryRoadDeluxe.PLAYER_PAGE_HOST = {name = "item_detail", pages = false, item_only = true, fixed = 9, frame_hook = "Step", chart = false, item_card = {layers = {3627613836, 1510257498, 2939475108}, no_player = true, relayout = false, rows = false, text_on_icons = true, stat_page = true, prio_above_card = true, base = 1517329426, card_h = 130, text_x = 56, paged = {first_row = 30, row_pitch = 50, bottom = 20, max_rows = 2}}}
 VictoryRoadDeluxe.PLAYER_PAGE_HOST.menu = 3170360552
-for key, value in pairs({layer = 3627613836, rect = {984, 739, 1862, 869}, pager = {at = {1423, 858}, style = "ycycle"}, light_text = false}) do
+for key, value in pairs({layer = 3627613836, rect = {984, 739, 1862, 869}, light_text = false, effect_at = {stat_row = 29, row1 = 28, row2 = 84, title_y = 22, left = 20, split = 440, right = 858, passive_w = 270, affinity_w = 240}, set_icons_at = {page_instances = 110, row_cy = 61, margin = 30}, stack = {extra = 140, stats = 60, effect = 110, effect_one = 56, set = 94, line = {820, 2}, body_mesh = 2511236049, balloon = 595450991, balloon_y = -117, bodies = {{layer = 3627613836, atlas = 378627382, sprite = 4142242729, tall = 3559275978, size = {924, 444}}, {layer = 2939475108, atlas = 271287690, sprite = 4142242729, tall = 561936548, size = {924, 552}}}}}) do
   VictoryRoadDeluxe.PLAYER_PAGE_HOST.item_card[key] = value
 end
 VictoryRoadDeluxe.player_page_part_common()   -- Patches/all/101_player_page_part_common.lua
@@ -371,6 +371,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 
   VictoryRoadDeluxe.player_page_part_own_passive_traits(E)
 
+  VictoryRoadDeluxe.player_page_part_zoom_tag(E)
+
   VictoryRoadDeluxe.player_page_part_host_chart(E)
 
   VictoryRoadDeluxe.player_page_part_empty_equipment(E)
@@ -411,8 +413,12 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
   end
 
-  local function Description(on)
-    on = on and not G.in_office() and not G.model_zoomed()   -- over the transfer office: its own description only; none while zoomed
+  -- Over the transfer office: its own description only; while zoomed its tag stands for it (the piece zoom_tag).
+  function G.description(on)
+    on = on and not G.in_office() and not G.description_out()
+    if on then
+      G.description_home()
+    end
     Cmd(VRFW.commands.NODE_VISIBLE, G.PLATE, G.N_EXPLAIN, on, 0)
     Cmd(C.TEXT_VIS, G.PLATE, G.N_EXPLAIN, on, 0)
     if Opened(G.BAND, 0) == true then
@@ -496,7 +502,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
   -- The hide runs once per batch of opens, not once per open (owner log 2026-12-09: ~700 commands a frame from
   -- SetVisibleStatusBaseChildLayerAll and the move badges' follow under it, one sweep per opened layer). The engine
   -- delivers the opens from one queue (CMenuController task phase 2: every menu's Step, whose layer machine queues the
-  -- setup / open messages, then the queue drain 0x54F720 -> OnSetupLayer / OnOpenLayer, opens queued by an open
+  -- setup / open messages, then the queue drain 0x54FD60 -> OnSetupLayer / OnOpenLayer, opens queued by an open
   -- included); phase 4 runs every menu's PostStep, before anything draws. So an open inside the wait only marks the
   -- sweep due (G.unfilledDue), and G.unfilled_flush runs it first thing in PostStep, before any PostStep code; a page
   -- change, the page's open end refill and the page's close run it first too, so the order hide-then-show is kept.
@@ -709,7 +715,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return nil
   end
   -- Handles the host menu closing.
-  G.HOST_LAYERS = {G.BAND, G.SLANT, G.TAG, G.BAR, G.EXTRA, G.GRAPH, G.NUM}
+  G.HOST_LAYERS = {G.BAND, G.SLANT, G.TAG, G.BAR, G.EXTRA, G.GRAPH, G.NUM,
+    VRFW.name_ids.victoryroaddeluxe_page_zoom_tag, VRFW.name_ids.victoryroaddeluxe_page_zoom_tag_text}
   for _, l in ipairs(G.OPC_LAYERS) do
     G.HOST_LAYERS[#G.HOST_LAYERS + 1] = l
   end
@@ -879,6 +886,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
           end
         end
         G.try("zoom_view")
+        G.try("zoom_tag_step")
       end
       return table.unpack(r, 1, r.n)
     end
@@ -954,7 +962,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     pcall(HidePoly)
     if G.ptype ~= nil then
-      pcall(Description, G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_DESCRIPTION_TYPE)
+      pcall(G.description, G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_DESCRIPTION_TYPE)
     end
   end
   G.FRAME_HOOK = "PostStep"
@@ -1087,6 +1095,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         BarsVisible(false)
         G.movesOn = true                    -- next page: the slot nodes back to retail
         pcall(G.type_tag_hide)
+        pcall(G.zoom_tag_reset)
         for _, l in ipairs({G.BAND, G.SLANT, G.TAG}) do
           if Opened(l, 0) == true then
             Cmd(C.VIS, l, 0, false)

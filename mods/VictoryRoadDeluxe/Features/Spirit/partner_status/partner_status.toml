@@ -1,5 +1,4 @@
 type = "VRFW.Game.SpriteRedirect"
-read_order = "Spirit"
 # The partner plates and the card corner status badges of the Mix pairs are served from the part's own atlases
 # (the picture atlas embedded in it): the Lua asks the retail plate and card atlases for them by name.
 
@@ -19,11 +18,17 @@ sprites = [
 # when the card plays in a team. Built from the game's sprites at install.
 [[add.embed]]
 type = "VRFW.Image"
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
 
 [[add.embed.VRFW.ImageTexture]]
-atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
 id = "victoryroaddeluxe_partner_status"
 size = [204, 56]
+sprites = [
+  { id = "victoryroaddeluxe_status_miximax", recipe = "victoryroaddeluxe_status_miximax", size = [48, 56] },
+  { id = "victoryroaddeluxe_status_miximax_team", recipe = "victoryroaddeluxe_status_miximax_team", x = 52, size = [48, 56] },
+  { id = "victoryroaddeluxe_status_change", recipe = "victoryroaddeluxe_status_change", x = 104, size = [48, 56] },
+  { id = "victoryroaddeluxe_status_change_team", recipe = "victoryroaddeluxe_status_change_team", x = 156, size = [48, 56] },
+]
 
 [[add.embed.VRFW.ImageRecipe]]
 id = "victoryroaddeluxe_status_glyph_miximax"
@@ -94,39 +99,3 @@ ops = [
     { op = "paste", image = "victoryroaddeluxe_status_glyph_change", centre = [24, 24] },
     { op = "paste", image = "victoryroaddeluxe_status_team_mark", centre = [36, 42] },
 ]
-
-[[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
-id = "victoryroaddeluxe_status_miximax"
-recipe = "victoryroaddeluxe_status_miximax"
-texture = "victoryroaddeluxe_partner_status"
-x = 0
-y = 0
-size = [48, 56]
-
-[[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
-id = "victoryroaddeluxe_status_miximax_team"
-recipe = "victoryroaddeluxe_status_miximax_team"
-texture = "victoryroaddeluxe_partner_status"
-x = 52
-y = 0
-size = [48, 56]
-
-[[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
-id = "victoryroaddeluxe_status_change"
-recipe = "victoryroaddeluxe_status_change"
-texture = "victoryroaddeluxe_partner_status"
-x = 104
-y = 0
-size = [48, 56]
-
-[[add.embed.VRFW.ImageSprite]]
-atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
-id = "victoryroaddeluxe_status_change_team"
-recipe = "victoryroaddeluxe_status_change_team"
-texture = "victoryroaddeluxe_partner_status"
-x = 156
-y = 0
-size = [48, 56]

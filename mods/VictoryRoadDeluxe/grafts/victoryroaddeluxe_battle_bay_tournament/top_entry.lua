@@ -51,8 +51,8 @@ VictoryRoadDeluxe.battle_bay_tournament.CARD_OPEN_STEPS = 120
 --   * the Campaign card: the row's own decide, its question answered with the card's option (VRFW.row_choice), whatever
 --     Tournament or League is saved;
 --   * the Tournament or League card selects its mode; with its run saved, Continue opens the run's screen inside this
---     menu as the card's own screen (VRFW.direct_row.inside; Back from it returns to the hub) and New game drops it for
---     a new run of the card's format; with none, a new run. The saved Campaign is never touched.
+--     menu as the card's own screen (VRFW.direct_row.inside; Back from it returns to the hub) and New game opens the grid
+--     for a new run of the card's format, which takes its place when it starts; with none, a new run. The saved Campaign is never touched.
 function VictoryRoadDeluxe.battle_bay_tournament_card_start(card, retail)
   local T = VictoryRoadDeluxe.battle_bay_tournament
   local S = VictoryRoadDeluxe.battle_bay_tournament_state
@@ -80,12 +80,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_card_start(card, retail)
   end
   funcLuaCommand(@crc:CMND_SND_PLAY_SE@, @crc:sy0000@)
   S.co = coroutine.create(function()
-    VictoryRoadDeluxe.battle_bay_tournament_entry_tournament(function()
-      if running then
-        VictoryRoadDeluxe.battle_bay_tournament_card_drop_run(info)
-      end
-      return VictoryRoadDeluxe.battle_bay_tournament_new_run(card.format, VictoryRoadDeluxe.battle_bay_tournament_card_new_screen)
-    end)
+    VictoryRoadDeluxe.battle_bay_tournament_entry_tournament(VictoryRoadDeluxe.battle_bay_tournament_new_run, card.format, VictoryRoadDeluxe.battle_bay_tournament_card_new_screen)
   end)
   return 1
 end
@@ -109,18 +104,6 @@ function VictoryRoadDeluxe.battle_bay_tournament_card_continue()
     return VictoryRoadDeluxe.battle_bay_tournament_league_hub()
   end
   VictoryRoadDeluxe.battle_bay_tournament_open(VictoryRoadDeluxe.battle_bay_tournament_entry_page())
-end
-
--- New game on a card: the running run is abandoned (an ended one put aside), as the stadium's New after its yes.
-function VictoryRoadDeluxe.battle_bay_tournament_card_drop_run(info)
-  if info.active then
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.ABANDON)
-    VictoryRoadDeluxe.battle_bay_tournament_log("hub card New game: the running run abandoned")
-  else
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.CLOSE)
-    VictoryRoadDeluxe.battle_bay_tournament_log("hub card New game: the ended run put aside")
-  end
-  VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, "")
 end
 
 -- Each Step of the top menu: once the card's screen inside this menu closed (or never opened), the card's
@@ -188,7 +171,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_entry_flow()
   end
 end
 
--- New tournament / league over the run in info
+-- New tournament / league over the run in info, which stays until the new one starts
 function VictoryRoadDeluxe.battle_bay_tournament_entry_new(info)
   if info.active then
     local a = VictoryRoadDeluxe.battle_bay_tournament_choose({ VictoryRoadDeluxe.battle_bay_tournament_id("new_yes"), VictoryRoadDeluxe.battle_bay_tournament_id("new_no") }, 1)
@@ -196,13 +179,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_entry_new(info)
     if a ~= 0 then
       return false
     end
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.ABANDON)
-    VictoryRoadDeluxe.battle_bay_tournament_log("new tournament: the running one abandoned")
-  else
-    VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.CLOSE)
-    VictoryRoadDeluxe.battle_bay_tournament_log("new tournament: the ended one put aside")
   end
-  VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, "")
   if VictoryRoadDeluxe.battle_bay_tournament_state.open then
     VictoryRoadDeluxe.battle_bay_tournament_close()
   end
@@ -220,9 +197,12 @@ function VictoryRoadDeluxe.battle_bay_tournament_info_no_ended()
   return info
 end
 
--- Starts a new run of format `fmt` in its own mode's saved run (a saved Campaign stays as it is); `on_started`
--- (optional) runs once the grid closed with the run running, before its screen opens.
+-- Opens the team grid for a new run of format `fmt`. The run saved in its mode stays until the new one starts and takes its
+-- place: backing out of the grid keeps it (a saved Campaign stays as it is). `on_started` (optional) runs once the grid
+-- closed with the new run running, before its screen opens.
 function VictoryRoadDeluxe.battle_bay_tournament_new_run(fmt, on_started)
+  local before = VictoryRoadDeluxe.battle_bay_tournament_info().starts
+  VRFW.host.command(VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT, "")
   local armed, why = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.ARM, fmt or -1, 0, 0)
   if armed ~= true then
     VictoryRoadDeluxe.battle_bay_tournament_log("not armed", tostring(armed), tostring(why))
@@ -245,16 +225,20 @@ function VictoryRoadDeluxe.battle_bay_tournament_new_run(fmt, on_started)
   VictoryRoadDeluxe.battle_bay_tournament_log("new tournament: team grid closed")
   -- Handles going back from the grid.
   local i3 = VictoryRoadDeluxe.battle_bay_tournament_info()
-  if i3.active and on_started ~= nil then
-    on_started()
-  end
-  if i3.active and i3.fmt == 2 then
-    return VictoryRoadDeluxe.battle_bay_tournament_league_hub()
-  elseif i3.active then
-    VictoryRoadDeluxe.battle_bay_tournament_open(VictoryRoadDeluxe.battle_bay_tournament_entry_page())
-  elseif i3.armed then
+  if i3.armed then
     VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.DISARM)
   end
+  if not i3.active or i3.starts == before then
+    VictoryRoadDeluxe.battle_bay_tournament_log("new tournament: none started, the saved run stays")
+    return
+  end
+  if on_started ~= nil then
+    on_started()
+  end
+  if i3.fmt == 2 then
+    return VictoryRoadDeluxe.battle_bay_tournament_league_hub()
+  end
+  VictoryRoadDeluxe.battle_bay_tournament_open(VictoryRoadDeluxe.battle_bay_tournament_entry_page())
 end
 
 -- The campaign row of the list

@@ -2,9 +2,20 @@
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
 
 
--- After a team grid this file did not open closes
+-- The Steps between two looks at the team grid, and the Steps the pressed row gets to open it.
+local GRID_LOOK = 10
+local GRID_OPENS = 60
+
+-- After a team grid the pressed Campaign row opened (the decide starts the watch, S.grid_watch) closes
 function VictoryRoadDeluxe.battle_bay_tournament_mode_after_grid()
   local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  if S.grid_watch == nil then
+    return
+  end
+  S.grid_watch = S.grid_watch + 1
+  if S.grid_watch % GRID_LOOK ~= 0 then
+    return
+  end
   local exists = funcLuaMenuCommand(@crc:CMND_IS_EXIST_MENU_OBJECT@, @crc:enjoy_team_select_menu@) == true
   if exists then
     if not S.grid_seen then
@@ -15,9 +26,13 @@ function VictoryRoadDeluxe.battle_bay_tournament_mode_after_grid()
     return
   end
   if not S.grid_seen then
+    -- the row's own question was answered with Back: the list has the keys again and no grid comes
+    if S.grid_watch >= GRID_OPENS and VictoryRoadDeluxe.battle_bay_tournament_host.ready() then
+      S.grid_watch = nil
+    end
     return
   end
-  S.grid_seen = false
+  S.grid_seen, S.grid_watch = false, nil
   if S.grid_own then
     return
   end

@@ -1,0 +1,22 @@
+type = "VRFW.Option"
+
+# Every short passive of the mod's characters ([add.passive], docs/framework/mod-layout-v2.md section 9g) is read only with
+# VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01; the archetype tags are always read, owner 2026-12-03)
+# and counts in the own passives' cap (`caps = []` in a passive: in none).
+[defaults.short_passive]
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+caps = ["VictoryRoadDeluxe.own_total"]
+# of a passive that raises or lowers a whole team, his or the rival one
+caps_open = ["VictoryRoadDeluxe.own_total", "VictoryRoadDeluxe.own_open"]
+# the characters whose passive had the game passive `own_<row>`, which the saves hold (the others: `signature_<row>`)
+former_game_passives = [
+    "c90620000", "c90640000", "c90650000", "c90660000", "c90670000", "c90680000", "c90690000", "c90700000",
+    "c90710000", "c90720000", "c90730000", "c90740000",
+]
+
+# The effects this mod adds to the game's synergy effects: the line a synergy writes and the id the granted passive
+# (Content/Techniques/Synergies/Passives/enma_court.toml) is named by.
+[[defaults.synergy.effect]]
+line = { tension_gain = "+%" }
+id = "inazuma_fantasy_synergy_tension_gain"

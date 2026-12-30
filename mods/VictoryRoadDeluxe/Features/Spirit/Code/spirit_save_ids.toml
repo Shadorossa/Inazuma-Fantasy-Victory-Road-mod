@@ -1,0 +1,40 @@
+type = "VRFW.Game.Code"
+
+# `orphans` keeps the slots of handles whose card was not found yet.
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.SpiritSlotIds"
+file = "spirit_slots.json"
+ids = [
+  { at = "spirit.<key>", space = "chara", form = "card_id" },
+  { at = "mix.<key>", space = "chara", form = "card_id" },
+  { at = "spirit.*", space = "skill", form = "hex" },
+  { at = "mix.*", space = "skill", form = "hex" },
+  { at = "orphans.spirit.*", space = "skill", form = "hex" },
+  { at = "orphans.mix.*", space = "skill", form = "hex" },
+]
+
+# `changes` is version 1, still migrated.
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.ModeChangeIds"
+file = "mode_change.json"
+ids = [
+  { at = "bases.<key>", space = "chara", form = "card_id" },
+  { at = "bases.*.partner_card", space = "chara", form = "card_id" },
+  { at = "bases.*.partner_param", space = "chara", form = "number" },
+  { at = "bases.*.partner_chara", space = "chara", form = "number" },
+  { at = "bases.*.changes.*.partner_param", space = "chara", form = "number" },
+  { at = "bases.*.changes.*.partner_chara", space = "chara", form = "number" },
+  { at = "orphans.*.partner_param", space = "chara", form = "number" },
+  { at = "orphans.*.partner_chara", space = "chara", form = "number" },
+  { at = "orphans.*.changes.*.partner_param", space = "chara", form = "number" },
+  { at = "orphans.*.changes.*.partner_chara", space = "chara", form = "number" },
+]
+
+[[VRFW.SaveIds]]
+name = "VictoryRoadDeluxe.MixNoticeIds"
+file = "mix_notices.json"
+ids = [
+  { at = "notices.*.base_card", space = "chara", form = "card_id" },
+  { at = "notices.*.partner_chara", space = "chara", form = "number" },
+  { at = "orphans.*.partner_chara", space = "chara", form = "number" },
+]

@@ -1,0 +1,42 @@
+type = "VRFW.Hissatsu"
+read_order = "SDSeries"
+# Crystal Barrier Fire (Inazuma Eleven SD, クリスタルバリア（火）, SD move 171411100): Barrera de cristal (whk00790) with the SD move's element,
+# fire. The SD plays the normal move's effect and changes only the element and the banner; here the cut-in takes the
+# element's colours too: a crystal red as embers. Its numbers (power, TP, recast, growth) are its base's. Nobody learns it: it is sold in
+# the Special Moves shop (Content/Items/Shops/technique_shop.toml).
+
+[[add]]
+id = "Crystal_Barrier_Fire"
+series = "VictoryRoadDeluxe.Series.IESD"
+base = "VR.Technique.Crystal_Barrier"
+growth_type = "infinity_z"
+manual = true
+element = "fire"
+name = {
+  en = "Crystal Barrier",
+  es = "Barrera de cristal",
+  fr = "Piège de cristal",
+  de = "Eiskristallschild",
+  it = "Barriera Cristallina",
+  pt = "Barreira de Cristal",
+  ja = "クリスタルバリア",
+  zh_hans = "冰晶屏障",
+  zh_hant = "冰晶障壁",
+}
+description = {
+  en = "Lock the ball inside a crystal\nthat burns red like embers.",
+  es = "Encierra el balón en un cristal\nque arde rojo como las brasas.",
+  fr = "Enferme le ballon dans un cristal\nrouge comme la braise.",
+  de = "Schließ den Ball in einen Kristall ein,\nder rot wie Glut brennt.",
+  it = "Rinchiudi il pallone in un cristallo\nche arde rosso come la brace.",
+  pt = "Prende a bola num cristal\nque arde vermelho como brasa.",
+  ja = "燃えさかる赤いクリスタルに\nボールを閉じこめる！",
+  zh_hans = "将足球封进\n如炭火般赤红的水晶之中。",
+  zh_hant = "將足球封進\n如炭火般赤紅的水晶之中。",
+}
+
+[add.effect]
+telop = "crystal_barrier_fire"
+
+[add.effect.colors]
+all = { gradient = [[0.0, 0.0, 0.0, 0.0], [0.45, 1.0, 0.22, 0.08], [0.85, 1.0, 0.75, 0.55], [1.0, 1.0, 1.0, 0.95]] }

@@ -1,22 +1,19 @@
 type = "VRFW.Framework.DataCompiler"
-# The South Cirrus street pachangas (docs/plans/south-cirrus-mode.md section 7.5): the scout_pachangas builder puts every
-# scout (a character none of whose cards is on a team roster: the game's team_config and every mod's teams, the teams of
-# the friendlies these pachangas replace left out) in one five, makes each five a 5v5 team and gives each pachanga a walk
-# map in proportion to the map's people spots. Its output's head is the build report. Paths are relative to the mod folder.
+# The South Cirrus street pachangas (docs/plans/south-cirrus-mode.md section 7.5): Modes/SouthCirrus/pachangas.toml is
+# written by hand; the scout_pachangas builder reads it, changes nothing of it and adds a pachanga for each five of scouts
+# in none yet (a scout: a character none of whose cards is on a team roster, the game's team_config and every mod's
+# teams, the teams of the friendlies these pachangas replace left out). Paths are relative to the mod folder.
 # Builder notes: docs/tools/data-compile.md.
 
 [[VRFW.Framework.DataCompilerCompiler]]
 Builder = "scout_pachangas"
 [VRFW.Framework.DataCompilerCompiler.Settings]
-output = "Modes/SouthCirrus/ScoutPachangas.toml"
-type = "VictoryRoadDeluxe.ScoutPachanga"
-# the generated teams: <teams_folder>/<id>_<name>/<id>_<name>.toml, ids <id_prefix><number>
-teams_folder = "Content/Teams/Original"
+output = "Modes/SouthCirrus/pachangas.toml"
+# the table of the pachangas, [<table>.<id_prefix><number>] each
+table = "pachangas"
 id_prefix = "sc_pachanga_"
-# the game team the pachangas copy: its name, kit and crest; each writes its own formation and players
-named_after = "tm_st_scbattle_0106"
 # a five's places (enum chara_position keys, or any): one goalkeeper, one defender, one midfielder, one forward and
-# one free place; a position with none left gives its place to the position with the most to spare (the report counts it)
+# one free place; a position with none left gives its place to the position with the most to spare
 slots = ["GK", "DF", "MF", "FW", "any"]
 # who is a scout: these character kinds (enum chara_kind) and classes (enum chara_class)
 kinds = ["player", "creature"]
@@ -25,18 +22,24 @@ classes = ["player"]
 keeper = "GK"
 lines = ["DF", "MF", "FW"]
 line_fit = [1.0, 0.6, 0.3]
-# the formations a five may play (formation_config ids): the one that fits its players best
-formations = [0x5D71E8B3, 0x2A76D825, 0xB37F899F, 0xC478B909]
+# the formations a five may play: the one that fits its players best
+formations = [
+  "VictoryRoadDeluxe.Formation.Rt_Slot_5v5_T1_Formation",
+  "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_001_Formation",
+  "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_006_Formation",
+  "VictoryRoadDeluxe.Formation.Friendly_Zone_Team_IE1_002_Formation",
+]
 # the friendlies the pachangas replace: their zones give each pachanga its stadium, music and level (the median of the
 # zone's friendly levels); their teams are no roster
 replaces = "Features/FriendlyZones/Zones.toml"
 zone_record = "VictoryRoadDeluxe.FriendlyZone"
 friendly_record = "VictoryRoadDeluxe.Friendly"
-# the leader's saga (the series registry's first membership) -> the zone game whose zones the pachanga takes
+# the captain's saga (the series registry's first membership) -> the zone game whose zones the pachanga takes
 zone_games = { ie1 = "ie1", ie2 = "ie2", ie3 = "ie3", go1 = "go", go2 = "cs", go3 = "galaxy", ares = "ie2", orion = "ie3" }
-# a leader of another saga or of none (Victory Road, the mods' own characters)
-zone_game_default = "go"
-# the people source whose spots the leaders stand on, its scene and walk maps, and the spot files
+# the saga whose zones and looks a captain takes when his own has none here (Victory Road has no zones, a mod's own
+# character may have no saga)
+default_saga = "go1"
+# the people source whose spots the captains stand on, its scene and walk maps, and the spot files
 people_source_file = "Modes/SouthCirrus/Menus/school_pachangas.toml"
 people_source = "pachangas"
 scene_file = "Modes/SouthCirrus/Menus/school_hub.toml"
@@ -47,3 +50,179 @@ spots_prefix = "school_hub_spots_"
 cards_output = "Features/PlayerCards/PlayerCardScouts.toml"
 cards_type = "VictoryRoadDeluxe.PlayerCardScout"
 cards_comment = "Every scout's card (a character none of whose cards is on a team roster), the player cards' drop pool."
+
+# the teams of each saga whose kit and crest its captains take, by the name of both (VR.Kit.<name>, VR.Crest.<name>): a new
+# pachanga takes the ones the fewest have
+[VRFW.Framework.DataCompilerCompiler.Settings.looks]
+ie1 = [
+  "Raimon",
+  "Zeus",
+  "Occult",
+  "Wild",
+  "Brainwashing",
+  "Otaku",
+  "Shuriken",
+  "Farm",
+  "Kirkwood",
+  "Inazuma_Kids_FC",
+  "Umbrella",
+  "Street_Sallys",
+  "Raimon_Veterans",
+]
+ie2 = [
+  "Genesis",
+  "Secret_Service",
+  "Alpine",
+  "Gemini_Storm",
+  "Cloister_Divinity",
+  "Royal_Academy_Redux",
+  "Epsilon",
+  "Fauxshore",
+  "Mary_Times",
+  "Dark_Emperors",
+  "Prominence",
+  "Diamond_Dust",
+  "Chaos",
+  "Forest_Team",
+]
+ie3 = [
+  "Inazuma_National",
+  "Neo_National",
+  "Big_Waves",
+  "Desert_Lions",
+  "Fire_Dragon",
+  "Queens_Knights",
+  "Team_D",
+  "The_Empire",
+  "Unicorn",
+  "Team_Ogre",
+  "Orpheus",
+  "The_Kingdom",
+  "Team_Zoolan",
+  "Little_Gigantes",
+  "Apostles_From_The_Sky",
+  "Devil_Army_Z",
+  "Dark_Angels",
+  "Red_Matador",
+  "Rose_Griffons",
+  "Brocken_Brigade",
+]
+go1 = [
+  "Revolutionary_Raimon",
+  "Black_Templars",
+  "Universal",
+  "Inazuma_Kids_FC_Go",
+  "Prodigy_Grammar",
+  "Milky_Way",
+  "Almighty_Faith",
+  "Raimon_Second_Squad",
+  "Pirates_Cove",
+  "Golden_Oldies",
+  "Lunar_Sea",
+  "Alpine_Go",
+  "Kirkwood_Go",
+  "Mirage",
+  "Revolutionaries",
+  "Mount_Olympus",
+  "Dragon_Link",
+  "Eternal_Light",
+  "Ancient_Darkness",
+  "Southern_Claw",
+  "Northern_Fang",
+  "Demons_Horn",
+  "Team_Zero",
+  "Ivy_Selective",
+]
+go2 = [
+  "Inazuma_Another_National",
+  "White_Deer",
+  "Zanarks_Domain",
+  "Perfect_Cascade",
+  "Knights_Of_The_Round_Table",
+  "Zan",
+  "Gihl",
+  "Gahl",
+  "Ragnah",
+  "Inazuma_Legend_National",
+  "The_Despairadoes",
+  "Lunar_Howl",
+  "Nosfanatica",
+  "Children_Of_The_Night",
+]
+go3 = [
+  "Earth_Eleven",
+  "Fire_Dragon_Go_3",
+  "Big_Waves_Go_3",
+  "Shamshir",
+  "Muay_Tigers",
+  "Storm_Wolves",
+  "Japanese_Resistance",
+  "Silica_Eleven",
+  "Naiadi_Eleven",
+  "Magmavia_Eleven",
+  "Fertilia_Eleven",
+  "Falam_Medius",
+  "Ixar_Fleet",
+  "Big_Bang",
+  "Supernova",
+  "Space_Rankers",
+]
+ares = [
+  "Polestar",
+  "Lunar_Prime",
+  "Backwater_Raimon",
+  "Barcelona_Orb",
+  "Rampart",
+  "Kirkwood_Ares",
+  "Brainwashing_Ares",
+  "Zeus_Ares",
+  "Alpine_Ares",
+  "Everytown",
+  "Backwater",
+  "Green_Hill",
+]
+orion = [
+  "Inazuma_National_War_God",
+  "Raging_Bulls",
+  "Fallen_Angels",
+  "Eternal_Dancers",
+  "Arabian_Firebirds",
+  "Avenging_Acrobats",
+  "Los_Invencibles",
+  "Ace_Invaders",
+  "Pitch_Perfectionists",
+  "The_Sambassadors",
+  "Guardians_Of_The_Queen",
+  "Orion_Eclipse",
+  "Star_Spangled_Unicorns",
+  "Mister_Yis_Team",
+]
+victory_road = [
+  "Raimon_Kings",
+  "South_Cirrus",
+  "Seagull_FC",
+  "South_Cirrus_Shopkeepers",
+  "Northbright",
+  "South_Cirrus_Baseball_Club",
+  "West_Manor",
+  "Eastwind_International",
+  "Stormridge",
+  "Tactical_Royal",
+  "Twinford",
+  "Crosswind_Fauxshore",
+  "Orchid_Academy",
+  "Back_Alley_Kickers",
+  "Solaria_Zeus",
+  "Noble_Insight_Institute",
+  "Lawcrest",
+  "Ai_Academy",
+  "Alpine_V",
+  "Platos",
+  "Destroyers",
+  "Gatekeepers",
+  "Zanarks_Outsiders",
+  "Tearing_Tempest",
+  "Leaf_Lacerators",
+  "Stone_Smashers",
+  "Molten_Maelstrom",
+]

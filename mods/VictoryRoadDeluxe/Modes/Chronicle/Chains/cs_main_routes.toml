@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "cs_main_routes"` in chain_cs_main_routes_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "cs_main_routes"
@@ -9,6 +7,7 @@ difficulty = 4
 single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasGo2"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "Chrono Stone Decisive taisen route",
@@ -23,7 +22,6 @@ title = {
 }
 board = { layout = "hex", cols = 18, rows = 7 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21); one page: the start in the middle, a road to each of its six sides (owner 2026-12-01)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -133,8 +131,6 @@ drops = {
   "VR.Technique.Odin_Sword" = 15,  # «Odin Sword» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "l15"
 kind = "lock"
@@ -163,7 +159,7 @@ kind = "chest"
 at = [5, 3]
 links = ["m05"]
 rewards = [
-  { item = "VR.Equipment.Pendant_Of_Youth" },  # stand-in for «accesorio»
+  { item = "VR.Equipment.Pendant_Of_Infinity" },  # the original chest's «Colgante infinito»
 ]
 
 [[add.tile]]
@@ -178,11 +174,8 @@ id = "c32"
 kind = "chest"
 at = [2, 3]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Tortoiseshell_Pattern" },  # super tactic of The Last Orders on the 3DS board; no other source gives it
 ]
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 # 1: El Dorado Equipo 01 (cs_05, original level 48; new team)
 [[add.tile]]
@@ -326,8 +319,6 @@ drops = {
   "VR.Technique.Inazuma_Break" = 10,  # «Inazuma Break» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "tr_c06"
 kind = "chest"
@@ -348,7 +339,7 @@ id = "tr_c13"
 kind = "chest"
 at = [17, 3]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VR.Tactic.Against_All_Odds" },  # super tactic of True Legends; no other source gives it
 ]
 
 [[add.tile]]
@@ -371,7 +362,7 @@ kind = "chest"
 at = [11, 2]
 links = ["tr_m02"]
 rewards = [
-  { item = "VR.Equipment.Pendant_Of_Youth" },  # stand-in for «accesorio»
+  { item = "VR.Equipment.Bracelet_Of_Passion" },  # the original chest's «Pulsera pasión»
 ]
 
 [[add.tile]]
@@ -379,8 +370,7 @@ id = "tr_c27"
 kind = "chest"
 at = [13, 4]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Virtuoso_Vulcano" },  # super tactic of this board on the 3DS; no other source gives it
 ]
 
 [[add.tile]]
@@ -397,7 +387,7 @@ id = "tr_c29"
 kind = "chest"
 at = [18, 2]
 rewards = [
-  { item = "VR.Item.New_Possibilities" },  # stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VictoryRoadDeluxe.Technique.Kick_Plus" },  # the original chest's «Tiro +30» (a book of any level maps to its Talent)
 ]
 
 [[add.tile]]
@@ -406,8 +396,6 @@ kind = "lock"
 at = [17, 2]
 links = ["tr_c29"]
 needs = { previous_rank = "S" }  # was Win = "VictoryRoadDeluxe.cs_truth_m08": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 # 1: Raimon Sub-14 (cs_07, original level 43; new team)
 [[add.tile]]
@@ -599,8 +587,6 @@ drops = {
   "VR.Technique.Jungle_Jam" = 5,  # «Jungle Jam» (drop of a team not on the board)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "ou_c13"
 kind = "chest"
@@ -626,17 +612,24 @@ rewards = [
   { item = "eq_sh9773010" },  # same name (classic:Botas legendarias)
 ]
 
-# an empty chest closing the road after ou_m09 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
+# a chest closing the road after ou_m09 (owner 2026-11-25: no match without a continuation)
 [[add.tile]]
 id = "ou_c_end1"
 kind = "chest"
 at = [18, 4]
+rewards = [
+  { item = "VictoryRoadDeluxe.Technique.Anti_Spirit_X" },  # the original chest's «Antiespíritu X» (3DS cell 18)
+  { item = "VictoryRoadDeluxe.Technique.Spirit_Breaker_X" },  # the original chest's «Supraespíritu X» (3DS cell 9)
+]
 
-# an empty chest closing the road after ou_m12 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
+# a chest closing the road after ou_m12 (owner 2026-11-25: no match without a continuation)
 [[add.tile]]
 id = "ou_c_end2"
 kind = "chest"
 at = [17, 7]
+rewards = [
+  { item = "VictoryRoadDeluxe.Technique.Better_Guarantee" },  # the original chest's «Mejor garantía» (3DS cell 32)
+]
 
 # ---- Refriega (the former Brawl Taisen Route cs_brawl, folded in 2026-12-01): its tiles in their order, start and chest c12 left out ----
 # 1: Fantasiosos (cs_03, original level 35; new team)
@@ -716,8 +709,6 @@ drops = {
   "VR.Technique.Pancake_Defence" = 20,  # «Pancake Defence» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "br_l15"
 kind = "lock"
@@ -749,13 +740,14 @@ rewards = [
   { item = "eq_ac9442366" },  # same name (classic:Colgante gótico)
 ]
 
-# an empty chest closing the road after m04 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
+# a chest closing the road after m04 (owner 2026-11-25: no match without a continuation)
 [[add.tile]]
 id = "br_c_end1"
 kind = "chest"
 at = [5, 7]
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
+rewards = [
+  { item = "VictoryRoadDeluxe.Technique.Speed_Plus" },  # the original chest's «Rapidez +30» (3DS cell 30)
+]
 
 # ---- Averno (the former Inferno Taisen Route cs_inferno, folded in 2026-12-01): its tiles in their order, start and the empty chest c_end2 left out ----
 # 1: Mozas Belicosas (cs_01, original level 12; new team)
@@ -836,8 +828,6 @@ drops = {
   "VR.Technique.God_Hand" = 20,  # «God Hand» (original drop)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "in_l14"
 kind = "lock"
@@ -875,11 +865,14 @@ rewards = [
   { item = "VR.Technique.Legendary_Wolf" },  # manual of the VR skill of the same name
 ]
 
-# an empty chest closing the road after m02 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
+# a chest closing the road after m02 (owner 2026-11-25: no match without a continuation)
 [[add.tile]]
 id = "in_c_end1"
 kind = "chest"
 at = [6, 1]
+rewards = [
+  { item = "VR.Tactic.Great_Wall_Of_No_End" },  # super tactic of Chengdu Champions; no other source gives it
+]
 
 # the Decisiva pass lock before match 6 (owner 2026-12-01: the node opens early, every road waits for its pass;
 # match 6 was open from the start on the old board)

@@ -11,35 +11,19 @@ type = "VRFW.Menu"
 
 [[VRFW.MenuPatch]]
 menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_skill_family_back", object = "victoryroaddeluxe_skill_band_border", count = 1, after = "", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_skill_family_box", object = "victoryroaddeluxe_skill_band_border", count = 1, after = "victoryroaddeluxe_skill_band", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
-
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-layer = "item01_20_detail_win_attach_locator"
-attach = [{ layer = "victoryroaddeluxe_skill_family_back", joint = "_atc_spwin02" },
-  { layer = "victoryroaddeluxe_skill_family_box", joint = "_atc_spwin02" }]
-
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_skill_family_card", object = "victoryroaddeluxe_move_card_plate", count = 8, align = [1, 8], scale = 0.2, after = "victoryroaddeluxe_skill_family_box", groups = [{ group = "common", after = "team00_40_change_page_guide" }] }
-resources = ["#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx", "#/menu/200_icon/15_icon_common/icon_common.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_skill_family_dots", object = "vrfw_page_dot", count = 9, align = [1, 8], scale = 0.2, after = "victoryroaddeluxe_skill_family_card", groups = [{ group = "common", after = "victoryroaddeluxe_skill_family_card" }] }
-resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"]
-
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_commands = [
-    { layer = "team08_01_ability_list", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Prev" },
-    { layer = "team08_01_ability_list", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Next" },
-    { layer = "team05_03_ability_list", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Prev" },
-    { layer = "team05_03_ability_list", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Next" },
-    { layer = "team08_02_ability_list_item", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Prev" },
-    { layer = "team08_02_ability_list_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Next" },
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_skill_family_back", object = "victoryroaddeluxe_skill_band_border", count = 1, after = "", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_skill_family_box", object = "victoryroaddeluxe_skill_band_border", count = 1, after = "victoryroaddeluxe_skill_band", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { layer = "item01_20_detail_win_attach_locator", attach = [{ layer = "victoryroaddeluxe_skill_family_back", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_skill_family_box", joint = "_atc_spwin02" }] },
+  { add_layer = { name = "victoryroaddeluxe_skill_family_card", object = "victoryroaddeluxe_move_card_plate", count = 8, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_skill_family_box", groups = [{ group = "common", after = "team00_40_change_page_guide" }] }, resources = ["#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx", "#/menu/200_icon/15_icon_common/icon_common.g4tx"] },
+  { add_layer = { name = "victoryroaddeluxe_skill_family_dots", object = "vrfw_page_dot", count = 9, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_skill_family_card", groups = [{ group = "common", after = "victoryroaddeluxe_skill_family_card" }] }, resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx"] },
+  { add_commands = [
+      { layer = "team08_01_ability_list", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Prev" },
+      { layer = "team08_01_ability_list", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Next" },
+      { layer = "team05_03_ability_list", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Prev" },
+      { layer = "team05_03_ability_list", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Next" },
+      { layer = "team08_02_ability_list_item", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Prev" },
+      { layer = "team08_02_ability_list_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.SkillFamily.Next" },
+  ] },
 ]

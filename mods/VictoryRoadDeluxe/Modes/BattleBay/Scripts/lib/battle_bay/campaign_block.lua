@@ -149,20 +149,22 @@ function Block.kept(name)
   return held(name)
 end
 
--- Whether save document `name` holds a kept copy (an unreadable one counts: its restore reports it).
+-- Whether save document `name` holds a kept copy (an unreadable one is none: its restore puts it aside).
 function Block.has_snapshot(name)
-  local doc, state = store_of(name):load(Block.slot())
-  return state ~= "new" and not (state == "ok" and doc.none)
+  return held(name) ~= nil
 end
 
--- Writes the copy kept in save document `name` back and puts the document aside; true when the fields came back.
+-- Writes the copy kept in save document `name` back and puts the document aside; true when the fields came back. An
+-- unreadable copy is put aside and the Campaign ended: its fields hold the match of the mode that borrowed them.
 function Block.restore(name)
   local doc, state = store_of(name):load(Block.slot())
   if state == "new" or (state == "ok" and doc.none) then
     return false
   end
   if state ~= "ok" then
-    warn(name .. " unreadable: the Campaign's fields stay as they are")
+    local aside, why = VRFW.save.doc.set_aside(name, Block.slot())
+    warn(string.format("%s unreadable (put aside: %s): the Campaign it kept is ended", name, tostring(aside and true or why)))
+    Block.clear()
     return false
   end
   local before = Block.read()
@@ -180,6 +182,44 @@ function Block.restore(name)
   info(string.format("the Campaign's fields back from %s (player %s, rival 1 %s, match %d)", name,
     VRFW.ids.hex_text(VRFW.ids.unsigned(doc.player)), VRFW.ids.hex_text(VRFW.ids.unsigned(doc.rivals[1])), doc.index))
   return true
+end
+
+-- The Campaign's own fields: the block, or the kept copy while another mode borrows it; nil when no Campaign runs.
+function Block.campaign()
+  for _, name in ipairs(Block.LENT_DOCUMENTS) do
+    local doc = held(name)
+    if doc then
+      local block = { game = doc.game, difficulty = doc.diff, player = VRFW.ids.unsigned(doc.player), index = doc.index,
+        clears = doc.clears, rivals = doc.rivals }
+      return Block.alive(block) and block or nil
+    end
+  end
+  local block = Block.read()
+  return Block.alive(block) and block or nil
+end
+
+-- Writes into `document` which Campaign it belongs to (the one in `block`).
+function Block.stamp(document, block)
+  document.player, document.clears, document.rivals = VRFW.ids.unsigned(block.player or 0), block.clears, {}
+  for position = 1, Block.RIVALS do
+    document.rivals[position] = VRFW.ids.unsigned(block.rivals[position] or 0)
+  end
+  return document
+end
+
+-- Whether `document` belongs to the Campaign in `block` (one written before 2026-12-23 names its first rival only).
+function Block.stamped(document, block)
+  if document == nil or document.clears ~= block.clears
+    or VRFW.ids.unsigned(document.player or 0) ~= VRFW.ids.unsigned(block.player or 0) then
+    return false
+  end
+  local rivals = type(document.rivals) == "table" and document.rivals or { document.first_rival }
+  for position, rival in ipairs(rivals) do
+    if VRFW.ids.unsigned(rival) ~= VRFW.ids.unsigned(block.rivals[position] or 0) then
+      return false
+    end
+  end
+  return #rivals > 0
 end
 
 -- Whether another mode borrows the Campaign's fields (one of Block.LENT_DOCUMENTS is kept in the slot).

@@ -1,0 +1,21 @@
+type = "VRFW.Framework.Migration"
+# The per-player sets file earlier mods wrote (Inazuma Fantasy, then Character Reforged under its old folder name) joins the
+# VictoryRoadDeluxe folder, where the player sets read it once.
+number = 4601
+id = "VictoryRoadDeluxe.player_sets_file"
+description = "A slot's old per-player sets file moves into the slot's VictoryRoadDeluxe folder"
+phase = "data"
+after = ["VictoryRoadDeluxe.character_reforged_rename"]
+
+# The newer mod's file comes first; a slot whose VictoryRoadDeluxe folder already holds one keeps every file as it is.
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/character_reforged/ss_player_sets.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/ss_player_sets.json"
+if_target = "skip"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "move_file"
+from = "{saves}/slot*/inazuma_fantasy/ss_player_sets.json"
+to = "{saves}/slot*/VictoryRoadDeluxe/ss_player_sets.json"
+if_target = "skip"

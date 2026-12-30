@@ -99,6 +99,7 @@ VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or 
 VictoryRoadDeluxe.battle_bay_run_match_ids = {
   MATCH = 763414364,
   CAMPAIGN_MATCH = 1403725075,
+  LOCAL_SIDES = "coop", -- a run's rule of local sides (VRFW.side_select.use_rule): people in the player's team only
   COMMENTATOR = 4223057703 --[[the match's commentator param (retail SetSelectCommentatorId)]],
   NEXT_MATCH = 2227512519 --[[the Campaign next match request (bb_stadium_top_menu)]],
 }
@@ -117,6 +118,7 @@ end
 
 -- The next match of the run whose settings text is `text` (a Tournament or League run).
 function VictoryRoadDeluxe.battle_bay_run_match(text)
+  VRFW.side_select.use_rule(VictoryRoadDeluxe.battle_bay_run_match_ids.LOCAL_SIDES)
   if type(text) ~= "string" then
     return false
   end
@@ -125,6 +127,7 @@ end
 
 -- The Campaign's next match (nothing when another mode borrows its fields or the Campaign keeps no settings).
 function VictoryRoadDeluxe.battle_bay_run_match_campaign()
+  VRFW.side_select.use_rule(VictoryRoadDeluxe.battle_bay_run_match_ids.LOCAL_SIDES)
   return VictoryRoadDeluxe.battle_bay_run_match_apply(VRFW.host.try_command(VictoryRoadDeluxe.battle_bay_run_match_ids.CAMPAIGN_MATCH))
 end
 -- ===== EVT victoryroaddeluxe_battle_bay_draft run match END =====

@@ -97,7 +97,7 @@ do
         local okr, err = pcall(VictoryRoadDeluxe.battle_bay_draft_start, a2)
         if not okr then
           VictoryRoadDeluxe.battle_bay_draft_log("start error", tostring(err))
-          pcall(VictoryRoadDeluxe.battle_bay_draft_exit, true)
+          pcall(VictoryRoadDeluxe.battle_bay_draft_exit)
         end
         return
       end
@@ -150,8 +150,8 @@ do
       return 1
     end
     if a1 == VictoryRoadDeluxe.battle_bay_draft.GRID and VictoryRoadDeluxe.battle_bay_draft.mode == nil then
-      -- Abandons the draft when leaving the grid.
-      VRFW.host.command(VictoryRoadDeluxe.battle_bay_draft.ABANDON)
+      -- A draft not played yet waits in the save slot.
+      VRFW.host.command(VictoryRoadDeluxe.battle_bay_draft.LEAVE)
     end
     return back(a1, a2, ...)
   end })
@@ -191,10 +191,14 @@ do
         B.side = a2 ~= false
       end
     end
+    local ok, phase = false, nil
+    if a1 == VictoryRoadDeluxe.battle_bay_draft_team() and (a2 ~= false or free) then
+      -- asked before the panel is drawn: the draft that waits in the save slot is on the rows then
+      ok, phase = VictoryRoadDeluxe.battle_bay_draft_info()
+    end
     local r = table.pack(formation(a1, a2, ...))
     if a1 == VictoryRoadDeluxe.battle_bay_draft_team() and (a2 ~= false or free) then
       pcall(function()
-        local ok, phase = VictoryRoadDeluxe.battle_bay_draft_info()
         if not (ok and phase >= 2) then
           VictoryRoadDeluxe.battle_bay_draft_layer_visible((a2 ~= false) and B.LEFT or B.RIGHT, 11, false)
         end

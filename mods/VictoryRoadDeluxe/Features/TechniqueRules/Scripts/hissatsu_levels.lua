@@ -15,31 +15,23 @@ local Records = S and require("hissatsu_levels/records")
 
 -- the first answer of a command while the levels are off
 local NOT_READY = -2
-local EVOLUTION_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_evolution"
-local POWER_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_power"
-local RECAST_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_recast"
-local TP_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_tp"
-local BARRIER_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_barrier"
-local NO_PASSIVE_TEXT = "VictoryRoadDeluxe.hissatsu_level_effect_no_passive"
+-- the names of what a level gives, and the amount of the evolution's
+local GIVEN = "VictoryRoadDeluxe.hissatsu_level_effect_"
+-- between two conditions of the passives of one move
+local CONDITIONS_JOIN = " / "
 
 -- the working pieces, nil while the levels are off
 local Grades, Levels, Banner, Sync, Powers, Recast = nil, nil, nil, nil, nil, nil
 
--- the sentence of text key `key` with {1} = `v`, a number or its text ("" when the key has no text)
-local function level_text(key, v)
+-- the text of key `key` ("" when it has none)
+local function text_of(key)
   local ok, s = pcall(VRFW.text, key)
-  if not ok or type(s) ~= "string" then return "" end
-  if type(v) == "number" then v = string.format("%g", v) end
-  return v and VRFW.text_fold.fill_template(s, v) or s
+  return ok and type(s) == "string" and s or ""
 end
 
--- How much `now` is above `base` in whole percent, signed: "+2", "−3" (a minus sign), "±0" when it rounds to the same.
-local function percent_change(now, base)
-  if base == nil or base <= 0 then return nil end
-  local share = (now - base) / base * 100
-  local whole = math.floor(math.abs(share) + 0.5)
-  if whole == 0 then return "±0" end
-  return (share > 0 and "+" or "−") .. tostring(whole)
+-- One thing a level gives: `amount` (a number or its text) of what text `what` names.
+local function given(what, amount)
+  return { amount = type(amount) == "number" and string.format("%g", amount) or amount, name = text_of(GIVEN .. what) }
 end
 
 -- CMND_VICTORYROADDELUXE_HISSATSU_USES(chara, move) -> uses, grade, uses of the next grade
@@ -93,50 +85,70 @@ function VictoryRoadDeluxe.HissatsuLevels.GradeColor(grade)
   return tonumber(r, 16), tonumber(g, 16), tonumber(b, 16)
 end
 
--- The sentences of the passives move `move` has at grade `grade`, one per line ("" = none).
-local function passive_text(move, grade)
-  local parts = {}
-  for _, key in ipairs(VRFW.rule_texts(move, grade)) do
-    local ok, sentence = pcall(VRFW.text, key)
-    if ok and type(sentence) == "string" and sentence ~= "" then parts[#parts + 1] = sentence end
+-- The passives of a move up to its last grade `top` (VRFW.rule_parts), told apart: `lines` = the sentences of those it has the
+-- same at every level, `conditions` = when the others act, each once, and [grade] = what those give there
+-- ({ amount, name } each). A rule written without parts gives its sentence.
+local function passives_of(move, top)
+  local rules, held = {}, {}
+  for grade = 0, top do
+    rules[grade] = VRFW.rule_parts(move, grade)
+    for _, rule in ipairs(grade > 0 and rules[grade] or {}) do held[rule.text] = (held[rule.text] or 0) + 1 end
   end
-  return table.concat(parts, "\n")
-end
-
--- What a move has at grade `now` that it has not at the one before (`before`): the sentences with the final values,
--- the recast as its change from the first grade's (`first`, owner 2026-12-15: «Recarga +2 %»). The power only where
--- the file of the move names it: the others grow as the game does it.
-local function changes(now, before, first)
-  local out = {}
-  if now.writes.power then out[#out + 1] = level_text(POWER_TEXT, now.power) end
-  local recast = now.recast ~= before.recast and percent_change(now.recast, first.recast) or nil
-  if recast ~= nil then out[#out + 1] = level_text(RECAST_TEXT, recast) end
-  if now.tp ~= before.tp then out[#out + 1] = level_text(TP_TEXT, now.tp) end
-  if now.barrier_damage ~= before.barrier_damage then out[#out + 1] = level_text(BARRIER_TEXT, now.barrier_damage) end
+  local out, known = { lines = {}, conditions = {} }, {}
+  local function once(list, text)
+    if text ~= "" and not known[text] then
+      known[text] = true
+      list[#list + 1] = text
+    end
+  end
+  for grade = 0, top do
+    local values = {}
+    for _, rule in ipairs(rules[grade]) do
+      if held[rule.text] == top and top > 1 then
+        once(out.lines, text_of(rule.text))
+      elseif rule.parts == nil then
+        values[#values + 1] = { amount = "", name = text_of(rule.text) }
+      else
+        for _, part in ipairs(rule.parts) do
+          once(out.conditions, part.condition ~= "" and part.condition or text_of(GIVEN .. "always"))
+          for _, effect in ipairs(part.effects) do values[#values + 1] = effect end
+        end
+      end
+    end
+    out[grade] = values
+  end
   return out
 end
 
--- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS(move) -> { count, [i] = { level, item, cost, texts = { … } } }, lowest
+-- CMND_VICTORYROADDELUXE_HISSATSU_LEVEL_EFFECTS(move) -> { count, title, lines, [i] = { level, item, cost, values } }, lowest
 -- level first (level = grade, 1 to the move's last one): the item that gives the grade (0 = only uses do) and how many of
 -- it the level-up takes from the uses of the grade before (levels.lua item_cost; the skill board spends only the uses a
--- move still misses); texts = what the move has from that grade on, with its final values: power, recast (as a percent
--- of the first grade's), TP cost, barrier damage, its passive when it changes, and the cut-in of an evolution
+-- move still misses); values = what the level gives, { amount, name } each (either may be ""): what its passive gives at
+-- that grade, the power where the file of the move names it (the others grow as the game does it), the tension cost and
+-- the barrier damage where they change, and the cut-in of an evolution. `title` = when the passive acts (nil without
+-- one), `lines` = the sentences of what the move does the same at every level.
 function VictoryRoadDeluxe.HissatsuLevels.LevelEffects(move)
   move = u32(tonumber(move) or 0)
-  local out = { count = 0 }
+  local out = { count = 0, lines = {} }
   local states = Grades and Records.levelable(move) and VRFW.technique_grades.of(move) or nil
   if not states then return out end
   local evolutions = {}
   for _, e in ipairs(VRFW.hissatsu_evolutions.of(move)) do evolutions[e.rank] = true end
-  local passive = passive_text(move, 0)
+  local passives = passives_of(move, Grades.top(move))
+  out.lines = passives.lines
+  out.title = #passives.conditions > 0 and table.concat(passives.conditions, CONDITIONS_JOIN) or nil
+  local had = #passives[0] > 0
   for grade = 1, Grades.top(move) do
-    local texts = changes(states[grade], states[grade - 1], states[0])
-    local now = passive_text(move, grade)
-    if now ~= passive then texts[#texts + 1] = now ~= "" and now or level_text(NO_PASSIVE_TEXT) end
-    passive = now
-    if evolutions[grade] then texts[#texts + 1] = level_text(EVOLUTION_TEXT) end
+    local values, now, before = passives[grade], states[grade], states[grade - 1]
+    local has = #values > 0
+    if had and not has then values[1] = given("no_passive", "") end
+    had = has
+    if now.writes.power then values[#values + 1] = given("power", now.power) end
+    if now.tp ~= before.tp then values[#values + 1] = given("tp", now.tp) end
+    if now.barrier_damage ~= before.barrier_damage then values[#values + 1] = given("barrier", now.barrier_damage) end
+    if evolutions[grade] then values[#values + 1] = given("evolution", text_of(GIVEN .. "evolution_new")) end
     out.count = grade
-    out[grade] = { level = grade, item = Grades.item_of(move, grade), cost = Levels.item_cost(move, grade), texts = texts }
+    out[grade] = { level = grade, item = Grades.item_of(move, grade), cost = Levels.item_cost(move, grade), values = values }
   end
   return out
 end
@@ -206,11 +218,14 @@ local function start()
   VRFW.on("match:hissatsu_result", Levels.on_result)
   VRFW.on("hook:VictoryRoadDeluxe.BuildSkillList:post", Sync.on_build)
   VRFW.on("hook:VictoryRoadDeluxe.MatchSkillInstall:post", Sync.on_install)
+  VRFW.on("hook:VictoryRoadDeluxe.MatchSkillInstall:post", Powers.on_install)
   VRFW.on("chara:moves:post", Sync.on_moves)
   VRFW.on("chara:moves_rebuilt", Sync.on_moves_rebuilt)
   VRFW.on("chara:moves_written", Sync.on_moves_written)
   VRFW.on("match:start_request", Sync.on_start_request)
   VRFW.on("match:end", Sync.on_match_end)
+  VRFW.on("match:start_request", Powers.forget_match)
+  VRFW.on("match:end", Powers.forget_match)
   -- the learnable moves at the last grade, published after a match and on every menu (where the level items are used)
   local function publish_top_moves()
     TopMoves.publish()

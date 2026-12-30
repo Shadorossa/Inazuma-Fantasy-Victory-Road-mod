@@ -21,9 +21,9 @@ set = [
 ]
 
 # The start slowdown of the PASS kick variant 686037898: its type-21 event (CMD_EVENT_TYPE row 442, window [0..0.1])
-# scales the player's rates by 0.3 (the handler 0x8EFE0 multiplies the actor's rates at +0x118); the demo build had no
+# scales the player's rates by 0.3 (the handler 0x8F020 multiplies the actor's rates at +0x118); the demo build had no
 # such event. 1.0 = no slowdown. The event's only data row: [0, start 0, end 0.1, 0, value].
-# The ball release of the PASS action: its type-20 event (handler 0x8EAC0, function hash 0x97EB4781) launches the
+# The ball release of the PASS action: its type-20 event (handler 0x8EB00, function hash 0x97EB4781) launches the
 # pending pass from its window start, a fraction of the kick motion. Retail starts it at 0.2 (5 frames of 戦1パス1, 6 of
 # 戦1パス2); the beta had no such row and released at 0.0 through the motion event of the same function in p020.mevbin.
 [[list]]

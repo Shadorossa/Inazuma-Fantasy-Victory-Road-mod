@@ -1,6 +1,4 @@
-# The match chain board of the Chronicle node that names it (`Chain = "cs_main_routes_2"` in chain_cs_main_routes_2_team.toml).
 type = "VRFW.Chain"
-read_order = "Chronicle"
 
 [[add]]
 id = "cs_main_routes_2"
@@ -9,6 +7,7 @@ difficulty = 4
 single_ranked = true  # one difficulty per tile, the ranked one at the tile's level (owner 2026-11-20): the pieces show the rank hexagon alone
 rival_stats = "normal"
 rules = "chronicle_deluxe_chain"
+challenge = "VictoryRoadDeluxe.ChainAurasGo2"  # the auras this chain refuses
 free_match_tab = "chain"  # its beaten teams in the free match tab «Inazuma Eleven saga: Taisen Route»
 title = {
   en = "Chrono Stone Secret taisen route",
@@ -23,7 +22,6 @@ title = {
 }
 board = { layout = "hex", cols = 13, rows = 5 }  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 
-# Rank rewards of every match tile (owner 2026-12-08): rank A the «Cuaderno de evolución definitiva», rank S the rival's crest
 [[add.rank_reward]]
 rank = "A"
 item = "abl_ue000001"  # VictoryRoadDeluxe.ultimate_evolution_manual (key_id: its id is the crc32 of this icon key)
@@ -116,8 +114,6 @@ drops = {
   "VR.Technique.Odin_Sword" = 15,  # «Odin Sword» (drop of a team not on the board)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "hd_c00"
 kind = "chest"
@@ -234,15 +230,13 @@ drops = {
   "VR.Technique.Rotary_Sander" = 15,  # «Rotary Sander» (a move this team plays)
 }
 
-# The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
-# progress is one character per tile in declaration order).
 [[add.tile]]
 id = "ls_c01"
 kind = "chest"
 at = [3, 5]
 links = ["ls_l02"]
 rewards = [
-  { item = "VR.Equipment.Plain_Boots" },  # stand-in for «botas»
+  { item = "VictoryRoadDeluxe.Technique.Giant_Killer" },  # a high Talent, given by chests only (owner 2026-11-25)
 ]
 
 [[add.tile]]
@@ -276,8 +270,7 @@ kind = "chest"
 at = [8, 4]
 links = ["ls_m01"]
 rewards = [
-  { item = "VR.Currency.Victory_Star" },  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Content/Removed.toml)
-  { item = "VR.Currency.Passion_Points" },
+  { item = "VR.Tactic.Trinity_Force" },  # super tactic of Chrono Storm on the 3DS board; no other source gives it
 ]
 
 [[add.tile]]
@@ -293,14 +286,17 @@ kind = "chest"
 at = [11, 4]
 links = ["ls_m04"]
 rewards = [
-  { item = "VR.Equipment.Plain_Boots" },  # stand-in for «botas»
-  { item = "VR.Item.New_Possibilities" },  # from chest ls_c25: ls_m04 opened three chests (owner 2026-12-01: one chest per match); stand-in for «cuaderno de supertécnica / habilidad»
+  { item = "VR.Equipment.Mount_Olympus_Boots" },  # the original chest's «Botas Monte Olimpo»
+  { item = "VictoryRoadDeluxe.Technique.Spirit_Saver" },  # from chest ls_c25: ls_m04 opened three chests (owner 2026-12-01: one chest per match); a high Talent, given by chests only (owner 2026-11-25)
   { item = "eq_ac9549452" },  # from chest ls_c31, whose rank S lock ls_l30 counted two matches (owner 2026-12-01); same name (classic:Colgante destructor)
 ]
 
-# an empty chest closing the road after hd_m01 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
+# a chest closing the road after hd_m01 (owner 2026-11-25: no match without a continuation)
 [[add.tile]]
 id = "hd_c_end1"
 kind = "chest"
 at = [7, 1]
 links = ["hd_m01"]
+rewards = [
+  { item = "VictoryRoadDeluxe.Technique.Spirit_Hunter" },  # a high Talent, given by chests only (owner 2026-11-25)
+]

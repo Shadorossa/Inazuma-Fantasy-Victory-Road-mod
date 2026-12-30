@@ -1,94 +1,64 @@
 type = "VRFW.Game.Code"
-read_order = "Spirit"
 # The miximax pair store and the match fusion queries (Scripts/miximax.lua). A miximax belongs to a set on both sides
 # (owner 2026-12-15): a base set (nil = the set the card plays now) holds it, a partner set is locked by it.
 
-# (base, partner, move1, move2[, partner set[, base set]]) -> code (0 = stored and put in the Mix slot; else Scripts/miximax.lua refusal words)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_SET"
-handler = "VictoryRoadDeluxe.Miximax.Set"
+[commands]
+prefix = "CMND_VICTORYROADDELUXE_MIXIMAX_"
+handlers = "VictoryRoadDeluxe.Miximax"
+list = [
+  # (base, partner, move1, move2[, partner set[, base set]]) -> code (0 = stored and put in the Mix slot; else Scripts/miximax.lua refusal words)
+  "SET",
 
-# () -> base, partner, base set, partner set, ... of every fusion that names no set of its base or of its partner (stored
-# with the player himself): the bank moves it onto new sets
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_UNSET"
-handler = "VictoryRoadDeluxe.Miximax.Unset"
+  # () -> base, partner, base set, partner set, ... of every fusion that names no set of its base or of its partner (stored
+  # with the player himself): the bank moves it onto new sets
+  "UNSET",
 
-# (base, old base set, base set, partner set) -> true when kept: the fusion names those sets
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_SETS_PUT"
-handler = "VictoryRoadDeluxe.Miximax.SetsPut"
+  # (base, old base set, base set, partner set) -> true when kept: the fusion names those sets
+  "SETS_PUT",
 
-# (base) -> true when emptied: the Mix slot of what he wears now loses a carrier no fusion of that set uses (after a
-# fusion moved off it)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_LOOSE_CARRIER"
-handler = "VictoryRoadDeluxe.Miximax.LooseCarrier"
+  # (base) -> true when emptied: the Mix slot of what he wears now loses a carrier no fusion of that set uses (after a
+  # fusion moved off it)
+  "LOOSE_CARRIER",
 
-# () -> { { base, baseSet, partner, partnerSet }, ... } of every held miximax, { { card, set }, ... } of the sets that
-# play in the active team when the pair rules refuse them, and that refusal's text id (the partner pick's set grid greys
-# the sets a new pair may not take)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_SETS"
-handler = "VictoryRoadDeluxe.Miximax.Sets"
+  # () -> { { base, baseSet, partner, partnerSet }, ... } of every held miximax, { { card, set }, ... } of the sets that
+  # play in the active team when the pair rules refuse them, and that refusal's text id (the partner pick's set grid greys
+  # the sets a new pair may not take)
+  "SETS",
 
-# (base[, set]) -> partnerHdl, partnerChara (0 = no miximax)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_GET"
-handler = "VictoryRoadDeluxe.Miximax.Get"
+  # (base[, set]) -> partnerHdl, partnerChara (0 = no miximax)
+  "GET",
 
-# (card, set) -> base, partner, ... of every miximax that set holds as the base's or the partner's set
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_ON_SET"
-handler = "VictoryRoadDeluxe.Miximax.OnSet"
+  # (card, set) -> base, partner, ... of every miximax that set holds as the base's or the partner's set
+  "ON_SET",
 
-# (card, set) -> base, build to delete (-1 = none), ... of every miximax undone because that set is being deleted
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_SET_GONE"
-handler = "VictoryRoadDeluxe.Miximax.SetGone"
+  # (card, set) -> base, build to delete (-1 = none), ... of every miximax undone because that set is being deleted
+  "SET_GONE",
 
-# (base[, set]) -> ok, build to delete (-1 = none): undoes the pair of that base set (the set as before it)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_CLEAR"
-handler = "VictoryRoadDeluxe.Miximax.Clear"
+  # (base[, set]) -> ok, build to delete (-1 = none): undoes the pair of that base set (the set as before it)
+  "CLEAR",
 
-# (card[, set]) -> exists, partnerParam, move1, move2, partnerChara, bestMatch, partnerHdl, offText, inactiveLabel, partnerInTeamText, partnerElement: the set's fusion
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_FUSION_GET"
-handler = "VictoryRoadDeluxe.Miximax.FusionGet"
+  # (card[, set]) -> exists, partnerParam, move1, move2, partnerChara, bestMatch, partnerHdl, offText, inactiveLabel, partnerInTeamText, partnerElement: the set's fusion
+  "FUSION_GET",
 
-# (card[, set]) -> ok, favouredMask, g0 .. g8, kind, pe, peFavoured: the stats the running fusion of that set adds
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_GAINS"
-handler = "VictoryRoadDeluxe.Miximax.Gains"
+  # (card[, set]) -> ok, favouredMask, g0 .. g8, kind, pe, peFavoured: the stats the running fusion of that set adds
+  "GAINS",
 
-# (base, partner, move[, partner set]) -> ok, favouredMask, g0 ..: the stats a new pair would add (the partner with the
-# training of that set of his; 0 = what he wears now)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_PREVIEW"
-handler = "VictoryRoadDeluxe.Miximax.Preview"
+  # (base, partner, move[, partner set]) -> ok, favouredMask, g0 ..: the stats a new pair would add (the partner with the
+  # training of that set of his; 0 = what he wears now)
+  "PREVIEW",
 
-# (base[, set]) -> ok, event, partnerHdl, finalEvent, effectsOk | false, why: the scene's lists filled with the pair
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_SCENE"
-handler = "VictoryRoadDeluxe.Miximax.Scene"
+  # (base[, set]) -> ok, event, partnerHdl, finalEvent, effectsOk | false, why: the scene's lists filled with the pair
+  "SCENE",
 
-# () -> pending, base, base set (the set that holds the pair of the scene)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_STATE"
-handler = "VictoryRoadDeluxe.Miximax.SceneState"
+  # () -> pending, base, base set (the set that holds the pair of the scene)
+  "SCENE_STATE",
 
-# (why)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_SCENE_END"
-handler = "VictoryRoadDeluxe.Miximax.SceneEnd"
+  # (why)
+  "SCENE_END",
 
-# (base[, base set]) -> code, n, allowed, refused: the partner bank pick in one answer (code 0 = some card allowed, else the Set code; the allowed handles and the refused ones grouped by the sentence of their reason, packed as 8 hex digits, Pairing.Pick / Pairing.Refusals; a code that refuses the base himself: his sentence with no cards, then the set asked)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_CANDIDATES"
-handler = "VictoryRoadDeluxe.Miximax.Candidates"
+  # (base[, base set]) -> code, n, allowed, refused: the partner bank pick in one answer (code 0 = some card allowed, else the Set code; the allowed handles and the refused ones grouped by the sentence of their reason, packed as 8 hex digits, Pairing.Pick / Pairing.Refusals; a code that refuses the base himself: his sentence with no cards, then the set asked)
+  "CANDIDATES",
 
-# (base, partner) -> n, n x (move, allowed): the partner's board rows in row order (empty: 0, 0) and whether the base may learn each by a miximax (the partner bank's move step)
-[[VRFW.Command]]
-name = "CMND_VICTORYROADDELUXE_MIXIMAX_PARTNER_MOVES"
-handler = "VictoryRoadDeluxe.Miximax.PartnerMoves"
+  # (base, partner) -> n, n x (move, allowed): the partner's board rows in row order (empty: 0, 0) and whether the base may learn each by a miximax (the partner bank's move step)
+  "PARTNER_MOVES",
+]

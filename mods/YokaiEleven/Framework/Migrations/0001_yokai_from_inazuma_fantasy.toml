@@ -1,0 +1,390 @@
+type = "VRFW.Framework.Migration"
+# The Yo-kai were InazumaFantasy's until 2026-12-23 (owner: a mod of their own): the characters, their outfits, series,
+# totems with their moves and gift codes, and the synergy of the Enma family. Their ids keep the numbers the saves hold
+# (docs/framework/ids-and-numbers.md section 3); the rows, cards and model ids come from the row names and do not change.
+number = 1
+id = "YokaiEleven.yokai_from_inazuma_fantasy"
+description = "The Yo-kai move from InazumaFantasy to a mod of their own: their ids keep their numbers"
+phase = "data"
+
+# Every key part InazumaFantasy.<name> of these names, in the id registries and every save's id map; keep_source: the old
+# number is the one the saves hold.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "all"
+from = "InazumaFantasy.*"
+to = "YokaiEleven.*"
+if_target = "keep_source"
+names = [
+    "jibanyan",
+    "komasan",
+    "komajiro",
+    "komashura",
+    "enma",
+    "enma_awoken",
+    "yami_enma",
+    "yasha_enma",
+    "ranto",
+    "fubuki",
+    "ryusuke",
+    "suzaku",
+    "venocto",
+    "venocto_shadow",
+    "venocto_hikari",
+    "lord_ananta",
+    "shogunyan",
+    "enma_outfit",
+    "enma_awoken_outfit",
+    "yami_enma_outfit",
+    "yasha_enma_outfit",
+    "ranto_outfit",
+    "fubuki_outfit",
+    "ryusuke_outfit",
+    "suzaku_outfit",
+    "lord_ananta_outfit",
+    "byakko_fang",
+    "genbu_bulwark",
+    "kyryn_blaze",
+    "souryuu_spiral",
+    "suzaku_radiance",
+    "wso_fantasy_a900010",
+    "wsd_fantasy_a900020",
+    "wso_fantasy_a900030",
+    "wso_fantasy_a900040",
+    "wss_fantasy_a900050",
+    "a900010_model",
+    "a900020_model",
+    "a900030_model",
+    "a900040_model",
+    "a900050_model",
+    "enma_court",
+    "synergy_enma_court_tension",
+    "fubuki_own_clothes",
+    "yokai",
+    "ieyokaiwatch",
+    "move_model_suzaku_totem",
+    "move_model_souryuu_totem",
+    "move_model_genbu_totem",
+    "move_model_kyryn_totem",
+    "move_model_byakko_totem",
+    "redeemed_byakkoftsy",
+    "redeemed_genbuftsy",
+    "redeemed_kyrynftsy",
+    "redeemed_souryuuftsy",
+    "redeemed_suzakuftsy",
+]
+
+# The purchase counters of the outfits: this mod adds their shop rows now, so the mod part of the row's key moves too.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "shop_index"
+from = "InazumaFantasy.row:VictoryRoadDeluxe.general_store/YokaiEleven.*"
+to = "YokaiEleven.row:VictoryRoadDeluxe.general_store/YokaiEleven.*"
+if_target = "keep_source"
+names = [
+    "enma_outfit",
+    "enma_awoken_outfit",
+    "yami_enma_outfit",
+    "yasha_enma_outfit",
+    "ranto_outfit",
+    "fubuki_outfit",
+    "ryusuke_outfit",
+    "suzaku_outfit",
+    "lord_ananta_outfit",
+]
+
+# The same for the totems' rows in the Training Shop.
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_id_keep_number"
+space = "shop_index"
+from = "InazumaFantasy.row:VictoryRoadDeluxe.training_shop/YokaiEleven.*"
+to = "YokaiEleven.row:VictoryRoadDeluxe.training_shop/YokaiEleven.*"
+if_target = "keep_source"
+names = [
+    "wso_fantasy_a900010",
+    "wsd_fantasy_a900020",
+    "wso_fantasy_a900030",
+    "wso_fantasy_a900040",
+    "wss_fantasy_a900050",
+]
+
+# The standing aliases: a registry that still holds an old key gives its number to the new one at every start.
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.jibanyan"
+new = "YokaiEleven.jibanyan"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.komasan"
+new = "YokaiEleven.komasan"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.komajiro"
+new = "YokaiEleven.komajiro"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.komashura"
+new = "YokaiEleven.komashura"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.enma"
+new = "YokaiEleven.enma"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.enma_awoken"
+new = "YokaiEleven.enma_awoken"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.yami_enma"
+new = "YokaiEleven.yami_enma"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.yasha_enma"
+new = "YokaiEleven.yasha_enma"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.ranto"
+new = "YokaiEleven.ranto"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.fubuki"
+new = "YokaiEleven.fubuki"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.ryusuke"
+new = "YokaiEleven.ryusuke"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.suzaku"
+new = "YokaiEleven.suzaku"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.venocto"
+new = "YokaiEleven.venocto"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.venocto_shadow"
+new = "YokaiEleven.venocto_shadow"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.venocto_hikari"
+new = "YokaiEleven.venocto_hikari"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.lord_ananta"
+new = "YokaiEleven.lord_ananta"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.shogunyan"
+new = "YokaiEleven.shogunyan"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.enma_outfit"
+new = "YokaiEleven.enma_outfit"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.enma_awoken_outfit"
+new = "YokaiEleven.enma_awoken_outfit"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.yami_enma_outfit"
+new = "YokaiEleven.yami_enma_outfit"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.yasha_enma_outfit"
+new = "YokaiEleven.yasha_enma_outfit"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.ranto_outfit"
+new = "YokaiEleven.ranto_outfit"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.fubuki_outfit"
+new = "YokaiEleven.fubuki_outfit"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.ryusuke_outfit"
+new = "YokaiEleven.ryusuke_outfit"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.suzaku_outfit"
+new = "YokaiEleven.suzaku_outfit"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.lord_ananta_outfit"
+new = "YokaiEleven.lord_ananta_outfit"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.byakko_fang"
+new = "YokaiEleven.byakko_fang"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.genbu_bulwark"
+new = "YokaiEleven.genbu_bulwark"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.kyryn_blaze"
+new = "YokaiEleven.kyryn_blaze"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.souryuu_spiral"
+new = "YokaiEleven.souryuu_spiral"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.suzaku_radiance"
+new = "YokaiEleven.suzaku_radiance"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.wso_fantasy_a900010"
+new = "YokaiEleven.wso_fantasy_a900010"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.wsd_fantasy_a900020"
+new = "YokaiEleven.wsd_fantasy_a900020"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.wso_fantasy_a900030"
+new = "YokaiEleven.wso_fantasy_a900030"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.wso_fantasy_a900040"
+new = "YokaiEleven.wso_fantasy_a900040"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.wss_fantasy_a900050"
+new = "YokaiEleven.wss_fantasy_a900050"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.a900010_model"
+new = "YokaiEleven.a900010_model"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.a900020_model"
+new = "YokaiEleven.a900020_model"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.a900030_model"
+new = "YokaiEleven.a900030_model"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.a900040_model"
+new = "YokaiEleven.a900040_model"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.a900050_model"
+new = "YokaiEleven.a900050_model"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.enma_court"
+new = "YokaiEleven.enma_court"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.synergy_enma_court_tension"
+new = "YokaiEleven.synergy_enma_court_tension"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.fubuki_own_clothes"
+new = "YokaiEleven.fubuki_own_clothes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.yokai"
+new = "YokaiEleven.yokai"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.ieyokaiwatch"
+new = "YokaiEleven.ieyokaiwatch"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.move_model_suzaku_totem"
+new = "YokaiEleven.move_model_suzaku_totem"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.move_model_souryuu_totem"
+new = "YokaiEleven.move_model_souryuu_totem"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.move_model_genbu_totem"
+new = "YokaiEleven.move_model_genbu_totem"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.move_model_kyryn_totem"
+new = "YokaiEleven.move_model_kyryn_totem"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.move_model_byakko_totem"
+new = "YokaiEleven.move_model_byakko_totem"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.redeemed_byakkoftsy"
+new = "YokaiEleven.redeemed_byakkoftsy"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.redeemed_genbuftsy"
+new = "YokaiEleven.redeemed_genbuftsy"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.redeemed_kyrynftsy"
+new = "YokaiEleven.redeemed_kyrynftsy"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.redeemed_souryuuftsy"
+new = "YokaiEleven.redeemed_souryuuftsy"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "alias"
+old = "InazumaFantasy.redeemed_suzakuftsy"
+new = "YokaiEleven.redeemed_suzakuftsy"

@@ -8,22 +8,11 @@ atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
 [[VRFW.ImageTexture]]
 id = "basicqol_school_hub_tile"
 size = [1084, 160]
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_school_hub_btn_base_off"
-size = [392, 160]
-recipe = "base_off"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_school_hub_btn_base_on"
-x = 396
-size = [392, 160]
-recipe = "base_on"
-
-[[VRFW.ImageTexture.sprites]]
-id = "basicqol_school_hub_icon_btn"
-x = 792
-png = "icon.png"
+sprites = [
+  { id = "basicqol_school_hub_btn_base_off", size = [392, 160], recipe = "base_off" },
+  { id = "basicqol_school_hub_btn_base_on", x = 396, size = [392, 160], recipe = "base_on" },
+  { id = "basicqol_school_hub_icon_btn", x = 792, png = "icon.png" },
+]
 
 # the background: the retail gallery art cut to 392 x 160 (research/scripts/title_entry_art_build.py)
 [[VRFW.ImageRecipe]]

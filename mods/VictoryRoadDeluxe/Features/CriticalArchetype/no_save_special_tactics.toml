@@ -1,0 +1,11 @@
+type = "VRFW.Game.TableEdit"
+# Diamond Defence gave the save rate («Parada») +5 %: it goes to its defence, 30 -> 35 %.
+game_path = "common/gamedata/skill/special_tactics_config"
+list = "SPECIAL_TACTICS_INFO"
+
+[[edit]]
+id = "wht10060"
+cells = { REF_EFFECT = { set = [
+  { effect = 0xB1747628, add_status = 35 },
+  { effect = 0x7ECF21DB, add_status = 25 },
+] } }

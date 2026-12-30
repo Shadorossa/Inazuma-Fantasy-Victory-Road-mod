@@ -2,6 +2,7 @@
 -- tile library).
 local Shared = require "lib/battle_bay/draft/context"
 local Tiles = require "lib/battle_bay/tiles"
+local Keys = require "lib/battle_bay/state_keys"
 local TeamConfig = VRFW.teams.config
 
 local D = {}
@@ -15,8 +16,8 @@ local STAFF = { coach = 5, manager = 6 }
 local NONE, PICKING, COMPLETE, CAMPAIGN = 0, 1, 2, 3
 local PHASE_NAME = { [0] = "None", "Picking", "Complete", "Campaign" }
 
-local ROSTER_VERSION = 1
-local BLOB = "battle_bay_draft.json"               -- the roster of a running draft campaign, per save slot
+local ROSTER_VERSION = 2
+local BLOB = "battle_bay_draft.json"               -- the drafted squads of the runs and the open draft, per save slot
 local FILTER_BLOB = "battle_bay_draft_filters.json" -- the last choices of the Draft's filter panel, per save slot
 local FILTER_ROWS = { "scouts", "gender", "random_moves", "chaos" }
 local GENDER_ALL, GENDER_MALE, GENDER_FEMALE = 0, 1, 2 -- The filter's «all» value and the chara_gender values of a person.
@@ -85,6 +86,7 @@ local CFG = {
   exclude = num_set_u32(VRFW.config("draft.exclude", {})),
   exclude_aura_types = VRFW.config("draft.exclude_aura_types", {}),
   auto_pick = tostring(VRFW.config("draft.auto_pick", "random")),
+  captain_first = VRFW.config("draft.captain_first", true) == true,
   seed = tonumber(VRFW.config("campaign.seed", 0)) or 0,
 }
 
@@ -138,13 +140,26 @@ Shared.PICKING = PICKING
 Shared.COMPLETE = COMPLETE
 Shared.CAMPAIGN = CAMPAIGN
 Shared.PHASE_NAME = PHASE_NAME
-Shared.ROSTER_VERSION = ROSTER_VERSION
 Shared.BLOB = BLOB
 Shared.FILTER_BLOB = FILTER_BLOB
--- the save stores of the two documents (JSON, per save slot): none kept = nil / an empty table
+-- The drafted squads: { version, squads = { [mode] = squad }, open = the draft not played yet }. Staged: they reach the
+-- slot's files with the game's own save, like the runs that play them. A version 1 document held one squad for whatever
+-- run played the Draft team: each mode reads it as its own (the top menu sync drops it for the modes without such a run).
 Shared.ROSTER_STORE = VRFW.save.doc.new(BLOB, {
-  pretty = true, aside = false, log = "VictoryRoadDeluxe.BattleBayDraft", default = function() return nil end,
+  pretty = true, aside = false, stage = true, version = ROSTER_VERSION, log = "VictoryRoadDeluxe.BattleBayDraft",
+  default = function() return { version = ROSTER_VERSION, squads = {} } end,
+  migrate = function(old)
+    if old.version ~= 1 then return nil end
+    local squads = {}
+    for _, mode in ipairs(Keys.MODES) do squads[mode] = old end
+    return { version = ROSTER_VERSION, squads = squads }
+  end,
+  decode = function(doc)
+    if type(doc.squads) ~= "table" then return nil, "no squads" end
+    return doc
+  end,
 })
+-- the save store of the filter panel's last choices: none kept = an empty table
 Shared.FILTER_STORE = VRFW.save.doc.new(FILTER_BLOB, {
   pretty = true, aside = false, log = "VictoryRoadDeluxe.BattleBayDraft", default = function() return {} end,
 })

@@ -1,0 +1,19 @@
+type = "VRFW.Framework.Migration"
+# «Tiendas gratis y desbloqueadas» (row unlock_all_shop) is two rows again (owner 2026-12-24): unlock_all_shop opens
+# every shop row and free_shop_prices makes every price 0. A player who had the merged row on gets both on, so his shops
+# stay as they were; off (or never stored) leaves both off. Undoes the merge of migration 2401.
+number = 4901
+id = "VictoryRoadDeluxe.free_shops_split_from_unlock_all_shop"
+description = "«Free and unlocked shops» on turns both «Unlock all in shops» and «Free shops» on"
+phase = "data"
+
+# keep_target: a choice already made on free_shop_prices wins.
+[[VRFW.Framework.MigrationStep]]
+kind = "merge_option_rows"
+rows = ["VictoryRoadDeluxe.unlock_all_shop"]
+to = "VictoryRoadDeluxe.free_shop_prices"
+keep_rows = true
+if_target = "keep_target"
+cases = [
+    { when = { "VictoryRoadDeluxe.unlock_all_shop" = 1 }, value = 1 },
+]

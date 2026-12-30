@@ -1,4 +1,4 @@
--- ability_list_menu (both scripts: the screen and the skill board's picker): the narrow list of «Habilidades» (owner
+-- ability_list_menu (the screen and the skill board's picker; not the title list, the menu's other script): the narrow list of «Habilidades» (owner
 -- 2026-12-04 layout «A», 2026-12-05 «estrecha en todas»). On every tab the tab bar, the list and its rows are drawn at
 -- [layout] scale around [layout] anchor and [layout] lift px higher (their root joints scaled and moved), so the
 -- middle of the screen is free for the aura's 3D model (keshin_skill_model.lua), and the 18 rows of the list's layout
@@ -12,22 +12,10 @@ VictoryRoadDeluxe.aura_list_layout = VictoryRoadDeluxe.aura_list_layout or {}
 do
   local A = VictoryRoadDeluxe.aura_list_layout
   local G = @LAYOUT@
-  -- The layers of the left block and the root joint of each: a layer placed by the screen (one instance) moves with
-  -- the block; a layer whose instances the list or the tab bar places at its locators (rows, tab plates, the cursor,
-  -- the empty-list mark) keeps its place and only takes the scale. The move rows take it through
-  -- VRFW.move_badges.set_list_row_scale (their root joint; their badge slots' attach carries it), so the badges ride
-  -- their rows at the row's size and place.
-  local PARTS = {
-    { layer = @crc:cmn06_01_list_tab_attach@, node = @crc:cmn06_01_output@, moves = true },
-    { layer = @crc:team05_03_ability_list@, node = @crc:team05_03_output@, moves = true },
-    { layer = @crc:cmn06_20_list_tab_item@, node = @crc:cmn06_20_output@, strip = true },
-    { layer = @crc:team08_02_ability_list_item@, node = @crc:team08_02_output@, rows = true },
-    { layer = @crc:cmn05_01_cursor@, node = @crc:cmn05_01_output@ },
-    { layer = @crc:cmn01_40_list_base_empty@, node = @crc:cmn01_40_output@ },
-  }
+  local W = VictoryRoadDeluxe.skill_screen   -- the screen's layers: parts, bar (skill_screen.toml)
   local AXIS = { X = 0, Y = 1 }
   local STRIP = G.strip
-  local TAB_BAR = @crc:cmn06_01_list_tab_attach@
+  local TAB_BAR = W.bar
   local LOG_LINES = 10
   local logs, logger = 0, nil
 
@@ -79,13 +67,13 @@ do
     local count = VRFW.commands.GET_CREATE_LAYER_NUM
     -- layout pixels, y up from the screen's top left: the anchor stays where it is at scale 1, lifted
     local x, y = G.anchor[1] * (1 - s), -G.anchor[2] * (1 - s) + G.lift
-    for _, part in ipairs(PARTS) do
+    for _, part in ipairs(W.parts) do
       local n = VRFW.host.menu_command(count, part.layer)
       n = type(n) == "number" and n or 0
       local from = A.drawn[part.layer] or 0
       local scale = part.strip and s * STRIP.scale or s
       for i = from, n - 1 do
-        if part.rows and VRFW.move_badges ~= nil then
+        if part.badges and VRFW.move_badges ~= nil then
           VRFW.move_badges.set_list_row_scale(part.layer, i, part.node, scale)
         else
           VRFW.host.menu_command(size, part.layer, i, part.node, scale, scale)
@@ -119,7 +107,7 @@ do
   function A.set_away(dx)
     A.away = dx
     local s = G.scale
-    for _, part in ipairs(PARTS) do
+    for _, part in ipairs(W.parts) do
       if part.moves then
         for i = 0, (A.drawn[part.layer] or 0) - 1 do
           VRFW.host.menu_command(VRFW.commands.NODE_POSITION, part.layer, i, part.node, AXIS.X, G.anchor[1] * (1 - s) + dx)
@@ -138,6 +126,9 @@ do
   end
 
   local function sync(why)
+    if not W.on() then
+      return
+    end
     local ok, err = pcall(A.sync)
     if not ok then
       log(why, "failed:", tostring(err))

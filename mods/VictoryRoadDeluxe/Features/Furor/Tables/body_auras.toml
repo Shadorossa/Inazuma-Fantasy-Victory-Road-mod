@@ -1,0 +1,16 @@
+type = "VRFW.Game.TableEdit"
+# Body auras of the awakening looks (awakening_looks.toml `body_auras`): the game's blue and red-orange ones draw their
+# outline 0.023 thick, the other awakenings' 0.008 to 0.010. Copies with the outline of the others; the game's stay.
+game_path = "common/effect/effect_aura_config"
+list = "m_auraDefList"
+key_columns = ["auraDefCrc"]
+
+[[add]]
+id = "body_aura_blue_thin"
+from = 0x354DDA53  # the blue plate effAuraTex_07
+cells = { vertexOffsetScale2 = 0.01 }
+
+[[add]]
+id = "body_aura_red_orange_thin"
+from = 0xD028E83B  # the red-orange plate effAuraTex_06
+cells = { vertexOffsetScale2 = 0.01 }

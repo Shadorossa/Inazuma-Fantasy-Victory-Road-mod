@@ -21,6 +21,8 @@ VictoryRoadDeluxe.battle_bay_tournament_mode_selector = {
 }
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.BG], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.PILL], VictoryRoadDeluxe.battle_bay_tournament_mode_selector.N[VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TXT] = 1, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES, #VictoryRoadDeluxe.battle_bay_tournament_mode_selector.MODES + 1
 VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TEXT = @crc:_text_guide01@
+-- The change-page plate is right-anchored: from its origin to its text's centre, at scale 1.
+VictoryRoadDeluxe.battle_bay_tournament_mode_selector.TEXT_CX = 102
 -- Commands this file sends in either menu.
 VictoryRoadDeluxe.battle_bay_tournament.DISARM = VictoryRoadDeluxe.battle_bay_tournament.DISARM or @crc:CMND_VICTORYROADDELUXE_BATTLE_BAY_TOURNAMENT_DISARM@
 VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT = VictoryRoadDeluxe.battle_bay_tournament.RULE_SELECT or @crc:CMND_VRFW_RULE_ENGINE_SELECT@
@@ -73,8 +75,7 @@ local function text(i, s, cx, y, scale, show, alpha)
   if not show then
     return
   end
-  -- the change-page plate is right-anchored: its origin sits the tab bar caps' TEXT_CX (scaled) right of the centre
-  funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, M.TXT, cx + VRFW.tab_bar_caps.TEXT_CX * scale, -y, 0, i)
+  funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_POS@, M.TXT, cx + M.TEXT_CX * scale, -y, 0, i)
   funcLuaMenuCommand(@crc:CMND_SET_LAYER_LOCAL_SCALE@, M.TXT, scale, scale, 1, i)
   funcLuaMenuCommand(@crc:CMND_SET_DRAW_PRIORITY@, M.TXT, i, M.PRIO_TXT, true)
   funcLuaMenuCommand(@crc:CMND_SET_MENU_TEXT_STRING@, M.TXT, M.BTN, "", i)

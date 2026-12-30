@@ -66,6 +66,36 @@ function Grid.decide(menu, layer_pointer, slot)
   return true
 end
 
+-- The game decides a tile of the free match grid itself and tells the menu's script nothing (EnjoySelectTeamMenu::Decide,
+-- 0x1070830: only the Campaign's grid goes on to OnDecideFocus). Marked as the Campaign's for the one Decide that runs, the
+-- grid asks the menu's script instead and decides nothing. -> what hand_back takes after that Decide; nil when not written.
+function Grid.hand_to_menu(menu)
+  local view = Grid.menu(menu)
+  local was = view and view.Campaign
+  if was == nil or not pcall(function() view.Campaign = 1 end) then
+    return nil
+  end
+  return { menu = menu, was = was }
+end
+
+-- The grid of hand_to_menu is the free match's again; false when it could not be written.
+function Grid.hand_back(held)
+  return (pcall(function() Grid.menu(held.menu).Campaign = held.was end))
+end
+
+-- Decides tile `slot` of the free match grid `menu` with the game's own function; true, or nil and why.
+function Grid.decide_tile(menu, slot)
+  local layer = VRFW.memory.buffer("VictoryRoadDeluxe.battle_bay_decide_layer", 4)
+  if not layer or not VRFW.memory.write("u32", layer, Grid.GRID_LAYER) then
+    return nil, "the layer's buffer is not writable"
+  end
+  local ok, why = pcall(VRFW.call, "BattleBay.EnjoyMenuDecide", menu, layer, slot)
+  if not ok then
+    return nil, tostring(why)
+  end
+  return true
+end
+
 -- The layer hash a Decide was called with (its second argument points at it).
 function Grid.decided_layer(layer_pointer)
   return VRFW.memory.read("u32", layer_pointer)

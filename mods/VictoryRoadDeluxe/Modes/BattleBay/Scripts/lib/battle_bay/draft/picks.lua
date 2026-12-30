@@ -5,7 +5,6 @@ local POS_ANY = Shared.POS_ANY
 local POS_GK = Shared.POS_GK
 local POS_DF = Shared.POS_DF
 local STAFF = Shared.STAFF
-local ROSTER_VERSION = Shared.ROSTER_VERSION
 local BLOB = Shared.BLOB
 local info = Shared.info
 local warn = Shared.warn
@@ -24,18 +23,19 @@ local function is_staff_kind(pos)
   return pos == STAFF.coach or pos == STAFF.manager
 end
 
+-- Draft `d` plays formation `id` (0 = the team's own); the offer of a place whose position changes goes.
 local function draft_formation(d, pool, id)
-  if id == 0 or id == pool.formation then
-    d.formation, d.slots = nil, nil
-    return true
-  end
-  local ok, places = pcall(formation_places, id)
-  if not ok then
-    return nil, tostring(places)
-  end
-  local ok2, slots = pcall(slot_specs, DECL, places)
-  if not ok2 then
-    return nil, tostring(slots)
+  local own = id == 0 or id == pool.formation
+  local slots = pool.slots
+  if not own then
+    local ok, places = pcall(formation_places, id)
+    if not ok then
+      return nil, tostring(places)
+    end
+    ok, slots = pcall(slot_specs, DECL, places)
+    if not ok then
+      return nil, tostring(slots)
+    end
   end
   local old = draft_slots(d, pool)
   for k, s in ipairs(slots) do
@@ -43,7 +43,7 @@ local function draft_formation(d, pool, id)
       d.offers[k] = nil
     end
   end
-  d.formation, d.slots = id, slots
+  d.formation, d.slots = not own and id or nil, not own and slots or nil
   return true
 end
 
@@ -122,6 +122,59 @@ local function draw_persons(rng, cards, take, n)
   return out
 end
 
+-- the open starter places of `slots` by position: { [position] = the first one's index }
+local function open_starters(d, slots)
+  local out = {}
+  for k, s in ipairs(slots) do
+    if s.slot >= 0 and s.slot < Shared.STARTERS and not d.picks[k] and out[s.pos] == nil then
+      out[s.pos] = k
+    end
+  end
+  return out
+end
+
+-- The captain's pack of draft `d`: cards of any position, one per person, dealt once. Empty when the draft has a pick
+-- already or starts without a captain ([config.draft] captain_first).
+local function captain_candidates(d, pool)
+  if not Shared.CFG.captain_first or d.captain or next(d.picks) ~= nil then
+    return {}
+  end
+  local places = open_starters(d, draft_slots(d, pool))
+  if not d.captain_offer then
+    d.captain_offer = draw_persons(d.rng, pool.players, function(p)
+      return places[p.pos] ~= nil
+    end, CANDIDATES)
+    for _, id in ipairs(d.captain_offer) do
+      d.shown[id] = true
+    end
+  end
+  local of = {}
+  for _, p in ipairs(pool.players) do
+    of[p.param] = p
+  end
+  local out = {}
+  for _, id in ipairs(d.captain_offer) do
+    if of[id] and places[of[id].pos] then
+      out[#out + 1] = of[id]
+    end
+  end
+  return out
+end
+
+-- Candidate `i` (0-based) of the captain's pack taken: he plays on the first open starter place of his position -> the
+-- place's index, the place, the card; nil, why.
+local function captain_pick(d, pool, i)
+  local offer = captain_candidates(d, pool)
+  local p = offer[i + 1]
+  if not p then
+    return nil, "captain " .. i .. " of " .. #offer
+  end
+  local slots = draft_slots(d, pool)
+  local k = open_starters(d, slots)[p.pos]
+  d.picks[k], d.captain = p.param, p.param
+  return k, slots[k], p.param
+end
+
 local function candidates(d, pool, k)
   local slots = draft_slots(d, pool)
   local spec = slots[k]
@@ -149,11 +202,11 @@ local function candidates(d, pool, k)
   end
   local offer, offered = {}, {}
   for _, id in ipairs(d.offers[k] or {}) do
+    -- a stored card the pool no longer has leaves its place in the pack to a new one
     local p = of[id]
-    local ch = p and p.chara or person_of(id)
-    if not picked[id] and not persons[ch] and not offered[ch] and (spare == nil or (p and fits(p))) then
+    if p and fits(p) and not offered[p.chara] then
       offer[#offer + 1] = id
-      offered[ch] = true
+      offered[p.chara] = true
     end
   end
   if #offer < CANDIDATES then
@@ -178,21 +231,15 @@ local function candidates(d, pool, k)
       offer[#offer + 1] = id
     end
   end
-  local copy = {}
-  for i, id in ipairs(offer) do
-    copy[i] = id
-  end
-  d.offers[k] = copy
+  d.offers[k] = offer
   local out = {}
-  for _, id in ipairs(offer) do
-    local p = of[id]
-    if p then
-      out[#out + 1] = p
-    end
+  for i, id in ipairs(offer) do
+    out[i] = of[id]
   end
   return out
 end
 
+-- Candidate `i` (0-based) of place `k` taken -> the place, the card, the ids its pack offered; nil, why.
 local function draft_pick(d, pool, k, i)
   local spec = draft_slots(d, pool)[k]
   if not spec then
@@ -208,7 +255,11 @@ local function draft_pick(d, pool, k, i)
   end
   d.picks[k] = p.param
   d.offers[k] = nil
-  return spec, p.param
+  local ids = {}
+  for n, card in ipairs(offer) do
+    ids[n] = card.param
+  end
+  return spec, p.param, ids
 end
 
 -- slot -> id of every place picked
@@ -222,25 +273,27 @@ local function draft_roster(d, pool)
   return out
 end
 
-local function roster_doc(pool, d)
+-- the squad of a complete draft as the document keeps it for a run
+local function squad_doc(pool, d)
   local roster = {}
   for k, s in ipairs(pool.slots) do
     if d.picks[k] then
       roster[#roster + 1] = { s.slot, d.picks[k] }
     end
   end
-  return { version = ROSTER_VERSION, team = pool.team, roster = roster, formation = d.formation,
-    random_moves = moves_doc(d.moves), loadout = Shared.loadout.doc(d) }
+  return { team = pool.team, roster = roster, formation = d.formation, random_moves = moves_doc(d.moves),
+    loadout = Shared.loadout.doc(d), team_name = d.team_name, captain = d.captain }
 end
 
--- the picks in pool order when the stored roster fits the pool (same team, every place once, ids in the pool)
-local function roster_picks(doc, pool)
-  if type(doc) ~= "table" or doc.version ~= ROSTER_VERSION or VRFW.ids.unsigned(doc.team) ~= pool.team then
-    return nil, string.format("version %s / team %s (pool team %s)", tostring(type(doc) == "table" and doc.version),
-      VRFW.ids.hex_text(type(doc) == "table" and doc.team or 0), VRFW.ids.hex_text(pool.team))
+-- the picks of a stored squad in pool order (same team, every place once). Any card of the game counts, whatever the
+-- pool offers now (a filter, a locked team); a card the game no longer has gives its place to the tile's own member.
+local function squad_picks(squad, r)
+  local pool = r.pool
+  if VRFW.ids.unsigned(squad.team) ~= pool.team then
+    return nil, string.format("team %s (pool team %s)", VRFW.ids.hex_text(squad.team or 0), VRFW.ids.hex_text(pool.team))
   end
   local by, n, entries = {}, 0, 0
-  for _, e in ipairs(type(doc.roster) == "table" and doc.roster or {}) do
+  for _, e in ipairs(type(squad.roster) == "table" and squad.roster or {}) do
     entries = entries + 1
     if type(e) == "table" and type(e[1]) == "number" and type(e[2]) == "number" then
       if by[e[1]] == nil then
@@ -264,50 +317,52 @@ local function roster_picks(doc, pool)
     local id = by[s.slot]
     if id == nil then
       return nil, "slot " .. s.slot .. " missing"
-    elseif not pool.by[id] and not (is_staff_kind(s.pos) and id == s.placeholder) then
-      return nil, string.format("slot %d: %08X not in the pool", s.slot, id)
+    end
+    if id ~= s.placeholder and not pool.by[id] and not r.src.params[id] then
+      warn(string.format("stored squad: slot %d: card %s is not in the game any more: the tile's own member plays", s.slot,
+        VRFW.ids.hex_text(id)))
+      id = s.placeholder
     end
     picks[#picks + 1] = id
   end
   return picks
 end
 
-local function blob_desc(n)
-  return BLOB .. " (slot " .. n .. ")"
+-- The drafted document of save slot `slot` (the active one when nil), read once.
+local function drafted(slot)
+  return (Shared.ROSTER_STORE:get(slot or VRFW.slots.active()))
 end
 
-local function save_roster(r)
-  if not r.draft then
-    return
-  end
+-- Stages the drafted document of the active slot after a change; `what` words the change in the log.
+local function keep_drafted(doc, what)
   local n = VRFW.slots.active()
-  local done_, why = Shared.ROSTER_STORE:put(roster_doc(r.pool, r.draft), n)
-  if done_ then
-    info("roster kept in " .. tostring(why) .. " (campaign running)")
+  local kept, why = Shared.ROSTER_STORE:put(doc, n)
+  if kept then
+    info(what .. " (" .. BLOB .. ", slot " .. n .. ")")
   else
-    warn(blob_desc(n) .. " not written (" .. tostring(why) .. "): after a restart the campaign plays the placeholders")
+    warn(what .. ": " .. BLOB .. " (slot " .. n .. ") not written: " .. tostring(why))
   end
 end
 
-local function load_roster(slot)
-  local n = slot or VRFW.slots.active()
-  local doc = Shared.ROSTER_STORE:get(n)
-  if doc == nil then
-    return nil, blob_desc(n) .. ": none or unreadable"
-  end
-  return doc
+-- The drafted squad the run of `mode` plays, nil when none is stored.
+local function squad_of(mode, slot)
+  local squad = drafted(slot).squads[mode]
+  return type(squad) == "table" and squad or nil
 end
 
-local function drop_roster(why)
-  local n = VRFW.slots.active()
-  if Shared.ROSTER_STORE:get(n) ~= nil then
-    local ok2, where = VRFW.save.doc.set_aside(BLOB, n)
-    Shared.ROSTER_STORE:forget()
-    if ok2 then
-      info(blob_desc(n) .. " removed (" .. why .. "): " .. tostring(where))
-    else
-      warn(blob_desc(n) .. " not removed (" .. tostring(where) .. ")")
-    end
+-- Keeps the draft of session `r` as the squad of the run of `mode`.
+local function save_squad(r, mode)
+  local doc = drafted()
+  doc.squads[mode] = squad_doc(r.pool, r.draft)
+  keep_drafted(doc, "drafted squad kept for the " .. mode)
+end
+
+-- Forgets the squad of `mode` (`why`: its run is over).
+local function drop_squad(mode, why)
+  local doc = drafted()
+  if doc.squads[mode] ~= nil then
+    doc.squads[mode] = nil
+    keep_drafted(doc, "drafted squad of the " .. mode .. " dropped (" .. why .. ")")
   end
 end
 
@@ -318,8 +373,12 @@ Shared.filled = filled
 Shared.done = done
 Shared.candidates = candidates
 Shared.draft_pick = draft_pick
+Shared.captain_candidates = captain_candidates
+Shared.captain_pick = captain_pick
 Shared.draft_roster = draft_roster
-Shared.roster_picks = roster_picks
-Shared.save_roster = save_roster
-Shared.load_roster = load_roster
-Shared.drop_roster = drop_roster
+Shared.squad_picks = squad_picks
+Shared.drafted = drafted
+Shared.keep_drafted = keep_drafted
+Shared.squad_of = squad_of
+Shared.save_squad = save_squad
+Shared.drop_squad = drop_squad

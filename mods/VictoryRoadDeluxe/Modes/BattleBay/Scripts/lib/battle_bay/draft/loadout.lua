@@ -1,6 +1,6 @@
 -- The Draft's loadout: the kit the drafted team wears and its special tactics, drafted as extra picks after the players
 -- (each from its own pack of candidates). The draft keeps them; the match gets them through the native tables of
--- Features\battle_bay_draft.toml (hook VictoryRoadDeluxe.BattleBayDraftLoadout writes them into the team the match builds).
+-- Code/battle_bay_draft.toml (hook VictoryRoadDeluxe.BattleBayDraftLoadout writes them into the team the match builds).
 local Shared = require "lib/battle_bay/draft/context"
 local info = Shared.info
 local warn = Shared.warn
@@ -9,13 +9,13 @@ local floor = math.floor
 
 local L = {}
 
--- The native tables and the state key the hook reads (Features\battle_bay_draft.toml).
+-- The native tables and the state key the hook reads (Code/battle_bay_draft.toml).
 local KIT_TABLE = "VictoryRoadDeluxe.BattleBayDraftKit"          -- team -> uniform
 local TACTIC_TABLE = "VictoryRoadDeluxe.BattleBayDraftTactics"   -- (team, tactic slot) -> special tactic id
 local PARTY_KEY = "VictoryRoadDeluxe.battle_bay_draft.party"     -- the party block that holds the match's team setups
 local PARTY_GLOBAL = "battle_bay_party"                          -- Features\battle_bay_active_team.toml
 -- The tactic slots of a team in the match (the team setup's four tactic ids): every one is written, unpicked = empty.
-local ENGINE_SLOTS = 4
+local ENGINE_SLOTS = VRFW.fourth_tactic.ENGINE_SLOTS
 -- The most kits one CMND_VICTORYROADDELUXE_BATTLE_BAY_DRAFT_KITS answer carries (the answers are capped).
 local KIT_PAGE = 8
 
@@ -35,6 +35,12 @@ local function tactic_config()
 end
 
 local TACTICS = tactic_config()
+
+-- How many tactics a draft takes now: [config.draft.tactics] count, without the fourth while no team can play it (its
+-- option row is off).
+local function tactic_count()
+  return math.min(TACTICS.count, VRFW.fourth_tactic.slots())
+end
 
 -- The special tactics a pack can offer: { id, rarity } of every row of the game table skill/special_tactics with a name
 -- (with equippable_only: only the ones an item/item_special_tactics row grants); the rarity is the best of those items.
@@ -73,7 +79,7 @@ end
 -- The tactics the draft already holds, as a set.
 local function held(d)
   local out = {}
-  for slot = 1, TACTICS.count do
+  for slot = 1, tactic_count() do
     if d.tactics[slot] then
       out[d.tactics[slot]] = true
     end
@@ -82,7 +88,7 @@ local function held(d)
 end
 
 function L.tactics_done(d)
-  for slot = 1, TACTICS.count do
+  for slot = 1, tactic_count() do
     if not d.tactics[slot] then
       return false
     end
@@ -92,7 +98,7 @@ end
 
 -- The offer of tactic slot `slot` (1-based), kept until it is picked: { { id, rarity } }.
 function L.tactic_candidates(d, slot)
-  if slot < 1 or slot > TACTICS.count or d.tactics[slot] then
+  if slot < 1 or slot > tactic_count() or d.tactics[slot] then
     return {}
   end
   local of, taken = by_id(), held(d)
@@ -137,7 +143,7 @@ function L.tactic_pick(d, slot, i)
   return t.id
 end
 
--- The loadout as the stored roster keeps it.
+-- The loadout as a stored squad keeps it.
 function L.doc(d)
   local tactics = {}
   for slot = 1, TACTICS.count do
@@ -146,7 +152,7 @@ function L.doc(d)
   return { kit = d.kit or 0, tactics = tactics }
 end
 
--- The stored loadout back on draft `d` (an older roster has none: the team's own kit and tactics).
+-- The stored loadout back on draft `d` (an older squad has none: the team's own kit and tactics).
 function L.from_doc(d, doc)
   if type(doc) ~= "table" then
     return d
@@ -175,15 +181,15 @@ end
 function L.publish(r)
   local team, d = r.pool.team, r.draft
   local kit = d and d.kit or nil
-  local any = false
+  local count, any = tactic_count(), false
   if d then
-    for slot = 1, TACTICS.count do
+    for slot = 1, count do
       any = any or d.tactics[slot] ~= nil
     end
   end
   local ok = pcall(VRFW.native.table_set, KIT_TABLE, team, kit)
   for slot = 0, ENGINE_SLOTS - 1 do
-    local id = any and (d.tactics[slot + 1] or 0) or nil
+    local id = any and (slot < count and d.tactics[slot + 1] or 0) or nil
     ok = pcall(VRFW.native.table_set, TACTIC_TABLE, { team, slot }, id) and ok
   end
   if not ok then
@@ -209,8 +215,9 @@ function VictoryRoadDeluxe.BattleBayDraftLoadout()
     return false
   end
   local d = r.draft
-  local out = { true, d and d.kit or 0, TACTICS.count }
-  for slot = 1, TACTICS.count do
+  local count = tactic_count()
+  local out = { true, d and d.kit or 0, count }
+  for slot = 1, count do
     out[#out + 1] = d and d.tactics[slot] or 0
   end
   return table.unpack(out)
@@ -236,7 +243,7 @@ end
 -- A draft the loadout may change: one being picked or complete.
 local function open_draft()
   local r = Shared.with()
-  if not r or not r.draft or (r.phase ~= Shared.PICKING and r.phase ~= Shared.COMPLETE) then
+  if not r or not r.draft or not Shared.is_open(r) then
     return nil
   end
   return r

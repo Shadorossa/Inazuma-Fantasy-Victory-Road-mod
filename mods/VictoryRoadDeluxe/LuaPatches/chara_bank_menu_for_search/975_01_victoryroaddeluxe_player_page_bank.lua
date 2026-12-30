@@ -1636,14 +1636,13 @@ do
 
   -- The pointer moving in the right half of the screen while the plate shows does not switch the bank to its lineup.
   B.POINTER_MOVED = {VRFW.commands.POINTER_MOVED, VRFW.commands.POINTER_MOVED_BY_MOUSE}   -- the pointer-moved commands (two game builds)
-  B.SCREEN_WIDTH = 4207852906   -- a game command whose name is not known: (2) -> the screen's width in pointer units
   VRFW.host.hook_command(B.POINTER_MOVED, function(nxt, id, ...)
     local moved = nxt(id, ...)
     if moved and B.inStep and B.ui == 0 and VictoryRoadDeluxe.PAGE_BANK_POINTER_KEEP ~= false and Want() then
       -- Runs the retail test that follows.
-      local okx, x = pcall(VRFW.host.menu_command, VRFW.commands.POINTER_POSITION, 10)
-      local w = VRFW.host.command(B.SCREEN_WIDTH, 2)
-      if okx and type(x) == "number" and type(w) == "number" and x - w / 2 >= 0 then
+      local x = VRFW.screen_space.pointer()
+      local w = VRFW.host.command(VRFW.commands.SCREEN_SIZE, 2)
+      if type(x) == "number" and type(w) == "number" and x - w / 2 >= 0 then
         return false                                             -- right half: no switch to the lineup
       end
     end

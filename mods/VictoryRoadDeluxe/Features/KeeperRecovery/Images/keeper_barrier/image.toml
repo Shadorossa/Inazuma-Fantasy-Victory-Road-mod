@@ -5,16 +5,15 @@ type = "VRFW.Image"
 # comes back. The fill layer draws full / filling cut to the barrier's level at run time (VRFW.sprite_clip,
 # docs/framework/sprite-clip.md). Cells of 176 x 48 px = 88 x 24 layout units.
 
-[[VRFW.ImageTexture]]
-atlas = "#/menu/02_btl/victoryroaddeluxe_keeper_barrier/victoryroaddeluxe_keeper_barrier.g4tx"
-png = "keeper_barrier.png"
-sprites = [
-  { id = "victoryroaddeluxe_keeper_barrier_l_broken", x = 0, y = 0, size = [176, 48] },
-  { id = "victoryroaddeluxe_keeper_barrier_l_empty", x = 180, y = 0, size = [176, 48] },
-  { id = "victoryroaddeluxe_keeper_barrier_l_full", x = 360, y = 0, size = [176, 48] },
-  { id = "victoryroaddeluxe_keeper_barrier_l_filling", x = 540, y = 0, size = [176, 48] },
-  { id = "victoryroaddeluxe_keeper_barrier_r_broken", x = 0, y = 52, size = [176, 48] },
-  { id = "victoryroaddeluxe_keeper_barrier_r_empty", x = 180, y = 52, size = [176, 48] },
-  { id = "victoryroaddeluxe_keeper_barrier_r_full", x = 360, y = 52, size = [176, 48] },
-  { id = "victoryroaddeluxe_keeper_barrier_r_filling", x = 540, y = 52, size = [176, 48] },
+VRFW.ImageTexture = [
+  { atlas = "#/menu/02_btl/victoryroaddeluxe_keeper_barrier/victoryroaddeluxe_keeper_barrier.g4tx", png = "keeper_barrier.png", sprites = [
+    { id = "victoryroaddeluxe_keeper_barrier_l_broken", x = 0, y = 0, size = [176, 48] },
+    { id = "victoryroaddeluxe_keeper_barrier_l_empty", x = 180, y = 0, size = [176, 48] },
+    { id = "victoryroaddeluxe_keeper_barrier_l_full", x = 360, y = 0, size = [176, 48] },
+    { id = "victoryroaddeluxe_keeper_barrier_l_filling", x = 540, y = 0, size = [176, 48] },
+    { id = "victoryroaddeluxe_keeper_barrier_r_broken", x = 0, y = 52, size = [176, 48] },
+    { id = "victoryroaddeluxe_keeper_barrier_r_empty", x = 180, y = 52, size = [176, 48] },
+    { id = "victoryroaddeluxe_keeper_barrier_r_full", x = 360, y = 52, size = [176, 48] },
+    { id = "victoryroaddeluxe_keeper_barrier_r_filling", x = 540, y = 52, size = [176, 48] },
+  ] },
 ]

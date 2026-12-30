@@ -6,21 +6,13 @@ type = "VRFW.Menu"
 
 [[VRFW.MenuPatch]]
 menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_skill_cooldown", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_band", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
-
-# A shot's damage to the keeper's barrier left of the clock («✸ 25  ● 30 s», owner 2026-12-15): a second copy, its own
-# size (VRFW's [config.barrier_badge] size).
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_skill_barrier_damage", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_cooldown", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
-
-# The move's difficulty left of both («Dif. 120»): a third copy, one text, no glyph.
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-add_layer = { name = "victoryroaddeluxe_skill_difficulty", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_barrier_damage", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] }
-
-# They hang on the move cards' anchor, as the plain card: the graft puts them at the card's centre and scale.
-[[VRFW.MenuPatch]]
-menu = "ability_list_menu"
-layer = "item01_20_detail_win_attach_locator"
-attach = [{ layer = "victoryroaddeluxe_skill_cooldown", joint = "_atc_spwin02" }, { layer = "victoryroaddeluxe_skill_barrier_damage", joint = "_atc_spwin02" }, { layer = "victoryroaddeluxe_skill_difficulty", joint = "_atc_spwin02" }]
+changes = [
+  { add_layer = { name = "victoryroaddeluxe_skill_cooldown", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_band", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] } },
+  # A shot's damage to the keeper's barrier left of the clock («✸ 25  ● 30 s», owner 2026-12-15): a second copy, its own
+  # size (VRFW's [config.barrier_badge] size).
+  { add_layer = { name = "victoryroaddeluxe_skill_barrier_damage", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_cooldown", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] } },
+  # The move's difficulty left of both («Dif. 120»): a third copy, one text, no glyph.
+  { add_layer = { name = "victoryroaddeluxe_skill_difficulty", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_barrier_damage", groups = [{ group = "ability_list_menu", flags = [0, 0, 0, 0, 1, 0] }] } },
+  # They hang on the move cards' anchor, as the plain card: the graft puts them at the card's centre and scale.
+  { layer = "item01_20_detail_win_attach_locator", attach = [{ layer = "victoryroaddeluxe_skill_cooldown", joint = "_atc_spwin02" }, { layer = "victoryroaddeluxe_skill_barrier_damage", joint = "_atc_spwin02" }, { layer = "victoryroaddeluxe_skill_difficulty", joint = "_atc_spwin02" }] },
+]

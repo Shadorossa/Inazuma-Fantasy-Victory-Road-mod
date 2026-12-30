@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# A card of the Nuzlocke mode (Modes/Nuzlocke/cards.toml), read by Modes/Nuzlocke/Scripts/lib/nuzlocke/cards.lua.
+
+[[add]]
+label = {
+  en = "Nuzlocke cards",
+  es = "Cartas de Nuzlocke",
+}
+doc = {
+  en = "The boons and curses of the Nuzlocke mode, drawn after a win.",
+  es = "Las ventajas y maldiciones del modo Nuzlocke, que salen tras una victoria.",
+}
+id = "VictoryRoadDeluxe.NuzlockeCard"
+version = 1
+kind_folder = "Modes/Nuzlocke"
+
+[add.entry.NuzlockeCard]
+doc = "one card; its passive is VictoryRoadDeluxe.Nuzlocke_<Id>, its texts VictoryRoadDeluxe.Nuzlocke.card_<id> and …_text"
+id = { type = "string", required = true, doc = "the card's name, kept in the run" }
+family = { type = "string", doc = "what it changes: one card per family in a draw" }
+boon = { type = "bool", required = true, doc = "true = good for the player" }
+holder = { type = "string", doc = "whose players carry its passive: team or rival" }
+amount = { type = "number", doc = "what one copy changes, as its text says it" }
+at_once = { type = "string", doc = "what a card without a passive does when it is taken: second_life, devil_deal, purification, double_up, …" }
+legendary = { type = "bool", doc = "true = one in [config.nuzlocke] legendary_one_in" }

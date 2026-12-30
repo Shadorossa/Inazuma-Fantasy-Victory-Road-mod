@@ -1,0 +1,217 @@
+type = "VRFW.Menu"
+# The item shops drawn as «Habilidades» (owner 2026-12-28): the menu's part. A narrow list of 18 thin rows, the 3D model of
+# the focused keshin, totem, miximax, mode change or awakening in the middle, its card and boxes at the right and a strip
+# with how many are owned, how many are equipped and the price. Script: graft victoryroaddeluxe_keshin_skill_model
+# (its stem shop_menu_buy; skill_screen.toml [shop], shop_screen.toml). Off with its option row: the game's shop.
+if_option = "shop_3d"
+
+# ------------------------------------------------------------------ the list
+
+# The game's list layout with 12 more row joints at the pitch of «Habilidades» (68), its scissor and scroll bar as tall as
+# the 18 rows (18 x 68 + 2). A copy: other screens' objects draw the game's one.
+[[VRFW.MenuLayout]]
+file = "common/menu/150_shop/shop01/victoryroaddeluxe_shop_list/victoryroaddeluxe_shop_list.g4pkm"
+from = "common/menu/150_shop/shop01/shop01_01/shop01_01.g4pkm"
+joints = [
+  { joint = "_scissor_list01", translate = [-123.0, -277.0, 0.0], scale = [1020.0, 1226.0, 1.0] },
+  { joint = "_pos_scr_base01", translate = [895.0, -277.0, 0.0] },
+  { joint = "_scr_line01", scale = [28.0, 1226.0, 1.0] },
+  { joint = "_scr_obj01", scale = [28.0, 1226.0, 1.0] },
+  { joint = "_list00", translate = [0.0, 33.0, 0.0] },
+  { joint = "_list01", translate = [0.0, -35.0, 0.0] },
+  { joint = "_list02", translate = [0.0, -103.0, 0.0] },
+  { joint = "_list03", translate = [0.0, -171.0, 0.0] },
+  { joint = "_list04", translate = [0.0, -239.0, 0.0] },
+  { joint = "_list05", translate = [0.0, -307.0, 0.0] },
+  { joint = "_list06", translate = [0.0, -375.0, 0.0] },
+  { joint = "_list07", translate = [0.0, -443.0, 0.0] },
+  { joint = "_list08", parent = "_pos_list_atc01", translate = [0.0, -511.0, 0.0] },
+  { joint = "_list09", parent = "_pos_list_atc01", translate = [0.0, -579.0, 0.0] },
+  { joint = "_list10", parent = "_pos_list_atc01", translate = [0.0, -647.0, 0.0] },
+  { joint = "_list11", parent = "_pos_list_atc01", translate = [0.0, -715.0, 0.0] },
+  { joint = "_list12", parent = "_pos_list_atc01", translate = [0.0, -783.0, 0.0] },
+  { joint = "_list13", parent = "_pos_list_atc01", translate = [0.0, -851.0, 0.0] },
+  { joint = "_list14", parent = "_pos_list_atc01", translate = [0.0, -919.0, 0.0] },
+  { joint = "_list15", parent = "_pos_list_atc01", translate = [0.0, -987.0, 0.0] },
+  { joint = "_list16", parent = "_pos_list_atc01", translate = [0.0, -1055.0, 0.0] },
+  { joint = "_list17", parent = "_pos_list_atc01", translate = [0.0, -1123.0, 0.0] },
+  { joint = "_list18", parent = "_pos_list_atc01", translate = [0.0, -1191.0, 0.0] },
+  { joint = "_list19", parent = "_pos_list_atc01", translate = [0.0, -1259.0, 0.0] },
+]
+
+# mViewNum = the rows in view, mLocatorNum = the row joints (the view, one above and one below). The copy's stem has no
+# atlas of its own: the game's is named.
+[[VRFW.MenuObjectSet]]
+object = "shop01_01_list_base"
+set = [
+  { parameter = "SkeletonAnime", values = { 1 = "common/menu/150_shop/shop01/victoryroaddeluxe_shop_list/victoryroaddeluxe_shop_list.g4pkm" } },
+  { parameter = "mViewNum", values = { 1 = 18 } },
+  { parameter = "mLocatorNum", values = { 1 = 20 } },
+]
+add = [
+  { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/150_shop/shop01/shop01_01/shop01_01.g4tx"], after = { parameter = "SkeletonAnime" } },
+]
+
+# The row, 72 px high instead of 104, everything on one line (only the item shop draws it).
+[[VRFW.MenuLayout]]
+file = "common/menu/150_shop/shop01/shop01_02/shop01_02.g4pkm"
+joints = [
+  { joint = "_list_base_m01_on", translate = [-98.0, 36.0, 0.0], scale = [970.0, 72.0, 1.0] },
+  { joint = "_list_base_m01_off", translate = [-98.0, 36.0, 0.0], scale = [970.0, 72.0, 1.0] },
+  { joint = "_list_base_m01_ol", translate = [-98.0, 36.0, 0.0], scale = [970.0, 72.0, 1.0] },
+  { joint = "_list_base_m01_ok", translate = [-98.0, 36.0, 0.0], scale = [970.0, 72.0, 1.0] },
+  # left: the icon of each kind, the element, the name
+  { joint = "_icon_item_dmy01", translate = [53.0, 25.0, 0.0], scale = [50.0, 50.0, 1.0] },
+  { joint = "_icon_synergy_dmy01", translate = [53.0, 25.0, 0.0], scale = [50.0, 50.0, 1.0] },
+  { joint = "_synergy_icon_base01", translate = [46.0, 32.0, 0.0], scale = [64.0, 64.0, 1.0] },
+  { joint = "_icon_area_dmy01", translate = [53.0, 25.0, 0.0], scale = [50.0, 50.0, 1.0] },
+  { joint = "_icon_buff_dmy01", translate = [56.0, 22.0, 0.0], scale = [44.0, 44.0, 1.0] },
+  { joint = "_list_chr_dmy01", translate = [44.0, 36.0, 0.0], scale = [72.0, 72.0, 1.0] },
+  { joint = "_type_base01", translate = [109.0, 18.0, 0.0], scale = [36.0, 36.0, 1.0] },
+  { joint = "_list_type_dmy01", translate = [112.0, 15.0, 0.0], scale = [30.0, 30.0, 1.0] },
+  { joint = "_text_coach01_on", translate = [151.0, 27.0, 0.0], scale = [415.0, 54.0, 1.0] },
+  { joint = "_text_list01_on", translate = [109.0, 27.0, 0.0], scale = [457.0, 54.0, 1.0] },
+  { joint = "_text_coach01_off", translate = [151.0, 27.0, 0.0], scale = [415.0, 54.0, 1.0] },
+  { joint = "_text_list01_off", translate = [109.0, 27.0, 0.0], scale = [457.0, 54.0, 1.0] },
+  # middle: how many are owned, the stock left or «sold out» under it; the equipped count is in the strip
+  { joint = "_pos_have01", translate = [579.0, 20.0, 0.0] },
+  { joint = "_pos_stock01", translate = [583.0, -8.0, 0.0] },
+  { joint = "_pos_soldout01", translate = [-12.0, 0.0, 0.0] },
+  { joint = "_pos_equip01", translate = [-4000.0, 0.0, 0.0] },
+  { joint = "_icon_position_dmy01", translate = [486.0, 12.0, 0.0] },
+  { joint = "_icon_position_dmy02", translate = [530.0, 12.0, 0.0] },
+  # right: the price, and left of it the second one of a row that costs two kinds of token
+  { joint = "_pos_use_token01", translate = [455.0, 19.0, 0.0] },
+  { joint = "_pos_token01", translate = [258.0, 0.0, 0.0] },
+  { joint = "_pos_token02", translate = [0.0, 0.0, 0.0] },
+  # the «new» mark, the spirit icon, the pointer's area
+  { joint = "_atc_new01", translate = [52.0, 18.0, 0.0] },
+  { joint = "_atc_spirit01", translate = [78.0, 0.0, 0.0], scale = [0.24, 0.24, 1.0] },
+  { joint = "_pos_atc_free01", translate = [559.0, 0.0, 0.0] },
+  { joint = "_touch_list01", translate = [-89.0, 27.0, 0.0], scale = [982.0, 54.0, 1.0] },
+]
+
+# One instance per row joint.
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+changes = [
+  { layer = "shop01_02_list_item", count = 20 },
+  { layer = "cmn01_10_new_icon", count = 20 },
+  { layer = "cmn01_14_new_icon_small", count = 20 },
+  { layer = "cmn01_07_sprit_icon", count = 20 },
+]
+
+# ------------------------------------------------------------------ the strip's values and the ball's flat picture
+
+# The shop's token plate without its plate, on one line: a label, a token icon and a number. A digit is 18 px wide
+# (shop_screen.toml [strip] digit).
+[[VRFW.MenuLayout]]
+file = "common/menu/150_shop/shop01/victoryroaddeluxe_shop_value/victoryroaddeluxe_shop_value.g4pkm"
+from = "common/menu/150_shop/shop01/shop01_04d/shop01_04d.g4pkm"
+joints = [
+  { joint = "_token_base01", translate = [0.0, 0.0, 0.0], scale = [0.0, 0.0, 1.0] },
+  { joint = "_token_base01_ol", translate = [0.0, 0.0, 0.0], scale = [0.0, 0.0, 1.0] },
+  { joint = "_icon_check01", translate = [0.0, 0.0, 0.0], scale = [0.0, 0.0, 1.0] },
+  { joint = "_text_token01", translate = [-94.0, 18.0, 0.0], scale = [188.0, 30.0, 1.0] },
+  { joint = "_icon_token_dmy01", translate = [-60.0, 20.0, 0.0], scale = [40.0, 40.0, 1.0] },
+  { joint = "_num_token01", translate = [40.0, 13.0, 0.0] },
+  { joint = "_num_token_dmy01", translate = [-18.0, 0.0, 0.0], scale = [18.0, 27.0, 1.0] },
+]
+
+# Over the cards (team00_30 draws at 570); no pointer area nor cursor.
+[[VRFW.MenuObject]]
+name = "victoryroaddeluxe_shop_value"
+from = "shop01_04d_token_item_5dig"
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+set = [
+  { parameter = "SkeletonAnime", values = { 1 = "common/menu/150_shop/shop01/victoryroaddeluxe_shop_value/victoryroaddeluxe_shop_value.g4pkm" } },
+  { parameter = "m_drawPriority", values = { 1 = 575 } },
+  { parameter = "DispMaxValue", match = { 1 = "num_token01_04" }, values = { 2 = 999999 } },
+]
+add = [
+  { block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/150_shop/shop01/shop01_04d/shop01_04d.g4tx"], after = { parameter = "SkeletonAnime" } },
+]
+
+# ------------------------------------------------------------------ the model and the boxes of «Habilidades»
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+changes = [
+  # the model and the two built ahead (skill_model.toml)
+  { add_layer = { name = "victoryroaddeluxe_keshin_skill_model", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_keshin_skill_model_2", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_keshin_skill_model_3", object = "victoryroaddeluxe_keshin_skill_model", count = 1, groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  # the boxes round the card, on the cards' anchor (passive_box.toml)
+  { add_layer = { name = "victoryroaddeluxe_keshin_passive_box", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "team00_30_aura_keshin_detail_info", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_skill_top_card", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_keshin_passive_box", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_totem_cell_1", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_top_card", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_totem_cell_2", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_1", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_totem_cell_3", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_2", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_totem_cell_4", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_3", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_totem_cell_5", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_4", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_totem_cell_6", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_5", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_skill_bar_2", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_totem_cell_6", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_skill_bar_3", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_2", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_skill_bar_4", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_3", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_skill_bar_5", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_4", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_skill_bar_6", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_5", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effects", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_skill_bar_6", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effect_row_1", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effects", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effect_row_2", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effect_row_1", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effect_row_3", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effect_row_2", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effect_row_4", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effect_row_3", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effect_row_5", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effect_row_4", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effect_row_6", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effect_row_5", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effect_row_7", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effect_row_6", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effect_row_8", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effect_row_7", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_effect_row_9", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effect_row_8", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_panel", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_effect_row_9", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_info", object = "victoryroaddeluxe_keshin_passive_box", count = 1, after = "victoryroaddeluxe_awakening_panel", groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  # the user plates of a miximax or a mode change and what an awakening's panels draw on (aura_users.toml), then the strip
+  # of the shop: its plate and its values, the last one the ball's flat picture
+  { add_layer = { name = "victoryroaddeluxe_panel_quad", object = "vrfw_pc_plate", count = 30, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_awakening_info", groups = [{ group = "shop_menu_buy", flags = [0, 1, 1, 0, 1, 0] }] }, resources = ["#/menu/220_img/vrfw_plain/vrfw_plain.g4tx", "#/menu/220_img/vrfw_ui_flat/vrfw_ui_flat.g4tx"] },
+  { add_layer = { name = "victoryroaddeluxe_aura_user", object = "team00_30_p2_armed_chara_list_item", count = 20, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_panel_quad", groups = [{ group = "shop_menu_buy", flags = [0, 1, 1, 0, 1, 0] }] }, resources = ["#/menu/102_team/team00/team00_30_p2/<LG>/team00_30_p2.g4tx"] },
+  { add_layer = { name = "victoryroaddeluxe_panel_text", object = "victoryroaddeluxe_panel_text", count = 48, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_aura_user", groups = [{ group = "shop_menu_buy", flags = [0, 1, 1, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_awakening_dots", object = "vrfw_page_dot", count = 9, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_panel_text", groups = [{ group = "shop_menu_buy", flags = [0, 1, 1, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_shop_plate", object = "victoryroaddeluxe_keshin_passive_box", count = 1, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_awakening_dots", groups = [{ group = "shop_menu_buy", flags = [0, 1, 1, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_shop_value", object = "victoryroaddeluxe_shop_value", count = 5, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_shop_plate", groups = [{ group = "shop_menu_buy", flags = [0, 1, 1, 0, 1, 0] }] } },
+  # a focused ball in 3D, as the screen «Change ball» draws it (TeamBall/Menus/ball_screen.toml), and its shadow
+  { add_layer = { name = "victoryroaddeluxe_ball_model", object = "victoryroaddeluxe_ball_model", count = 1, groups = [{ group = "shop_menu_buy", flags = [0, 0, 0, 0, 1, 0] }] } },
+  { add_layer = { name = "victoryroaddeluxe_shop_ball_shadow", object = "vrfw_pc_plate", count = 1, align = ["right", "middle"], scale = 0.2, after = "victoryroaddeluxe_shop_value", groups = [{ group = "shop_menu_buy", flags = [0, 1, 1, 0, 1, 0] }] }, resources = ["#/menu/220_img/team_ball_ui/team_ball_ui.g4tx"] },
+  { layer = "item01_20_detail_win_attach_locator", attach = [
+    { layer = "victoryroaddeluxe_keshin_passive_box", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_skill_top_card", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_totem_cell_1", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_totem_cell_2", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_totem_cell_3", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_totem_cell_4", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_totem_cell_5", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_totem_cell_6", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_skill_bar_2", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_skill_bar_3", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_skill_bar_4", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_skill_bar_5", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_skill_bar_6", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effects", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effect_row_1", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effect_row_2", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effect_row_3", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effect_row_4", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effect_row_5", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effect_row_6", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effect_row_7", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effect_row_8", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_effect_row_9", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_panel", joint = "_atc_spwin02" },
+    { layer = "victoryroaddeluxe_awakening_info", joint = "_atc_spwin02" },
+  ] },
+  # the icons of the awakening's and the miximax's effects (passive_box.toml)
+  { resources = ["#/menu/200_icon/15_icon_common/icon_common.g4tx", "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx", "#/menu/200_icon/08_icon_teambuff/<LG>/icon_teambuff.g4tx"] },
+  # the keys of the boxes; L2 / R2 stay the shop's
+  { add_commands = [
+    { layer = "shop01_01_list_base", input = "CMD_VICTORYROADDELUXE_KESHIN_ARMOUR", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.KeshinArmour.Toggle" },
+    { layer = "shop01_01_list_base", input = "CMD_VRFW_MOUSE_LEFT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningFace.Click" },
+    { layer = "shop01_01_list_base", input = "CMD_VICTORYROADDELUXE_AWAKENING_PAGE_PREV", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningPage.Prev" },
+    { layer = "shop01_01_list_base", input = "CMD_VICTORYROADDELUXE_AWAKENING_PAGE_NEXT", command = "CMD_FUNCTION", arg = "VictoryRoadDeluxe.AwakeningPage.Next" },
+  ] },
+]

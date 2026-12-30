@@ -1,41 +1,61 @@
 type = "VRFW.Animation"
-read_order = "SDSeries"
 owner = "match"
-# The cut-in of Sunlit Stream: the SD move's three shots (171304900) on Photon Crash's event (ev62_00290), paced like a
-# Victory Road block cut-in and widened from the SD phone frame to the wide screen (owner-approved preview, scratch side
-# D:/agents/taiga/build/plan.json). Shot A is the rival coming in, shot B the river between the mountains under the sun,
-# shot C the stream sweeping the ball away. Each shot plays a stretch of Photon Crash's motion slowed to its length; the
-# cameras are the SD shots' own, held at retail block-camera distance (taiga/cameras.glb beside this file, a built asset
-# in `_frozen_assets.tsv` beside the files (family `taiga`)). Photon Crash's object is hidden: the SD pieces play in
-# Effects/taiga.toml.
+# The cut-in of Sunlit Stream: ev62_01550, the block cut-in the game ships without a move (no move row names whd01550, no
+# effect object, no sound). Its choreography is the SD move's (171304900): the user drops from the sky and strikes the
+# ground, the camera runs over the ground to the rival, looks past him at the user and turns to his face, and the user
+# takes the ball. The motions, the ball and the cameras are the game's own; Photon Crash (the move's base) gives
+# the banner and the sound track, which ev62_01550 lacks. The SD pieces play in the object ev62860300:
+# the water opening round his hand (c0010 to c0030), the river between the mountains as the sun comes up (c0040, no
+# stadium), the stream carrying the ball away (c0050, c0060).
 
 [[add]]
 id = "taiga"
 base = "VR.Technique.Photon_Crash"
 game_id = "ev62_86030"
-# The move sound effect is Photon Crash's spliced to the three shots (Sounds/taiga.toml).
+# Photon Crash's move sound effect spliced to these shots (Sounds/taiga.toml).
 sound_cue = "ev62_86030_me"
 telop = "taiga"
 cuts = [
-  { cut = "c0100", slot = "c0100", trim = [70, 84], warp = [[0, 0], [14, 89]], hide = ["ev62002900"] },
-  { cut = "c0100", slot = "c0100", trim = [150, 228], warp = [[0, 0], [78, 189]], hide = ["ev62002900", "s00"], map_visible = false },
-  { cut = "c0200", slot = "c0200", trim = [40, 104], warp = [[0, 0], [64, 86]], hide = ["ev62002900"] },
+  { from = "ev62_01550", cut = "c0100", slot = "c0100", whole = true },
+  { from = "ev62_01550", cut = "c0200", slot = "c0100", whole = true },
+  { from = "ev62_01550", cut = "c0300", slot = "c0100", whole = true },
+  { from = "ev62_01550", cut = "c0400", slot = "c0100", whole = true, map_visible = false },
+  { from = "ev62_01550", cut = "c0500", slot = "c0100", whole = true, trim = [0, 73], map_visible = false },
+  { from = "ev62_01550", cut = "c0500", slot = "c0100", whole = true, trim = [74, 155] },
 ]
 
-[[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.Technique.Taiga"
+# The base motion has no face in these cuts (eyes 3 = determined; mouth 0 = serious, 1 = smile, 3 = shout).
+[[VRFW.AnimationFace]]
+event = "taiga"
 cut = "c0010"
-glb = "cameras.glb"
-action = "camera:c0010"
+actor = "s00"
+eyes = 3
+mouth = 0
 
-[[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.Technique.Taiga"
-cut = "c0020"
-glb = "cameras.glb"
-action = "camera:c0020"
+[[VRFW.AnimationFace]]
+event = "taiga"
+cut = "c0010"
+actor = "s01"
+eyes = 3
+mouth = 0
 
-[[VRFW.AnimationCamera]]
-event = "VictoryRoadDeluxe.Technique.Taiga"
-cut = "c0030"
-glb = "cameras.glb"
-action = "camera:c0030"
+[[VRFW.AnimationFace]]
+event = "taiga"
+cut = "c0040"
+actor = "s00"
+eyes = 3
+mouth = 3
+
+[[VRFW.AnimationFace]]
+event = "taiga"
+cut = "c0050"
+actor = "s00"
+eyes = 3
+mouth = 0
+
+[[VRFW.AnimationFace]]
+event = "taiga"
+cut = "c0060"
+actor = "s00"
+eyes = 3
+mouth = 1

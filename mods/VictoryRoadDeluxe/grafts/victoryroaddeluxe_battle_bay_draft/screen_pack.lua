@@ -482,6 +482,9 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_start()
   local rec = B.slots[B.k + 1]
   local title = rec ~= nil and VictoryRoadDeluxe.battle_bay_draft_round_title(B.TXT_PICK_POS[rec.pos or 0],
     VictoryRoadDeluxe.battle_bay_draft_filled() + 1, #B.slots) or ""
+  if B.captain then
+    title = VictoryRoadDeluxe.battle_bay_draft_round_title(B.TXT_PICK_CAPTAIN, 1, #B.slots)
+  end
   VictoryRoadDeluxe.battle_bay_draft_pack_open("player", cards, title)
 end
 
@@ -778,6 +781,16 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_end()
   end
 end
 
+-- Whether nothing but the best card's glow moves in the pick phase: every face is up and the last shine has passed.
+local function pack_settled(pk)
+  for k = 1, pk.n do
+    if pk.cards[k].state ~= "face" then
+      return false
+    end
+  end
+  return pk.f >= pk.done + pk.shine
+end
+
 -- one frame of the pack (Step)
 function VictoryRoadDeluxe.battle_bay_draft_pack_step()
   local B = VictoryRoadDeluxe.battle_bay_draft
@@ -794,7 +807,12 @@ function VictoryRoadDeluxe.battle_bay_draft_pack_step()
     end
   elseif pk.phase == "pick" then
     pk.f = pk.f + 1
-    VictoryRoadDeluxe.battle_bay_draft_pack_render(true) -- the best card's glow and holo keep breathing
+    if pk.sel ~= B.csel or not pack_settled(pk) then
+      pk.sel = B.csel
+      VictoryRoadDeluxe.battle_bay_draft_pack_render(true)
+    elseif pk.cards[pk.best or 0] ~= nil then
+      render_card(pk, pk.cards[pk.best], true) -- only the best card's glow and holo keep breathing
+    end
   elseif pk.phase == "outro" then
     pk.of = pk.of + 1
     if pk.of >= pk.olen then

@@ -1,0 +1,67 @@
+type = "VRFW.Effect"
+# The effects of the Devoramentes cut-ins (cutins.toml beside this file) that play on another shot than in their base.
+
+[[VRFW.EffectEventEffect]]
+event = "VictoryRoadDeluxe.devoramentes_abyss"
+object = "ev60019300"
+cut = "c0010"
+clips = { c0010 = "c0100" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.EffectEventEffect]]
+event = "VictoryRoadDeluxe.devoramentes_abyss"
+object = "ev60019300"
+cut = "c0030"
+clips = { c0030 = "c0200" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.EffectEventEffect]]
+event = "VictoryRoadDeluxe.devoramentes_eclipse"
+object = "ev62009600"
+cut = "c0030"
+clips = { c0030 = "c0300" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# Jaws of Darkness and Amethyst Claw (wks_fantasy_mx000010_Zhavok): the mist of the third shot alone, on the ground from the first frame.
+[[VRFW.EffectRecolor]]
+object = "ev63009500"
+copy = "ev63919800"
+[VRFW.EffectRecolor.colors]
+others = { hide = true, pieces = ["_100_c_Ground_low", "_110_c_back_sc_low", "_194_c12_a_rot_aura_b1", "_195_c12_b_rot_aura_b3", "_196_c12_c_rot_aura_b2", "_241_c51_kira_B_z_low", "_242_c51_kira_M_z_low", "_243_c51_kira_line_z_low", "_244_c51_kira_line_z_low", "_290_c51_kira_W_z_low", "_291_c1_under_aura_b_1_low", "_336_c1_under_aura_b_2_low", "_400_c51_fakePar_02", "_410_c51_laser_last_05", "_429_c12_wep_aura_z_low", "_430_c12_wep_aura_z_low", "_431_c12_wep_aura_z_low", "_476_c51_ball_raund_b_z_low", "_477_c12_c_rot_aura_z_f5", "_478_c12_b_rot_aura_z_f6", "_479_c12_a_rot_aura_z_f4", "_523_c451_shock_sc_1", "_570_c451_shock_sc_1", "_571_c451_shock_sc_1", "_617_c451_shock_z_low", "_618_c4_shock_2", "_664_c51_shock_hit_1_low", "_712_c51_shock_sc_9", "_806_c51_ball_taura_f_z_low", "_853_c51_ball_top_aura_z_low", "_854_c1_under_aura_f_2_z_low", "_899_c51_ball_taura_add_z_low", "_900_BallAura_sub", "_900_c4_light_a_1_z_low", "_901_c4_light_a_2_z_low", "_902_c1_under_aura_f_1_z_low", "_911_BallAura", "_930_c34_ballKiseki_3", "_949_c51_ball_raund_f_z_low", "_950_c51_shock_sc_10_low", "_952_BallAura", "_953_BallAura_sub", "_954_BallAura_Light_side_Z", "_955_BallAura_Light_center_Z", "_955_c51_shock_hit_1_low", "_970_c52_shock_1", "_980_c52_shock_sc"] }
+
+[[VRFW.EffectEventEffect]]
+event = "VictoryRoadDeluxe.devoramentes_jaws"
+object = "ev63919800"
+cut = "c0010"
+clips = { c0010 = "c0300" }
+clip_frames = [1, 87]
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.EffectEventEffect]]
+event = "VictoryRoadDeluxe.devoramentes_jaws_fail"
+object = "ev63919800"
+cut = "c0010"
+clips = { c0010 = "c0300" }
+clip_frames = [1, 87]
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+# The same two: the catch without the glare in front of the ball, so the closed claws stay in sight.
+[[VRFW.EffectRecolor]]
+object = "ev63009500"
+copy = "ev63919900"
+[VRFW.EffectRecolor.colors]
+others = { hide = true, pieces = ["_806_c51_ball_taura_f_z_low", "_853_c51_ball_top_aura_z_low", "_899_c51_ball_taura_add_z_low", "_949_c51_ball_raund_f_z_low", "_954_BallAura_Light_side_Z", "_955_BallAura_Light_center_Z", "_900_c4_light_a_1_z_low", "_901_c4_light_a_2_z_low", "_911_BallAura", "_952_BallAura", "_900_BallAura_sub", "_953_BallAura_sub"] }
+
+[[VRFW.EffectEventEffect]]
+event = "VictoryRoadDeluxe.devoramentes_jaws"
+object = "ev63919900"
+cut = "c0040"
+clips = { c0040 = "c0400" }
+attach = { point = "point_eff", locator = "evp_eff01" }
+
+[[VRFW.EffectEventEffect]]
+event = "VictoryRoadDeluxe.devoramentes_jaws_fail"
+object = "ev63919900"
+cut = "c0040"
+clips = { c0040 = "c0400" }
+attach = { point = "point_eff", locator = "evp_eff01" }

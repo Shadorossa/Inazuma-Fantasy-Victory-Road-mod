@@ -729,40 +729,6 @@ help = {
 default = 1
 restart = true
 
-# Team keshin summoned alone (owner 2026-12-05): the `alone_option` of the two aura rules of
-# Features/KeshinPoints/Transforms_team_keshin_summons.toml (Arthur, Griffin), read at each press. On: a carrier of the
-# keshin itself whose partners are not on the pitch summons it alone, with its retail summon (`single_cut_in`), the
-# whole move cost from his own PEG pool and its retail move event; with the partners there the duo / trio stays.
-[[add]]
-id = "team_keshin_alone"
-parent = "VictoryRoadDeluxe.keshin_points"
-category_key = "mod_options.category_techniques"
-section_key = "mod_options.section_keshin"
-label = {
-  en = "Team keshin summoned alone",
-  es = "Keshin de equipo invocados en solitario",
-  fr = "Keshin d'équipe invoqués en solo",
-  de = "Allein beschworene Team-Keshin",
-  it = "Keshin di squadra evocati da soli",
-  pt = "Keshin de equipe invocados sozinhos",
-  ja = "チーム化身の単独召喚",
-  zh_hans = "团队化身单独召唤",
-  zh_hant = "團隊化身單獨召喚",
-}
-help = {
-  en = "On: a player who carries a team keshin summons it alone when his partners are missing, with the game's own scene. Off: it needs them.",
-  es = "Activado: quien lleva un keshin de equipo lo invoca solo si faltan sus compañeros, con la escena del juego. Desactivado: los necesita.",
-  fr = "Activé : un joueur qui porte un keshin d'équipe l'invoque seul si ses partenaires manquent, avec la scène du jeu. Désactivé : il les faut.",
-  de = "An: Wer ein Team-Keshin trägt, beschwört es allein, wenn seine Partner fehlen, mit der Szene des Spiels. Aus: Er braucht sie.",
-  it = "Attivo: chi porta un keshin di squadra lo evoca da solo se mancano i compagni, con la scena del gioco. Disattivo: servono loro.",
-  pt = "Ligado: quem leva um keshin de equipe o invoca sozinho se faltam os parceiros, com a cena do jogo. Desligado: precisa deles.",
-  ja = "オン：チーム化身を持つ選手は、仲間がいなくても一人で召喚でき、ゲーム本来の演出になる。オフ：仲間が必要。",
-  zh_hans = "开启：拥有团队化身的球员在搭档不在时可单独召唤，使用游戏原本的演出。关闭：需要搭档。",
-  zh_hant = "開啟：擁有團隊化身的球員在搭檔不在時可單獨召喚，使用遊戲原本的演出。關閉：需要搭檔。",
-}
-default = 0
-restart = false
-
 # Keshin tint (owner 2026-12-29): Features/KeshinTint uses switch = "keshin_tint", read when a cut-in starts, so a change
 # acts from the next special move.
 [[add]]
@@ -887,33 +853,70 @@ help = {
 default = 1
 restart = true
 
+# The team rules of the auras: the `team_aura_max_option` and `team_aura_cooldown_option` of
+# Content/Techniques/Hypertechniques/aura_rules.toml, read at every match start (no restart; both teams, the CPU too).
 [[add]]
-id = "start_in_form"  # row key VictoryRoadDeluxe.start_in_form; the `start_in_form_option` of Content/Techniques/Hypertechniques/Spirit/start_in_form.toml, read at every match load
+id = "team_aura_max"  # row key VictoryRoadDeluxe.team_aura_max; 0 = no limit
 category_key = "mod_options.category_techniques"
 section_key = "mod_options.section_hyper"
 label = {
-  en = "Miximax active from kick-off",
-  es = "Miximax activos desde el saque",
-  fr = "Miximax actifs dès le coup d'envoi",
-  de = "Miximax ab Anstoß aktiv",
-  it = "Miximax attivi dal calcio d'inizio",
-  pt = "Miximax ativos desde o pontapé de saída",
-  ja = "キックオフからミキシマックス",
-  zh_hans = "开场即极限合体",
-  zh_hant = "開場即極限合體",
+  en = "Active auras per team",
+  es = "Auras activas por equipo",
+  fr = "Auras actives par équipe",
+  de = "Aktive Auren pro Team",
+  it = "Aure attive per squadra",
+  pt = "Auras ativas por time",
+  ja = "チームの同時オーラ数",
+  zh_hans = "每队同时灵气数",
+  zh_hant = "每隊同時靈氣數",
 }
 help = {
-  en = "On: every player with a miximax, on both teams, starts the match in his form, as in GO Galaxy. Off: miximax are used in the match.",
-  es = "Activado: todo jugador con miximax, en ambos equipos, empieza el partido en su forma, como en GO Galaxy. Desactivado: se usan en el partido.",
-  fr = "Activé : tout joueur avec un miximax, dans les deux équipes, commence le match dans sa forme, comme dans GO Galaxy. Désactivé : en match.",
-  de = "An: Jeder Spieler mit Miximax, in beiden Teams, beginnt in seiner Form, wie in GO Galaxy. Aus: Miximax wird im Spiel benutzt.",
-  it = "Attivo: ogni giocatore con miximax, in entrambe le squadre, inizia nella sua forma, come in GO Galaxy. Disattivo: si usano in partita.",
-  pt = "Ligado: cada jogador com miximax, nos dois times, começa na sua forma, como em GO Galaxy. Desligado: são usados durante a partida.",
-  ja = "オン：ミキシマックスを持つ両チームの選手が、GOギャラクシーのようにその姿で試合を始める。オフ：試合中に使う。",
-  zh_hans = "开启：双方拥有极限合体的球员都以该形态开始比赛，与GO银河相同。关闭：在比赛中使用。",
-  zh_hant = "開啟：雙方擁有極限合體的球員都以該形態開始比賽，與GO銀河相同。關閉：在比賽中使用。",
+  en = "How many players of a team can have an aura active at once (keshin, totem, armour, Miximax...). Both teams. From the next match.",
+  es = "Cuántos jugadores de un equipo pueden tener un aura activa a la vez (keshin, tótem, armadura, Miximax...). Ambos equipos. Desde el próximo partido.",
+  fr = "Combien de joueurs d'une équipe peuvent avoir une aura active en même temps (keshin, totem, armure, Miximax...). Les deux équipes. Dès le prochain match.",
+  de = "Wie viele Spieler eines Teams gleichzeitig eine Aura aktiv haben können (Keshin, Totem, Rüstung, Miximax...). Beide Teams. Ab dem nächsten Spiel.",
+  it = "Quanti giocatori di una squadra possono avere un'aura attiva insieme (keshin, totem, armatura, Miximax...). Entrambe le squadre. Dalla prossima partita.",
+  pt = "Quantos jogadores de um time podem ter uma aura ativa ao mesmo tempo (keshin, totem, armadura, Miximax...). Os dois times. A partir da próxima partida.",
+  ja = "1チームで同時にオーラ（化身・ソウル・アームド・ミキシマックスなど）を発動できる人数。両チーム共通。次の試合から。",
+  zh_hans = "一支队伍可同时发动灵气（化身、魂兽、化身武装、极限合体等）的球员人数。双方相同。下一场比赛起生效。",
+  zh_hant = "一支隊伍可同時發動靈氣（化身、魂獸、化身武裝、極限合體等）的球員人數。雙方相同。下一場比賽起生效。",
 }
-default = 0
+values = [1, 2, 3, 4, 5, 6, 8, { value = 0, name = "team_aura_max_none", text = "No limit" }]
+default = 3
+original = 2
+order = 205
+restart = false
+
+[[add]]
+id = "team_aura_wait"  # row key VictoryRoadDeluxe.team_aura_wait; seconds of match time, 0 = no wait
+category_key = "mod_options.category_techniques"
+section_key = "mod_options.section_hyper"
+label = {
+  en = "Wait between auras",
+  es = "Espera entre auras",
+  fr = "Attente entre deux auras",
+  de = "Wartezeit zwischen Auren",
+  it = "Attesa tra le aure",
+  pt = "Espera entre auras",
+  ja = "オーラの発動間隔",
+  zh_hans = "灵气间隔",
+  zh_hant = "靈氣間隔",
+}
+help = {
+  en = "Seconds a team waits after one of its players starts an aura before another can start one. Awakenings do not count. From the next match.",
+  es = "Segundos que espera un equipo tras activar un aura para que otro jugador active la suya. Los despertares no cuentan. Desde el próximo partido.",
+  fr = "Secondes d'attente d'une équipe après une aura avant qu'un autre joueur active la sienne. Les éveils ne comptent pas. Dès le prochain match.",
+  de = "Sekunden, die ein Team nach einer Aura wartet, bis ein anderer Spieler seine starten kann. Erweckungen zählen nicht. Ab dem nächsten Spiel.",
+  it = "Secondi che una squadra aspetta dopo un'aura prima che un altro giocatore attivi la sua. I risvegli non contano. Dalla prossima partita.",
+  pt = "Segundos que um time espera depois de uma aura para outro jogador ativar a sua. Os despertares não contam. A partir da próxima partida.",
+  ja = "味方がオーラを発動してから、次の選手が発動できるまでの秒数。覚醒は対象外。次の試合から。",
+  zh_hans = "队伍中一名球员发动灵气后，另一名球员可发动前的等待秒数。觉醒不计。下一场比赛起生效。",
+  zh_hant = "隊伍中一名球員發動靈氣後，另一名球員可發動前的等待秒數。覺醒不計。下一場比賽起生效。",
+}
+values = [{ value = 0, name = "team_aura_wait_none", text = "No wait" }, 5, 10, 15, 20, 30, 45, 60]
+default = 10
+original = 0
+order = 206
 restart = false
 
 # Player birthdays: switches their x2 stats and «x2» badge only (the birthday data is always read) (docs/plans/mods/victoryroaddeluxe-player-birthdays.md).

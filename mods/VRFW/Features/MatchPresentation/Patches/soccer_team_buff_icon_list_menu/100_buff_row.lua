@@ -11,8 +11,6 @@ do
   local WATCH = VRFW.crc32("VRFW.buff_row")
   local TILE = 1516973567               -- soccer00_51_team_buff_icon, one instance per buff type
   local CONTROLLED = 3714366395         -- () -> ok, the controlled player's handle
-  local TEAM_PLAYER = 66484325          -- (team, place, true) -> ok, handle
-  local AURA = 26                       -- the field of SOCCER_CHARA_INFO with the aura's attribute
   local PLAYERS = 29
   local SUPER_TACTICS = 2188810356      -- (team, 0 / 1) -> ok, id / seconds left (shown rounded up: «^»)
   local TECHNICAL_COMBO = 705898086     -- (0 / 1) -> ok, team / count
@@ -40,8 +38,8 @@ do
       return #rows
     end
     for place = 0, PLAYERS - 1 do
-      local player = add(TEAM_PLAYER, team, place, "true")
-      add(VRFW.commands.SOCCER_CHARA_INFO, "@" .. player .. ".2", AURA)
+      local player = add(VRFW.commands.SOCCER_TEAM_PLAYER, team, place, "true")
+      add(VRFW.commands.SOCCER_CHARA_INFO, "@" .. player .. ".2", VRFW.soccer_chara_info.AURA)
     end
     add(SUPER_TACTICS, team, 0)
     add("^" .. SUPER_TACTICS, team, 1)

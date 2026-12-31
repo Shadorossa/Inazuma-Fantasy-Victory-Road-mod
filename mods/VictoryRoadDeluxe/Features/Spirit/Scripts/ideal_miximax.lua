@@ -179,7 +179,7 @@ end
 local function on_start(ev)
   local a, aura = ev and ev.actor, u32(ev and ev.skill or 0)
   if not (a and a.handle and Ideal.Needs(aura)) then return end
-  local list = choices(a.chara)
+  local list = choices(VRFW.players.card_of(a.handle))
   if #list == 0 then
     warn(string.format("match: actor %s: awakening %s started without an ideal miximax (no look picked)", hex(a.handle), hex(aura)))
     return

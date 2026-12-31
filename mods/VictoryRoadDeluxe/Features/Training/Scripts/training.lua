@@ -466,7 +466,7 @@ function Training.RivalLuckDelta(handle, card)
   return RivalTraining.luck_delta(handle, card)
 end
 
---- CMND_VICTORYROADDELUXE_TRAINING_LUCK_DELTA(handle) -> the committed luck delta of a saved player or a rival match player (0 = none).
+--- CMND_VICTORYROADDELUXE_TRAINING_LUCK_DELTA(handle) -> the committed luck delta of a saved player (a match copy: its saved owner's) or a rival match player (0 = none).
 function Training.LuckDelta(handle)
   if not RULES then return 0 end
   handle = handle_arg(handle)
@@ -476,6 +476,7 @@ function Training.LuckDelta(handle)
   if type(r) ~= "table" or type(r.param) ~= "number" then return 0 end
   local rival = RivalTraining.view_luck(handle, r.param)
   if rival then return rival end
+  handle = VRFW.card_moves.book.saved_handle(handle)
   local p = Player.read(handle)
   local points = p and Player.trained_points(p)
   if not points then return 0 end
@@ -484,11 +485,12 @@ function Training.LuckDelta(handle)
   return Store.luck(file, handle, p.card, points)
 end
 
---- The stats saved player `handle` shows ({ [0] kick … [8] luck }: base, bonuses, trained points and, while the training runs,
---- the trained luck), or nil and the reason when he can not be read. Read by the miximax stat transfer (the Spirit folders
---- (`<kind>/Spirit/`)) for the partner's stats. `split` (a training split "d0,...,d8", "" = untrained) stands for the
+--- The own stats of saved player `handle`, without his equipment's points ({ [0] kick … [8] luck }: base, own bonuses,
+--- trained points and, while the training runs, the trained luck), or nil and the reason when he can not be read. Read by
+--- the miximax stat transfer for the partner's stats (his equipment gives a miximax nothing, owner 2026-12-30) and,
+--- exported, by the equipment list for the items his stats cannot pay (Features/Equipment/Menus/equip_stat_floor.toml). `split` (a training split "d0,...,d8", "" = untrained) stands for the
 --- training of one of his builds instead of the one his record wears now (the partner set a miximax locks).
-function Training.ShownStats(handle, split)
+function Training.OwnStats(handle, split)
   handle = handle_arg(handle)
   if handle == 0 then return nil, "no player" end
   if not Player.ready() then return nil, "training player reader not ready" end
@@ -502,9 +504,9 @@ function Training.ShownStats(handle, split)
   if not p then return nil, why end
   local base, shown = {}, {}
   for i = 0, Rules.GAME_STATS - 1 do
-    local b, sum = Player.param_stat(p, i)
+    local b, _, own = Player.param_stat(p, i)
     if b == nil then return nil, "stat " .. i .. " not readable" end
-    base[i], shown[i] = b, math.max(sum, 1)
+    base[i], shown[i] = b, math.max(own, 1)
   end
   shown[Rules.LUCK] = Rules.card_luck(p.card, p.level, base)
   if d then

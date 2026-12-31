@@ -422,7 +422,7 @@ local function extra_kind(card, set)
   return nil
 end
 
--- Build `set` of card `card` (one he does not wear now) keeps no carrier `carrier` on its Mix slot: true when written.
+-- The stored text of build `set` of card `card` keeps no carrier `carrier` on its Mix slot: true when written.
 local function text_without_carrier(card, set, carrier)
   local ok, text, match = pcall(VRFW.call_export, "VRFW", "TeamLoadout.BuildGet", card, set)
   if not ok or type(text) ~= "string" or text == "" then return false end
@@ -434,33 +434,51 @@ local function text_without_carrier(card, set, carrier)
   return okp and put == true
 end
 
+-- The saved handles that play set `set` of card `card` now: the card (or the build a menu dresses him in) and his copies
+-- in the worn team (shadow records, each with a Mix slot of its own).
+local function playing(card, set)
+  local out = {}
+  if plays(card) == set then out[1] = card end
+  local ok, rows = pcall(VRFW.call_export, "VRFW", "TeamLoadout.WornSets")
+  rows = ok and rows or {}
+  local bank = card                                  -- the card itself when a copy is asked for
+  for _, r in ipairs(rows) do
+    if u32(r[1]) == card then bank = u32(r[2]) end
+  end
+  for _, r in ipairs(rows) do
+    local h = u32(r[1])
+    if h ~= card and u32(r[2]) == bank and r[3] == set then out[#out + 1] = h end
+  end
+  return out
+end
+
 --- (base[, base set]) -> true when the miximax of base card `base`'s set (nil = the set he plays now) is undone, and
---- the slot of the build to delete (-1 = none). Owner 2026-12-21: the set is as it was before the miximax, without the
---- pair and without its carrier on the Mix slot (emptied on him when he plays that set, in the set's text otherwise);
---- a set that only existed for the miximax (his «Miximax: <partner>» extra build) is deleted and its team slots play
---- his pure card: the menu caller deletes it (VictoryRoadDeluxe.card_builds.drop_extra writes the pure card on him at
---- once), a script caller through TeamLoadout.ExtraDelete.
+--- the slot of his «Miximax: <partner>» extra build that held it (-1 = none). The set keeps everything but the pair and
+--- its carrier on the Mix slot (emptied on every copy of him that plays that set and in the set's text). That extra build
+--- becomes a normal set (owner 2026-12-30): a menu caller turns it through VictoryRoadDeluxe.card_builds.keep_extra, a
+--- script through TeamLoadout.ExtraKeep.
 function VictoryRoadDeluxe.Miximax.Clear(base, set)
   base = u32(base)
   set = set ~= nil and set_number(set) or plays(base)
   local carrier = fusion_carrier()
   local ok = mx { op = "clear", hdl = base, set = set } == true
-  local drop, mix = -1, "kept"
+  local own_build, mix = -1, "kept"
   if ok then
-    if plays(base) == set then
-      if carrier ~= 0 and VictoryRoadDeluxe.SpiritSlots.MixGet(base) == carrier then
-        mix = VictoryRoadDeluxe.SpiritSlots.MixSet(base, 0) == true and "emptied on him" or "NOT emptied"
+    for _, h in ipairs(carrier ~= 0 and playing(base, set) or {}) do
+      if VictoryRoadDeluxe.SpiritSlots.MixGet(h) == carrier then
+        mix = VictoryRoadDeluxe.SpiritSlots.MixSet(h, 0) == true and "emptied on " .. hex(h) or "NOT emptied on " .. hex(h)
       end
-    elseif carrier ~= 0 and text_without_carrier(base, set, carrier) then
-      mix = "emptied in the set"
     end
-    if extra_kind(base, set) == SYSTEM then drop = set end
+    if carrier ~= 0 and text_without_carrier(base, set, carrier) then
+      mix = mix == "kept" and "emptied in the set" or mix .. " and in the set"
+    end
+    if extra_kind(base, set) == SYSTEM then own_build = set end
   end
   publish_locks(store().fusions)
   CHECK = nil
   info(string.format("clear %s set %d: %s, carrier %s%s", hex(base), set, ok and "undone" or "no such miximax", mix,
-    drop >= 0 and ", its miximax build goes" or ""))
-  return ok, drop
+    own_build >= 0 and ", his miximax build stays as a set" or ""))
+  return ok, own_build
 end
 
 --- (card, set) -> base, partner, ... (two card handles per miximax) of every miximax build `set` of card `card` holds as
@@ -476,18 +494,18 @@ function VictoryRoadDeluxe.Miximax.OnSet(card, set)
   return table.unpack(out)
 end
 
---- (card, set) -> base, build to delete, ... (two values per miximax undone): build `set` of card `card` is being
+--- (card, set) -> base, own build, ... (two values per miximax undone): build `set` of card `card` is being
 --- deleted, so every miximax it holds as the base's or the partner's set is undone first (VictoryRoadDeluxe.Miximax.Clear;
---- owner 2026-12-21: no miximax stays on a set that is gone, a later set of the same number never finds it). The build
---- to delete is the base's «Miximax: <partner>» build of a pair the partner's set ends (-1 = none).
+--- owner 2026-12-21: no miximax stays on a set that is gone, a later set of the same number never finds it). The own
+--- build is the base's «Miximax: <partner>» build of a pair the partner's set ends, kept as a set (-1 = none).
 function VictoryRoadDeluxe.Miximax.SetGone(card, set)
   card, set = u32(card), set_number(set)
   local out = {}
   for _, p in ipairs(pairs_of(store().fusions)) do
     if set > 0 and ((p.base == card and p.base_set == set) or (p.partner == card and p.partner_set == set)) then
-      local _, drop = VictoryRoadDeluxe.Miximax.Clear(p.base, p.base_set)
-      if p.base == card and p.base_set == set then drop = -1 end   -- the set itself is the one being deleted
-      out[#out + 1], out[#out + 2] = p.base, drop
+      local _, own_build = VictoryRoadDeluxe.Miximax.Clear(p.base, p.base_set)
+      if p.base == card and p.base_set == set then own_build = -1 end   -- the set itself is the one being deleted
+      out[#out + 1], out[#out + 2] = p.base, own_build
       info(string.format("set %d of %s goes: the miximax of %s set %d undone", set, hex(card), hex(p.base), p.base_set))
     end
   end
@@ -678,12 +696,22 @@ local function fused_aura(hdl)
   return type(p) == "table" and u32(p.fusion or 0) or 0
 end
 
+--- (card) -> true while the match player who plays with card `card` (a match copy) wears a miximax.
+function VictoryRoadDeluxe.Miximax.Running(card)
+  card = u32(card)
+  local ok, players = pcall(VRFW.extra_slot.players)
+  for hdl, p in pairs(ok and type(players) == "table" and players or {}) do
+    if u32(p.fusion or 0) ~= 0 and VRFW.players.card_of(hdl) == card then return true end
+  end
+  return false
+end
+
 -- the stat transfer and the PE of a fusion that starts in the match
 local function on_fusion_start(ev)
   local a = ev and ev.actor
   if not a or not a.handle or not StatTransfer.Owned() then return end
   -- the actor's card is a match copy; its saved owner's set he plays holds the stored pair
-  local chara = u32(a.chara or 0)
+  local chara = VRFW.players.card_of(a.handle)
   local l = record_of(chara)
   -- a stored pair gives its stats only to the miximax it made: a match script's miximax (the story) keeps the game's own
   local aura = fused_aura(a.handle)

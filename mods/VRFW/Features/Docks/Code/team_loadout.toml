@@ -129,6 +129,9 @@ list = [
   # (charaStHdl, slot) -> deleted, how many team slots play his pure card now
   { name = "BUILD_EXTRA_DELETE", handler = "ExtraDelete" },
 
+  # (charaStHdl, slot) -> the set that extra build became, its team slots play it (its fusion is undone); -1 = refused
+  { name = "BUILD_EXTRA_KEEP", handler = "ExtraKeep" },
+
   # (charaStHdl, kind, partner charaStHdl or 0) -> the slot of that extra build; -1 when none
   { name = "BUILD_EXTRA_FIND", handler = "ExtraFind" },
 
@@ -143,6 +146,9 @@ list = [
 
   # (team key | "", charaStHdl, appearance, slot | -1 = no set: his pure card) -> true when kept
   "BUILD_REF_PUT",
+
+  # (team key, charaStHdl, old appearances "k,k,..." in the new order, 0 = a member who had none) -> true when kept
+  "BUILD_REF_ORDER",
 ]
 
 [[commands]]

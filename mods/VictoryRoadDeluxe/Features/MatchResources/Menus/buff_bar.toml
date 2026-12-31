@@ -1,5 +1,5 @@
 # The PE and PEG bars of the aura buff row (soccer_team_buff_icon_list_menu): copies of the retail stamina gauge, one
-# per aura entry of the row (the game shows at most three), hung under the entry's player icon: the PE bar while his
+# per aura entry of the row (eleven: VRFW aura_row_places.toml), hung under the entry's player icon: the PE bar while his
 # miximax runs, under it the PEG bar while his PEG pool runs (the SP look for a totem). Left of each bar the icon of its
 # resource (PE, PEG or SP), on two more layers of the same gauge object showing only its frame mesh with the points HUD's
 # resource sprite. The PEG and SP fill sprites are the points HUD's; the PE bar draws the yellow retail hp_bar02, as the
@@ -48,25 +48,25 @@ copy = [
 [[VRFW.MenuPatch]]
 menu = "soccer_team_buff_icon_list_menu"
 changes = [
-  { add_layer = { name = "victoryroaddeluxe_points_buff_bar", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "soccer00_54_aura_recast_gauge", groups = [
+  { add_layer = { name = "victoryroaddeluxe_points_buff_bar", object = "victoryroaddeluxe_points_buff_bar", count = 11, after = "soccer00_54_aura_recast_gauge", groups = [
       { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
   ] }, resources = ["#/menu/02_btl/btl06/btl06_13/<LG>/btl06_13.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/victoryroaddeluxe_points_hud.g4tx", "#/menu/02_btl/victoryroaddeluxe_points_hud/<LG>/victoryroaddeluxe_points_tags.g4tx"] },
-  { add_layer = { name = "victoryroaddeluxe_points_buff_pe_bar", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_bar", groups = [
+  { add_layer = { name = "victoryroaddeluxe_points_buff_pe_bar", object = "victoryroaddeluxe_points_buff_bar", count = 11, after = "victoryroaddeluxe_points_buff_bar", groups = [
       { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
   ] } },
-  { add_layer = { name = "victoryroaddeluxe_points_buff_resource", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_pe_bar", groups = [
+  { add_layer = { name = "victoryroaddeluxe_points_buff_resource", object = "victoryroaddeluxe_points_buff_bar", count = 11, after = "victoryroaddeluxe_points_buff_pe_bar", groups = [
       { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
   ] } },
-  { add_layer = { name = "victoryroaddeluxe_points_buff_pe_resource", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_resource", groups = [
+  { add_layer = { name = "victoryroaddeluxe_points_buff_pe_resource", object = "victoryroaddeluxe_points_buff_bar", count = 11, after = "victoryroaddeluxe_points_buff_resource", groups = [
       { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
   ] } },
   # The change mode bar of a mode change entry (owner 2026-12-09, «Mitades fijas»): two half-width copies of the same
   # gauge side by side in the row's next stack slot, the blue half (the wait before his change can run again) on the
   # left, the red half (the changed form's time left) on the right; the entry's aura ring is hidden while it shows.
-  { add_layer = { name = "victoryroaddeluxe_points_buff_change_wait", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_pe_resource", groups = [
+  { add_layer = { name = "victoryroaddeluxe_points_buff_change_wait", object = "victoryroaddeluxe_points_buff_bar", count = 11, after = "victoryroaddeluxe_points_buff_pe_resource", groups = [
       { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
   ] } },
-  { add_layer = { name = "victoryroaddeluxe_points_buff_change_time", object = "victoryroaddeluxe_points_buff_bar", count = 3, after = "victoryroaddeluxe_points_buff_change_wait", groups = [
+  { add_layer = { name = "victoryroaddeluxe_points_buff_change_time", object = "victoryroaddeluxe_points_buff_bar", count = 11, after = "victoryroaddeluxe_points_buff_change_wait", groups = [
       { group = "soccer_team_buff_icon_list_menu", flags = [0, 0, 0, 0, 1, 0] },
   ] } },
 ]

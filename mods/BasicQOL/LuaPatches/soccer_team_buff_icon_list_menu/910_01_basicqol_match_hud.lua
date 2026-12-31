@@ -372,6 +372,7 @@ M.tiles = M.tiles or {}          -- his tiles, in order: { kind, atlas, sprite, 
 M.shown = M.shown or {}          -- [instance] = the tile key drawn on it (redrawn only when it changes)
 M.hdl = M.hdl or 0
 M.frame = M.frame or 0
+M.parts = M.parts or { own = {}, granted = {}, moves = {} }
 M.placed = M.placed or {}                   -- Each copy, keyed "<layer>:<instance>", maps to the row x (tile units) it was placed at.
 M.effect_sprites = M.effect_sprites or {}   -- [game passive id] = { atlas, sprite } or false
 M.image_icons = M.image_icons or {}         -- ["<mod>.<name>"] = { atlas, sprite } or false
@@ -477,8 +478,8 @@ local function HPS_MoveIcon(own, category)
   return VRFW.crc32(VRFW.atlases.ICON_COMMON), sprite
 end
 
--- Reads the tiles of player `hdl`: his slot passives, his granted passives, his passive-category moves.
-local function HPS_Read(hdl)
+-- The tiles of player `hdl`'s slot passives.
+local function HPS_ReadOwn(hdl)
   local tiles = {}
   local r = table.pack(VRFW.host.command(VRFW.commands.VRFW_PLAYER_PASSIVES, hdl))
   for i = 0, (tonumber(r[1]) or 0) - 1 do
@@ -489,9 +490,14 @@ local function HPS_Read(hdl)
         seconds = 0, amount = tonumber(r[at + 2]) or 0, percent = r[at + 3] == true, side = HPS_PassiveSide(r[at]) }
     end
   end
-  -- a granted passive's icon: the grant's own team buff icon, else the passive's declared icon, else the default; its
-  -- plate: the kind its declared hud_plate names (a harm: malus), else the granted plate
-  r = table.pack(VRFW.host.command(VRFW.commands.VRFW_PASSIVE_GRANTED, hdl))
+  return tiles
+end
+
+-- The tiles of player `hdl`'s granted passives. Icon: the grant's own team buff icon, else the passive's declared icon,
+-- else the default; plate: the kind its declared hud_plate names (a harm: malus), else the granted plate.
+local function HPS_ReadGranted(hdl)
+  local tiles = {}
+  local r = table.pack(VRFW.host.command(VRFW.commands.VRFW_PASSIVE_GRANTED, hdl))
   for i = 0, (tonumber(r[1]) or 0) - 1 do
     local at = 2 + i * 8
     local own = tonumber(r[at + 6]) or 0
@@ -502,9 +508,14 @@ local function HPS_Read(hdl)
       seconds = tonumber(r[at + 3]) or 0, amount = tonumber(r[at + 4]) or 0, percent = r[at + 5] == true,
       side = HPS_PassiveSide(r[at]) }
   end
-  -- a move of the passive category has no passive effect data: passives_unscoped_on_team decides its side; its icon is
-  -- its own team buff icon, else its category's icon_common sprite
-  r = table.pack(VRFW.host.command(VRFW.commands.VRFW_PASSIVE_MOVES, hdl))
+  return tiles
+end
+
+-- The tiles of player `hdl`'s passive-category moves. A move has no passive effect data: passives_unscoped_on_team
+-- decides its side; its icon is its own team buff icon, else its category's icon_common sprite.
+local function HPS_ReadMoves(hdl)
+  local tiles = {}
+  local r = table.pack(VRFW.host.command(VRFW.commands.VRFW_PASSIVE_MOVES, hdl))
   for i = 0, (tonumber(r[1]) or 0) - 1 do
     local at = 2 + i * 3
     local atlas, sprite = HPS_MoveIcon(r[at + 1], r[at + 2])
@@ -514,12 +525,36 @@ local function HPS_Read(hdl)
   return tiles
 end
 
--- Gives every tile read the key of what it shows (a tile is redrawn only when it changes).
+-- Gives every tile the key of what it shows (a tile is redrawn only when it changes); answers the key of the row.
 local function HPS_KeyTiles(tiles)
-  for _, t in ipairs(tiles) do
+  local row = {}
+  for i, t in ipairs(tiles) do
     t.key = table.concat({ t.kind, t.atlas, t.sprite, t.level, t.seconds, t.amount or 0, tostring(t.percent == true) }, ":")
+    row[i] = t.key .. ":" .. tostring(t.side)
   end
-  return tiles
+  return table.concat(row, "|")
+end
+
+-- Reads the tiles of player `hdl` in row order: slot passives, granted passives, moves. The granted ones carry timers and
+-- are read each time; the other two take turns (`all` = read every part, for a new player). True when the row changed.
+local function HPS_ReadRow(hdl, all)
+  local parts = M.parts
+  M.own_turn = all or not M.own_turn
+  if hdl == 0 then
+    parts.own, parts.granted, parts.moves = {}, {}, {}
+  else
+    if M.own_turn then parts.own = HPS_ReadOwn(hdl) end
+    if all or not M.own_turn then parts.moves = HPS_ReadMoves(hdl) end
+    parts.granted = HPS_ReadGranted(hdl)
+  end
+  local tiles = {}
+  for _, part in ipairs({ parts.own, parts.granted, parts.moves }) do
+    for _, t in ipairs(part) do tiles[#tiles + 1] = t end
+  end
+  local key = HPS_KeyTiles(tiles)
+  if key == M.row_key and #tiles == #M.tiles then return false end
+  M.tiles, M.row_key = tiles, key
+  return true
 end
 
 -- The tint of a kind of tile's plate (1, 1, 1 = the plate's own colour).
@@ -717,7 +752,7 @@ local function HPS_PlaceCopies()
 end
 
 -- One frame, right after the game's own Step drew its tiles for the same controlled player: reads his tiles every
--- passives_refresh_frames frames (or when he changes), redraws the changed tiles, and only when the row changed (his
+-- passives_refresh_frames frames (or when he changes; HPS_ReadRow), redraws the changed tiles, and only when the row changed (his
 -- tiles read again, a piece set up, a game tile shown or hidden) lays the row out, shows or hides the bar and places
 -- the added layers.
 local function HPS_Step()
@@ -745,8 +780,7 @@ local function HPS_Step()
   -- Read once like every hud_layout value (hud_config.lua keeps them for the menu's life).
   M.refresh_every = M.refresh_every or math.max(1, HPS_Value("passives_refresh_frames"))
   if changed or M.frame % M.refresh_every == 0 then
-    M.tiles = hdl ~= 0 and HPS_KeyTiles(HPS_Read(hdl)) or {}
-    M.dirty = true
+    M.dirty = HPS_ReadRow(hdl, changed) or M.dirty
   end
   local buff = BasicQOL.match_buff
   local version = buff ~= nil and buff.version() or 0

@@ -2251,7 +2251,7 @@ end
 -- set yet) gets a new set, a copy of what he wears (`pure`: of his own card as it is with no set, a set file's import). The base's set (owner 2026-12-21, docs/plans/bank-sets.md §5b):
 -- the set a bank screen edits; else his team slot's in the team in use, copied first when other teams play it too (the
 -- miximax is that team's alone), a new «Miximax: <partner>» build (his miximax extra build, a copy of what he wears)
--- when the slot names none; a base in no team, or on his own card in a bank, gets that new build outside any team.
+-- when the slot names none (a normal set when that partner's build holds his other miximax); a base in no team, or on his own card in a bank, gets that new build outside any team.
 -- Each wears his set while the pair is checked and stored (the partner's moves are the set's; the base's Mix slot
 -- takes the carrier), then what he wore before. Answers the Set code, the base's set and whether that set was made
 -- outside any team for it.
@@ -2278,9 +2278,9 @@ local function store_miximax(partner)
     return -1, 0
   end
   local function make(hdl)
-    if B == nil then return nil, false end
+    if B == nil then return nil end
     local slot, how = B.create_extra(hdl, "miximax", partner.hdl)
-    return slot, how == "made"
+    return slot, how == "set"
   end
   local code, base_made = -1, false
   local base_set, how, undo = TL.own_build(chara, make)
@@ -2289,14 +2289,15 @@ local function store_miximax(partner)
     code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner_set, base_set))) or -1
     if code ~= 0 and undo ~= nil then undo() end
   else
-    local slot, made = make(chara)
+    local slot, plain = make(chara)
     local base_worn = slot ~= nil and TL.set_wear(chara, slot) == true
-    Board.log("miximax base in no team: new set", tostring(slot), tostring(made), base_worn and "worn" or "not worn")
+    Board.log("miximax base in no team: new set", tostring(slot), plain and "set" or "extra build", base_worn and "worn" or "not worn")
     if base_worn then
       base_set, base_made = slot, true
       code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner_set, slot))) or -1
       TL.set_wear(chara, nil)
     end
+    if slot ~= nil and code ~= 0 then (plain and TL.set_delete or TL.extra_delete)(chara, slot) end
   end
   TL.set_wear(partner.hdl, nil)
   if code ~= 0 and made_set then
@@ -2502,9 +2503,9 @@ function Board.spirit_undo_pair(clear, partner_chara)
     Board.sound("BACK")
     return false
   end
-  local done, drop = VRFW.host.command(clear, chara)
+  local done, own_build = VRFW.host.command(clear, chara)
   done = done == true
-  if done then VictoryRoadDeluxe.card_builds.drop_extra(chara, drop) end
+  if done then VictoryRoadDeluxe.card_builds.keep_extra(chara, own_build) end
   Board.log("pair undone", VRFW.ids.hex_text(chara), tostring(done))
   if not done then
     Board.sound("REFUSED")
@@ -4601,10 +4602,6 @@ local function player_sets_part()
     return call(Builds.store().PUT, chara, index, stored, match) == true
   end
 
-  local function delete(index)
-    return call(Builds.store().PUT, chara, index, "", "") == true
-  end
-
   -- -------------------------------------------------------------------------------------------- the current build
   -- The shown player's build as a set: closed rows count as empty.
   local function current()
@@ -4653,7 +4650,8 @@ local function player_sets_part()
 
   -- -------------------------------------------------------------------------------------------- loading a set
   -- The inventory handle of an owned copy of `item` nobody wears; 0 and the skip reason when there is none.
-  local function skip_text(reason, kind, value)
+  local function skip_text(reason, kind, value, stat)
+    if reason == Builds.FLOOR then return Builds.skip_text(reason, kind, value, stat) end
     local label
     if kind == "move" then
       label = move_name(value)
@@ -4675,9 +4673,9 @@ local function player_sets_part()
   -- unlocked is kept there with its slot locked, so it is no part left out.
   local function load(set)
     local skipped = {}
-    local function skip(reason, kind, value)
-      if not (kind == "move" and reason == "notown") and kind ~= Builds.LOOK then
-        skipped[#skipped + 1] = skip_text(reason, kind, value)
+    local function skip(reason, kind, value, _, stat)
+      if not (kind == "move" and reason == "notown") and not Builds.QUIET[kind] then
+        skipped[#skipped + 1] = skip_text(reason, kind, value, stat)
       end
     end
     if Board.read_only() then
@@ -4889,8 +4887,11 @@ local function player_sets_part()
         Board.sound(write(index, e.set, VRFW.text_fold.cut(name, S.set_name.cut)) and "DECIDE" or "REFUSED")
       end
     elseif action == "delete" then
-      if VRFW.question.ask(text(TEXT.ASK_DELETE, index + 1)) then
-        Board.sound(delete(index) and "REMOVE" or "REFUSED")
+      local ask = text(TEXT.ASK_DELETE, index + 1)
+      -- what else goes with it (a miximax it holds), one line each
+      for _, line in ipairs(VRFW.team_loadout.delete_notes(chara, index)) do ask = ask .. "\n" .. line end
+      if VRFW.question.ask(ask) then
+        Board.sound(VRFW.team_loadout.set_delete(chara, index) and "REMOVE" or "REFUSED")
       else
         Board.sound("BACK")
       end
@@ -7599,6 +7600,7 @@ local function training_mode_part()
       M.saved_notice = true
       VRFW.question.notice(Board.sets_text(TL.texts.saved))
     end
+    if dirty then VictoryRoadDeluxe.card_builds.floor_notice(M.handle) end
     if not close then
       M.hint = nil
       refresh(false)

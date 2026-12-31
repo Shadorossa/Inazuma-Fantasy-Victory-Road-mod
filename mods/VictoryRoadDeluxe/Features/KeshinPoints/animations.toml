@@ -4,14 +4,13 @@ if_option = "keshin_points"
 owner = "match"  # played by the aura rules of Transforms_team_keshin_summons.toml
 
 # Team keshin summons: the every-participant copies of the retail summon and move events, built at the start.
-# Adding a group summon takes three entries:
+# Adding a group summon takes two entries:
 #   1. here: an [[event]] copied `from` the keshin's retail summon event, `seats` = participants, a free pinned
 #      `id` (evGG_8NNNN), and one [[cut]] per added seat and cut (`event = "VictoryRoadDeluxe.<name>"`).
 #      A move that shows every participant gets its own [[event]] the same way.
 #   2. Transforms_team_keshin_summons.toml: an [[aura_rule]] with `cut_in` = that id (and `move_event`).
-#   3. only for a keshin that exists only as a group summon (Arthur, Griffin): team_keshin_cutins.toml, an [[aura]]
-#      with `cells = { event = "<id>" }`. A `solo_summon` fusion keeps its retail event on the aura row:
-#      the aura rule plays `cut_in` instead when the group summon starts it.
+# The keshin's aura row keeps its retail event (`solo_summon = true`): the aura rule plays `cut_in` instead when the
+# group summon starts it.
 # Keys: docs/internal/types/anim.md, docs/internal/types/transform.md.
 
 # ---------------------------------------------------------------- Griffin (Grifo, 3 seats)

@@ -1,7 +1,7 @@
 id = "VRFW"
 # The framework's own name and description (the Mods screen and ModManager show them).
 name = "VRFW"
-version = "0.6.0"
+version = "0.6.1"
 vrfw = "0.6.0"
 format = 1
 description = {
@@ -90,15 +90,15 @@ profile_edit_word = "Unsigned"
 # slot reader detours read (docs/framework/passive-config.md), and the cards with own stats (Features/Stats/Code/chara_stats.toml), whose
 # trained points a training mod adds.
 [exports]
-tables = ["Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen", "Passive.OwnSlot", "Passive.OwnOpen", "VRFW.CharaStats.Card", "VRFW.CharaStats.Value"]
+tables = ["Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen", "Passive.OwnSlot", "Passive.OwnOpen", "VRFW.CharaStats.Card", "VRFW.CharaStats.Value", "VRFW.FaceIcon.OwnFace"]
 # other mods' scripts call them with VRFW.call_export("VRFW", name, ...) (the framework mod has no prefix: the global name);
 # ShareMember.*: the [[VRFW.Share.MemberInfo]] providers of a team file member's card, passives and look (CardSkinApply: the look an import puts back)
 # (Features/ShareFiles/MemberInfo), called by VRFW.share at each team export; CardHolders.*: the [[VRFW.CardHolder]]
 # providers of the players the team docks and the team loadouts hold (Features/CharacterBank/card_holders.toml), CardHolders.Held:
 # every provider's answer in one list (Scripts/card_holders.lua); TeamLoadout.WornSets / Wears / PlacingSet: what each member of the
 # worn team plays, the build one card plays now and the set named for a placement, TeamLoadout.BuildGet: the text of one build of a card,
-# TeamLoadout.SetList / BuildPut / SetDelete / ExtraDelete / BuildRefGet / BuildRefPut: a card's builds, writing and deleting one and the build a team
-# slot plays (Victory Road Deluxe's miximax cleanup at load, Features/Spirit/Scripts/miximax_cleanup.lua), TeamLoadout.BuildImport: builds added as new sets of
+# TeamLoadout.SetList / BuildPut / ExtraKeep: a card's builds, writing one and an undone miximax's extra build kept as a set
+# (Victory Road Deluxe's miximax, Features/Spirit/Scripts/miximax.lua), TeamLoadout.BuildImport: builds added as new sets of
 # their cards (Victory Road Deluxe's old per-player file, Features/PlayerSets/Scripts/player_sets.lua), TeamLoadout.Members:
 # the member handles of a team set, which the team looks list (lib/team_loadout/look_players) (Features/Docks/Scripts/team_loadout.lua);
 # KitCombination.TeamChoice / WearFileChoice: the kit design or combination a team wears, written to and put back from a
@@ -107,7 +107,7 @@ tables = ["Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen", "Passiv
 # TeamMomentum.PhaseDrain: what the phase of a team momentum drains per live second, which other drains are tuned against
 # (Features/MatchRules/Scripts/team_momentum.lua).
 # PickerMissing.Album: the items of an equip picker in their order, whose missing ones its list shows (Features/Docks/Scripts/picker_missing.lua).
-functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "TeamMomentum.PhaseDrain", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "ShareMember.CardSkinApply", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held", "TeamLoadout.WornSets", "TeamLoadout.Wears", "TeamLoadout.PlacingSet", "TeamLoadout.BuildGet", "TeamLoadout.SetList", "TeamLoadout.BuildPut", "TeamLoadout.BuildImport", "TeamLoadout.SetDelete", "TeamLoadout.ExtraDelete", "TeamLoadout.BuildRefGet", "TeamLoadout.BuildRefPut", "TeamLoadout.Members", "KitCombination.TeamChoice", "KitCombination.WearFileChoice", "KitCombination.CopyTeam", "KitCombination.ForgetTeam", "PickerMissing.Album"]
+functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "TeamMomentum.PhaseDrain", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "ShareMember.CardSkinApply", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held", "TeamLoadout.WornSets", "TeamLoadout.Wears", "TeamLoadout.PlacingSet", "TeamLoadout.BuildGet", "TeamLoadout.SetList", "TeamLoadout.BuildPut", "TeamLoadout.BuildImport", "TeamLoadout.ExtraKeep", "TeamLoadout.Members", "KitCombination.TeamChoice", "KitCombination.WearFileChoice", "KitCombination.CopyTeam", "KitCombination.ForgetTeam", "PickerMissing.Album"]
 
 [layout]
 script_folders = ["archetypes", "camera_drives", "community_links", "contact_maps", "data_compilers", "editor", "random_teams", "redeem_codes", "screen_art", "story_start", "talk_templates"]

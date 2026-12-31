@@ -288,6 +288,24 @@ function M.drop(doc, key, card, k)
   return n
 end
 
+--- Advanced: Puts the team slots of card `card` in team `key` in the order `order`: place i takes the record and build of
+--- old appearance order[i]; 0 = a member who had none here, who takes the first one nobody else claims. The unclaimed ones
+--- go last. Answers true; false when the team keeps nothing of the card.
+function M.reorder(doc, key, card, order)
+  local list = M.appearances(doc.teams[key], card)
+  if list == nil then return false end
+  local claimed, free, out = {}, {}, {}
+  for _, k in ipairs(order) do claimed[k] = true end
+  for k, a in ipairs(list) do
+    if not claimed[k] then free[#free + 1] = a end
+  end
+  for i, k in ipairs(order) do out[i] = (k > 0 and list[k] or k == 0 and table.remove(free, 1)) or {} end
+  for _, a in ipairs(free) do out[#out + 1] = a end
+  doc.teams[key][card] = out
+  prune_team(doc, key, card)
+  return true
+end
+
 -- ------------------------------------------------------------------------------------------ extra builds
 
 --- Advanced: The extra build of card `card` of kind `kind` with partner `partner`: its slot; nil when it has none.
@@ -357,6 +375,23 @@ end
 function M.extra_delete(doc, card, slot, first)
   if M.extra_of(doc, card, slot, first) == nil then return false, 0 end
   return true, build_delete(doc, card, slot)
+end
+
+--- Advanced: Turns extra build `slot` of card `card` into a set (its fusion is undone, the build stays): same text, match
+--- and own name, and the team slots that played it play the set. Answers the set's slot; nil when it is no extra build of
+--- the card or every set slot is taken (nothing changes).
+function M.extra_to_set(doc, card, slot, first)
+  local b = M.extra_of(doc, card, slot, first)
+  if b == nil then return nil end
+  local library = doc.builds[card]
+  local at = M.library_new_set(library, b.text, b.match, first)
+  if at == nil then return nil end
+  library[tostring(at)].name = b.name
+  library[tostring(slot)] = nil
+  for _, t in ipairs(M.build_teams(doc, card, tonumber(slot))) do
+    doc.teams[t.key][card][t.appearance].build = at
+  end
+  return at
 end
 
 --- Advanced: Deletes set `slot` of card `card`; the team slots that played it play his pure card. Answers true and

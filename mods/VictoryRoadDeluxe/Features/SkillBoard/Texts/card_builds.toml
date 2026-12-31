@@ -23,15 +23,60 @@ text = "<VALUE>"
 [[add]]
 id = "VictoryRoadDeluxe.CardBuildSkippedInUse"
 text = {
-  en = "{1} (another player of the team wears it)",
-  es = "{1} (lo lleva otro jugador del equipo)",
-  fr = "{1} (un autre joueur de l'équipe le porte)",
-  de = "{1} (ein anderer Spieler des Teams trägt es)",
-  it = "{1} (lo indossa un altro giocatore della squadra)",
-  pt = "{1} (outro jogador da equipe o usa)",
-  ja = "{1}（チームの別の選手が装備中）",
-  zh_hans = "{1}（队内其他球员正在使用）",
-  zh_hant = "{1}（隊內其他球員正在使用）",
+  en = "{1} (another player wears it)",
+  es = "{1} (lo lleva otro jugador)",
+  fr = "{1} (un autre joueur le porte)",
+  de = "{1} (ein anderer Spieler trägt es)",
+  it = "{1} (lo indossa un altro giocatore)",
+  pt = "{1} (outro jogador o usa)",
+  ja = "{1}（別の選手が装備中）",
+  zh_hans = "{1}（其他球员正在使用）",
+  zh_hant = "{1}（其他球員正在使用）",
+}
+
+# an item taken off its wearer: {1} the item, {2} the stat (owner 2026-12-30)
+[[add]]
+id = "VictoryRoadDeluxe.CardBuildSkippedFloor"
+text = {
+  en = "{1} (taken off: {2} cannot go below 0)",
+  es = "{1} (se le ha quitado: {2} no puede bajar de 0)",
+  fr = "{1} (retiré : {2} ne peut pas descendre sous 0)",
+  de = "{1} (abgelegt: {2} kann nicht unter 0 fallen)",
+  it = "{1} (rimosso: {2} non può scendere sotto 0)",
+  pt = "{1} (retirado: {2} não pode ficar abaixo de 0)",
+  ja = "{1}（{2}が0を下回るため外しました）",
+  zh_hans = "{1}（已卸下：{2}不能低于0）",
+  zh_hant = "{1}（已卸下：{2}不能低於0）",
+}
+
+# the question of the items players of teams not in use wear: {1} = one CardBuildHeldLine per item (owner 2026-12-30)
+[[add]]
+id = "VictoryRoadDeluxe.CardBuildHeldAsk"
+text = {
+  en = "Players outside this team are wearing this:\n{1}\nTake it from them?",
+  es = "Lo llevan jugadores que no están en este equipo:\n{1}\n¿Quitárselo?",
+  fr = "Des joueurs hors de cette équipe portent ceci :\n{1}\nLe leur prendre ?",
+  de = "Spieler außerhalb dieses Teams tragen das:\n{1}\nIhnen abnehmen?",
+  it = "Lo indossano giocatori fuori da questa squadra:\n{1}\nToglierglielo?",
+  pt = "Jogadores fora desta equipe estão usando isto:\n{1}\nTirar deles?",
+  ja = "このチームにいない選手が装備中です：\n{1}\n外して使いますか？",
+  zh_hans = "不在本队的球员正在使用：\n{1}\n要取下来吗？",
+  zh_hant = "不在本隊的球員正在使用：\n{1}\n要取下來嗎？",
+}
+
+# {1} the item, {2} who wears it, {3} who gets it
+[[add]]
+id = "VictoryRoadDeluxe.CardBuildHeldLine"
+text = {
+  en = "{1}: worn by {2}, for {3}",
+  es = "{1}: lo lleva {2}, para {3}",
+  fr = "{1} : porté par {2}, pour {3}",
+  de = "{1}: getragen von {2}, für {3}",
+  it = "{1}: indossato da {2}, per {3}",
+  pt = "{1}: usado por {2}, para {3}",
+  ja = "{1}：{2}が装備中、{3}へ",
+  zh_hans = "{1}：{2}正在使用，给{3}",
+  zh_hant = "{1}：{2}正在使用，給{3}",
 }
 
 [[add]]

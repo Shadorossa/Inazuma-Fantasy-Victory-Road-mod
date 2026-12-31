@@ -1,0 +1,11 @@
+type = "VRFW.Menu.EquipList"
+
+# An item that lowers a stat by more than the player has left is grey in the equipment picker and cannot be chosen
+# (owner 2026-12-30: a player trained down to Technique 1 cannot wear an item of Technique -10).
+
+[[VRFW.Menu.EquipListDisabledRows]]
+id = "stat_floor"
+menu = "equip_menu_list"
+stats = "Training.OwnStats"                          # the player's stats without his equipment (Features/Training/Scripts/training.lua)
+stat_text = "VictoryRoadDeluxe.item_card_stat_{1}"
+reason = "VictoryRoadDeluxe.equip_stat_floor"        # {1} = the names of the stats

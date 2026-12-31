@@ -12,7 +12,7 @@ local u32 = Id.unsigned
 local K = {}
 K.N_SLOTS = 5
 -- how often the summed answers of passives that read a position (Zone / Near, a Present / Count / Absent with `metres`:
--- no event) are summed again (ms)
+-- no event) are summed again (ms); the passives that change on events only keep their part (K.READ_AGAIN)
 K.POSITION_EVERY_MS = 500
 
 local DATA = PassivesLib.data()
@@ -2157,6 +2157,9 @@ local function reset(h, p, b)
   if s == nil then
     s = { n = from, at = CS.play_ms }
     mine[p.key] = s
+    -- (stacks under the start go back to it when their time ends)
+    local lasts = p.stack and p.stack.v.duration_s or 0
+    if to > 0 and lasts > 0 then NEXT_EXPIRY = math.min(NEXT_EXPIRY, s.at + lasts * 1000) end
   end
   s.n, DIRTY = to, true
   while s.ends and #s.ends > to do table.remove(s.ends, 1) end
@@ -2229,7 +2232,8 @@ end
 -- remembers the rival of event `ev` as the event_rival target of carrier `h`'s passive `p` (an event without one keeps none)
 function CS.note_event_rival(h, p, ev)
   local r = ev and ev.rival
-  CS.memory_of(CS.event_rivals, h, p)[p.key] = (r ~= nil and r.handle) and u32(r.handle) or nil
+  local kept, now = CS.memory_of(CS.event_rivals, h, p), (r ~= nil and r.handle) and u32(r.handle) or nil
+  if kept[p.key] ~= now then kept[p.key], DIRTY = now, true end
 end
 
 -- the target filters of a passive (Near, TargetZone): one function per type
@@ -3413,8 +3417,11 @@ local ANSWER_CACHE = {}
 local PASSIVE_VOLATILE = {}
 local ANSWER_READ_VOLATILE = false   -- the answer being worked out read a volatile passive
 
-local function passive_volatile(p)
-  local v = PASSIVE_VOLATILE[p]
+-- what passive `p` gives may change with no event that says so: a place, a gauge, the clock (worked out once per
+-- passive)
+CS.moves_alone = {}   -- [passive] = true / false
+function CS.changes_alone(p)
+  local v = CS.moves_alone[p]
   if v == nil then
     v = false
     for _, b in ipairs(CS.all_conditions(p)) do
@@ -3427,14 +3434,62 @@ local function passive_volatile(p)
       if K.VOLATILE_TYPES[b.type] or CS.asks_state(b.trait) then v = true end
     end
     for _, e in ipairs(p.effects) do
-      if CS.asks_state(e.trait) then v = true end
+      if CS.asks_state(e.trait) or K.MOVING_TARGETS[e.v.target] or (e.v.area ~= nil and e.v.area ~= "") then v = true end
+    end
+    CS.moves_alone[p] = v
+  end
+  return v
+end
+
+local function passive_volatile(p)
+  local v = PASSIVE_VOLATILE[p]
+  if v == nil then
+    v = CS.changes_alone(p)
+    -- (the duel's rival and the move's grade: nothing in a summed effect, but in the answer to an event)
+    for _, b in ipairs(CS.all_conditions(p)) do
+      if b.type == "RivalState" or b.type == "MoveGrade" then v = true end
+    end
+    for _, e in ipairs(p.effects) do
       -- (a shield may hold or not at any moment: whoever another player's passive reaches is read again)
-      if K.MOVING_TARGETS[e.v.target] or (DATA.has_shield and (e.v.target or "self") ~= "self") then v = true end
+      if DATA.has_shield and (e.v.target or "self") ~= "self" then v = true end
     end
     PASSIVE_VOLATILE[p] = v
   end
   return v
 end
+
+-- The passives whose summed effects are read again with the positions: those that change alone, those of a unique_group
+-- with one of them, and those that reach other players while a Shield changes alone. The others change on events only.
+K.READ_AGAIN = {}   -- [passive] = true
+;(function()
+  local groups, shield = {}, false
+  for _, p in pairs(DATA.passives) do
+    if CS.changes_alone(p) then
+      K.READ_AGAIN[p] = true
+      if p.unique_group then groups[p.unique_group] = true end
+      for _, e in ipairs(p.effects) do
+        if e.meta.apply == "shield" then shield = true end
+      end
+    end
+  end
+  local function reaches_others(p)
+    for _, e in ipairs(p.effects) do
+      if (e.v.target or "self") ~= "self" then return true end
+    end
+    return false
+  end
+  if shield then
+    for _, p in pairs(DATA.passives) do
+      if reaches_others(p) then
+        K.READ_AGAIN[p] = true
+        if p.unique_group then groups[p.unique_group] = true end
+      end
+    end
+  end
+  for _, p in pairs(DATA.passives) do
+    if groups[p.unique_group or false] then K.READ_AGAIN[p] = true end
+  end
+end)()
 
 -- the EventCount blocks that count or break on event `key` (its player `who`), for every carrier of their passives
 -- (passives share a block of the same content: a carrier of two of them counts once)
@@ -3620,10 +3675,12 @@ local function cached_answer(key, ev)
   local move = ev.skill and u32(ev.skill) or 0
   local m = ev.match
   local half = m and m.half
+  local rival = ev.rival or K.NO_EVENT
   local c = by_move[move]
   local frame_only = (K.CACHED_KEYS[key] or K.CACHED_QUOTES[key]) == "frame"
   if c and c.epoch == ANSWER_EPOCH and c.players_at == PLAYERS_AT and c.half == half and c.arg == ev.arg
     and c.element == ev.move_element and c.chained == ev.chained
+    and c.rival == rival.handle and c.rival_move == rival.skill and c.rival_chained == rival.chained
     and (not c.volatile or (frame_only and c.frame == FRAME) or (not frame_only and TICK_NOW - c.at < K.VOLATILE_MS)) then
     return c.out or nil
   end
@@ -3635,6 +3692,7 @@ local function cached_answer(key, ev)
   end
   c.epoch, c.players_at, c.half, c.arg, c.at = ANSWER_EPOCH, PLAYERS_AT, half, ev.arg, TICK_NOW
   c.element, c.chained, c.frame = ev.move_element, ev.chained, FRAME
+  c.rival, c.rival_move, c.rival_chained = rival.handle, rival.skill, rival.chained
   c.volatile, c.out = ANSWER_READ_VOLATILE, out or false
   return out
 end
@@ -3768,21 +3826,49 @@ on_dropped = function(h, p)
 end
 
 -- one summed pass: add(target, effect, amount, passive) for every effect of `apply` that holds and each player of `all` it
--- reaches, in the order of the carriers, their passives and the effects
+-- reaches, in the order of the carriers, their passives and the effects. A pass for the positions alone
+-- (CS.only_positions) works out the passives of K.READ_AGAIN and adds what the others gave in the last whole pass, while
+-- ANSWER_EPOCH says nothing else changed
+CS.only_positions = false
+CS.kept_effects = {}   -- [apply] = { epoch, [place of the carried passive in the pass] = { target, effect, amount, ... } }
 function CS.each_effect(m, apply, all, add)
   local ev, once = { match = m }, {}
-  for _, h in ipairs(all) do
-    for _, p in ipairs(CS.carried_in(h, K.WITH_EFFECT[apply])) do
-      local lvl = level(h, p, ev)
-      if lvl > 0 and holds(p, h, ev, false) and CS.group_first(once, p, h) then
-        for _, e in ipairs(p.effects) do
-          if e.meta.apply == apply and CS.when_ok(e, h, p) then
-            local by = amount(e, lvl, h, p)
-            for _, t in ipairs(all) do
-              if is_target(h, e.v, t, p, e, true) then add(t, e, by, p) end
+  local kept = CS.kept_effects[apply]
+  local again = CS.only_positions and kept ~= nil and kept.epoch == ANSWER_EPOCH
+  if not again then
+    kept = { epoch = ANSWER_EPOCH }
+    CS.kept_effects[apply] = kept
+  end
+  local place = 0
+  local function work_out(h, p, keep)
+    local lvl = level(h, p, ev)
+    if lvl <= 0 or not holds(p, h, ev, false) or not CS.group_first(once, p, h) then return end
+    local given = keep and {} or nil
+    for _, e in ipairs(p.effects) do
+      if e.meta.apply == apply and CS.when_ok(e, h, p) then
+        local by = amount(e, lvl, h, p)
+        for _, t in ipairs(all) do
+          if is_target(h, e.v, t, p, e, true) then
+            add(t, e, by, p)
+            if given then
+              local n = #given
+              given[n + 1], given[n + 2], given[n + 3] = t, e, by
             end
           end
         end
+      end
+    end
+    if given then kept[place] = given end
+  end
+  for _, h in ipairs(all) do
+    for _, p in ipairs(CS.carried_in(h, K.WITH_EFFECT[apply])) do
+      place = place + 1
+      local on_events = not K.READ_AGAIN[p]
+      if again and on_events then
+        local given = kept[place] or K.NONE
+        for i = 1, #given, 3 do add(given[i], given[i + 1], given[i + 2], p) end
+      else
+        work_out(h, p, on_events)
       end
     end
   end
@@ -4561,12 +4647,18 @@ local function summed_tick(m, now)
     end
   end
   if CS.any_clock_dynamic then CS.clock_tick(m) end
-  if POSITIONAL and now - POSITION_AT >= K.POSITION_EVERY_MS then
-    POSITION_AT, DIRTY = now, true
+  local beat = now - POSITION_AT >= K.POSITION_EVERY_MS
+  if beat then
+    POSITION_AT = now
+    -- (a spirit whose time ends and a grant written with no signal have no event: they are read again with the beat)
+    if K.ANY_DYNAMIC then DYNAMIC_STALE = true end
   end
+  local positions_due = beat and POSITIONAL
   if DATA.has_game_effect then CS.game_effects_resend(now) end
-  if not DIRTY then return end
-  DIRTY, ANSWER_EPOCH = false, ANSWER_EPOCH + 1
+  if not DIRTY and not positions_due then return end
+  -- (the positions alone number no change: the kept answers that depend on them run out by themselves, K.VOLATILE_MS)
+  CS.only_positions = not DIRTY
+  if DIRTY then DIRTY, ANSWER_EPOCH = false, ANSWER_EPOCH + 1 end
   if DATA.has_stat then stats_tick(m) end
   if DATA.has_pool_cost then pool_flags_tick(m) end
   if DATA.has_stamina then stamina_tick(m) end
@@ -4697,5 +4789,7 @@ if K.TICK_ON then
 end
 local n_passives = 0
 for _ in pairs(DATA.passives) do n_passives = n_passives + 1 end
-info(string.format("%d passive(s), %d character entr(ies), %d spirit(s), %d grantable, %d trigger(s) answered", n_passives,
-  #DATA.characters, #DATA.spirits, #DATA.grantable, n))
+local n_again = 0
+for _ in pairs(K.READ_AGAIN) do n_again = n_again + 1 end
+info(string.format("%d passive(s) (%d summed again with the positions), %d character entr(ies), %d spirit(s), %d grantable, %d trigger(s) answered",
+  n_passives, n_again, #DATA.characters, #DATA.spirits, #DATA.grantable, n))

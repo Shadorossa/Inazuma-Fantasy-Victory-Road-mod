@@ -47,6 +47,11 @@ function VictoryRoadDeluxe.player_page_part_stat_radar(E)
     return f
   end
 
+  -- True while the match player shown by status handle `hdl` wears his miximax.
+  function R.running(hdl)
+    return type(hdl) == "number" and VRFW.host.command(VRFW.commands.VICTORYROADDELUXE_MIXIMAX_RUNNING, hdl) == true
+  end
+
   -- The chart's last draw again (numbers, values, gains).
   function R.redraw()
     local a = R.args
@@ -72,12 +77,14 @@ function VictoryRoadDeluxe.player_page_part_stat_radar(E)
     end
   end
 
-  -- The chosen form changed (101_player_page_part_forms.lua): the Miximax chart while the form wears the miximax.
+  -- The chosen form changed (101_player_page_part_forms.lua): the Miximax chart while the form wears the miximax, or while
+  -- the player of a match wears it now and the change is not the form key's (a new player's list, the page's reset).
   function G.stat_radar_follow(fused, why)
     if G.RADAR_SPEC == nil then
       return
     end
-    local mx = fused == true and type(R.args) == "table" and R.available(R.args[3])
+    local hdl = type(R.args) == "table" and R.args[3] or nil
+    local mx = hdl ~= nil and (fused == true or (why ~= "key" and R.running(hdl))) and R.available(hdl)
     if G.ptype == VictoryRoadDeluxe.PLAYER_PAGE_STATS_TYPE and not G.in_office() then
       R.set(mx, why)
     else
@@ -118,6 +125,10 @@ function VictoryRoadDeluxe.player_page_part_stat_radar(E)
       return
     end
     R.args = {a1, a2, a3, rest[1], rest[2], rest[3], rest[4], rest[5]}
+    if a3 ~= R.shown then
+      R.shown = a3
+      R.mx = R.mx or R.running(a3)            -- a match player who wears his miximax starts on its chart
+    end
     if R.mx then
       local g = R.gains(a3)
       if g == nil then
@@ -169,5 +180,6 @@ function VictoryRoadDeluxe.player_page_part_stat_radar(E)
     end
     R.set_hint(0)
     R.fusion = {}
+    R.shown = nil
   end
 end

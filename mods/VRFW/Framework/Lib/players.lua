@@ -220,4 +220,11 @@ function M.of(handle, opts)
   return a
 end
 
+--- VRFW.players.card_of(handle): the character card actor `handle` plays with (a match copy; an event's `actor.chara` is
+--- the character id, never this handle), 0 when he is not on the pitch. Call: in a handler (not while the script loads).
+function M.card_of(handle)
+  local a = M.of(handle, { chara = true })
+  return a and VRFW.ids.unsigned(a.chara or 0) or 0
+end
+
 return M

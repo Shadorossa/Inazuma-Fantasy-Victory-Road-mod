@@ -22,8 +22,10 @@ if VRFW.team_loadout == nil then
     KEEP_GONE = VRFW.commands.VRFW_TEAM_LOADOUT_KEEP_GONE,
     REF_GET = VRFW.commands.VRFW_PLAYER_BUILD_REF_GET,
     REF_PUT = VRFW.commands.VRFW_PLAYER_BUILD_REF_PUT,
+    REF_ORDER = VRFW.commands.VRFW_PLAYER_BUILD_REF_ORDER,
     EXTRA_CREATE = VRFW.commands.VRFW_PLAYER_BUILD_EXTRA_CREATE,
     EXTRA_DELETE = VRFW.commands.VRFW_PLAYER_BUILD_EXTRA_DELETE,
+    EXTRA_KEEP = VRFW.commands.VRFW_PLAYER_BUILD_EXTRA_KEEP,
     EXTRA_FIND = VRFW.commands.VRFW_PLAYER_BUILD_EXTRA_FIND,
     EXTRA_LIST = VRFW.commands.VRFW_PLAYER_BUILD_EXTRA_LIST,
     RENAME = VRFW.commands.VRFW_PLAYER_BUILD_RENAME,
@@ -233,6 +235,8 @@ if VRFW.team_loadout == nil then
   -- Keeps the current values of team slot (handle, appearance k) in teams `keys`; answers how many teams keep them and
   -- the record kept (nil when none).
   local function store(keys, handle, team, k)
+    local st = R.state()
+    if st ~= nil and st.bare[handle] then return 0, nil end
     local record = TL.collect(handle, team)
     if record == nil then
       return 0, nil
@@ -340,6 +344,11 @@ if VRFW.team_loadout == nil then
     log("first run: the current values of", #order, "player(s) kept as", records, "team record(s); active team", key)
   end
 
+  -- The builds cards wear while a screen shows or edits them (TL.set_wear): { [charaStHdl] = { slot, field = the build
+  -- field's key, match = the build's, before = the build field value he wears again when the wear ends, value = the
+  -- build's value as written on him } }.
+  local wearing = {}
+
   -- A team slot (handle, appearance k) that enters the active team: the record it plays there (its dock build, or the
   -- extra build it names), else the defaults of a first time in it.
   -- `known` = the record he wears now (its equal fields are not written again). Answers "record" / "default" and true
@@ -350,17 +359,28 @@ if VRFW.team_loadout == nil then
     local stored = type(record) == "string" and record ~= ""
     local blocked, changed = TL.apply(OWN_SIDE, handle, stored and record or nil, team, true, known)
     if changed ~= nil then call(C.PUT, team.key, handle, with_values(stored and record or "", changed), k or 1) end
+    -- a screen dresses him in a build meanwhile (a set card just placed): what he wears from now is his team slot's, no
+    -- edit of that build, and the end of that wear leaves it on him
+    local w = wearing[handle]
+    if w ~= nil then
+      -- the build of the slot itself: a read of him now would carry the parts that wait in the build the screen shows
+      w.before = (changed ~= nil and changed[w.field]) or (stored and parse(record)[w.field]) or ""
+      w.value = parse(TL.collect(handle))[w.field] or w.value
+    end
     return stored and "record" or "default", blocked
   end
 
   -- The team slots each card plays wears now: { [handle] = { key, set, appearance } } from worn state `st` (the worn
-  -- team's members, then the active team's other players while a team is shown), and the order they were met in.
+  -- team's members, then the active team's other players while a team is shown), and the order they were met in. A bare
+  -- shadow record (st.bare) wears nothing: his empty record is never kept as his build, and he is written again. A copy
+  -- whose appearance number changed since (R.moved) answers its new one; `kept` = he left, and his values are kept already.
   local function worn_by(st)
     local wear, order = {}, {}
     local function add(list, key, set)
       for _, s in ipairs(played_slots(list)) do
-        if wear[s.handle] == nil then
-          wear[s.handle] = { key = key, set = set, appearance = s.appearance }
+        if wear[s.handle] == nil and not st.bare[s.handle] then
+          local moved = key == st.key and R.moved[s.handle] or {}
+          wear[s.handle] = { key = key, set = set, appearance = moved.appearance or s.appearance, kept = moved.kept }
           order[#order + 1] = s.handle
         end
       end
@@ -379,6 +399,52 @@ if VRFW.team_loadout == nil then
     return w ~= nil and w.key or nil
   end
 
+  -- The copies of a repeated card take their builds along when their appearance numbers change (one of them left, another
+  -- stands before him now), before anything is kept or named under the new numbers (owner 2026-12-30: each copy keeps
+  -- the set it wore). Only the worn team `key` of set `set` tells who had which number. The copies that left keep their
+  -- values first.
+  local function follow_copies(st, key, set)
+    if st == nil or not st.seeded or st.key ~= key or next(R.fields) == nil then return end
+    local held, number, listed = {}, {}, {}
+    for _, h in ipairs(st.members) do
+      if listed[h] then return end                   -- a load left a shadow unnamed: nobody knows which copy he was
+      listed[h] = true
+    end
+    local wear = worn_by(st)
+    for _, s in ipairs(played_slots(st.members)) do
+      local k = wear[s.handle] ~= nil and wear[s.handle].appearance or s.appearance
+      held[s.card] = held[s.card] or {}
+      if not (wear[s.handle] ~= nil and wear[s.handle].kept) then held[s.card][k], number[s.handle] = s.handle, k end
+    end
+    local order, renumbered, playing = {}, {}, {}
+    for _, s in ipairs(played_slots(TL.members(set) or {})) do
+      order[s.card] = order[s.card] or {}
+      order[s.card][s.appearance] = number[s.handle] or 0
+      playing[s.handle] = s
+      local had = held[s.card] ~= nil and held[s.card][s.appearance] or nil
+      if had ~= nil and had ~= s.handle then renumbered[s.card] = true end
+    end
+    for card in pairs(renumbered) do
+      for k, h in pairs(held[card]) do
+        if playing[h] == nil then
+          if TL.worn_set(h) == nil then store({ key }, h, { key = key, set = set }, k) end
+          R.moved[h] = { kept = true }
+        else
+          R.moved[h] = { appearance = playing[h].appearance }
+        end
+      end
+      if call(C.REF_ORDER, key, card, table.concat(order[card], ",")) ~= true then
+        log("the copies of", hex(card), "in", key, "could not take their builds along")
+      end
+    end
+  end
+
+  --- Advanced: True when player `handle` wears the build of a team in use now (the shown or active team), or one a screen
+  --- dresses him in: an item he wears is not free to take.
+  function TL.in_use(handle)
+    return TL.worn_set(handle) ~= nil or wears(state(), handle) ~= nil
+  end
+
   -- Cards `handles` keep what they wear in the team slot they wear it in (`wear[h]` = { key, set, appearance }): read per
   -- team in one go (a field's collect_many: one call for the team, not one per card; owner log 2026-12-09, a team
   -- switch read and encoded each card on its own). A card a screen dresses in a build now (TL.worn_set) wears that build,
@@ -387,7 +453,7 @@ if VRFW.team_loadout == nil then
     local groups, teams = {}, {}
     for _, h in ipairs(handles) do
       local w = wear[h]
-      if w ~= nil and TL.worn_set(h) == nil then
+      if w ~= nil and not w.kept and TL.worn_set(h) == nil then
         if groups[w.key] == nil then
           groups[w.key] = { team = w, handles = {} }
           teams[#teams + 1] = w.key
@@ -490,6 +556,7 @@ if VRFW.team_loadout == nil then
     -- his values first (all cards before any write), then he enters the new one; a card that plays in no team leaves his
     -- only when he holds a part an entering card needs.
     -- Each team slot the game plays is kept and written by its own appearance (played_slots).
+    follow_copies(st, key, set)
     local wear, worn_order = worn_by(st)
     local target, order = {}, {}
     for _, s in ipairs(played_slots(now)) do
@@ -625,9 +692,10 @@ if VRFW.team_loadout == nil then
     end
     local was_base = st.base ~= nil and st.base.key or ""
     local was_list = st.base ~= nil and hex_list(st.base.members) or ""
-    if st.key ~= key or st.set ~= set or list ~= hex_list(st.members) or base_key ~= was_base or base_list ~= was_list then
+    if next(st.bare) ~= nil or st.key ~= key or st.set ~= set or list ~= hex_list(st.members) or base_key ~= was_base or base_list ~= was_list then
       call(C.ACTIVATE, key, set, list, false, base_key, base_list)
     end
+    R.moved = {}
     if #changed > 0 then
       log(tostring(why) .. ":", "team", tostring(st.key), "->", key, "changed", #changed, "kept", kept, "written", entered,
         "defaults", defaults, "left", gone, "untouched", untouched, "carried", #carried)
@@ -658,6 +726,8 @@ if VRFW.team_loadout == nil then
   --- Internal: Names the build of each team slot a card placed from a set card plays (VRFW.team_loadout_setup's
   --- set_placements, filled by its placement hook), before the sync writes him.
   function TL.name_placed_sets()
+    local playing = TL.playing_set()
+    follow_copies(state(), TL.team_key(playing), playing)
     for _, p in ipairs(R.set_placements) do
       local key = TL.team_key(p.set)
       local k = key ~= nil and appearance_of(p.set, p.team, p.handle) or nil
@@ -876,7 +946,7 @@ if VRFW.team_loadout == nil then
     for h, k in pairs(now) do
       local was = kept[h]
       if was ~= nil then
-        if was.build ~= nil then call(C.REF_PUT, key, handle, k, was.build) end
+        call(C.REF_PUT, key, handle, k, was.build or -1)   -- no build: never the one a removed copy left at that number
         if type(was.record) == "string" and was.record ~= "" then call(C.PUT, key, handle, was.record, k) end
       end
     end
@@ -924,11 +994,6 @@ if VRFW.team_loadout == nil then
     return (slot ~= nil and slot >= 0) and slot or nil
   end
 
-  -- The builds cards wear while a screen shows or edits them (TL.set_wear): { [charaStHdl] = { slot, field = the build
-  -- field's key, match = the build's, before = the build field value he wears again when the wear ends, value = the
-  -- build's value as written on him } }.
-  local wearing = {}
-
   --- Advanced: The TL.set_wear slot of a player's own card as it is with no set (the empty build).
   TL.OWN_CARD = 0
   -- The CMND_VRFW_PLAYER_SET_WEAR slot that ends a wear (0 is his own card).
@@ -942,6 +1007,27 @@ if VRFW.team_loadout == nil then
     return type(text) == "string" and text or ""
   end
 
+  -- Stores what every appearance that plays build `slot` of player `handle`'s card in the worn team wears now into it (a
+  -- card a screen dresses in another build is left out: what he wears is not this build).
+  -- Answers those appearances ({ handle, card, appearance }), the team's key and the team ({ key, set }).
+  local function store_playing(handle, slot)
+    handle = card_of(handle)
+    local set = TL.playing_set()
+    local key = TL.team_key(set)
+    local team = key ~= nil and { key = key, set = set } or nil
+    local playing = {}
+    if team ~= nil then
+      for _, s in ipairs(played_slots(TL.members(set))) do
+        if s.card == handle and TL.build_ref(key, handle, s.appearance) == slot then
+          playing[#playing + 1] = s
+          local worn = TL.worn_set(s.handle)
+          if worn == nil or worn == slot then store({ key }, s.handle, team, s.appearance) end
+        end
+      end
+    end
+    return playing, key, team
+  end
+
   -- Deletes build `slot` of player `handle`'s card through store command `command` (EXTRA_DELETE or SET_DELETE); every
   -- team slot that played it plays his pure card (owner 2026-12-21: no set takes its place), written on him at once
   -- when he plays it in the worn team (while a screen dresses him in a build, at the end of that wear: the deleted
@@ -953,18 +1039,7 @@ if VRFW.team_loadout == nil then
         if not ok then log("delete watcher failed for", hex(handle), slot, tostring(why)) end
       end
     end
-    local set = TL.playing_set()
-    local key = TL.team_key(set)
-    local team = key ~= nil and { key = key, set = set } or nil
-    local playing = {}
-    if team ~= nil then
-      for _, s in ipairs(played_slots(TL.members(set))) do
-        if s.card == handle and TL.build_ref(key, handle, s.appearance) == slot then
-          playing[#playing + 1] = s
-          store({ key }, s.handle, team, s.appearance)
-        end
-      end
-    end
+    local playing, key, team = store_playing(handle, slot)
     local deleted, renewed = call(command, handle, slot)
     if deleted ~= true then
       return false, 0
@@ -1001,6 +1076,24 @@ if VRFW.team_loadout == nil then
   --- slot that played it plays his pure card. Answers true and how many team slots played it.
   function TL.extra_delete(handle, slot)
     return delete_build(C.EXTRA_DELETE, handle, slot)
+  end
+
+  --- Advanced: Keeps extra build `slot` of player `handle`'s card as a set once its fusion is undone: what he wears stays on
+  --- him and every team slot that played the build plays the set. Answers the set's slot, nil when refused.
+  function TL.extra_keep(handle, slot)
+    local playing, key = store_playing(handle, slot)
+    local at = tonumber(call(C.EXTRA_KEEP, handle, slot)) or -1
+    if at < 0 then
+      return nil
+    end
+    local w = wearing[handle]
+    if w ~= nil and w.slot == slot then w.slot = at end
+    for _, s in ipairs(playing) do
+      -- a screen dresses him in a build: the end of that wear puts the build on him as it is now, without its fusion
+      local dressed = wearing[s.handle]
+      if dressed ~= nil then dressed.before = slot_build_text(key, handle, s.appearance) end
+    end
+    return at
   end
 
   --- Advanced: Deletes set `slot` of player `handle`'s card; every team slot that played it plays his pure card and
@@ -1144,26 +1237,59 @@ if VRFW.team_loadout == nil then
     return blocked, changed ~= nil and changed[field] or nil
   end
 
+  -- The other members of the worn team (worn state `st`) that play build `slot` of card `card` (his shadow records) wear
+  -- it as the store keeps it now; else they would keep the values it had before the change in it.
+  local function enter_others(st, handle, card, slot)
+    local list, cards = {}, shadow_cards()
+    for h, t in pairs(st ~= nil and worn_by(st) or {}) do
+      if h ~= handle and card_of(h, cards) == card and TL.build_ref(t.key, card, t.appearance) == slot then
+        list[#list + 1] = { handle = h, team = t }
+      end
+    end
+    if #list == 0 then return end
+    field_hooks("begin")
+    for _, e in ipairs(list) do enter(e.handle, e.team, e.team.appearance) end
+    field_hooks("finish")
+  end
+
+  --- Advanced: Puts the build of his team slot on player `handle` of the worn team once more (a part another player held
+  --- is free now); false when he plays in no worn team.
+  function TL.wear_again(handle)
+    local st = state()
+    local team = st ~= nil and worn_by(st)[handle] or nil
+    if team == nil then return false end
+    field_hooks("begin")
+    enter(handle, team, team.appearance)
+    field_hooks("finish")
+    return true
+  end
+
   -- Ends the wear of card `handle`: what he wears now goes into the build when it changed (an edit made while he wore
   -- it; a set two or more teams play asks first, TL.shared_change), then he wears the value he wore before again (the
   -- build's new value when the team he wears plays that build). His own card holds no build: nothing is kept from it.
   -- Call from a coroutine that may show a window.
   local function wear_end(handle)
     local w = wearing[handle]
+    -- a screen over this one may have turned the build into a set (TL.extra_keep): the store names the slot it has now,
+    -- before he is read, so the parts of his build that wait are read from it
+    local slot = tonumber(call(C.SET_WORN, handle)) or WEAR_ENDED
+    if slot ~= WEAR_ENDED then w.slot = slot end
     local now = parse(TL.collect(handle))[w.field]   -- read while the store still answers the build he wears
     wearing[handle] = nil
     call(C.SET_WEAR, handle, WEAR_ENDED)
     local back = w.before
     if w.slot ~= TL.OWN_CARD and now ~= nil and now ~= w.value then
-      local key = wears(state(), handle)
-      local plays = key ~= nil and TL.build_ref(key, handle, 1) == w.slot
+      local st = state()
+      local worn = st ~= nil and worn_by(st)[handle] or nil
+      local plays = worn ~= nil and TL.build_ref(worn.key, handle, worn.appearance) == w.slot
       -- a set two or more teams play: the edit goes to all of them or to a copy (the team in use moves to it when it
       -- played the set)
-      local target = TL.shared_change(handle, w.slot, w.value, now, plays and key or nil, 1)
+      local target = TL.shared_change(handle, w.slot, w.value, now, plays and worn.key or nil, plays and worn.appearance or nil)
       if target ~= w.slot or call(C.BUILD_PUT, handle, w.slot, now, w.match or "") == true then
         if plays then
           back = now
         end
+        enter_others(st, handle, card_of(handle), target)
         log("set wear", hex(handle), "build", w.slot, "kept the edits made while he wore it in build", target)
       else
         log("set wear", hex(handle), "build", w.slot, "refused the edits made while he wore it")
@@ -1229,8 +1355,8 @@ if VRFW.team_loadout == nil then
   --- 2026-12-21, a miximax): answers its slot and how it was found. "worn": the build a screen dresses him in
   --- (TL.set_wear). "team": the set his team slot plays in the team he wears (the shown or active team), no other
   --- team plays it. "copy": that set was played by two or more teams: a new set holding what he wears now takes its
-  --- place in this team, the others keep the set as it was. "made": his team slot named none: `make(handle)` answers
-  --- the slot of a build for it (nil = none) and true when it was made now, and his team slot plays it from now. The third answer undoes a "copy"
+  --- place in this team, the others keep the set as it was. "made": his team slot named none: `make(handle)` makes
+  --- a build for it and answers its slot (nil = none) and true when it is a normal set, not an extra build; his team slot plays it from now. The third answer undoes a "copy"
   --- or "made" (the team slot plays what it played before, the new build is deleted) for a change that failed. nil
   --- when he plays in no team, a screen dresses him in his own card (TL.OWN_CARD) or no build could be made; the caller
   --- makes one outside any team.
@@ -1246,10 +1372,10 @@ if VRFW.team_loadout == nil then
     end
     local card, k = card_of(handle), t.appearance or 1
     local old = TL.build_ref(t.key, card, k)
-    local slot, how, fresh = old, "team", true
+    local slot, how, plain = old, "team", true
     if slot == nil then
       how = "made"
-      if make ~= nil then slot, fresh = make(handle) end
+      if make ~= nil then slot, plain = make(handle) end
     elseif TL.set_teams(card, slot) >= 2 then
       local field = call(C.BUILD_FIELD)
       local value = type(field) == "string" and parse(TL.collect(handle, t))[field] or nil
@@ -1266,8 +1392,8 @@ if VRFW.team_loadout == nil then
     local made = slot
     return slot, how, function()
       call(C.REF_PUT, t.key, card, k, old or -1)
-      if fresh then call(how == "copy" and C.SET_DELETE or C.EXTRA_DELETE, card, made) end
-      log("team slot", hex(card), k, "in", t.key, "plays", tostring(old), "again; build", made, fresh and "deleted" or "kept")
+      call(plain and C.SET_DELETE or C.EXTRA_DELETE, card, made)
+      log("team slot", hex(card), k, "in", t.key, "plays", tostring(old), "again; build", made, "deleted")
     end
   end
 
@@ -1342,6 +1468,35 @@ if VRFW.team_loadout == nil then
     if type(before) == "string" then call(C.BUILD_PUT, card, slot, before, match or "") end
     log("shared set", hex(card), slot, "played by", n, "teams: the edit went to the new set", copy)
     return copy
+  end
+
+  --- Advanced: Keeps build field value `value` at once in the build player `handle` (a card or a shadow record) wears: the
+  --- one a screen dresses him in (TL.set_wear), else the one his own team slot plays in the worn team (a set two or more
+  --- teams play asks first, TL.shared_change; a slot that names none gets a set of its own). A screen's own card
+  --- (TL.OWN_CARD) and a player of no worn team hold no build: nothing is kept. Answers true when kept. Call only from a
+  --- callback or coroutine that may show a window.
+  function TL.keep_build(handle, value)
+    local worn = TL.worn_set(handle)
+    if worn ~= nil then
+      if worn == TL.OWN_CARD then return false end
+      local _, match = call(C.BUILD_GET, handle, worn)
+      return call(C.BUILD_PUT, handle, worn, value, match or "") == true
+    end
+    local st, field = state(), call(C.BUILD_FIELD)
+    local t = st ~= nil and worn_by(st)[handle] or nil
+    if t == nil or type(field) ~= "string" or field == "" then return false end
+    local card = card_of(handle)
+    local slot = TL.build_ref(t.key, card, t.appearance)
+    if slot ~= nil then
+      local before = call(C.BUILD_GET, card, slot)
+      if TL.shared_change(handle, slot, before, value, t.key, t.appearance) ~= slot then return true end
+      local _, match = call(C.BUILD_GET, card, slot)
+      if call(C.BUILD_PUT, card, slot, value, match or "") ~= true then return false end
+      enter_others(st, handle, card, slot)
+      return true
+    end
+    local n = call(C.PUT, t.key, handle, with_values(TL.collect(handle, t), { [field] = value }), t.appearance)
+    return type(n) == "number" and n > 0
   end
 
   -- The players of the team in use whose set two or more teams play, before an edit screen opens: { { handle, card,

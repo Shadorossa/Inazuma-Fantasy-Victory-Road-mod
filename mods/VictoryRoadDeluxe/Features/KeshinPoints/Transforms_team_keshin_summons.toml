@@ -2,10 +2,9 @@ type = "VRFW.Transform"
 if_option = "keshin_points"
 
 # Team keshin summons: one [[aura_rule]] per keshin summoned by several players (how to add one:
-# animations.toml). Arthur and Griffin exist only as a group summon (their aura row plays the multi-seat event,
-# team_keshin_cutins.toml). The fusions below them (owner 2026-12-05, the wiki's «List of Keshin able to fuse») stay
-# normal keshin of whoever carries them (`solo_summon = true`, their aura row keeps its retail summon); the group summon
-# is their component sets only, its cut-in the every-participant copy of that retail summon. A set is a multiset: its
+# animations.toml). Every fusion (the wiki's «List of Keshin able to fuse»; Arthur and Griffin too, owner 2026-12-31)
+# is a normal keshin of whoever carries it (`solo_summon = true`, its aura row keeps its retail summon); the group summon
+# is its component sets only, its cut-in the every-participant copy of that retail summon. A set is a multiset: its
 # players take any seat (the presser first), so «*» seats and three of the same keshin need nothing more.
 
 # ---------------------------------------------------------------- Griffin (Grifo, wks00300): 3 players
@@ -16,14 +15,12 @@ components = [
     ["VR.Keshin.Arch_Pegasus", "VR.Keshin.Lancelot", "VR.Keshin.Maestro"],  # Pegasus Arc + Lancelot + Maestro
     ["VR.Keshin.Arch_Pegasus_Red", "VR.Keshin.Lancelot", "VR.Keshin.Maestro"],  # Pegasus Arc R + Lancelot + Maestro
 ]
+solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
 cost_resource = "VictoryRoadDeluxe.keshin_points"  # each participant's PEG pool of the keshin
 partners = "bound"
-transfer = false
 cut_in = "ev80_80300"  # VictoryRoadDeluxe.griffin_trio (the 3 participants)
-single_cut_in = "ev80_00040"  # Griffin's retail summon: the story script's Tenma, or a carrier alone (alone_option)
-alone_option = "team_keshin_alone"  # row on: a carrier of Griffin itself without his partners summons it alone
 move_event = { from = "ev60_01900", to = "ev60_81900" }  # VictoryRoadDeluxe.flamberge_trio
 
 # ---------------------------------------------------------------- Arthur (Arturo, wks00240): 2 players
@@ -31,14 +28,12 @@ move_event = { from = "ev60_01900", to = "ev60_81900" }  # VictoryRoadDeluxe.fla
 aura = "VR.Keshin.Arthur"
 carriers = 2
 components = [["VR.Keshin.White_Wyvern", "VR.Keshin.Black_Butcher"]]  # Shining Dragon + Dark Exodus
+solo_summon = true  # its own carrier summons it alone, as any keshin
 all_can_use_move = true
 cost = "shared"
 cost_resource = "VictoryRoadDeluxe.keshin_points"  # each participant's PEG pool of the keshin
 partners = "bound"
-transfer = false
 cut_in = "ev80_80240"  # VictoryRoadDeluxe.arthur_duo (the 2 participants)
-single_cut_in = "ev80_00060"  # Arthur's retail summon: the story script's Hakuryuu, or a carrier alone (alone_option)
-alone_option = "team_keshin_alone"  # row on: a carrier of Arthur itself without his partner summons it alone
 
 # ---------------------------------------------------------------- Great (Gran Genio, wkk00510): 3 players
 [[VRFW.TransformAuraRule]]

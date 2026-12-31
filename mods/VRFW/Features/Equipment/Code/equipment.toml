@@ -9,6 +9,9 @@ list = [
   # (charaHdl) -> boots, bracelet, pendant, special item ids (0 = empty); nothing when not one of the user's players
   { name = "EQUIPPED_ITEMS", handler = "Items" },
 
+  # (item) -> handle, equip slot 1-4, ... of every player of the club who wears the item
+  { name = "ITEM_WEARERS", handler = "Wearers" },
+
   # (charaHdl, "<mod>.<Name>") -> equip slots holding a member of the set; -1 = unknown set or not the user's player
   { name = "EQUIPMENT_SET_PIECES", handler = "SetPieces" },
 

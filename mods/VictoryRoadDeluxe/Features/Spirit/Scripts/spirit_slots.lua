@@ -227,6 +227,35 @@ local function clear_tables()
   end
 end
 
+-- What each other copy of a repeated player (a shadow record, docs/framework/shadow-records.md) has in his slots:
+-- { [handle] = { made, spirit, mix } }. His build is put on him again whenever his record is made (a load), so it is
+-- never stored.
+local COPIES = {}
+
+--- The slots of the shadow record `card` ({ made, spirit, mix, change = the change mode's pair }); nil for any other card.
+function Slots.CopyRow(card)
+  local made = VRFW.shadows.made(card)
+  if made == nil then
+    COPIES[card] = nil
+    return nil
+  end
+  local row = COPIES[card]
+  if row == nil or row.made ~= made then
+    row = { made = made }
+    COPIES[card] = row
+  end
+  return row
+end
+
+--- Every live shadow record that has slots: { [handle] = Slots.CopyRow }.
+function Slots.CopyRows()
+  local out = {}
+  for handle, row in pairs(COPIES) do
+    if VRFW.shadows.made(handle) == row.made then out[handle] = row end
+  end
+  return out
+end
+
 -- Publishes every stored slot of the active save slot into the two native tables the match slot reads, each card at the
 -- handle it holds now (a boxed or gone card is left out); nothing while the cards in memory are another slot's.
 local function publish()
@@ -242,6 +271,9 @@ local function publish()
     if table_name ~= "" then
       for k, id in pairs(st[slot]) do
         if live[k] then pcall(VRFW.native.table_set, table_name, live[k], id) end
+      end
+      for handle, row in pairs(Slots.CopyRows()) do
+        if row[slot] then pcall(VRFW.native.table_set, table_name, handle, row[slot]) end
       end
     end
   end
@@ -314,8 +346,10 @@ end
 -- its owner's); 0 when empty or no longer that slot's kind (an aura of a mod that is not installed stays stored and shows
 -- again with its mod).
 local function get(slot, card, save_slot)
-  local key = card_key(saved_card(card))
-  local id = key and store(save_slot)[slot][key] or 0
+  card = saved_card(card)
+  local copy = Slots.CopyRow(card)
+  local key = copy == nil and card_key(card) or nil
+  local id = copy ~= nil and copy[slot] or key and store(save_slot)[slot][key] or 0
   return fits(slot, id) and id or 0
 end
 
@@ -332,16 +366,20 @@ local function set(slot, card, id)
     info(string.format("%s slot of %s: %s refused: his %s slot holds it", slot, hex(card), hex(id), OTHER_SLOT[slot]))
     return false, CODE.in_other_slot
   end
+  local copy = Slots.CopyRow(card)
   local st, key = store(), card_key(card)
   if not key then
     info(string.format("%s slot of %s: refused: the card has no card id", slot, hex(card)))
     return false, CODE.refused
   end
-  local old = st[slot][key] or 0
-  st[slot][key] = id ~= 0 and id or nil
-  local ok, why = STORE:put(st, nil, true)
+  local map = copy or st[slot]
+  if copy ~= nil then key = slot end
+  local old = map[key] or 0
+  map[key] = id ~= 0 and id or nil
+  local ok, why = true, nil
+  if copy == nil then ok, why = STORE:put(st, nil, true) end
   if not ok then
-    st[slot][key] = old ~= 0 and old or nil
+    map[key] = old ~= 0 and old or nil
     warn(string.format("%s slot of %s not saved (%s)", slot, hex(card), tostring(why)))
     return false, CODE.not_written
   end

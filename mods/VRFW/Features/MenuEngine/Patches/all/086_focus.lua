@@ -10,7 +10,8 @@ if VRFW.focus == nil then
   }
   local last_seen = {}   -- layer -> the instance VRFW.focus.changed answered last
   local kinds = {}       -- owner -> the kind it shows for the focused row of this screen (VRFW.focus.show_kind)
-  local declared = {}    -- input action id -> its declared focus ("" = none, false = not declared), asked once per VM
+  local declared = {}    -- input action id -> its declaration { focus ("" = none), pad, key } (false = not declared), asked once per VM
+  local takers = {}      -- input action id -> what its press runs in this VM (VRFW.focus.take)
 
   local function menu_command(id, ...)
     return VRFW.host.menu_command(id, ...)
@@ -93,22 +94,58 @@ if VRFW.focus == nil then
     return kind or "row"
   end
 
-  --- VRFW.focus.acts(action): whether the input action `action` (its id, `[[VRFW.Menu.InputAction]]`) acts on what is focused now: true when it declares no `focus`, else when VRFW.focus.kind() answers its focus. Its handler and its guide entry ask it, so a press of a button two actions share on one screen reaches only the one of the focused thing. Call only from OnInit, Step or another callback.
-  function Focus.acts(action)
-    local want = declared[action]
-    if want == nil then
+  -- The declaration of input action `action`, or false (logged once) when no mod declares it.
+  local function declaration(action)
+    local kept = declared[action]
+    if kept == nil then
       local decl = VRFW.host.command(VRFW.commands.VRFW_INPUT_ACTION, action)
       if type(decl) == "table" and decl.declared == 1 then
-        want = type(decl.focus) == "string" and decl.focus or ""
+        kept = { focus = type(decl.focus) == "string" and decl.focus or "", pad = decl.pad or -1, key = decl.key or -1 }
       else
-        want = false
-        VRFW.host.command(VRFW.commands.VRFW_LOG, "VRFW.focus", "acts: no input action " .. tostring(action))
+        kept = false
+        VRFW.host.command(VRFW.commands.VRFW_LOG, "VRFW.focus", "no input action " .. tostring(action))
       end
-      declared[action] = want
+      declared[action] = kept
     end
-    return want == "" or want == Focus.kind()
+    return kept
   end
 
-  --- Menu focus: VRFW.focus.get, set, count, enable, active, changed, forget, show_kind, kind and acts. Safe at load.
+  --- VRFW.focus.acts(action): whether the input action `action` (its id, `[[VRFW.Menu.InputAction]]`) acts on what is focused now: true when it declares no `focus`, else when VRFW.focus.kind() answers its focus. Its handler and its guide entry ask it, so a press of a button two actions share on one screen reaches only the one of the focused thing. Call only from OnInit, Step or another callback.
+  function Focus.acts(action)
+    local decl = declaration(action)
+    return decl ~= false and (decl.focus == "" or decl.focus == Focus.kind())
+  end
+
+  --- VRFW.focus.take(action, handler): `handler()` is what a press of input action `action` (its id, declared with `focus`) does on this screen; VRFW.focus.press runs it. The last handler of an action stays. Safe at load.
+  function Focus.take(action, handler)
+    takers[action] = handler
+  end
+
+  -- Whether two declarations have the same default pad button or keyboard key.
+  local function share_button(a, b)
+    return (a.pad >= 0 and a.pad == b.pad) or (a.key >= 0 and a.key == b.key)
+  end
+
+  --- VRFW.focus.press(action): the screen's input row of `action` sent its press: runs the handler (VRFW.focus.take) of the action that acts on what is focused now, `action` itself or the one that shares its default button. The game fires only the first input row a layer has for a button, so the row that hears the press may be the other action's. Answers whether a handler ran. Call only from OnFunction.
+  function Focus.press(action)
+    if Focus.acts(action) then
+      if takers[action] == nil then
+        return false
+      end
+      takers[action]()
+      return true
+    end
+    local pressed = declaration(action)
+    for other, handler in pairs(takers) do
+      local decl = declaration(other)
+      if pressed ~= false and decl ~= false and decl.focus ~= "" and share_button(pressed, decl) and Focus.acts(other) then
+        handler()
+        return true
+      end
+    end
+    return false
+  end
+
+  --- Menu focus: VRFW.focus.get, set, count, enable, active, changed, forget, show_kind, kind, acts, take and press. Safe at load.
   VRFW.focus = Focus
 end

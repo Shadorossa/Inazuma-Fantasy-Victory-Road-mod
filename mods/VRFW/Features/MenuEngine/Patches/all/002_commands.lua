@@ -52,6 +52,14 @@ if VRFW.card_prims == nil then
   }
 end
 
+if VRFW.soccer_chara_info == nil then
+  --- VRFW.soccer_chara_info.NAME: the fields of VRFW.commands.SOCCER_CHARA_INFO(handle, field). Safe at load.
+  VRFW.soccer_chara_info = {
+    --- The attribute of the aura a match player runs.
+    AURA = 26,
+  }
+end
+
 if VRFW.chara_status == nil then
   --- VRFW.chara_status.NAME: the fields of VRFW.commands.CHARA_STATUS(handle, field). Safe at load.
   VRFW.chara_status = {
@@ -65,6 +73,7 @@ if VRFW.chara_status == nil then
 end
 
 if rawget(VRFW.commands, "PARAM_HAS") == nil then
+  rawset(VRFW.commands, "SOCCER_TEAM_PLAYER", 66484325)  -- (team, place, true) -> ok, handle of a match player
   rawset(VRFW.commands, "PARAM_HAS", 2947612279)
   rawset(VRFW.commands, "PARAM_GET", 3522198769)
   rawset(VRFW.commands, "PARAM_SET", 3860611758)

@@ -65,12 +65,17 @@ if VRFW.host ~= nil and VRFW.host.script() ~= nil and VRFW.bank_sets == nil then
   end
 
   -- The set card `r` whose player already plays in the bank's team: mode 2 puts him in once more with that set
-  -- (VRFW.team_loadout.place_again) where the game refuses a player twice. nil for any other card.
+  -- (VRFW.team_loadout.place_again) where the game refuses a player twice. nil for any other card. The members are read:
+  -- the game's IsCharaInTeam also counts the 5v5 team of the same dock, which keeps a player just taken out of the
+  -- 11v11 team until the dock closes, and he came back as a copy of himself (player log 2026-12-30).
   local function again_card(r)
-    if r == nil or r.set == nil or r.set.locked or S.dock == nil or type(IsCharaInTeam) ~= "function" then
+    if r == nil or r.set == nil or r.set.locked or S.dock == nil then
       return nil
     end
-    return IsCharaInTeam(r.handle, S.dock) and r or nil
+    for _, s in ipairs(TL().team_slots(TL().members(S.dock))) do
+      if s.card == r.handle then return r end
+    end
+    return nil
   end
 
   -- True when the bank's team already plays the set of set card `r` (one set is never in one team twice).

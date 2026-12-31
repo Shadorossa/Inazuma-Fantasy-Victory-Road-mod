@@ -15,11 +15,12 @@ doc = {
 
 [add.entry.Preset]
 entry_table = "preset"
-kind = { type = "string", values = ["chase_rows", "pitch_grid"], doc = "chase_rows: the game's own chase camera with these numbers; pitch_grid: in open play, a camera placed for each spot of the ball (its `grid`)" }
+kind = { type = "string", values = ["chase_rows", "pitch_grid", "game_rows"], doc = "chase_rows: the game's own chase camera with these numbers; pitch_grid: in open play, a camera placed for each spot of the ball (its `grid`); game_rows: the game's camera as it is, only tilted (`pitch_scale`)" }
 yaw = { type = "number" }
 pitch = { type = "number" }
 distance = { type = "number" }
 fov = { type = "number" }
+pitch_scale = { type = "number", min = 0.3, max = 1.6, doc = "game_rows only: what the camera's angle above the ground is multiplied by; under 1 it stands lower" }
 fixed_pitch = { type = "bool" }
 option = { type = "string", values = ["horizontal", "keep"], doc = "the game's own camera options while it holds: horizontal, or left as the player has them" }
 anchor = { type = "string", values = ["look", "touchline", "orbit"], doc = "where it stands: `distance` metres from what it looks at, `touchline_margin` metres outside the touchline, or round the look point" }

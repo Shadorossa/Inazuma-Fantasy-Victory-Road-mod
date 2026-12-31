@@ -13,9 +13,9 @@ local u32 = Id.unsigned
 
 local MOD_ID = VRFW.mod
 local STAT_TRANSFER_TYPE = "VictoryRoadDeluxe.Character.StatTransfer"
--- the training script's reader of the stats a saved player shows (Features/Training/Scripts/training.lua; another script VM, so it
+-- the training script's reader of a saved player's own stats, his equipment left out (Features/Training/Scripts/training.lua; another script VM, so it
 -- is reached through VRFW.call_script)
-local SHOWN_STATS = "VictoryRoadDeluxe.Training.ShownStats"
+local OWN_STATS = "VictoryRoadDeluxe.Training.OwnStats"
 -- the text of one build of a card in the framework's team loadout store, and the training split the player sets' codec
 -- reads from it (Features/PlayerSets/Scripts/player_sets.lua)
 local BUILD_GET = "TeamLoadout.BuildGet"
@@ -117,11 +117,11 @@ function M.PartnerStats(hdl, set)
     split, why = set_training(hdl, set)
     if not split then return nil, why end
   end
-  local ok, shown, why = pcall(VRFW.call_script, SHOWN_STATS, hdl, split)
+  local ok, shown, why = pcall(VRFW.call_script, OWN_STATS, hdl, split)
   if not ok then
     if not NO_STATS_LOGGED then
       NO_STATS_LOGGED = true
-      warn(string.format("%s is not reachable (%s): a miximax gives no stats", SHOWN_STATS, tostring(shown)))
+      warn(string.format("%s is not reachable (%s): a miximax gives no stats", OWN_STATS, tostring(shown)))
     end
     return nil, "training script not reachable"
   end

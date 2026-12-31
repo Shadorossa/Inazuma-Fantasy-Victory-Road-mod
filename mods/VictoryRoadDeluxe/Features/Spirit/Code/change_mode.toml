@@ -20,6 +20,9 @@ list = [
   # (base) -> exists, partnerParam, partnerChara, partnerHdl, inactive label, partner-in-team reason
   { name = "CHANGE_GET", handler = "Get" },
 
+  # (base[, partner card id]) -> the partner's card id ("" = none) | with an id: true when he is the partner now
+  { name = "CHANGE_PARTNER", handler = "Partner" },
+
   # (base, partner) -> ok, code
   { name = "CHANGE_PARTNER_OK", handler = "PartnerOk" },
 ]

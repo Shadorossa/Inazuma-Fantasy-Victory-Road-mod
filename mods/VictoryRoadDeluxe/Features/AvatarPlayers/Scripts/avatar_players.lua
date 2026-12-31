@@ -1,4 +1,4 @@
--- vrfw: memory_kb = 32768
+-- vrfw: budget = 5000000, memory_kb = 32768
 -- Avatars saved as players (docs/mods/victoryroaddeluxe-avatar-players.md). The mod declares a fixed set of characters
 -- nobody has (Content/Characters/Series/IEVictoryRoad/avatar_players.toml); a saved avatar takes the first free one of
 -- his element and position. This script keeps, in the slot's data, the editor entry the game composes the avatar from and
@@ -50,6 +50,7 @@ local function rows_of(wanted)
     return nil
   end
   for _, row in ipairs(rows) do
+    VRFW.job.step()   -- (inside the slot load's job only: the walk over every character is shared among frames)
     local id = u32(row[at.id])
     if wanted[id] then
       local texts = {}

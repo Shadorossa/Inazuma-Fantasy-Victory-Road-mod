@@ -2,7 +2,7 @@
 # merges (listed in conflicts; docs/plans/mods/victoryroaddeluxe-board-port.md).
 id = "VictoryRoadDeluxe"
 name = "Victory Road Deluxe"
-version = "0.6.0"
+version = "0.6.1"
 vrfw = "0.6.0"
 format = 1
 description = {
@@ -48,7 +48,8 @@ keys = ["kizuna_coin_gacha"]
 # MoveLevels, SkillBoard.Share, SpiritSlots.Share, Miximax.Share, ChangeMode.Share: the [[VRFW.Share.MemberInfo]] providers of a team
 # file member's move levels, skill board, Spirit / Mix slots, miximax and mode change (Features/TechniqueRules/share_member_info.toml, Features/SkillBoard/share_member_info.toml,
 # Features/Spirit/ShareMemberInfo/), called by VRFW at each team export.
-functions = ["RewriteBuild", "FormerBuild", "MoveLevels", "SkillBoard.Share", "SpiritSlots.Share", "Miximax.Share", "ChangeMode.Share"]
+# Training.OwnStats: the player's stats without his equipment, asked by VRFW's equipment list (Features/Equipment/Menus/equip_stat_floor.toml).
+functions = ["Training.OwnStats", "RewriteBuild", "FormerBuild", "MoveLevels", "SkillBoard.Share", "SpiritSlots.Share", "Miximax.Share", "ChangeMode.Share"]
 # Native tables other mods' and VRFW's hook answers read; Hud.ScoreboardEdge: the Furor gauges' reach beside the
 # scoreboard, so other mods' HUD pieces stand clear of the flames (docs/framework/hud-quad.md).
 tables = ["Chara.EffectiveRarity", "Chara.StatsRarity", "Hud.ScoreboardEdge"]

@@ -2522,6 +2522,15 @@ steal = 0x10
 doc = "void FocusStartTick(focus+0x60): one frame of the focus start sequence (phase focus+0x639); phase 0 returns at once. Called by the focus tick right after it decrements the countdowns focus+0x700..0x728"
 
 [[function]]
+name = "Duel.TakeChoice"
+pattern = "48 89 5C 24 18 48 89 6C 24 20 56 57 41 54 41 55 41 56 48 83 EC 50 F6 81 80 0D 00 00 02 45 0F B6 F0 48 8B FA 4C 8B E9"
+rva = 0x1506620
+steal = 0x10
+arguments = ["ptr", "ptr", "u8"]
+returns = "u8"
+doc = "bool TakeChoice(focus, choice, send): reads a duel choice (+0 player handle, +4 move, +8 override, +0xC type) into its side's record focus+0xC44; the move's category comes from the player's six move slots (0x15D85D0, 0 = in none), and category 0 clears run flag 0x400 (no answer window). Called for event 0x111 on every PC (0x123C3D0); send = 1: the host passes the guest's choice on instead"
+
+[[function]]
 name = "Duel.ListEndCallback"
 pattern = "40 55 56 48 83 EC 48 48 8B 2A 48 8B F1 48 85 ED 0F 84 ?? ?? ?? ?? 0F B6 95 71 01 00 00 B9 40 00 00 00"
 rva = 0x1501530

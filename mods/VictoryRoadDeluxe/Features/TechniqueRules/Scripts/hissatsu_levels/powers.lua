@@ -180,7 +180,7 @@ function M.forget_match() seen = {} end
 local function playing(ev)
   local handle = ev and ev.actor and ev.actor.handle
   if not handle then return nil end
-  local skill, chara = u32(tonumber(ev.skill) or 0), Records.actor_chara(handle)
+  local skill, chara = u32(tonumber(ev.skill) or 0), VRFW.players.card_of(handle)
   if chara == 0 then return nil end
   local n
   local sent = VRFW.native_online.value(ONLINE_POWERS, handle)

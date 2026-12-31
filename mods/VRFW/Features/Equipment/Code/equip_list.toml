@@ -43,4 +43,8 @@ list = [
   # (character handle, inventory handle) -> disabled, reason: the item is of a kept kind and fails the character's
   # equip test; reason = the menu_text row the kind's declaration names
   { name = "ROW", handler = "CmdRow" },
+
+  # (menu name, character handle) -> reason, the text keys of 7 stats, the 7 stats without the equipment: an item that lowers one by more
+  # than the player has left is refused; nothing when no mod declares the rule
+  { name = "STATS", handler = "CmdStats" },
 ]

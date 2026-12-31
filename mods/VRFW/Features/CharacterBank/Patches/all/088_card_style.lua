@@ -91,6 +91,8 @@ if VRFW.card_style == nil then
   local MOVING_FRAME_SLOT = "avatar_ef01"
   local MOVING_FRAME_MESHES = {large = "_avatar_frame_l01", small = "_avatar_frame_s01"}
   local ENGINE_BASARA_RARITY = 8
+  -- The cards whose character the game composes from an avatar editor entry (VRFW.form.keep_avatar_look fills it).
+  local OWN_LOOK_TABLE = "VRFW/VRFW.FaceIcon.OwnFace"
   local CARD_SIZE_ARGUMENT = 4                 -- a card command's big-card flag (nil = big, its default)
 
   -- The skin commands of this VM: after one, the skin looks are asked again (docs/framework/card-skins.md).
@@ -158,7 +160,7 @@ if VRFW.card_style == nil then
   -- option and the skin screen all run in other menus: VRFW.menu.presence.on_change) or a skin command of this VM runs.
   -- A bank open drew each card's facts again per card fill, with a clock read per fill (owner log 2026-12-03).
   local function NewFacts()
-    return {rarity = {}, param_rarity = {}, ability = {}, card = {}, position = {}, param_position = {}, flattening = nil}
+    return {rarity = {}, param_rarity = {}, ability = {}, card = {}, position = {}, param_position = {}, own_look = {}, flattening = nil}
   end
 
   local function Forget()
@@ -855,14 +857,23 @@ if VRFW.card_style == nil then
     return rarity ~= nil and FrameOfRarity(rarity) or nil
   end
 
-  -- After a card command drew on (layer, idx): a card a layer gives a moving frame shows it on the mesh of its size, as
+  -- The game's moving frame of a card: the one a layer gives it, else the avatars' for a player made from an avatar; nil
+  -- = what the engine drew.
+  local function MovingFrameOf(id)
+    if id == nil then
+      return nil
+    end
+    local avatar = S.moving_frames[id] == nil and Fact("own_look", id, function()
+      return type(VRFW.host.command(Cmd.VRFW_NATIVE_TABLE_GET, OWN_LOOK_TABLE, id)) == "number" or nil
+    end)
+    return avatar and MOVING_FRAME_SPRITES.avatar or S.moving_frames[id]
+  end
+
+  -- After a card command drew on (layer, idx): a card with a moving frame shows it on the mesh of its size, as
   -- the engine does for its avatars' cards. A card drawn at the engine's Basara rarity keeps the Basara frame the engine
   -- drew; any other card keeps what the engine drew (no moving frame, or its own).
   local function ShowMovingFrame(raw, layer, idx, card, sentRarity, big)
-    if next(S.moving_frames) == nil then
-      return
-    end
-    local sprite = S.moving_frames[DrawnCard(card.charaStHdl, card.charaParamId) or 0]
+    local sprite = MovingFrameOf(DrawnCard(card.charaStHdl, card.charaParamId))
     if sprite == nil or DrawnRarity(card, sentRarity) == ENGINE_BASARA_RARITY then
       return
     end

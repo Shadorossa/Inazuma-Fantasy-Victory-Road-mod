@@ -17,10 +17,11 @@ local LOGGED_ROWS = 20
 
 local u32 = VRFW.ids.unsigned
 
--- The declarations by menu name: { [menu] = { [item kind] = reason } }.
+-- The declarations by menu name: { [menu] = { [item kind] = reason } }; the stat rules (`stats`) go to EquipList.stat_rules
+-- ({ [menu] = { mod, stats, stat_text, reason } }).
 local function declared()
   if EquipList.by_menu then return EquipList.by_menu end
-  local by_menu, count = {}, 0
+  local by_menu, count, stat_rules = {}, 0, {}
   for _, f in ipairs(VRFW.declarations.entries(TYPE)) do
     local d = f.record
     local where = tostring(f.mod) .. ": [[add]] " .. tostring(d.id)
@@ -30,8 +31,16 @@ local function declared()
       warn(where .. " names no menu (left out)")
     elseif type(d.reason) ~= "string" or d.reason == "" then
       warn(where .. " has no reason (left out)")
+    elseif type(d.stats) == "string" and d.stats ~= "" then
+      if stat_rules[d.menu] ~= nil then
+        warn(where .. ": menu " .. d.menu .. " has a stat rule already (left out)")
+      elseif type(d.stat_text) ~= "string" or d.stat_text == "" then
+        warn(where .. " has no stat_text (left out)")
+      else
+        stat_rules[d.menu] = { mod = f.mod, stats = d.stats, stat_text = d.stat_text, reason = d.reason }
+      end
     elseif type(d.item_kinds) ~= "table" or #d.item_kinds == 0 then
-      warn(where .. " names no item kind (left out)")
+      warn(where .. " names no item kind and no stats (left out)")
     else
       local kinds = by_menu[d.menu] or {}
       for _, kind in ipairs(d.item_kinds) do
@@ -47,7 +56,7 @@ local function declared()
       if next(kinds) ~= nil then by_menu[d.menu] = kinds end
     end
   end
-  EquipList.by_menu, EquipList.declared_kinds = by_menu, count
+  EquipList.by_menu, EquipList.declared_kinds, EquipList.stat_rules = by_menu, count, stat_rules
   return by_menu
 end
 
@@ -115,6 +124,51 @@ function EquipList.CmdRow(character, inv)
       EquipList.logged_rows, u32(character), u32(item), kind, u32(inv)))
   end
   return true, reason
+end
+
+-- The words of the stats an equipment item changes, in the engine's order.
+local STATS = VRFW.match.stat_names()
+
+-- The own stats of player `character` by stat rule `rule` as a list in the order of STATS; nil when the mod does not answer.
+local function own_stats(rule, character)
+  local ok, stats, why = pcall(VRFW.call_export, rule.mod, rule.stats, character)
+  local list = {}
+  for i = 1, #STATS do
+    list[i] = ok and type(stats) == "table" and tonumber(stats[i - 1]) or nil
+    if list[i] == nil then
+      if not EquipList.stats_failed then
+        EquipList.stats_failed = true
+        warn(string.format("%s of %s gives no stats of 0x%08X (%s): no item is refused for them", rule.stats,
+          tostring(rule.mod), character, tostring(ok and why or stats)))
+      end
+      return nil
+    end
+  end
+  return list
+end
+
+-- (menu name, character handle) -> reason, the text keys of 7 stats, the 7 stats without the equipment: the menu refuses an item that lowers
+-- one of them by more than the player has left; nothing when no mod declares the rule or his stats are not read
+function EquipList.CmdStats(menu, character)
+  if type(menu) ~= "string" or type(character) ~= "number" or character == 0 then return end
+  declared()
+  local rule = EquipList.stat_rules[menu]
+  local stats = rule ~= nil and own_stats(rule, u32(character)) or nil
+  if stats == nil then return end
+  local answer = { rule.reason }
+  for _, word in ipairs(STATS) do answer[#answer + 1] = VRFW.text_fold.fill_template(rule.stat_text, word) end
+  for _, value in ipairs(stats) do answer[#answer + 1] = value end
+  return table.unpack(answer)
+end
+
+--- The stats without equipment the best equipment pick of player `character` may lower, never below 0 (a list of 7; the
+--- first stat rule declared by menu name); nil when no mod declares one or his stats are not read.
+function EquipList.StatsHeld(character)
+  declared()
+  local menus = {}
+  for menu in pairs(EquipList.stat_rules) do menus[#menus + 1] = menu end
+  table.sort(menus)
+  return menus[1] ~= nil and own_stats(EquipList.stat_rules[menus[1]], u32(character)) or nil
 end
 
 local function start()

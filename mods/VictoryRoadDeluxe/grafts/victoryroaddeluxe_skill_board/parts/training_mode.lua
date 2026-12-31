@@ -1520,6 +1520,7 @@ local function training_mode_part()
       M.saved_notice = true
       VRFW.question.notice(Board.sets_text(TL.texts.saved))
     end
+    if dirty then VictoryRoadDeluxe.card_builds.floor_notice(M.handle) end
     if not close then
       M.hint = nil
       refresh(false)

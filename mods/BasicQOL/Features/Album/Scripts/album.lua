@@ -606,8 +606,8 @@ local function saved_club_bases()
   return out
 end
 
--- [chara_base id] = true: the album rows some team of the team table holds (a team that can be beaten to reveal him);
--- nil until the team index job has built it
+-- [chara_base id] = true: the album rows a team some match is played against holds (VRFW.beatable_teams: a team that can
+-- be beaten to reveal him); nil until the team index job has built it
 local lockable = nil
 -- true when the opening was read before `lockable` existed: CMND_BASICQOL_ALBUM_TEAMS then asks the page to read again
 local view_before_index = false
@@ -615,8 +615,8 @@ local view_before_index = false
 -- True when the save's unlocks `doc` reveal row `e` (a special card follows its player). A beaten team adds the players
 -- of its roster, so the players' set is the whole answer: the row's own teams are belong teams (chara_base team_1..3),
 -- another id space than the team table's teams a match is played against.
--- A row no team of the team table holds (lockable[base] unset once the team index is built: a community or mod player
--- with no team, a character whose teams a mod removed) has no team to beat, so he is never locked.
+-- A row no team a match is played against holds (lockable[base] unset once the team index is built: a community or mod
+-- player with no team, a character whose only teams no mode plays) has no team to beat, so he is never locked.
 local function revealed(doc, e)
   local base = (e.of or e).base
   return Unlocks.player(doc, base) or (lockable ~= nil and not lockable[base])
@@ -785,11 +785,14 @@ local function build_team_index()
     VRFW.menu_feed.set(TEAM_INDEX_FEED, { 0 })
     return
   end
+  local beatable = {}
+  for _, t in ipairs(VRFW.beatable_teams()) do beatable[t] = true end
+  if next(beatable) == nil then warn("no team a match is played against is known: no row is locked") end
   local list, held, rows = {}, {}, 0
   for _, t in ipairs(ids) do
     local b = team_bases(t)
     if #b > 0 then list[#list + 1] = { team = t, bases = b } end
-    for _, base in ipairs(b) do
+    for _, base in ipairs(beatable[t] and b or {}) do
       if not held[base] then
         held[base] = true
         rows = rows + 1
@@ -799,7 +802,7 @@ local function build_team_index()
   end
   team_index, lockable = list, held
   VRFW.menu_feed.set(TEAM_INDEX_FEED, { #list })
-  info(string.format("team index: %d team(s) hold %d album row(s)", #list, rows))
+  info(string.format("team index: %d team(s) hold album rows; %d row(s) are in a team that can be beaten", #list, rows))
   -- the first opening then only counts the club's cards (the game language's groups were built at the load)
   local ok_lang, lang = pcall(VRFW.files.game_language)
   local L = ok_lang and names[lang] or nil

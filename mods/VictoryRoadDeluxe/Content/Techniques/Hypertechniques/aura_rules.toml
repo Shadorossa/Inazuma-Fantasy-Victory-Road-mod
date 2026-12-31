@@ -2,10 +2,12 @@ type = "VRFW.Transform"
 # The match rules of the Spirit and Mix auras: how many run at once per team, and the waits between them.
 
 [rules]
-# how many players of a team may run an aura at once (the game allows 2)
+# how many players of a team may run an aura at once (the game allows 2); the options.toml row's value replaces it
 team_aura_max = 3
-# seconds of match time between two auras of one team
+team_aura_max_option = "team_aura_max"
+# seconds of match time between two auras of one team; the options.toml row's value replaces it
 team_aura_cooldown_s = 10
+team_aura_cooldown_option = "team_aura_wait"
 # the awakenings (power and change) neither wait for it nor start it: only their own wait below
 team_aura_cooldown_skip_types = ["awakening_power", "awakening_change"]
 # Awakenings (power and change): with Furor on they run on their team's furor gauge (Furor/gauge.toml [add.form]),

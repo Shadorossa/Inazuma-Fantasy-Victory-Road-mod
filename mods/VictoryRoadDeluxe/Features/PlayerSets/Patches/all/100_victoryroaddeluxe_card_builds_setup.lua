@@ -16,9 +16,15 @@ if VictoryRoadDeluxe.card_builds_setup == nil then
     --- The text key of the automatic name of an extra build of each kind («Miximax: <PARTNER>», «Modo cambio: <PARTNER>»).
     EXTRA_NAMES = { miximax = "VictoryRoadDeluxe.CardBuildMiximaxName", change = "VictoryRoadDeluxe.CardBuildChangeName" },
     notes = nil,                                     -- the parts this switch left out: { { handle, text } } (B.note)
+    held = nil,                                      -- the items of this switch another player holds: { { handle, item, new } }
     notice_co = nil,                                 -- the notice of those parts while it shows
   }
   VictoryRoadDeluxe.card_builds_setup = S
+
+  --- True when a switch left something to ask or to tell.
+  function S.waiting()
+    return (S.notes ~= nil and #S.notes > 0) or (S.held ~= nil and #S.held > 0)
+  end
 
   -- A team loadout callback `name` of the library (VictoryRoadDeluxe.card_builds.field), which loads at its first call.
   local function field_call(name)
@@ -31,7 +37,7 @@ if VictoryRoadDeluxe.card_builds_setup == nil then
   -- Nothing to show asks nothing of the library.
   for _, screen in ipairs(VRFW.host ~= nil and S.SWITCH_SCREENS or {}) do
     VRFW.host.on(screen, "Step", { id = "VictoryRoadDeluxe.card_builds_notes", phase = "after", fn = function()
-      if S.notes ~= nil and #S.notes > 0 and S.notice_co == nil then
+      if S.notice_co == nil and S.waiting() then
         VictoryRoadDeluxe.card_builds.show_notes(screen)
       end
       if S.notice_co == nil then return end
@@ -51,7 +57,7 @@ if VictoryRoadDeluxe.card_builds_setup == nil then
   end
 
   -- Deleting a set undoes the miximax it holds as the base's or the partner's set (owner 2026-12-21): the question names
-  -- each one, and once the player said yes each is undone (a base build that only existed for it goes too).
+  -- each one, and once the player said yes each is undone (a base whose partner's set goes keeps his build as a set).
   local DELETE_TEXT = { BASE = "VictoryRoadDeluxe.CardBuildDeleteLosesMiximax",
     PARTNER = "VictoryRoadDeluxe.CardBuildDeleteLosesPartnerMiximax" }
   local miximax_delete = {
@@ -72,7 +78,7 @@ if VictoryRoadDeluxe.card_builds_setup == nil then
       local list = table.pack(VRFW.host.command(VRFW.commands.VICTORYROADDELUXE_MIXIMAX_SET_GONE, card, slot))
       local B = VictoryRoadDeluxe.card_builds
       for i = 1, list.n - 1, 2 do
-        if type(list[i]) == "number" and B ~= nil then B.drop_extra(list[i], list[i + 1]) end
+        if type(list[i]) == "number" and B ~= nil then B.keep_extra(list[i], list[i + 1]) end
       end
     end,
   }

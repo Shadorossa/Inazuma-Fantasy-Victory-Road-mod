@@ -145,6 +145,23 @@ local function away_from(j)
   return { moves = id_list(j.moves, MOVE_SLOTS), learned = type(j.learned) == "string" and j.learned or "" }
 end
 
+local change_carrier_id = nil
+-- The change mode's Mix move (the Spirit part's; 0 while it declares none).
+local function change_carrier()
+  if change_carrier_id == nil then
+    local ok, _, _, id = pcall(VRFW.call_script, "VictoryRoadDeluxe.ChangeMode.On")
+    if not ok then return 0 end
+    change_carrier_id = u32(id or 0)
+  end
+  return change_carrier_id
+end
+
+-- The change partner (a card id) a build with Mix move `mix` keeps: `id`, nil when its Mix holds no change mode.
+local function change_partner(mix, id)
+  if type(id) ~= "string" or id == "" or (mix or 0) == 0 or mix ~= change_carrier() then return nil end
+  return id
+end
+
 -- The parts of a build that could not be put on the player ({ [part] = what he wears in its place, as text }); nil when none.
 local function pending_from(j)
   local out = {}
@@ -202,6 +219,7 @@ local function set_from_json(j)
   if type(j.look) == "string" then set.look = j.look end
   if type(j.powers) == "string" and j.powers:match("^[%x=;]*$") then set.powers = j.powers end
   if j.partial == true then set.partial = true end
+  if type(j.change) == "string" and j.change ~= "" then set.change = j.change end
   return set
 end
 
@@ -237,6 +255,7 @@ local function set_to_json(set)
   if set.look then j.look = set.look end
   if set.powers and set.powers ~= "" then j.powers = set.powers end
   if set.partial then j.partial = true end
+  j.change = change_partner(set.mix, set.change)
   return j
 end
 
@@ -354,13 +373,14 @@ local function encode_set(h, name, raw)
     if ok then set.away = away_from(away) end
   end
   if raw[after_staff + 3] == 1 then set.partial = true end
+  if type(raw[after_staff + 4]) == "string" then set.change = raw[after_staff + 4] end
   return set_text(param_id, set), saved_match(set), set
 end
 
 --- CMND_VICTORYROADDELUXE_PLAYER_SET_ENCODE (handle, name, m1..m6, spirit, e1..e5, custom passive[, p1..p5, c1..c5,
 --- role, kit, mix, training split "d0,...,d8", training position, learned moves "MOVE;..." in hex, card look (worn
 --- card skin key, "" = the card's own look), chosen technique powers "MOVE=N;..." (hex moves), s1..s5, pending parts
---- "<part>=<worn>" joined by "\29", moves put away (the text DECODE answers), 1 = a partial set]) -> the text the store
+--- "<part>=<worn>" joined by "\29", moves put away (the text DECODE answers), 1 = a partial set, change partner's card id]) -> the text the store
 --- keeps and its match; false, "" when the handle has no saved player. c1..c5 are the player layout's passive choices and
 --- s1..s5 the staff layout's (both kept with the passives; a text without s1..s5 keeps c1..c5 as his own kind's).
 function VictoryRoadDeluxe.PlayerSets.Encode(handle, name, ...)
@@ -405,7 +425,7 @@ end
 --- card look | nil, chosen technique powers | nil, staff configured | false (false: a build kept before 2026-12-18,
 --- whose configured are his own kind's), pending parts "<part>=<worn>" joined by "\29" ("" = every part is on him),
 --- moves put away because their mod is not installed (an opaque text for ENCODE, "" = none), true for a partial set (one of
---- an earlier version, to be completed with what he wears); false, "" when the text is no set of this player.
+--- an earlier version, to be completed with what he wears), the card id of its change partner | nil; false, "" when the text is no set of this player.
 function VictoryRoadDeluxe.PlayerSets.Decode(text, handle)
   local param_id = param_of(handle)
   if not param_id or type(text) ~= "string" then return false, "" end
@@ -415,7 +435,7 @@ function VictoryRoadDeluxe.PlayerSets.Decode(text, handle)
   return true, set.name, set.moves, set.spirit, set.equip, set.sixsense, set.passives or false, set.passive_cfg or false,
     set.role or -1, set.kit or 0, set.mix or 0, set.training or "", set.training_pos or 0, set.learned, set.look, set.powers,
     set.passive_cfg_staff or false, pending_text(set.pending), set.away and VRFW.json.encode(set.away) or "",
-    set.partial == true
+    set.partial == true, set.change
 end
 
 -- Build text `text` of player `handle` read as a set; nil when it is no build of his.
@@ -442,58 +462,44 @@ function VictoryRoadDeluxe.PlayerSets.Mix(text, handle)
   return set ~= nil and (set.mix or 0) or nil
 end
 
--- True when values `a` and `b` (numbers, texts or lists of them, nested) are the same.
-local function same_value(a, b)
-  if type(a) ~= "table" or type(b) ~= "table" then return a == b end
-  for k, v in pairs(a) do
-    if not same_value(v, b[k]) then return false end
-  end
-  for k in pairs(b) do
-    if a[k] == nil then return false end
-  end
-  return true
-end
-
 --- Build text `text` of player `handle` with move `mix` on its Mix slot (0 = empty): the new text and its match; nil when
---- the text is no build of his. The miximax cleanup at load puts the carrier on the set a fusion moved to.
+--- the text is no build of his.
 function VictoryRoadDeluxe.PlayerSets.WithMix(text, handle, mix)
   local set, param_id = own_set(text, handle)
   if set == nil then return nil end
   set.mix = u32(mix or 0)
-  if set.pending then set.pending.mix = nil end
+  if set.pending then set.pending.mix, set.pending.change = nil, nil end
   return set_text(param_id, set), saved_match(set)
 end
 
---- True when build texts `a` and `b` of player `handle` hold the same build (every part, the Mix and the name in the text
---- included; the key order of the texts and the parts still waiting to be put on do not count); false when they differ or
---- one is no build of his.
-function VictoryRoadDeluxe.PlayerSets.Same(a, b, handle)
-  local x, y = own_set(a, handle), own_set(b, handle)
-  if x == nil or y == nil then return false end
-  x.mix, y.mix = x.mix or 0, y.mix or 0
-  x.pending, y.pending = nil, nil
-  return same_value(x, y)
-end
-
 --- [[VRFW.TeamLoadout.Field]] rewriter (exported): build text `text` with every move whose mod is gone put away
---- (one whose mod is back, put back), its set moves that gave way to others changed once (VictoryRoadDeluxe.ChangedSetMove) and, in a text that never said its Mix (`mix` nil), the game's mode change of its card (owner 2026-12-15), and its match; nil when nothing
+--- (one whose mod is back, put back), its set moves that gave way to others changed once (VictoryRoadDeluxe.ChangedSetMove) and, in a text that never said its Mix (`mix` nil), the game's mode change of its card (owner 2026-12-15), the partner stored for card id `card_id` in one whose change mode names none, and its match; nil when nothing
 --- changes or the text is no build. One notice when a move was taken off, once per move. The skill table that could not be read takes nothing off
 --- (VRFW.move_kinds.exists).
-function VictoryRoadDeluxe.RewriteBuild(text)
+function VictoryRoadDeluxe.RewriteBuild(text, card_id)
   local ok, j = pcall(VRFW.json.decode, text)
   if not ok or type(j) ~= "table" then return nil end
   local read = set_from_json(j)
   local param = integer_of(j.param_id) or 0
   local took = (tonumber(j.moves_version) or 1) < MOVES_VERSION and take_changed_moves(read, param)
   local set, removed, back = BuildClean.without_missing(read, VRFW.move_kinds.exists)
+  local partner = nil
+  if set.change == nil and (set.mix or 0) ~= 0 and set.mix == change_carrier() then
+    local okp, id = pcall(VRFW.call_script, "VictoryRoadDeluxe.ChangeMode.StoredPartner", card_id)
+    partner = okp and change_partner(set.mix, id) or nil
+  end
   local mode = set.mix == nil and GameModeChange.of(param) or 0
   if mode == set.spirit then mode = 0 end
-  if removed == 0 and back == 0 and mode == 0 and not took then return nil end
+  if removed == 0 and back == 0 and mode == 0 and not took and partner == nil then return nil end
   local card = hex8(param)
   if took then info(string.format("build of card %s: its set moves that changed give way to the new ones", card)) end
   if mode ~= 0 then
     set.mix = mode
     info(string.format("build of card %s: its empty Mix takes the game's mode change %s", card, hex8(mode)))
+  end
+  if partner ~= nil then
+    set.change = partner
+    info(string.format("build of card %s: its change mode names its partner %s", card, partner))
   end
   if back > 0 then info(string.format("build of card %s: %d move(s) back with their mod", card, back)) end
   if removed > 0 then

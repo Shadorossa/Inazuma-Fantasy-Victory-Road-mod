@@ -16,13 +16,13 @@ local STORE_FILE = "mix_notices.json"
 local STORE_VERSION = 2
 local Keys = VRFW.save.card_keys
 -- A miximax of base card `base`'s set `set` undone (owner 2026-12-21, rule 5 of docs/plans/bank-sets.md §5b): the set
--- as it was before it, a set that only existed for it deleted (its team slots play his pure card).
+-- without the pair; his miximax build stays as a normal set (owner 2026-12-30).
 local function miximax_clear(base, set)
-  local ok, drop = VictoryRoadDeluxe.Miximax.Clear(base, set)
-  if ok and (tonumber(drop) or -1) >= 0 then
-    local okd, deleted = pcall(VRFW.call_export, "VRFW", "TeamLoadout.ExtraDelete", base, drop)
-    if not okd or deleted ~= true then
-      warn(string.format("miximax build %d of %s not deleted (%s)", drop, hex(base), tostring(deleted)))
+  local ok, own_build = VictoryRoadDeluxe.Miximax.Clear(base, set)
+  if ok and (tonumber(own_build) or -1) >= 0 then
+    local okk, kept = pcall(VRFW.call_export, "VRFW", "TeamLoadout.ExtraKeep", base, own_build)
+    if not okk or (tonumber(kept) or -1) < 0 then
+      warn(string.format("miximax build %d of %s not kept as a set (%s)", own_build, hex(base), tostring(kept)))
     end
   end
   return ok

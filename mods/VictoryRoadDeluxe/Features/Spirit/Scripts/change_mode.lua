@@ -1,7 +1,9 @@
 -- vrfw: library = true
 -- The change mode of the Mix slot: a base card has at most one change partner; while his Mix slot holds the change
 -- carrier, a press in the match swaps him into the partner card (look, stats, moves) until the next press. The pairs
--- live in the save's `mode_change.json`; the match reads them from the native table the swap declaration names.
+-- live in the save's `mode_change.json`: the partner of what each card wears now, as the Mix slot store keeps his move. A
+-- change mode belongs to a set (owner 2026-12-30): each build names its partner beside its Mix move (Change.Partner, the
+-- build codec's `change`). The match reads the pairs from the native table the swap declaration names.
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 local Change = {}
 VictoryRoadDeluxe.ChangeMode = Change
@@ -105,8 +107,19 @@ local function key(base) return Keys.of(u32(base)) end
 -- a change pair names no set: it holds while what the base wears holds the carrier
 local function held(base, slot) return VictoryRoadDeluxe.PartnerLock.Held(SYSTEM, base, nil, slot) end
 
+-- The table and key that hold the change `base` wears: his copy's own slots for a shadow record, else the store by card
+-- id; nil for neither. A match copy is his saved owner.
+local function place_of(base)
+  base = VRFW.card_moves.book.saved_handle(base)
+  local copy = VictoryRoadDeluxe.SpiritSlots.CopyRow(base)
+  if copy ~= nil then return copy, "change" end
+  local k = key(base)
+  if k == nil then return nil end
+  return load(), k
+end
+
 -- every { partner, base } of the store of save slot `slot` (the active one when nil) whose two cards are in the bank,
--- at the handles they hold now
+-- at the handles they hold now, and of the other copies of repeated players
 -- the card ids of the bases and partners of `bases` (a set: VRFW.save.card_keys.handles_of reads its keys)
 local function pair_cards(bases)
   local ids = {}
@@ -123,6 +136,10 @@ local function pairs_list(slot)
   for k, c in pairs(bases) do
     local base, partner = live[k], live[c.partner_card]
     if base and partner then out[#out + 1] = { partner, base } end
+  end
+  for copy, row in pairs(VictoryRoadDeluxe.SpiritSlots.CopyRows()) do
+    local partner = row.change and Keys.handle(row.change.partner_card)
+    if partner then out[#out + 1] = { partner, copy } end
   end
   return out
 end
@@ -166,8 +183,10 @@ end
 -- one of whose other sets is in a miximax, as its base or its partner, is never refused for it.
 local function refusal_context(base)
   local stored = {}
+  local function card_of(handle) return VRFW.shadows.source(handle) or handle end
   for _, p in ipairs(pairs_list()) do
-    if held(p[2]) then stored[#stored + 1] = { base = p[2], partner = p[1] } end
+    -- two copies of one player may share a partner: each set names its own
+    if held(p[2]) and (p[2] == base or card_of(p[2]) ~= card_of(base)) then stored[#stored + 1] = { base = p[2], partner = p[1] } end
   end
   local mx_partner = VictoryRoadDeluxe.Miximax.Get(base)
   return { stored = stored, base_in_miximax = u32(mx_partner) ~= 0 }
@@ -234,8 +253,8 @@ function Change.Create(b, p)
     code = refusal(base, partner)
   end
   if code == CODE.ok then
-    local bases = load()
-    bases[key(base)] = { partner_card = key(partner), partner_param = pc.param, partner_chara = pc.chara,
+    local bases, k = place_of(base)
+    bases[k] = { partner_card = key(partner), partner_param = pc.param, partner_chara = pc.chara,
       since = math.floor(VRFW.time.unix_ms() / 1000) }
     local ok, why = save()
     if not ok then
@@ -254,7 +273,7 @@ end
 --- (base) -> ok: forgets `base`'s change and empties his Mix slot when it held the change.
 function Change.Clear(b)
   local base = u32(b)
-  local bases, k = load(), key(base)
+  local bases, k = place_of(base)
   if not k or not bases[k] then return true end
   local was_held = held(base)
   bases[k] = nil
@@ -267,16 +286,47 @@ end
 --- (base) -> exists, partnerParam, partnerChara, partnerHdl, inactive label, partner-in-team reason.
 function Change.Get(b)
   local base = u32(b)
-  local k = key(base)
-  local c = k and load()[k] or nil
-  if not c then
-    local owner = VRFW.character.copy_owner(base)
-    local ok = owner and key(owner) or nil
-    c = ok and load()[ok] or nil
-  end
+  local bases, k = place_of(base)
+  local c = k and bases[k] or nil
   if not c then return false, 0, 0, 0, "", "" end
   local label, in_team = VictoryRoadDeluxe.Pairing.PartnerInTeamTexts(SYSTEM)
   return true, c.partner_param, c.partner_chara, Keys.handle(c.partner_card) or 0, label, in_team
+end
+
+--- (base[, partner card id]) -> the card id of the partner of the change mode `base` wears ("" = none). With an id: makes
+--- him that partner (his build is put on him) and answers true; false when his Mix slot holds no change mode, or when
+--- the partner left the bank: he has no change partner then. The pair was checked when it was made: the pairs other
+--- players wear now are of the team before the switch, or of players of no team, and refuse nothing here.
+function Change.Partner(b, id)
+  local base = u32(b)
+  local bases, k = place_of(base)
+  if not k then return id == nil and "" or false end
+  local worn = bases[k]
+  if id == nil then return worn and held(base) and worn.partner_card or "" end
+  if not held(base) then return false end
+  if worn and worn.partner_card == id then
+    Change.Publish()                                 -- his Mix slot may have held another move since: his row is gone then
+    return true
+  end
+  bases[k] = nil
+  local partner = Keys.handle(id)
+  local card = partner and VictoryRoadDeluxe.Pairing.Card(partner) or nil
+  local code = card and CODE.ok or CODE.no_partner
+  if code == CODE.ok then
+    bases[k] = { partner_card = id, partner_param = card.param, partner_chara = card.chara,
+      since = math.floor(VRFW.time.unix_ms() / 1000) }
+  end
+  local ok, why = save()
+  if not ok then warn(string.format("partner of %s not written: %s", hex(base), tostring(why))) end
+  info(string.format("change of base %s with partner %s, from his build: code %d", hex(base), id, code))
+  return ok and code == CODE.ok
+end
+
+--- (base card id) -> the card id of the change partner stored for that card, nil when none: a build kept before its text
+--- named the partner takes it (VictoryRoadDeluxe.RewriteBuild).
+function Change.StoredPartner(k)
+  local c = load()[tostring(k)]
+  return c and c.partner_card or nil
 end
 
 --- (move, base) -> the change partner of card `base` when `move` is the change carrier, 0 when he has none in the bank;

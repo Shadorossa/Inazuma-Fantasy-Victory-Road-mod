@@ -132,10 +132,6 @@ local function player_sets_part()
     return call(Builds.store().PUT, chara, index, stored, match) == true
   end
 
-  local function delete(index)
-    return call(Builds.store().PUT, chara, index, "", "") == true
-  end
-
   -- -------------------------------------------------------------------------------------------- the current build
   -- The shown player's build as a set: closed rows count as empty.
   local function current()
@@ -184,7 +180,8 @@ local function player_sets_part()
 
   -- -------------------------------------------------------------------------------------------- loading a set
   -- The inventory handle of an owned copy of `item` nobody wears; 0 and the skip reason when there is none.
-  local function skip_text(reason, kind, value)
+  local function skip_text(reason, kind, value, stat)
+    if reason == Builds.FLOOR then return Builds.skip_text(reason, kind, value, stat) end
     local label
     if kind == "move" then
       label = move_name(value)
@@ -206,9 +203,9 @@ local function player_sets_part()
   -- unlocked is kept there with its slot locked, so it is no part left out.
   local function load(set)
     local skipped = {}
-    local function skip(reason, kind, value)
-      if not (kind == "move" and reason == "notown") and kind ~= Builds.LOOK then
-        skipped[#skipped + 1] = skip_text(reason, kind, value)
+    local function skip(reason, kind, value, _, stat)
+      if not (kind == "move" and reason == "notown") and not Builds.QUIET[kind] then
+        skipped[#skipped + 1] = skip_text(reason, kind, value, stat)
       end
     end
     if Board.read_only() then
@@ -420,8 +417,11 @@ local function player_sets_part()
         Board.sound(write(index, e.set, VRFW.text_fold.cut(name, S.set_name.cut)) and "DECIDE" or "REFUSED")
       end
     elseif action == "delete" then
-      if VRFW.question.ask(text(TEXT.ASK_DELETE, index + 1)) then
-        Board.sound(delete(index) and "REMOVE" or "REFUSED")
+      local ask = text(TEXT.ASK_DELETE, index + 1)
+      -- what else goes with it (a miximax it holds), one line each
+      for _, line in ipairs(VRFW.team_loadout.delete_notes(chara, index)) do ask = ask .. "\n" .. line end
+      if VRFW.question.ask(ask) then
+        Board.sound(VRFW.team_loadout.set_delete(chara, index) and "REMOVE" or "REFUSED")
       else
         Board.sound("BACK")
       end

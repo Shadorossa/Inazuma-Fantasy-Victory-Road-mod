@@ -18,18 +18,19 @@ label = {
   zh_hant = "比賽鏡頭",
 }
 help = {
-  en = "Original, Side, or a TV camera: each one follows the ball from its own place. Applies from the next match.",
-  es = "Original, Lateral o una cámara de televisión: cada una sigue el balón desde su sitio. Se aplica desde el próximo partido.",
-  fr = "Originale, Latérale ou une caméra de télévision : chacune suit le ballon depuis sa place. S'applique au prochain match.",
-  de = "Original, Seitlich oder eine Fernsehkamera: Jede folgt dem Ball von ihrem Platz aus. Gilt ab dem nächsten Spiel.",
-  it = "Originale, Laterale o una telecamera televisiva: ognuna segue la palla dal suo posto. Vale dalla prossima partita.",
-  pt = "Original, Lateral ou uma câmera de televisão: cada uma segue a bola do seu lugar. Aplica-se a partir da próxima partida.",
-  ja = "オリジナル、サイド、またはテレビ中継のカメラ：それぞれの位置からボールを追います。次の試合から反映されます。",
-  zh_hans = "原版、侧面或电视转播镜头：各自从自己的位置跟随足球。从下一场比赛起生效。",
-  zh_hant = "原版、側面或電視轉播鏡頭：各自從自己的位置跟隨足球。從下一場比賽起生效。",
+  en = "Original, Original Low, Side, or a TV camera: each one follows the ball from its own place. Applies from the next match.",
+  es = "Original, Original baja, Lateral o una cámara de televisión: cada una sigue el balón desde su sitio. Se aplica desde el próximo partido.",
+  fr = "Originale, Originale basse, Latérale ou une caméra de télévision : chacune suit le ballon depuis sa place. S'applique au prochain match.",
+  de = "Original, Original niedrig, Seitlich oder eine Fernsehkamera: Jede folgt dem Ball von ihrem Platz aus. Gilt ab dem nächsten Spiel.",
+  it = "Originale, Originale bassa, Laterale o una telecamera televisiva: ognuna segue la palla dal suo posto. Vale dalla prossima partita.",
+  pt = "Original, Original baixa, Lateral ou uma câmera de televisão: cada uma segue a bola do seu lugar. Aplica-se a partir da próxima partida.",
+  ja = "オリジナル、オリジナル（低め）、サイド、またはテレビ中継のカメラ：それぞれの位置からボールを追います。次の試合から反映されます。",
+  zh_hans = "原版、原版（较低）、侧面或电视转播镜头：各自从自己的位置跟随足球。从下一场比赛起生效。",
+  zh_hant = "原版、原版（較低）、側面或電視轉播鏡頭：各自從自己的位置跟隨足球。從下一場比賽起生效。",
 }
 values = [
     { value = 0, text = "cam_original" },
+    { value = 10, text = "cam_original_low" },
     { value = 1, text = "cam_side" },
     { value = 2, text = "cam_tv" },
     { value = 3, text = "cam_telephoto" },
@@ -348,6 +349,7 @@ presets = [
     "far",
     "panoramic",
     "end_to_end",
+    "original_low",
 ]
 # The value a local multiplayer match plays with while the row is on 0.
 local_multiplayer = 1

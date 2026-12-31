@@ -48,12 +48,6 @@ local function settings()
   return SETTINGS or nil
 end
 
--- the character handle match actor `handle` plays (0 when the actor or his match unit is not readable)
-local function actor_character(handle)
-  local actor = VRFW.players.of(handle, { chara = true })
-  return actor and unsigned(actor.chara or 0) or 0
-end
-
 -- the untrained luck of a player: his card's own luck, else the average of his param block's base values
 local function card_luck(p)
   local base = {}
@@ -68,7 +62,7 @@ local function luck_of(handle)
   if handle == 0 then return 0 end
   local sent = tonumber(VRFW.native_online.value(ONLINE_LUCK, handle))
   if sent then return sent end
-  local chara = actor_character(handle)
+  local chara = VRFW.players.card_of(handle)
   if LUCK[chara] then return LUCK[chara] end
   local p, why = nil, "no character on the actor's match unit"
   if chara ~= 0 then p, why = Player.read(chara) end
@@ -137,7 +131,7 @@ local PLAIN_GROWTH = VRFW.training.GROWTH[VRFW.config("training.freedom.growth")
 
 -- the share of the top level's stats the character of match actor `handle` has at his level, or nil when he is not read
 local function level_share(handle)
-  local chara = actor_character(handle)
+  local chara = VRFW.players.card_of(handle)
   if LEVEL_SHARE[chara] == nil then
     local p = chara ~= 0 and Player.read(chara) or nil
     local own = p and VRFW.character.stats.card(p.card)

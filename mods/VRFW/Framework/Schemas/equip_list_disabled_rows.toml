@@ -13,9 +13,11 @@ doc = {
 }
 
 [add.entry.EquipListDisabledRows]
-doc = "the items of these kinds that the shown player may not equip stay in the menu's lists: their rows are grey, choosing one plays the refusal sound and opens a window with the reason, nothing is equipped"
+doc = "the items of these kinds that the shown player may not equip stay in the menu's lists, or the listed items his stats cannot pay (`stats`): their rows are grey, choosing one plays the refusal sound and opens a window with the reason, nothing is equipped"
 menu = { type = "string", required = true, doc = "the list menu, by script name (\"equip_menu_list\" = the equipment picker of a player)" }
-item_kinds = { type = "ints", required = true, doc = "the item categories of the item table (140 = outfit); a category is declared once per menu" }
+item_kinds = { type = "ints", doc = "the item categories of the item table (140 = outfit); a category is declared once per menu; a declaration gives this or `stats`" }
+stats = { type = "string", doc = "a function of the mod's [exports] functions, (charaStHdl) -> { [0] kick, control, technique, pressure, physical, intelligence, [6] agility } without the equipment's points: the items that lower a stat by more than the player has left are disabled, in every list of the menu and for the best equipment command; one declaration per menu" }
+stat_text = { type = "string", doc = "with `stats`: the text key of a stat's name, {1} = the stat's word (kick, control, ...); the names of the stats the item would lower too far fill {1} of the reason" }
 reason = { type = "string", required = true, doc = "id of the menu_text row the window shows when a disabled row is chosen" }
 
 [add.entry.EquipListDisabledRows.id]

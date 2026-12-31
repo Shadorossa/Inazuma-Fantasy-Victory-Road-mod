@@ -1,0 +1,12 @@
+type = "VRFW.Menu"
+# The team buff row (soccer_team_buff_icon_list_menu) shows the round icon and ring of every player of the user's team
+# whose aura runs: the game has places for three; here one per player on the pitch. The ring hangs on its icon by
+# instance; attach_slots hangs the added icons on the row anchor's joint, as the game's three. Filled by
+# Patches/soccer_team_buff_icon_list_menu/090_aura_places.lua, which reads the number from the layer.
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_buff_icon_list_menu"
+changes = [
+  { layer = "soccer00_53_aura_buff_chara_icon", count = 11, attach_slots = true },
+  { layer = "soccer00_54_aura_recast_gauge", count = 11 },
+]

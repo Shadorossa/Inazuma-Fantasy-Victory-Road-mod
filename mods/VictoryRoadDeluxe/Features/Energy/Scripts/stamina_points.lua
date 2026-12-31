@@ -43,6 +43,17 @@ local RUN_SETS = {}
 for i, name in ipairs(TM.run_sets) do RUN_SETS[i] = set_name(name) end
 local IDLE_SET = set_name(TM.idle_set)
 
+-- Whether state `name` of gauge `key` is on in the state bits of a value (its bit is asked once per state).
+local STATE_BITS = {}
+local function has_state(states, key, name)
+  local bit = STATE_BITS[name]
+  if bit == nil then
+    bit = VRFW.resource.state_bit(key, name) or 0
+    STATE_BITS[name] = bit
+  end
+  return bit32.band(states, bit) ~= 0
+end
+
 local logged = {}
 
 -- Logs a warning once per key for the whole session.
@@ -61,7 +72,8 @@ local function player_of(hdl, team)
   if p == nil then
     p = { hdl = hdl, team = team, chara = 0, card = 0, physical = 0, form_mult = 1.0, armour_before = false,
       forms = {}, run_open = false, run_armour = false, miximax_ended = false, track = Tired.new_track(),
-      loco = nil, loco_ms = 0, pause = false, seen_step = 0 }
+      loco = nil, loco_ms = 0, pause = false, seen_step = 0, pe = { cur = 0, max = 0, ratio = 1, states = 0 },
+      sprint = false, winded = false }
     local stream = string.format("tired_run.%08X", hdl)
     p.draw = function() return VRFW.random.float(stream) end
     players[hdl] = p
@@ -172,7 +184,7 @@ local function miximax_step(p, actor, forms, slot, pe, in_play)
     p.miximax_ended = false
     return
   end
-  if in_play and VRFW.resource.state(STAMINA, p.hdl, DRAINED) and not Miximax.script_needs(p.hdl) then
+  if in_play and has_state(pe.states, STAMINA, DRAINED) and not Miximax.script_needs(p.hdl) then
     if not p.miximax_ended then
       p.miximax_ended = true
       Miximax.finish(p.hdl, actor, forms, slot)
@@ -265,7 +277,7 @@ end
 local function tired_step(p, pe, keepers, m, now)
   if not TM.enabled then return end
   local facts = TIRED_FACTS
-  facts.tired = VRFW.resource.state(STAMINA, p.hdl, EXHAUSTED) == true
+  facts.tired = has_state(pe.states, STAMINA, EXHAUSTED)
   facts.eligible = (TM.keepers or not keepers[p.hdl]) and (TM.cpu or team_human(p.team))
   facts.ratio, facts.in_play, facts.now = pe.ratio, Live.in_play(m), now / 1000
   tired_hdl = p.hdl
@@ -318,13 +330,25 @@ local ACTOR_FIELDS = { "SummonState", "MetaState" }
 local UNIT_FIELDS = { "Attr", "Chara", "Param", "Fisico" }
 local ACTOR, UNIT = {}, {}
 local step_entries, step_actors, step_units = {}, {}, {}
+-- Their PE and sprint bars, read in one call each (VRFW.resource.columns).
+local step_handles = {}
+
+-- Fills his PE and his sprint bar (sprint false = none) of this step from place `i` of the bars read at once.
+local function read_bars(p, stamina, sprint, i)
+  local pe, max = p.pe, stamina.max[i]
+  pe.cur, pe.max, pe.states = stamina.cur[i], max, stamina.state_bits[i]
+  pe.ratio = max > 0 and pe.cur / max or 1
+  local sprint_max = sprint.max[i]
+  p.sprint, p.winded = false, false
+  if sprint_max then
+    p.sprint = sprint_max > 0 and sprint.cur[i] / sprint_max or 1
+    p.winded = has_state(sprint.state_bits[i], SPRINT, WINDED)
+  end
+  return pe
+end
 
 -- One step of one player: his forms, his drain, his miximax, his keshin run and his tired run.
-local function step_player(entry, actor_fields, unit, slot, keepers, m, now, step_no)
-  local pe = VRFW.resource.get(STAMINA, entry.handle)
-  if pe == nil then return end
-  local p = player_of(entry.handle, entry.team)
-  p.seen_step, p.pe = step_no, pe
+local function step_player(p, pe, entry, actor_fields, unit, slot, keepers, m, now)
   p.chara, p.card, p.physical = unit.Chara, unit.Param, unit.Fisico
   local forms = read_forms(p, actor_fields, unit, slot)
   set_drain(p, forms)
@@ -348,6 +372,14 @@ local feed = {}
 local function step_pe(hdl, p)
   if p.seen_step == step_no then return p.pe end
   return VRFW.resource.get(STAMINA, hdl)
+end
+
+-- His sprint share (false = no sprint bar) and whether he is winded: the ones of this step, else read now.
+local function step_sprint(hdl, p)
+  if p.seen_step == step_no then return p.sprint, p.winded end
+  local bar = VRFW.resource.get(SPRINT, hdl)
+  if bar == nil then return false, false end
+  return bar.ratio, has_state(bar.state_bits, SPRINT, WINDED)
 end
 
 local function publish_feed()
@@ -398,10 +430,9 @@ local function publish_bar_feed()
       local pe = step_pe(hdl, p)
       if pe and pe.max > 0 and n + 5 <= 256 then
         local sprint, winded = -1, 0
-        local bar = VRFW.resource.get(SPRINT, hdl)
-        if bar and type(bar.ratio) == "number" and bar.ratio == bar.ratio and bar.ratio >= 0 then
-          sprint = step_share(bar.ratio)
-          winded = VRFW.resource.state(SPRINT, hdl, WINDED) and 1 or 0
+        local share, is_winded = step_sprint(hdl, p)
+        if share and share == share and share >= 0 then
+          sprint, winded = step_share(share), is_winded and 1 or 0
         end
         bar_feed[n + 1], bar_feed[n + 2], bar_feed[n + 3] = hdl, step_share(pe.cur / pe.max), p.form_mult or 1
         bar_feed[n + 4], bar_feed[n + 5] = sprint, winded
@@ -427,17 +458,25 @@ VRFW.on("frame:tick", function(ev)
     if unit_address then
       n = n + 1
       step_entries[n], step_actors[n], step_units[n] = entry, entry.address, unit_address
+      step_handles[n] = entry.handle
     end
   end
-  for i = #step_entries, n + 1, -1 do step_entries[i], step_actors[i], step_units[i] = nil, nil, nil end
+  for i = #step_entries, n + 1, -1 do
+    step_entries[i], step_actors[i], step_units[i], step_handles[i] = nil, nil, nil, nil
+  end
   local ac = n > 0 and VRFW.memory.read_struct_columns("MatchActor", step_actors, ACTOR_FIELDS) or nil
   local uc = ac and VRFW.memory.read_struct_columns("MatchUnit", step_units, UNIT_FIELDS) or nil
+  local stamina = uc and VRFW.resource.columns(STAMINA, step_handles) or nil
+  local sprint = uc and VRFW.resource.columns(SPRINT, step_handles) or nil
   for i = 1, uc and n or 0 do
-    if ac.SummonState[i] ~= false and uc.Attr[i] ~= false then
+    if ac.SummonState[i] ~= false and uc.Attr[i] ~= false and stamina.cur[i] then
       local entry = step_entries[i]
       ACTOR.SummonState, ACTOR.MetaState = ac.SummonState[i], ac.MetaState[i]
       UNIT.Attr, UNIT.Chara, UNIT.Param, UNIT.Fisico = uc.Attr[i], uc.Chara[i], uc.Param[i], uc.Fisico[i]
-      step_player(entry, ACTOR, UNIT, slots[entry.handle] or NO_SLOT, keepers, ev.match, now, step_no)
+      local p = player_of(entry.handle, entry.team)
+      p.seen_step = step_no
+      step_player(p, read_bars(p, stamina, sprint, i), entry, ACTOR, UNIT, slots[entry.handle] or NO_SLOT, keepers,
+        ev.match, now)
     end
   end
   for _, p in pairs(players) do

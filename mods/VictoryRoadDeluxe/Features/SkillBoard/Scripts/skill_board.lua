@@ -613,10 +613,10 @@ end
 --- The skill set provider of the framework (VRFW.skill_set.provide): the saved player's Spirit and Mix rows and his six
 --- board moves, nil for any other character. The Spirit and Mix rows live in the Spirit part's store, so they are
 --- answered whether or not the book holds an entry of his current card; without one, his six moves are the start his
---- entry will get. A move on a slot not open at his level is no match move yet.
---- Nothing is written.
+--- entry will get. A move on a slot not open at his level is no match move yet. A match copy answers its saved owner's
+--- (the player page of the match's formation screen). Nothing is written.
 function Board.SkillSet(handle)
-  local hdl = handle_arg(handle)
+  local hdl = VRFW.card_moves.book.saved_handle(handle_arg(handle))
   local card, level = player(hdl)
   if not BOOK:saved(hdl) or not card then return nil end
   local held = current_moves(hdl, card, level)

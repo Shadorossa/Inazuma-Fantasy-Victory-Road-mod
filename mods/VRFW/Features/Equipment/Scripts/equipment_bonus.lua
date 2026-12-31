@@ -157,11 +157,19 @@ function EquipmentBonus.equip_role(chara, bits)
   return true
 end
 
+local stats_warned = false
+
 -- [[VRFW.CommandFilter]] of the game's best equipment command: false = the game's own pick runs (it drops the place
 -- in equip_best_done).
 function EquipmentBonus.equip_best(chara)
   if not DECLARED then return false end
-  local ok, handled = pcall(VRFW.item.equip_best, unsigned(chara))
+  -- the stats the picked items may not lower below 0, when a mod refuses such items (equip_list.lua)
+  local known, held = pcall(VRFW.call_script, "EquipList.StatsHeld", unsigned(chara))
+  if not known then
+    if not stats_warned then warn("best equipment without the stat limit: " .. tostring(held)) end
+    stats_warned, held = true, nil
+  end
+  local ok, handled = pcall(VRFW.item.equip_best, unsigned(chara), held)
   clear(ROLE_TABLE)
   return ok and handled == true
 end

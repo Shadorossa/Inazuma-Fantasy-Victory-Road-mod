@@ -79,6 +79,7 @@ end
 function BasicQOL.tech_preview.request()
   BasicQOL.tech_preview.requested = true
 end
+VRFW.focus.take(BasicQOL.tech_preview.ACTION, BasicQOL.tech_preview.request)
 
 -- Plays move `skill` with the squad players the script picks.
 function BasicQOL.tech_preview.play(skill)
@@ -141,11 +142,12 @@ VRFW.host.wrap_once("OnSetupLayer", OWNER, function(prev, a1, a2)
 end, {create = true})
 
 -- the preview key's function (its input rows on the list's layers, tech_preview.toml): taken here, the screen never
--- sees it; nothing reaches the screen while a preview plays
+-- sees it; nothing reaches the screen while a preview plays. Over a row a mod shows as a model the press goes to the
+-- model's action on the same button (VRFW.focus.press)
 VRFW.host.wrap_once("OnFunction", OWNER, function(prev, a1, ...)
   if BasicQOL.event_preview.busy then return end
   if a1 == BasicQOL.tech_preview.FUNCTION then
-    BasicQOL.tech_preview.request()
+    VRFW.focus.press(BasicQOL.tech_preview.ACTION)
     return 1
   end
   return prev(a1, ...)

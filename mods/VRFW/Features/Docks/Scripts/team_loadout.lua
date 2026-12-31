@@ -208,10 +208,12 @@ local SHOWN, VIEWED, HELD = {}, {}, {}
 -- The menu feed of the shown team set (-1 = none), sent when SHOW changes it: a lineup screen hears that another screen
 -- let its team go without asking CMND_VRFW_TEAM_LOADOUT_SHOWN on a timer (owner log 2026-12-06: ~4 reads a second).
 local SHOWN_FEED = "VRFW.team_loadout_shown"
--- Per save slot, memory only: the member handles ACTIVATE was given ({ key, set, members, base_key, base }, hex words):
--- a card's later appearances play under handles of their own (shadow records, docs/framework/shadow-records.md) that a
--- card id cannot name, so STATE answers the handles the menu passed while the worn team is the same.
+-- Per save slot, memory only: the member handles ACTIVATE was given ({ key, set, members, base_key, base, made }, hex
+-- words): a card's later appearances play under handles of their own (shadow records, docs/framework/shadow-records.md)
+-- that a card id cannot name, so STATE answers the handles the menu passed while the worn team is the same. `made` =
+-- the record number of each shadow that wears his build ({ [handle word] = VRFW.shadows.made }).
 local HANDLES = {}
+local Shadows = VRFW.shadows   -- nil when the framework has no shadow records
 
 -- The documents changed since the game last saved ({ [slot] = { doc, what } }): a change only marks its slot's document;
 -- the document is encoded and staged once, with the game's save (save:before) or before a reset that keeps the game.
@@ -409,9 +411,43 @@ local function live_hexes(ids, live)
   return table.concat(list, ",")
 end
 
+-- { [handle word] = record number } of the live shadows among member words `members` and `base` ("h,h,...").
+local function shadows_among(members, base)
+  local out = {}
+  for shadow in pairs(Shadows ~= nil and Shadows.list() or {}) do
+    local word = hex(shadow)
+    if members:find(word, 1, true) or base:find(word, 1, true) then out[word] = Shadows.made(shadow) end
+  end
+  return out
+end
+
+-- The shadows of the worn team `given` (an entry of HANDLES) that wear nothing yet, "h,h,...": their record was made
+-- again since their build was put on them.
+local function bare_shadows(given)
+  local out = {}
+  for word, made in pairs(shadows_among(given.members, given.base)) do
+    if given.made[word] ~= made then out[#out + 1] = word end
+  end
+  return table.concat(out, ",")
+end
+
+-- The entry of HANDLES of worn team `a` after a load, when no menu has named its members yet: the members of its team set
+-- while they are the cards the store names, so a shadow's place is never taken for his card's; nil when they are not.
+local function loaded_handles(a)
+  local now = members_of(a.set)
+  if now == nil or #now ~= #(a.members or {}) then return nil end
+  for i, word in ipairs(now) do
+    if card_of_word(word) ~= a.members[i] then return nil end
+  end
+  local base = a.base or {}
+  return { key = a.key, set = integer(a.set) or -1, members = table.concat(now, ","), base_key = base.key or "",
+    base = live_hexes(base.members, live_of(base.members)), made = {} }
+end
+
 -- CMND_VRFW_TEAM_LOADOUT_STATE () -> usable, seeded, worn team key ("" = none), its team set (-1 = none), its members
 -- "h,h,...", the active team key whose other players still wear its builds while the worn team is shown, or while no
--- team is active the team released last, whose players still wear its builds ("" = none), those players "h,h,..."
+-- team is active the team released last, whose players still wear its builds ("" = none), those players "h,h,...", the
+-- shadows among all of them that wear nothing yet "h,h,..." (nil = none)
 function TeamLoadout.State()
   local doc = slot_doc()
   if doc == nil then
@@ -428,8 +464,12 @@ function TeamLoadout.State()
   local base = a.base or {}
   local ok, slot = pcall(VRFW.slots.active)
   local given = ok and HANDLES[slot] or nil
+  if given == nil and ok then
+    given = loaded_handles(a)
+    HANDLES[slot] = given
+  end
   if given ~= nil and given.key == a.key and given.set == (integer(a.set) or -1) and given.base_key == (base.key or "") then
-    return true, doc.seeded, a.key, given.set, given.members, given.base_key, given.base
+    return true, doc.seeded, a.key, given.set, given.members, given.base_key, given.base, bare_shadows(given)
   end
   local live = live_of(a.members, base.members)
   return true, doc.seeded, a.key, integer(a.set) or -1, live_hexes(a.members, live), base.key or "",
@@ -454,7 +494,7 @@ end
 
 -- CMND_VRFW_TEAM_LOADOUT_ACTIVATE (team key, team set, members "h,h,..." (a card once per appearance), seeded[, base key,
 -- base members "h,h,..."]) -> true when kept: the team whose builds its members wear, and the active team whose other
--- players still wear its builds meanwhile (none when no base key)
+-- players still wear its builds meanwhile (none when no base key); every one of them wears his build now
 function TeamLoadout.Activate(key, set, members, seeded, base_key, base_members)
   local doc, slot = slot_doc()
   if doc == nil or type(key) ~= "string" or key == "" then
@@ -469,6 +509,7 @@ function TeamLoadout.Activate(key, set, members, seeded, base_key, base_members)
   doc.released = nil
   HANDLES[slot] = { key = key, set = doc.active.set, members = tostring(members or ""), base_key = base and base_key or "",
     base = base and tostring(base_members or "") or "" }
+  HANDLES[slot].made = shadows_among(HANDLES[slot].members, HANDLES[slot].base)
   if seeded == true then
     doc.seeded = true
   end
@@ -1147,6 +1188,24 @@ function TeamLoadout.ExtraDelete(handle, slot)
   return true, renewed
 end
 
+-- CMND_VRFW_PLAYER_BUILD_EXTRA_KEEP (charaStHdl, slot) -> the set extra build `slot` became (its fusion is undone; the
+-- team slots and the menu wear that named it name the set), -1 = refused
+function TeamLoadout.ExtraKeep(handle, slot)
+  local doc, save_slot, first = slot_doc()
+  local h, n = handle ~= nil and card(handle) or nil, slot_of(slot)
+  local at = doc ~= nil and h ~= nil and n ~= nil and Shape.extra_to_set(doc, h, n, first) or nil
+  if at == nil then
+    return -1
+  end
+  local key = u32(handle)
+  if WEAR[key] == n then WEAR[key] = at end
+  if not save(doc, save_slot, string.format("extra build %d of %s kept as set %d", n, h, at)) then
+    return -1
+  end
+  info(string.format("slot %d: extra build %d of %s is set %d now", save_slot, n, h, at))
+  return at
+end
+
 -- CMND_VRFW_PLAYER_BUILD_EXTRA_FIND (charaStHdl, kind, partner charaStHdl or 0) -> the slot of that card's extra build of
 -- that kind and partner; -1 when none
 function TeamLoadout.ExtraFind(handle, kind, partner)
@@ -1223,6 +1282,24 @@ function TeamLoadout.BuildRefPut(key, handle, appearance, slot)
   end
   info(string.format("slot %d: %s appearance %d in %s plays build %d", save_slot, h, k, key, n))
   return true
+end
+
+-- CMND_VRFW_PLAYER_BUILD_REF_ORDER (team key, charaStHdl, "k,k,...") -> true when kept: the members of that card changed
+-- their appearance numbers, so each new one takes the record and build of the old one listed (Shape.reorder; 0 = a member
+-- who had none)
+function TeamLoadout.BuildRefOrder(key, handle, order)
+  local doc, save_slot = slot_doc()
+  local h = handle ~= nil and card(handle) or nil
+  if doc == nil or h == nil or type(key) ~= "string" or type(order) ~= "string" then
+    return false
+  end
+  local numbers = {}
+  for word in order:gmatch("%d+") do numbers[#numbers + 1] = tonumber(word) end
+  if not Shape.reorder(doc, key, h, numbers) then
+    return false
+  end
+  info(string.format("slot %d: the copies of %s in %s take their builds along: %s", save_slot, h, key, order))
+  return save(doc, save_slot, string.format("copies of %s in %s", h, key))
 end
 
 --- The [exports] function TeamLoadout.WornSets(): what each member of the team whose builds the players wear (the active

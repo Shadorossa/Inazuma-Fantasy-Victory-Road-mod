@@ -30,12 +30,16 @@ if stem ~= nil and VictoryRoadDeluxe.partner_set_move[stem] == nil then
       end
       partner_set, new_partner_set = slot, slot
     end
-    local old, worn = base_set, false
+    local old, worn, undo_base = base_set, false, function() end
     if base_set == 0 then
       local slot, how = B.create_extra(base, "miximax", partner)
+      if slot ~= nil then
+        undo_base = function() return (how == "set" and TL.set_delete or TL.extra_delete)(base, slot) end
+      end
       worn = slot ~= nil and TL.set_wear(base, slot) == true
       if not worn then
         log("fusion", VRFW.ids.hex_text(base), "no set of his:", tostring(slot), tostring(how))
+        undo_base()
         if new_partner_set ~= 0 then TL.set_delete(partner, new_partner_set) end
         return
       end
@@ -51,8 +55,9 @@ if stem ~= nil and VictoryRoadDeluxe.partner_set_move[stem] == nil then
     end
     log("fusion", VRFW.ids.hex_text(base), "set", old, "->", base_set, "partner", VRFW.ids.hex_text(partner), "set",
       partner_set, kept and "kept" or "NOT kept")
-    if not kept and new_partner_set ~= 0 then
-      TL.set_delete(partner, new_partner_set)
+    if not kept then
+      undo_base()
+      if new_partner_set ~= 0 then TL.set_delete(partner, new_partner_set) end
     end
   end
 

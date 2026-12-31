@@ -5,7 +5,7 @@
 -- service is the lazy library VRFW.team_loadout (018_team_loadout.lua): a menu loads it on its first use, and the hooks
 -- load it only when a switch has players to write.
 if VRFW.team_loadout_setup == nil then
-  local R = { fields = {}, source = nil, extra_name_keys = {}, set_namers = {}, delete_watchers = {}, place_sets = {}, set_placements = {} }
+  local R = { fields = {}, source = nil, extra_name_keys = {}, set_namers = {}, delete_watchers = {}, place_sets = {}, set_placements = {}, moved = {} }
   --- Advanced: The team loadout's registry (fields, team source, extra build names) and the worn team's reads; the
   --- service itself is VRFW.team_loadout.
   VRFW.team_loadout_setup = R
@@ -184,9 +184,11 @@ if VRFW.team_loadout_setup == nil then
   end
 
   --- Internal: The worn state: the team whose builds its members wear (key, set, members) and, while it is a shown team,
-  --- the active team whose other players still wear its builds (base = { key, members }); nil when unusable.
+  --- the active team whose other players still wear its builds (base = { key, members }); nil when unusable. `bare` =
+  --- { [charaStHdl] = true } of the shadow records among them that wear nothing yet: a load of the characters made them
+  --- again without items or moves (docs/framework/shadow-records.md §1).
   function R.state()
-    local usable, seeded, key, set, members, base_key, base_members = call(C.STATE)
+    local usable, seeded, key, set, members, base_key, base_members, bare_members = call(C.STATE)
     if usable ~= true then
       return nil
     end
@@ -194,7 +196,9 @@ if VRFW.team_loadout_setup == nil then
     if type(base_key) == "string" and base_key ~= "" then
       base = { key = base_key, members = R.handles(base_members) }
     end
-    return { seeded = seeded == true, key = key ~= "" and key or nil, set = set, members = R.handles(members), base = base }
+    local bare = {}
+    for _, h in ipairs(R.handles(bare_members)) do bare[h] = true end
+    return { seeded = seeded == true, key = key ~= "" and key or nil, set = set, members = R.handles(members), base = base, bare = bare }
   end
 
 
@@ -244,7 +248,8 @@ if VRFW.team_loadout_setup == nil then
 
   -- The active team set changed outside the team dock (the online room picks the team the match plays; a mode's own
   -- swap): the players wear that team's builds at once, before the match is built from it (owner log 2026-12-11: an
-  -- online match played team set 12 with the builds of the team set 7 the dock made active last). `why` names the case.
+  -- online match played team set 12 with the builds of the team set 7 the dock made active last). A shadow record a load
+  -- made again puts his build on here too (player log 2026-12-30: matches played without his items). `why` names the case.
   local active_news = nil
   local function follow_active(why)
     -- the team set in use (VRFW.team_loadout.worn_set) follows the game's active team set whether or not builds are synced
@@ -258,11 +263,11 @@ if VRFW.team_loadout_setup == nil then
     end
     local set = R.playing_set()
     local key = R.team_key(set)
-    if key == nil or key == st.key then
+    if key == nil or (key == st.key and next(st.bare) == nil) then
       return
     end
     log(tostring(why) .. ": the team set in use is " .. tostring(set) .. " (" .. key .. "), the players wore " ..
-      tostring(st.key) .. ": switched")
+      tostring(st.key) .. (next(st.bare) ~= nil and ", a load made shadow records again" or "") .. ": switched")
     VRFW.team_loadout.sync(why)
   end
 
